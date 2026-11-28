@@ -4,6 +4,7 @@ feeds_file: feeds.yaml
 # Editable list of place-name forms; an item is kept only if its title
 # contains at least one of these as a whole word.
 title_keywords_file: title_keywords.txt
+title_keyword_guards_file: title_guards.txt
 
 region:
   language: uk
@@ -84,11 +85,17 @@ dedup:
 feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml"
 
 # Images on these hosts are copied next to the feed on GitHub Pages (new items
-# only) because the hosts refuse WordPress importers: cdn4.suspilne.media answers
-# 403 to an empty User-Agent, od-news.com and 2day.kh.ua to a foreign Referer.
+# and, on later runs, any leftovers still in the feed) because the hosts refuse
+# WordPress importers: cdn4.suspilne.media answers 403 to an empty User-Agent
+# and also intermittently 403s GitHub runners when many images are fetched at
+# once (retries with backoff); od-news.com and 2day.kh.ua to a foreign Referer;
+# and 1svobodnyi.kh.ua cannot fetch objectiv.tv / www.objectiv.tv (likely a
+# hosting IP block). suspilne.media covers all Suspilne CDNs (cdn4, …).
 # See engine/newsfeed/image_mirror.py. Every other image keeps its original URL.
+# The copied lead becomes the RSS enclosure and the first <img> in the body.
+# GUIDs and item links are never changed by the rewrite.
 image_mirror:
-  hosts: [cdn4.suspilne.media, od-news.com, 2day.kh.ua]
+  hosts: [cdn4.suspilne.media, suspilne.media, od-news.com, 2day.kh.ua, objectiv.tv, www.objectiv.tv]
   public_dir: img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/img/"
 

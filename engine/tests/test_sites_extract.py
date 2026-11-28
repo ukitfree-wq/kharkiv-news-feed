@@ -3,11 +3,16 @@
 from bs4 import BeautifulSoup
 
 from newsfeed.extract import (
+    _abs,
+    _attr_str,
     _collect_images,
+    _drop_text_blocks,
     _lead_images,
     _pick_body,
+    _profile_image_ok,
     _strip_boilerplate,
     _strip_junk,
+    _truncate_at,
     image_url,
     serialize_body,
 )
@@ -20,7 +25,20 @@ def _extract(html: str, url: str) -> tuple[str, list[str], str]:
     body = _pick_body(soup, profile)
     assert body is not None, f"no body for {url}"
     _strip_junk(body, profile.get("remove") or [])
+    if profile.get("link_image_selector"):
+        for a in body.select(profile["link_image_selector"]):
+            href = _abs(_attr_str(a.get("href")), url)
+            img = a.find("img")
+            if img is not None and href:
+                img.attrs = {"src": href, "alt": img.get("alt") or ""}
+    _truncate_at(body, profile.get("truncate_at_re"))
+    _drop_text_blocks(body, profile.get("drop_text_re"))
     _strip_boilerplate(body)
+    if profile.get("skip_image_re"):
+        for img in list(body.find_all("img")):
+            src = image_url(img, url)
+            if not _profile_image_ok(src, profile):
+                img.decompose()
     lead = _lead_images(soup, profile, url)
     images = list(lead)
     for src in _collect_images(body, url):
@@ -212,3 +230,161 @@ def test_title_dedup_skips_conflicting_calendar_dates():
     match, reason = _choose_existing_match(same_outage, recent, 87, 0.58)
     assert reason == "duplicate_title"
     assert "30 листопада" in (match["title"] if match else "")
+
+
+def test_slk_strips_boilerplate_keeps_gallery_and_embed():
+    html = """
+    <html><head>
+      <meta property="og:image" content="/storage/13/70/abc.jpeg">
+      <meta property="og:site_name" content="Слобідський край">
+    </head><body>
+      <div class="news-page__main main-content">
+        <div class="breadcrumbs">Головна / Новини</div>
+        <div class="news">
+          <div class="news__title"><h1 class="title">Атака безпілотників на Лозівську громаду</h1></div>
+          <div>
+            <div class="news__caption"><div class="news__info"><span class="date">28.11.2026</span></div></div>
+            <div class="news__share"><a class="a2a_button_telegram">Share</a></div>
+          </div>
+          <div class="news__content text-editor-content">
+            <img alt="Наслідки обстрілу" src="/storage_cache/41/29/lead_w694h0.jpeg">
+            <small class="news__image__title">Наслідки російського обстрілу / Фото: ОВА</small>
+            <div class="text-editor-content__styled"><p><em>У Лозівській громаді постраждали п’ятеро людей.</em></p></div>
+            <div class="specific-content__728x90"><ins class="adsbygoogle"></ins></div>
+            <p><span>Про це повідомляє медіа «Слобідський край».</span></p>
+            <p><img alt="Інфографіка" src="https://www.slk.kh.ua/content/2026/11/18/infographic.jpg"></p>
+            <p><iframe src="https://www.youtube.com/embed/BSt6by4y7yQ" title="plot" width="361" height="642"></iframe></p>
+            <div class="news__content text-editor-content">
+              <p><em><strong>Ваша підтримка – запорука нашої щоденної праці. Ставайте частиною
+              <a href="https://www.slk.kh.ua/community.html">спільноти «Слобідського краю»</a>.</strong></em></p>
+            </div>
+            <p>У старостинському окрузі допомагають літнім людям заготовляти дрова.</p>
+            <p><em>Вдячні кожному читачеві «Слобідського краю» за довіру та підтримку. Приєднуйтесь до читацької
+            <a href="https://www.slk.kh.ua/community.html">спільноти «Слобідського краю»</a>.</em></p>
+          </div>
+          <div class="col-2 popup-gallery">
+            <a href="/storage_cache/78/82/gal_w1920h0.webp">
+              <img src="/storage_cache/78/82/gal_w323h215.webp">
+            </a>
+          </div>
+          <div class="text-editor-content">
+            <p><em><strong>Читайте також:</strong>
+              <a href="https://www.slk.kh.ua/news/other.html">Інша новина про Харків</a></em></p>
+          </div>
+          <div class="about-author">
+            <div class="about-author__avatar">
+              <img src="/storage/22/41/author.jpeg" width="70" height="70" alt="">
+            </div>
+            <div class="tags"><a href="/tags/x">#війна</a></div>
+          </div>
+          <a href="https://t.me/SlobKray" class="new-platform-link">
+            <span class="new-platform-link__text">Оперативні новини читайте в нашому Telegram</span>
+            <img src="/img/social/new-telegram.svg" class="new-platform-link__icon" alt="">
+          </a>
+        </div>
+      </div>
+    </body></html>
+    """
+    url = "https://www.slk.kh.ua/oblast-online/lozova/ataka-bezpilotnikiv.html"
+    out, images, text = _extract(html, url)
+    assert "постраждали п’ятеро людей" in text
+    assert "допомагають літнім людям заготовляти дрова" in text
+    assert "Наслідки російського обстрілу" in text
+    assert "Ваша підтримка" not in text
+    assert "Вдячні кожному" not in text
+    assert "Приєднуйтесь" not in text
+    assert "Читайте також" not in out
+    assert "Інша новина про Харків" not in text
+    assert "Оперативні новини" not in text
+    assert "Telegram" not in text
+    assert "Головна / Новини" not in text
+    assert "#війна" not in text
+    lead = "https://www.slk.kh.ua/storage_cache/41/29/lead_w694h0.jpeg"
+    assert images[0] == lead
+    assert "https://www.slk.kh.ua/content/2026/11/18/infographic.jpg" in images
+    assert "https://www.slk.kh.ua/storage_cache/78/82/gal_w1920h0.webp" in images
+    assert all("w323h215" not in u for u in images)
+    assert all("author.jpeg" not in u for u in images)
+    assert all("/storage/13/70/abc.jpeg" not in u for u in images)
+    assert all("/img/social/" not in u for u in images)
+    assert 'src="https://www.youtube.com/embed/BSt6by4y7yQ"' in out
+    assert lead in out
+    first_img = BeautifulSoup(out, "lxml").find("img")
+    assert first_img is not None and first_img.get("src") == lead
+    prof = profile_for(url)
+    assert prof.get("name") == "Слобідський край"
+    assert prof.get("ignore_page_date") is True
+    assert profile_for("https://slk.kh.ua/news/x.html").get("name") == "Слобідський край"
+
+
+def test_utc_naive_feed_timestamp_stays_fresh_after_scrape():
+    """feed_published_at is stored as UTC without an offset; it must not be
+    re-read as Europe/Kyiv or an in-window slk item is dropped after scrape."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    from newsfeed.dates import freshness_of, parse_datetime, to_utc_naive
+
+    kyiv = ZoneInfo("Europe/Kyiv")
+    now = datetime(2026, 11, 28, 7, 52, tzinfo=timezone.utc)  # 09:52 Kyiv
+    raw = "Sat, 28 Nov 2026 09:27:00 +0200"
+    stored = to_utc_naive(parse_datetime(raw, default_tz=kyiv))
+    assert stored == "2026-11-28 07:27:00"
+    wrong = parse_datetime(stored, default_tz=kyiv)
+    right = parse_datetime(stored, default_tz=timezone.utc)
+    assert freshness_of(wrong, now, max_age_minutes=30)["status"] == "too_old"
+    assert freshness_of(right, now, max_age_minutes=30)["status"] == "fresh"
+    assert freshness_of(parse_datetime(raw, default_tz=kyiv), now, max_age_minutes=30)["status"] == "fresh"
+
+
+def test_suspilne_automatic_og_not_appended_when_article_has_photos():
+    """og:image social cards must not become a trailing <img> when a lead exists."""
+    from types import SimpleNamespace
+
+    from newsfeed.extract import _ensure_media, extract_article
+
+    og = "https://cdn4.suspilne.media/images/generated/automatic-og/v1/2f/2f5040bac674fec381b6c351ea49a5d589f310263e0ceb13fb064ae3cfbb78c8.jpg"
+    lead = "https://cdn4.suspilne.media/images/resize/1040x0.1/905ba4a2b79b414d.jpg"
+    html = f"""
+    <html><head>
+      <meta property="og:image" content="{og}">
+      <title>Як 102-річна жителька Харківщини пережила Голодомор</title>
+    </head><body>
+      <div class="l-c-md">
+        <img class="c-article-image" src="{lead}">
+      </div>
+      <div class="c-article-content">
+        <p>Жителька Люботина Єфросинія Ковалевська, якій цьогоріч виповнилося 102 роки,
+        розповіла про Голодомор і розкуркулення своєї родини радянською владою.
+        У 1930-х у сім’ї забрали олійницю, худобу та одяг, а батька відправили на покарання.
+        Пережити голод, за її словами, допомогли приховане зерно, польові трави та цукрові буряки.
+        Це речення додано, щоб набрати достатньо символів для порогу екстрактора і не піти
+        у trafilatura fallback, який міг би змішати розмітку.</p>
+      </div>
+    </body></html>
+    """
+
+    class _Resp:
+        status_code = 200
+        url = "https://suspilne.media/kharkiv/1456294-x/"
+        text = html
+        encoding = "utf-8"
+        apparent_encoding = "utf-8"
+
+    class _Sess:
+        def get(self, url, timeout=None, allow_redirects=None):
+            return _Resp()
+
+    item = extract_article(
+        "https://suspilne.media/kharkiv/1456294-x/",
+        _Sess(),
+        timeout=10,
+        min_text_chars=80,
+        fallback_title="t",
+    )
+    assert item["lead_image"] == lead
+    assert og not in (item.get("images") or [])
+    assert og not in (item.get("content_html") or "")
+    # And _ensure_media itself does not invent a trailing og tag if we do not pass it.
+    out = _ensure_media("<p>body</p>", [lead], lead)
+    assert og not in out
