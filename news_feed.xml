@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 29 Nov 2026 08:41:57 +0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 08:46:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -6802,27 +6802,6 @@
 <enclosure url="https://mykharkov.info/wp-content/uploads/2026/11/1-98.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://mykharkov.info/wp-content/uploads/2026/11/1-98.webp"/>
 <media:content url="https://mykharkov.info/wp-content/uploads/2026/11/1-98.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>РФ вдарила по ринку в Харківській області: на місці - велика пожежа (фото)</title>
-<link>https://sq.com.ua/ukr/novini/26.11.2026/rf-vdarila-po-rinku-v-xarkivskii-oblasti-na-misci-velika-pozeza-foto</link>
-<guid isPermaLink="true">https://sq.com.ua/ukr/novini/26.11.2026/rf-vdarila-po-rinku-v-xarkivskii-oblasti-na-misci-velika-pozeza-foto</guid>
-<pubDate>Thu, 26 Nov 2026 08:46:00 +0000</pubDate>
-<dc:creator>Status Quo</dc:creator>
-<source url="https://sq.com.ua/ukr/novini/26.11.2026/rf-vdarila-po-rinku-v-xarkivskii-oblasti-na-misci-velika-pozeza-foto">Status Quo</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/11/26/1-sq.jpeg"/></p>
-<div><p>Увечері 25 листопада РФ атакувала Лозову реактивним ударним безпілотником. Дрон влучив на територію міського ринку, там спалахнула пожежа у двох складських будівлях на загальній площі 600 квадратних метрів. Постраждалих немає, повідомили в ДСНС.</p>
-<p>Рятувальники ліквідували пожежу, працюючи на місці попри загрозу повторних ударів.</p>
-<p>Це вже другий за останній час удар по ринку в Лозівському районі. 18 листопада РФ <a href="https://www.sq.com.ua/ukr/novini/18.11.2026/udar-po-rinku-v-xarkivskii-oblasti-foto-z-miscya-prilyotu">вдарила по ринку</a> в сусідньому Златополі: тоді згоріли торговельні павільйони на площі 500 квадратних метрів, постраждали щонайменше 10 людей, серед них 11-річний хлопчик.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/11/26/1-sq.jpeg"/></p>
-<div><p>Увечері 25 листопада РФ атакувала Лозову реактивним ударним безпілотником. Дрон влучив на територію міського ринку, там спалахнула пожежа у двох складських будівлях на загальній площі 600 квадратних метрів. Постраждалих немає, повідомили в ДСНС.</p>
-<p>Рятувальники ліквідували пожежу, працюючи на місці попри загрозу повторних ударів.</p>
-<p>Це вже другий за останній час удар по ринку в Лозівському районі. 18 листопада РФ <a href="https://www.sq.com.ua/ukr/novini/18.11.2026/udar-po-rinku-v-xarkivskii-oblasti-foto-z-miscya-prilyotu">вдарила по ринку</a> в сусідньому Златополі: тоді згоріли торговельні павільйони на площі 500 квадратних метрів, постраждали щонайменше 10 людей, серед них 11-річний хлопчик.</p></div>]]></content:encoded>
-<enclosure url="https://www.sq.com.ua/img/news/2026/11/26/1-sq.jpeg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://www.sq.com.ua/img/news/2026/11/26/1-sq.jpeg"/>
-<media:content url="https://www.sq.com.ua/img/news/2026/11/26/1-sq.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
