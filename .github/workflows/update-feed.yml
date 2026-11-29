@@ -11,10 +11,12 @@ permissions:
   contents: write
 
 # Never run two updates at once; a new trigger waits (at most one queued run).
-# Each run has two independent jobs that run in parallel: `update` (Kharkiv,
-# news_feed.xml, state branch `state`) and `update-odesa` (odesa/news_feed.xml,
-# state branch `state-odesa`). Neither waits for the other; publish.sh rebuilds
-# every commit on a freshly fetched main, and only the Kharkiv job squashes.
+# Each run has three independent jobs that run in parallel: `update` (Kharkiv,
+# news_feed.xml, state branch `state`), `update-odesa` (odesa/news_feed.xml,
+# state branch `state-odesa`) and `update-dnipro` (dnipro/news_feed.xml, state
+# branch `state-dnipro`). None waits for another; publish.sh rebuilds every
+# commit on a freshly fetched main, and only the Kharkiv job squashes.
+# One cron-job.org dispatch of this workflow runs all three jobs.
 concurrency:
   group: update-feed
   cancel-in-progress: false
@@ -132,5 +134,63 @@ jobs:
           FEED_LABEL: Update Odesa feed
           IMG_SRC: engine/output/odesa/img
           IMG_DEST: odesa/img
+          SQUASH: '0'
+        run: engine/ci/publish.sh
+
+  update-dnipro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: UTC
+      PYTHONUNBUFFERED: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      NEWSFEED_CONFIG: regions/dnipro/config.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --disable-pip-version-check -q -r engine/requirements.txt
+
+      # Same model and cache key as the Kharkiv job (shared cache entry).
+      - name: Cache semantic dedup model
+        uses: actions/cache@v6
+        with:
+          path: engine/data/models
+          key: hf-e5-small-q-761b726d
+
+      - name: Restore state.db from the state-dnipro branch
+        run: |
+          git fetch --no-tags origin +refs/heads/state-dnipro:refs/remotes/origin/state-dnipro
+          mkdir -p engine/data/dnipro
+          git show origin/state-dnipro:state.db > engine/data/dnipro/state.db
+          test -s engine/data/dnipro/state.db
+          ls -l engine/data/dnipro/state.db
+
+      - name: Fetch, scrape, filter, dedup, build feed
+        working-directory: engine
+        run: python -m newsfeed
+
+      - name: Compact state.db (old bodies and run history only)
+        working-directory: engine
+        run: python -m ci.compact data/dnipro/state.db
+
+      - name: Save state and publish feed
+        env:
+          STATE_BRANCH: state-dnipro
+          STATE_DB: engine/data/dnipro/state.db
+          FEED_SRC: engine/output/dnipro/feed.xml
+          FEED_DEST: dnipro/news_feed.xml
+          FEED_LABEL: Update Dnipro feed
+          IMG_SRC: engine/output/dnipro/img
+          IMG_DEST: dnipro/img
           SQUASH: '0'
         run: engine/ci/publish.sh

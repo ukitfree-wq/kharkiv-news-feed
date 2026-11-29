@@ -425,6 +425,96 @@ SITE_PROFILES: dict[str, dict] = {
         "link_image_selector": "a.highslide, a[href*='/uploads/posts/']",
         "remove": ["style", "script", "ins", "div.g_news", "div.grad_tags", "div.googleBnr", "div.related_blok"],
     },
+
+    # ---- Dnipro region (engine/regions/dnipro) ----
+    "nashemisto.dp.ua": {
+        "strip_comments": True,
+        "name": "Наше Місто",
+        "selectors": ["article div.entry-content"],
+        # The featured image (img.wp-post-image) is the first element of the body.
+        "lead_image_selectors": [],
+        "remove": ["div.after-post-content", "#related_posts_thumbnails", "div.related_posts_thumbnails",
+                   "style", "script", "ins"],
+        "drop_text_re": r"^(читайте також|раніше ми писали|приєднуйтесь до нас)\s*:?",
+    },
+    "dnepr.express": {
+        # Дніпро Оперативний (Ukrainian edition /ua/post/…).
+        "strip_comments": True,
+        "name": "Дніпро Оперативний",
+        "selectors": ["article.single div.content"],
+        # div.post-meta holds the author's avatar; the hero is div.post-thumbnail.
+        "lead_image_selectors": ["article.single div.post-thumbnail img"],
+        "skip_og_when_lead": True,
+        "remove": ["h4.related-posts-wid", "div.mgboxbrama", "style", "script", "ins"],
+        "truncate_at_re": r"^новини партнерів\s*$",
+    },
+    "dnepr.info": {
+        "strip_comments": True,
+        "name": "Dnepr.info",
+        "selectors": ["div.post-content div.dp_info-content", "div.dp_info-content"],
+        "lead_image_selectors": [],
+        "remove": ["script", "ins", "style"],
+        "truncate_at_re": r"^читайте також\s*:?\s*$",
+    },
+    "dnipro.tv": {
+        "strip_comments": True,
+        "name": "ДніпроTV",
+        "selectors": ["div.post-single div.post-single__content", "div.post-single__content"],
+        "lead_image_selectors": [],
+        "remove": ["style", "script", "ins"],
+        "drop_text_re": r"^читайте також\s*:",
+    },
+    "sobitie.com.ua": {
+        # Sobitie (Кам'янське): the hero is a sibling of the text block.
+        "strip_comments": True,
+        "name": "Sobitie",
+        "selectors": ["article.post div.__content", "div.__content"],
+        "lead_image_selectors": ["article.post img.objn"],
+        "remove": ["div.desc_data", "script", "ins"],
+        "drop_text_re": r"^(читайте також|фото\s*[–—-]\s*ілюстративне)\s*:?",
+    },
+    # Krivbass.City and Kamenskoe.City run the same CMS.
+    "krivbass.city": {
+        "strip_comments": True,
+        "name": "Krivbass.City",
+        "selectors": ["main.story-page article div.story-body", "div.story-body"],
+        "lead_image_selectors": ["main.story-page article figure.story-figure img"],
+        "remove": ["div.read-also-inline", "aside", "nav.story-tags", "section.story-related", "script", "ins"],
+    },
+    "kamenskoe.city": {
+        "strip_comments": True,
+        "name": "Kamenskoe.City",
+        "selectors": ["main.story-page article div.story-body", "div.story-body"],
+        "lead_image_selectors": ["main.story-page article figure.story-figure img"],
+        "remove": ["div.read-also-inline", "aside", "nav.story-tags", "section.story-related", "script", "ins"],
+    },
+    "kr.informator.ua": {
+        "strip_comments": True,
+        "name": "Інформатор Кривий Ріг",
+        # <time datetime> is the date only (midnight); the RSS pubDate has the time.
+        "ignore_page_date": True,
+        "selectors": ["#content-main"],
+        "lead_image_selectors": ["#post-feat-img img"],
+        "remove": ["div.IFM_VIDEO", "div.nts-ad", "div.mvp-org-wrap", "div.posts-nav-link", "div.post-tags",
+                   "div.social-sharing-bot", "div.article-ad-part", "script", "ins"],
+        "truncate_at_re": r"^(читайте нас у|стали свідком)\b",
+    },
+    "kryvyirih.dp.ua": {
+        "strip_comments": True,
+        "name": "Новини Кривого Рогу",
+        "selectors": ["article div.entry-content"],
+        "lead_image_selectors": [],
+        "remove": ["div.b-related", "script", "ins", "style"],
+        "drop_text_re": r"^джерело\s*$",
+    },
+    "www.ukrinform.ua": {
+        "strip_comments": True,
+        "name": "Укрінформ",
+        "selectors": ["article.news div.newsText"],
+        "lead_image_selectors": ["article.news figure img.newsImage"],
+        "remove": ["aside", "script", "ins"],
+        "drop_text_re": r"^(читайте також|приєднуйтесь до наших каналів)\b",
+    },
 }
 
 

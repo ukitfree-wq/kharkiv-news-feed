@@ -5,6 +5,7 @@ Merged RSS 2.0 feed of Kharkiv-region news from local outlets.
 - Live feed (GitHub Pages): https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml
 - Raw file: https://raw.githubusercontent.com/ukitfree-wq/kharkiv-news-feed/main/news_feed.xml
 - Odesa city and oblast feed (same engine and rules): https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml
+- Dnipro city and Dnipropetrovsk oblast feed (same engine and rules): https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml
 
 ## How it is updated
 
@@ -27,19 +28,20 @@ It is triggered every 5 minutes by an external cron (cron-job.org calling the
   or image mirroring fails, the item stays `pending_image` and is retried on
   later runs while it is still inside the 30-minute intake window. Imageless
   items do not occupy a dedup slot: a later duplicate that has an image can
-  still be published. The same rule applies to the Odesa feed.
+  still be published. The same rule applies to the Odesa and Dnipro feeds.
 - Feed commits on `main` are squashed once a day to keep the repository small.
 
 `Probe sources` (manual workflow) checks that every source can be fetched and scraped.
 
 ## Regions
 
-The workflow runs one job per region in parallel; a failing region does not stop the other.
+The workflow runs one job per region in parallel; a failing region does not stop the others.
 
 | Region | Config | State branch | Published file |
 |---|---|---|---|
 | Kharkiv | `engine/config.yaml`, `engine/feeds.yaml`, `engine/title_keywords.txt` | `state` | `news_feed.xml` |
 | Odesa | `engine/regions/odesa/` (`config.yaml`, `feeds.yaml`, `title_keywords.txt`, `title_guards.txt`) | `state-odesa` | `odesa/news_feed.xml` |
+| Dnipro | `engine/regions/dnipro/` (`config.yaml`, `feeds.yaml`, `title_keywords.txt`, `title_guards.txt`) | `state-dnipro` | `dnipro/news_feed.xml` |
 
 A region config is selected with `NEWSFEED_CONFIG=regions/<name>/config.yaml` (relative to `engine/`).
 Region-only options: `title_keyword_guards_file` (regexes for headline phrases that must not count

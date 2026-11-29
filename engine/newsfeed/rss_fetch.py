@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import html
 import logging
+import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
@@ -16,6 +18,16 @@ from newsfeed.dedup import is_google_news_url
 from newsfeed.store import get_feed_meta, upsert_feed_meta
 
 log = logging.getLogger(__name__)
+
+_ENTITY = re.compile(r"&(?:#\d+|#x[0-9a-f]+|[a-z]+);", re.I)
+
+
+def clean_title(title: str) -> str:
+    """Strip and decode entities left in a title by double-escaping feeds
+    (kamenskoe.city sends "Кам&amp;#039;янському", which feedparser turns into
+    "Кам&#039;янському"; the keyword filter would then miss the word)."""
+    title = (title or "").strip()
+    return html.unescape(title) if _ENTITY.search(title) else title
 
 
 def _publisher_from_title(title: str) -> tuple[str, str]:
@@ -140,7 +152,7 @@ def fetch_feeds(
             if not link or link in seen_links:
                 continue
             seen_links.add(link)
-            raw_title = (entry.get("title") or "").strip()
+            raw_title = clean_title(entry.get("title") or "")
             headline, suffix_pub = _publisher_from_title(raw_title)
             # For Google News titles the suffix is the publisher; otherwise use the feed title.
             publisher = feed.get("name") or feed_title

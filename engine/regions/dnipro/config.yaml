@@ -1,0 +1,142 @@
+# Dnipro city + Dnipropetrovsk oblast feed. Same engine and rules as the Kharkiv
+# and Odesa feeds; only the region-specific parts differ.
+# Run from engine/:  NEWSFEED_CONFIG=regions/dnipro/config.yaml python -m newsfeed
+
+feeds_file: regions/dnipro/feeds.yaml
+# Generated from the official KATOTTH (see the file header). An item is kept
+# only if its title contains one of these as a whole word (Unicode-aware; apostrophes and hyphens count as
+# word boundaries, so "Рені" never matches inside "тренінг").
+title_keywords_file: regions/dnipro/title_keywords.txt
+# Narrow exclusion phrases (e.g. "Покровськ" in Donetsk oblast, the river Дніпро elsewhere).
+title_keyword_guards_file: regions/dnipro/title_guards.txt
+
+region:
+  language: uk
+  feed_title: "Дніпро та Дніпропетровщина — агреговані новини"
+  feed_description: "Повний текст, світлини та вбудовані відео з дніпровських і обласних видань."
+  feed_link: "https://suspilne.media/dnipro/"
+  hl: uk
+  gl: UA
+  ceid: "UA:uk"
+
+max_age_minutes: 30
+future_grace_minutes: 5
+default_timezone: Europe/Kiev
+
+# Published feed: the newest max_items stories, and none older than
+# max_age_days. Dedup history lives in state.db and is not trimmed by this cap.
+feed_retention:
+  max_age_days: 3
+  max_items: 30
+
+window:
+  max_items: 30
+  max_age_days: 3
+  ttl_minutes: 5
+
+extraction:
+  # Failed scrapes may still be kept when include_failed is true, but only if
+  # the item also has a publishable lead image (see newsfeed/require_image.py).
+  include_failed: true
+  min_text_chars: 250
+  timeout_seconds: 15
+  concurrency: 5
+  max_new_articles_per_run: 150
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  accept_language: "uk-UA,uk;q=0.9,ru;q=0.5,en;q=0.4"
+
+decode:
+  timeout_seconds: 20
+  chunk_size: 5
+  interval: 0.35
+  pause_between_chunks: 1.0
+  wave_size: 20
+
+# Suspilne's national all.rss is shared with the other feeds: here keep only
+# the Dnipro newsroom (and national sections), drop every other regional newsroom.
+site_overrides:
+  suspilne.media:
+    name: Суспільне Дніпро
+    drop_first_path_segments: [cherkasy, chernihiv, chernivtsi, crimea, donbas, donetsk,
+      ivano-frankivsk, kharkiv, kherson, khmelnytskiy, khmelnytskyi, kropyvnytskiy, kropyvnytskyi,
+      kyiv, luhansk, lutsk, lviv, mykolaiv, odesa, poltava, rivne, sumy, ternopil, uzhhorod, vinnytsia,
+      zaporizhzhia, zhytomyr]
+    truncate_at_re: "^(читайте нас у|стежте за головними новинами)\\b"
+    strip_comments: true
+
+dedup:
+  # Same thresholds as Kharkiv (calibrated there; see engine/config.yaml).
+  title_similarity_threshold: 87
+  content_similarity_threshold: 0.58
+  lookback_days: 14
+  semantic:
+    enabled: true
+    model_cache_dir: data/models
+    lookback_hours: 48
+    max_hours_apart: 20
+    emb_min: 0.86
+    emb_strong: 0.955
+    kw_min_for_strong: 0.33
+    score_threshold: 0.62
+    # Same anchor threshold as Odesa (stricter than Kharkiv's 0.86).
+    anchor_emb_min: 0.89
+    anchor_kw_min: 0.20
+    anchor_max_hours: 12
+    anchor_max_df: 3
+    skip_same_source: true
+    incident_enabled: true
+    incident_emb_min: 0.85
+    incident_max_hours: 3
+    incident_time_tolerance_min: 30
+    incident_min_place_jaccard: 0.5
+    incident_max_targets: 3
+    # Daily round-ups are never merged with (or instead of) single stories.
+    digest_title_re: "^(?:головні новини дніпра|дніпро сьогодні|\\d+-й день війни|хроніка подій|головне за (?:день|тиждень)|новини дніпра за|дайджест)"
+    # The same day's weather forecast from different sites is one story.
+    topic_rules:
+      - name: weather
+        title_re: "^(?:(?:яка|якою)\\s+(?:буде\\s+)?)?погод[аиі]\\b|прогноз погоди"
+        max_hours: 12
+    # --- Dnipro lexicon for the incident rule (stems, matched at word start) ---
+    incident_city_prefixes: ["дніпр", "дніпропетровщ"]
+    incident_places: [
+      # Dnipro city districts and well-known neighbourhoods (apostrophe as ’,
+      # the form incident_slots() normalizes to)
+      "амур", "індустріальн", "новокодацьк", "самарськ", "соборн", "чечелівськ", "шевченківськ",
+      "лівобереж", "ігрен", "придніпровськ",
+      # Kryvyi Rih districts
+      "довгинцівськ", "інгулецьк", "металургійн", "саксаганськ", "тернівськ", "покровськ",
+      # Oblast cities, raions and hromadas
+      "кривий ріг", "кривого рогу", "кривому розі", "криворіж", "кривбас", "кам’янськ", "нікопол",
+      "марганц", "марганець", "павлоград", "самар", "новомосковськ", "синельников",
+      "жовтих вод", "жовті води", "жовтовод", "вільногірськ", "п’ятихатк", "апостолов",
+      "зеленодольськ", "верхньодніпровськ", "верхівцев", "підгородн", "перещепин", "тернівк",
+      "шахтарськ", "першотравенськ", "царичанк", "петриківк", "магдалинівк", "межів", "межов",
+      "петропавлівк", "васильківк", "томаківк", "мирівськ", "червоногригорівк", "солонян",
+      "слобожанськ", "юріївк", "софіївк", "лихівк", "губиних", "личків", "межиріч",
+    ]
+    # Source names that appear in every article and say nothing about the event.
+    entity_stop_extra: ["суспі", "inform", "infor", "дніпр", "стежт", "googl", "whats", "новин", "опера", "укрін", "kriv", "krivb", "sobit"]
+
+feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml"
+
+# Images on these hosts are copied next to the feed on GitHub Pages (new items
+# and, on later runs, any leftovers still in the feed) because the hosts refuse
+# WordPress importers: cdn4.suspilne.media answers 403 to an empty User-Agent
+# and intermittently 403s GitHub runners (retries with backoff); nashemisto.dp.ua
+# and dnepr.express answer 403 to any foreign Referer (checked 29.11.2026).
+# suspilne.media covers all Suspilne CDNs (cdn4, …).
+# See engine/newsfeed/image_mirror.py. Every other image keeps its original URL.
+# GUIDs and item links are never changed by the rewrite.
+image_mirror:
+  hosts: [cdn4.suspilne.media, suspilne.media, nashemisto.dp.ua, dnepr.express]
+  public_dir: dnipro/img
+  base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/"
+
+paths:
+  database: data/dnipro/state.db
+  output_feed: output/dnipro/feed.xml
+  extra_output_feed: null
+
+request:
+  rss_timeout_seconds: 20

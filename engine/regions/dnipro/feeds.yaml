@@ -1,0 +1,86 @@
+# Dnipro city + Dnipropetrovsk oblast sources. List order does not affect
+# dedup: the earliest publisher of a story always wins. Disable a source with
+# enabled: false. Every item must also match regions/dnipro/title_keywords.txt.
+#
+# Not used (checked 29.11.2026): 056.ua / 0564.ua / 0569.com.ua (same platform as
+# 048.ua, HTTP 403 to GitHub runners), gorod.dp.ua, dv-gazeta.info, lb.ua and
+# kr-rada.gov.ua (Cloudflare challenge), dniprograd.org (empty feed), nikopol.city,
+# 0566.com.ua, dnipro.ua, d1.dp.ua, dpnews.com.ua (stale), nikopolnews.net (links
+# to an unrelated aggregator), 1kr.ua (403), 34.ua (mostly Zaporizhzhia).
+
+feeds:
+  # Наше Місто (Дніпро); ~20 items/day, no enclosure, lead photo from the page.
+  - id: nashemisto
+    url: https://nashemisto.dp.ua/feed/
+    enabled: true
+    category: Дніпро
+    name: Наше Місто
+
+  # Дніпро Оперативний: the "for Google News" feed is the Ukrainian edition
+  # (/ua/post/…); the other feeds mix in the Russian edition.
+  - id: dnepr-express
+    url: https://dnepr.express/feeds/novini-ukrayinskoyu-dlya-gugl-nyuz
+    enabled: true
+    category: Дніпро
+    name: Дніпро Оперативний
+
+  - id: dnepr-info
+    url: https://dnepr.info/uk/rss
+    enabled: true
+    category: Дніпро
+    name: Dnepr.info
+
+  # Телеканал «ДніпроTV»: city and national news; the title filter keeps the local ones.
+  - id: dnipro-tv
+    url: https://dnipro.tv/feed/
+    enabled: true
+    category: Дніпро
+    name: ДніпроTV
+
+  # National Suspilne feed; only the /dnipro/ newsroom (plus national sections)
+  # whose titles match title_keywords.txt are kept.
+  - id: suspilne-dnipro
+    url: https://suspilne.media/rss/all.rss
+    enabled: true
+    category: Дніпро
+    name: Суспільне Дніпро
+
+  # Кам'янське
+  - id: sobitie
+    url: https://sobitie.com.ua/feed/
+    enabled: true
+    category: Дніпропетровщина
+    name: Sobitie (Кам'янське)
+
+  - id: kamenskoe-city
+    url: https://kamenskoe.city/feed
+    enabled: true
+    category: Дніпропетровщина
+    name: Kamenskoe.City
+
+  # Кривий Ріг
+  - id: krivbass-city
+    url: https://krivbass.city/feed/
+    enabled: true
+    category: Дніпропетровщина
+    name: Krivbass.City
+
+  - id: kr-informator
+    url: https://kr.informator.ua/feed/
+    enabled: true
+    category: Дніпропетровщина
+    name: Інформатор Кривий Ріг
+
+  - id: kryvyirih-dp
+    url: https://kryvyirih.dp.ua/feed/
+    enabled: true
+    category: Дніпропетровщина
+    name: Новини Кривого Рогу
+
+  # Укрінформ, regional news rubric (all oblasts): only Dnipropetrovsk-oblast
+  # titles pass the keyword filter.
+  - id: ukrinform-regions
+    url: https://www.ukrinform.ua/rss/rubric-regions
+    enabled: true
+    category: Дніпропетровщина
+    name: Укрінформ
