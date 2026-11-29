@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 29 Nov 2026 07:11:24 +0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 07:16:22 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -6939,66 +6939,6 @@
 <media:content url="https://www.sq.com.ua/img/news/2026/11/26/photo_2026-11-26_08-57-30%20(2).jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://www.sq.com.ua/img/news/2026/11/26/photo_2026-11-26_08-57-30%20(4).jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://www.sq.com.ua/img/news/2026/11/26/photo_2026-11-26_08-57-30.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Харківщині діють погодинні графіки відключень: де і коли не буде світла</title>
-<link>https://2day.kh.ua/ua/kharkow/na-kharkivshchyni-diyut-pohodynni-hrafiky-vidklyuchen-adresy</link>
-<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/na-kharkivshchyni-diyut-pohodynni-hrafiky-vidklyuchen-adresy</guid>
-<pubDate>Thu, 26 Nov 2026 07:16:00 +0000</pubDate>
-<dc:creator>Харків Тудей</dc:creator>
-<source url="https://2day.kh.ua/ua/kharkow/na-kharkivshchyni-diyut-pohodynni-hrafiky-vidklyuchen-adresy">Харків Тудей</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1d17d0378e5afad82f43.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>У четвер, 26 листопада, в Харківській області запровадили погодинні знеструмлення.</strong></p>
-<p>Як зауважують у "Харківобленерго", ситуація в енергосистемі постійно змінюється, тому потрібно слідкувати за оновленнями на офіційних ресурсах компанії.</p>
-<p>На сьогодні передбачені такі черги вимкнення світла:</p>
-<p><em>1.1 09:30-13:00; 14:00-20:00</em></p>
-<p><em>1.2 13:00-20:00</em></p>
-<p><em>2.1 02:30-06:00; 12:00-16:30</em></p>
-<p><em>2.2 02:30-06:00; 12:00-16:30; 20:00-24:00</em></p>
-<p><em>3.1 06:00-09:30; 13:00-16:30</em></p>
-<p><em>3.2 06:00-09:30; 13:00-16:30</em></p>
-<p><em>4.1 06:00-09:30</em></p>
-<p><em>4.2 06:00-09:30; 16:30-20:00</em></p>
-<p><em>5.1 00:00-02:30; 08:00-13:00; 16:30-23:30</em></p>
-<p><em>5.2 00:00-02:30; 09:30-13:00; 16:30-23:30</em></p>
-<p><em>6.1 09:30-13:00; 16:30-23:30</em></p>
-<p><em>6.2 09:30-13:00; 16:30-23:30</em></p>
-<p>Свою адресу та чергу можна знайти у Телеграм-каналі <a href="https://oblenergo.kharkiv.ua/sites/default/files/pdf/Адреси та черги 26-27.pdf">"Харківобленерго"</a>.</p></div>
-</div>
-</div>
-</div>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/dc4fc39d4094b7307083.jpg"/></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1d17d0378e5afad82f43.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>У четвер, 26 листопада, в Харківській області запровадили погодинні знеструмлення.</strong></p>
-<p>Як зауважують у "Харківобленерго", ситуація в енергосистемі постійно змінюється, тому потрібно слідкувати за оновленнями на офіційних ресурсах компанії.</p>
-<p>На сьогодні передбачені такі черги вимкнення світла:</p>
-<p><em>1.1 09:30-13:00; 14:00-20:00</em></p>
-<p><em>1.2 13:00-20:00</em></p>
-<p><em>2.1 02:30-06:00; 12:00-16:30</em></p>
-<p><em>2.2 02:30-06:00; 12:00-16:30; 20:00-24:00</em></p>
-<p><em>3.1 06:00-09:30; 13:00-16:30</em></p>
-<p><em>3.2 06:00-09:30; 13:00-16:30</em></p>
-<p><em>4.1 06:00-09:30</em></p>
-<p><em>4.2 06:00-09:30; 16:30-20:00</em></p>
-<p><em>5.1 00:00-02:30; 08:00-13:00; 16:30-23:30</em></p>
-<p><em>5.2 00:00-02:30; 09:30-13:00; 16:30-23:30</em></p>
-<p><em>6.1 09:30-13:00; 16:30-23:30</em></p>
-<p><em>6.2 09:30-13:00; 16:30-23:30</em></p>
-<p>Свою адресу та чергу можна знайти у Телеграм-каналі <a href="https://oblenergo.kharkiv.ua/sites/default/files/pdf/Адреси та черги 26-27.pdf">"Харківобленерго"</a>.</p></div>
-</div>
-</div>
-</div>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/dc4fc39d4094b7307083.jpg"/></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1d17d0378e5afad82f43.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1d17d0378e5afad82f43.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1d17d0378e5afad82f43.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/dc4fc39d4094b7307083.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
