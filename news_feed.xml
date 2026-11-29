@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 29 Nov 2026 06:16:19 +0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 06:21:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -7122,37 +7122,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1df87293fc39062b44fa.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/1df87293fc39062b44fa.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bcc5ba902f3de48cac26.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У громаді Харківської області світла не буде 7 годин на добу</title>
-<link>https://sq.com.ua/ukr/korisno_znati/26.11.2026/u-gromadi-xarkivskoyi-oblasti-svitla-ne-bude-7-godin-na-dobu</link>
-<guid isPermaLink="true">https://sq.com.ua/ukr/korisno_znati/26.11.2026/u-gromadi-xarkivskoyi-oblasti-svitla-ne-bude-7-godin-na-dobu</guid>
-<pubDate>Thu, 26 Nov 2026 06:17:00 +0000</pubDate>
-<dc:creator>Status Quo</dc:creator>
-<source url="https://sq.com.ua/ukr/korisno_znati/26.11.2026/u-gromadi-xarkivskoyi-oblasti-svitla-ne-bude-7-godin-na-dobu">Status Quo</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/03/20260703231128-d2a74bfc.jpg"/></p>
-<div><p>У Златопольській громаді планують двічі відключати світло. Про це 26 листопада повідомив мер Златополя Микола Бакшеєв.</p>
-<p>Орієнтовні години відсутності електропостачання в громаді, з урахуванням часу на перемикання:</p>
-<ul>
-<li>09:30 - 13:00 години;</li>
-<li>20:00 - 23:30 години.</li>
-</ul>
-<p>Ситуація в енергосистемі постійно змінюється, тож необхідно слідкувати за оновленнями на ресурсах місцевої влади та «Харківобленерго».</p>
-<p>Джерело: <a href="https://t.me/MykolaBaksheev/15082">Бакшеєв офіційний</a></p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/03/20260703231128-d2a74bfc.jpg"/></p>
-<div><p>У Златопольській громаді планують двічі відключати світло. Про це 26 листопада повідомив мер Златополя Микола Бакшеєв.</p>
-<p>Орієнтовні години відсутності електропостачання в громаді, з урахуванням часу на перемикання:</p>
-<ul>
-<li>09:30 - 13:00 години;</li>
-<li>20:00 - 23:30 години.</li>
-</ul>
-<p>Ситуація в енергосистемі постійно змінюється, тож необхідно слідкувати за оновленнями на ресурсах місцевої влади та «Харківобленерго».</p>
-<p>Джерело: <a href="https://t.me/MykolaBaksheev/15082">Бакшеєв офіційний</a></p></div>]]></content:encoded>
-<enclosure url="https://pwg.sq.com.ua/upload/2026/07/03/20260703231128-d2a74bfc.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/03/20260703231128-d2a74bfc.jpg"/>
-<media:content url="https://pwg.sq.com.ua/upload/2026/07/03/20260703231128-d2a74bfc.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
