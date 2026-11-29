@@ -22,14 +22,16 @@ max_age_minutes: 30
 future_grace_minutes: 5
 default_timezone: Europe/Kiev
 
-# Already-collected items remain in the output feed until they age out.
-# Independent of the 30-minute intake window.
+# Published feed: the newest max_items stories, and none older than
+# max_age_days. Independent of the 30-minute intake window. Dedup history
+# lives in state.db and is not trimmed by this cap, so a story that has
+# left the feed is not published again.
 feed_retention:
   max_age_days: 3
-  max_items: 200
+  max_items: 30
 
 window:
-  max_items: 200
+  max_items: 30
   max_age_days: 3
   ttl_minutes: 5
 

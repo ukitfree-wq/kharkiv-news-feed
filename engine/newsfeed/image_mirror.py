@@ -11,12 +11,14 @@ serves it to any client. Images on every other host keep their original URL.
 ``apply`` runs just before a fresh item is stored. ``backfill`` also rewrites
 cdn/objectiv URLs still sitting on items already in the output feed (GUIDs and
 canonical links are left untouched) so a later import sees working URLs.
-``finalize`` writes exactly the files the current feed references into the
-staging directory; publish.sh mirrors that directory onto main, so files of
-items that left the feed are deleted. A download that fails is retried with
-backoff; if every attempt fails ``apply`` leaves the original URL on the item
-so a later run can retry. The aggregator will not *publish* that item until
-the lead is successfully mirrored (see ``newsfeed.require_image``) — an
+``finalize`` stages the files the current feed references (and drops
+unreferenced files from the staging directory only). publish.sh copies those
+files onto main without deleting already-published images, so importing sites
+that already hotlink a URL keep working after the item leaves the output
+feed. A download that fails is retried with backoff; if every attempt fails
+``apply`` leaves the original URL on the item so a later run can retry. The
+aggregator will not *publish* that item until the lead is successfully
+mirrored (see ``newsfeed.require_image``) — an
 unmirrored URL that importers cannot fetch is not written to the feed.
 Suspilne's CDN intermittently answers 403 when many images are fetched at
 once; retries and a short gap between requests are the countermeasure.

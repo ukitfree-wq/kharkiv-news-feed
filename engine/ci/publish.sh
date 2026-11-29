@@ -20,8 +20,9 @@
 #   SQUASH        1 = this job does the daily squash   (1); exactly one job may.
 #   IMG_SRC       mirrored images staged by the engine (engine/output/img)
 #   IMG_DEST      their directory on main / Pages      (img)
-# IMG_DEST is replaced by IMG_SRC on every publish (files of items that left the
-# feed disappear); when IMG_SRC does not exist IMG_DEST is left alone.
+# IMG_DEST is updated with files from IMG_SRC on every publish, but already
+# published images are kept: importing sites may still hotlink them after an
+# item leaves the output feed. When IMG_SRC does not exist IMG_DEST is left alone.
 # Several region jobs run in parallel and all push to main, so every publish
 # commit is (re)built on a freshly fetched main and the squash uses a lease.
 set -euo pipefail
@@ -36,8 +37,8 @@ IMG_SRC="${IMG_SRC:-engine/output/img}"
 IMG_DEST="${IMG_DEST:-img}"
 
 sync_images() {
+  # Additive copy: new and updated files from this run, existing files stay.
   [[ -d "$IMG_SRC" ]] || return 0
-  rm -rf "$IMG_DEST"
   mkdir -p "$IMG_DEST"
   cp -a "$IMG_SRC/." "$IMG_DEST/"
 }

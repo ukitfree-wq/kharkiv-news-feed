@@ -17,6 +17,11 @@ It is triggered every 5 minutes by an external cron (cron-job.org calling the
 - `engine/title_keywords.txt`: a story is kept only if its title contains one of these words
 - Dedup state (`state.db`) lives on the `state` branch as a single commit and is
   restored and saved on every run, so a story is never added twice.
+- The published feed keeps the 30 newest items (`feed_retention.max_items` in
+  each region's config). Dedup history is not trimmed by this cap, so a story
+  that has left the feed is not published again. Mirrored images stay on GitHub
+  Pages after their item leaves the feed, because importing sites may still use
+  those URLs.
 - An item is published only if it has a lead image (the RSS enclosure). A source
   with no photo is stored as `no_image` and stays out of the feed. If scraping
   or image mirroring fails, the item stays `pending_image` and is retried on

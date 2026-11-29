@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     dedup_cfg = cfg["dedup"]
     window = cfg["window"]
     retention = cfg.get("feed_retention") or {
-        "max_items": window.get("max_items", 200),
+        "max_items": window.get("max_items", 30),
         "max_age_days": window.get("max_age_days", 3),
     }
     max_age_minutes = int(cfg.get("max_age_minutes") or 30)

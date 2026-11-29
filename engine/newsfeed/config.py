@@ -26,8 +26,8 @@ DEFAULTS: dict[str, Any] = {
     "max_age_minutes": 30,
     "future_grace_minutes": 5,
     "default_timezone": "Europe/Kiev",
-    "feed_retention": {"max_items": 200, "max_age_days": 3},
-    "window": {"max_items": 200, "max_age_days": 3, "ttl_minutes": 5},
+    "feed_retention": {"max_items": 30, "max_age_days": 3},
+    "window": {"max_items": 30, "max_age_days": 3, "ttl_minutes": 5},
     "extraction": {
         "include_failed": True,
         "min_text_chars": 250,
@@ -177,11 +177,12 @@ def load_config(path: Path | None = None) -> dict[str, Any]:
     cfg["feeds"] = feeds
     cfg["feeds_enabled"] = [f for f in feeds if f.get("enabled", True)]
 
-    # feed_retention is the official output-window setting; fall back to window.*
+    # feed_retention is the official published-feed cap; fall back to window.*
+    # This only limits the XML output. Dedup history in state.db is unchanged.
     retention = cfg.get("feed_retention") or {}
     window = cfg.get("window") or {}
     cfg["feed_retention"] = {
-        "max_items": int(retention.get("max_items") or window.get("max_items") or 200),
+        "max_items": int(retention.get("max_items") or window.get("max_items") or 30),
         "max_age_days": int(retention.get("max_age_days") or window.get("max_age_days") or 3),
     }
     cfg["max_age_minutes"] = int(cfg.get("max_age_minutes") or 30)
