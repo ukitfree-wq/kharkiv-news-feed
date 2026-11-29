@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 29 Nov 2026 07:06:26 +0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 07:07:23 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -81,18 +81,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4b10dcc7886225539df2.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
-<title>Погода у Харкові 29 листопада : сухо до пʼятниці, у суботу — дощ</title>
-<link>https://mykharkov.info/news/pohoda-u-kharkovi-29-lystopada-23542.html</link>
-<guid isPermaLink="true">https://mykharkov.info/news/pohoda-u-kharkovi-29-lystopada-23542.html</guid>
-<pubDate>Sun, 29 Nov 2026 05:32:11 +0000</pubDate>
-<dc:creator>Мій Харків</dc:creator>
-<source url="https://mykharkov.info/news/pohoda-u-kharkovi-29-lystopada-23542.html">Мій Харків</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<div><p><strong>Сьогодні, 29 листопада, у Харкові вранці −5° (відчувається як −10°), вдень до −3° (відчувається як −8°).</strong> Дощу не буде, вітер слабкий.</p><p>Ранок: −5°, переважно ясно. День: −4…−3°, мінлива хмарність. Вечір: −4°, хмарно. На 4° холодніше за кліматичну норму. Захід сонця о 15:37.</p><p>Що далі: у суботу, 5 грудня, повернеться дощ — до 3 мм. Детальніше — <a href="https://mykharkov.info/pohoda/kharkiv">погода у Харкові погодинно</a>.</p><div><a href="https://mykharkov.info/tag/pogoda">#погода</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="351012"><span>Корисно?</span></div></div></div>]]></description>
-<content:encoded><![CDATA[<div><p><strong>Сьогодні, 29 листопада, у Харкові вранці −5° (відчувається як −10°), вдень до −3° (відчувається як −8°).</strong> Дощу не буде, вітер слабкий.</p><p>Ранок: −5°, переважно ясно. День: −4…−3°, мінлива хмарність. Вечір: −4°, хмарно. На 4° холодніше за кліматичну норму. Захід сонця о 15:37.</p><p>Що далі: у суботу, 5 грудня, повернеться дощ — до 3 мм. Детальніше — <a href="https://mykharkov.info/pohoda/kharkiv">погода у Харкові погодинно</a>.</p><div><a href="https://mykharkov.info/tag/pogoda">#погода</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="351012"><span>Корисно?</span></div></div></div>]]></content:encoded>
-</item>
-<item>
 <title>Ранкові “прильоти” в Харкові: дрони атакували два райони</title>
 <link>https://objectiv.tv/uk/objectively/2026/11/29/rankovi-priloti-v-harkovi-droni-atakuvali-dva-rajoni</link>
 <guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/11/29/rankovi-priloti-v-harkovi-droni-atakuvali-dva-rajoni</guid>
@@ -125,18 +113,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/54f98475f08970a94594.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/54f98475f08970a94594.webp"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/54f98475f08970a94594.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Вдарив в обличчя працівника ТЦК: у Харкові судили чоловіка за хуліганство</title>
-<link>https://suspilne.media/kharkiv/1458847-vdariv-v-oblicca-pracivnika-tck-u-harkovi-sudili-colovika-za-huliganstvo</link>
-<guid isPermaLink="true">https://suspilne.media/kharkiv/1458847-vdariv-v-oblicca-pracivnika-tck-u-harkovi-sudili-colovika-za-huliganstvo</guid>
-<pubDate>Sun, 29 Nov 2026 04:30:00 +0000</pubDate>
-<dc:creator>Суспільне Харків</dc:creator>
-<source url="https://suspilne.media/kharkiv/1458847-vdariv-v-oblicca-pracivnika-tck-u-harkovi-sudili-colovika-za-huliganstvo">Суспільне Харків</source>
-<category>Харків</category>
-<category>extraction:failed</category>
-<description><![CDATA[<p>[failed] </p>]]></description>
-<content:encoded><![CDATA[<p>[failed] </p>]]></content:encoded>
 </item>
 <item>
 <title>З початку доби на Харківщині ЗСУ відбили три атаки росіян</title>
@@ -1877,18 +1853,6 @@
 <enclosure url="https://atn.ua/assets/uploads/2026/03/ia032-1.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://atn.ua/assets/uploads/2026/03/ia032-1.jpg"/>
 <media:content url="https://atn.ua/assets/uploads/2026/03/ia032-1.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Погода у Харкові 28 листопада : вдень до −1°, без дощу</title>
-<link>https://mykharkov.info/news/pohoda-u-kharkovi-28-lystopada-45318.html</link>
-<guid isPermaLink="true">https://mykharkov.info/news/pohoda-u-kharkovi-28-lystopada-45318.html</guid>
-<pubDate>Sat, 28 Nov 2026 05:34:32 +0000</pubDate>
-<dc:creator>Мій Харків</dc:creator>
-<source url="https://mykharkov.info/news/pohoda-u-kharkovi-28-lystopada-45318.html">Мій Харків</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<div><p><strong>Сьогодні, 28 листопада, у Харкові вранці −4° (відчувається як −8°), вдень до −1° (відчувається як −5°).</strong> Дощу не буде, вітер слабкий, пориви до 9 м/с очікуються о 18:00.</p><p>Ранок: −4°, переважно ясно. День: −2…−1°, мінлива хмарність. Вечір: −3°, мінлива хмарність. Сонце зайде о 15:38.</p><p>Що далі: найближчими днями погода суттєво не зміниться, максимальна температура коливатиметься від −6° до 0°. Детальніше — <a href="https://mykharkov.info/pohoda/kharkiv">погода у Харкові на тиждень</a>.</p><div><a href="https://mykharkov.info/tag/pogoda">#погода</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="350981"><span>Корисно?</span></div></div></div>]]></description>
-<content:encoded><![CDATA[<div><p><strong>Сьогодні, 28 листопада, у Харкові вранці −4° (відчувається як −8°), вдень до −1° (відчувається як −5°).</strong> Дощу не буде, вітер слабкий, пориви до 9 м/с очікуються о 18:00.</p><p>Ранок: −4°, переважно ясно. День: −2…−1°, мінлива хмарність. Вечір: −3°, мінлива хмарність. Сонце зайде о 15:38.</p><p>Що далі: найближчими днями погода суттєво не зміниться, максимальна температура коливатиметься від −6° до 0°. Детальніше — <a href="https://mykharkov.info/pohoda/kharkiv">погода у Харкові на тиждень</a>.</p><div><a href="https://mykharkov.info/tag/pogoda">#погода</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="350981"><span>Корисно?</span></div></div></div>]]></content:encoded>
 </item>
 <item>
 <title>Новини Харкова 28 листопада 2026 року – головне за день</title>
@@ -4823,18 +4787,6 @@
 <enclosure url="https://pwg.sq.com.ua/upload/2026/07/06/20260706175207-db5b0e4f.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/06/20260706175207-db5b0e4f.jpg"/>
 <media:content url="https://pwg.sq.com.ua/upload/2026/07/06/20260706175207-db5b0e4f.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Погода у Харкові 27 листопада : вдень до 0°, без дощу</title>
-<link>https://mykharkov.info/news/pohoda-u-kharkovi-27-lystopada-53603.html</link>
-<guid isPermaLink="true">https://mykharkov.info/news/pohoda-u-kharkovi-27-lystopada-53603.html</guid>
-<pubDate>Fri, 27 Nov 2026 05:32:14 +0000</pubDate>
-<dc:creator>Мій Харків</dc:creator>
-<source url="https://mykharkov.info/news/pohoda-u-kharkovi-27-lystopada-53603.html">Мій Харків</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<div><p><strong>Сьогодні, 27 листопада, у Харкові вранці −1° (відчувається як −5°), вдень до 0° (відчувається як −4°) — вдягайтеся тепло.</strong> Дощу не буде, вітер слабкий.</p><p>Ранок: −1…−1°, хмарно. День: 0…0°, хмарно. Вечір: −2…−1°, хмарно. Сонце зайде о 15:39.</p><p>Що далі: найближчими днями погода суттєво не зміниться, максимальна температура коливатиметься від −2° до −4°. Детальніше — <a href="https://mykharkov.info/pohoda/kharkiv">погода у Харкові на 10 днів</a>.</p><div><a href="https://mykharkov.info/tag/pogoda">#погода</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="350916"><span>Корисно?</span></div></div></div>]]></description>
-<content:encoded><![CDATA[<div><p><strong>Сьогодні, 27 листопада, у Харкові вранці −1° (відчувається як −5°), вдень до 0° (відчувається як −4°) — вдягайтеся тепло.</strong> Дощу не буде, вітер слабкий.</p><p>Ранок: −1…−1°, хмарно. День: 0…0°, хмарно. Вечір: −2…−1°, хмарно. Сонце зайде о 15:39.</p><p>Що далі: найближчими днями погода суттєво не зміниться, максимальна температура коливатиметься від −2° до −4°. Детальніше — <a href="https://mykharkov.info/pohoda/kharkiv">погода у Харкові на 10 днів</a>.</p><div><a href="https://mykharkov.info/tag/pogoda">#погода</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="350916"><span>Корисно?</span></div></div></div>]]></content:encoded>
 </item>
 <item>
 <title>Без світла — до 15 годин: графіки відключень у Харківській області 27 листопада</title>
