@@ -17,6 +17,12 @@ It is triggered every 5 minutes by an external cron (cron-job.org calling the
 - `engine/title_keywords.txt`: a story is kept only if its title contains one of these words
 - Dedup state (`state.db`) lives on the `state` branch as a single commit and is
   restored and saved on every run, so a story is never added twice.
+- An item is published only if it has a lead image (the RSS enclosure). A source
+  with no photo is stored as `no_image` and stays out of the feed. If scraping
+  or image mirroring fails, the item stays `pending_image` and is retried on
+  later runs while it is still inside the 30-minute intake window. Imageless
+  items do not occupy a dedup slot: a later duplicate that has an image can
+  still be published. The same rule applies to the Odesa feed.
 - Feed commits on `main` are squashed once a day to keep the repository small.
 
 `Probe sources` (manual workflow) checks that every source can be fetched and scraped.

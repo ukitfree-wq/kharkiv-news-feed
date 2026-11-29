@@ -33,6 +33,8 @@ window:
   ttl_minutes: 5
 
 extraction:
+  # Failed scrapes may still be kept when include_failed is true, but only if
+  # the item also has a publishable lead image (see newsfeed/require_image.py).
   include_failed: true
   min_text_chars: 250
   timeout_seconds: 15

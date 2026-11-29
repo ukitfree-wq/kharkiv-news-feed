@@ -47,6 +47,12 @@ from newsfeed.keywords import (
 from newsfeed.rss_fetch import fetch_feeds
 from newsfeed.sites import apply_overrides, item_url_allowed, profile_for
 from newsfeed.semantic_dedup import extract_dates
+from newsfeed.require_image import (
+    PENDING_IMAGE_STATUS,
+    has_publishable_image,
+    lead_mirror_failed,
+    missing_image_status,
+)
 from newsfeed.store import (
     connect,
     feed_candidates,
@@ -54,7 +60,9 @@ from newsfeed.store import (
     insert_article,
     now_iso,
     normalize_ts,
+    apply_imageless_purge,
     apply_title_keyword_purge,
+    expire_pending_images,
     recent_for_dedup,
     record_run,
     seen_guids,
@@ -291,6 +299,10 @@ def main(argv: list[str] | None = None) -> int:
         "dropped_page_too_old": 0,
         "no_date": 0,
         "fresh_collected": 0,
+        "skipped_no_image": 0,
+        "pending_image": 0,
+        "purged_imageless": 0,
+        "expired_pending_image": 0,
         "capped": 0,
         "fetched": 0,
         "extracted_ok": 0,
@@ -684,6 +696,39 @@ def main(argv: list[str] | None = None) -> int:
                 mirror.apply(item)
             except Exception as exc:
                 log.warning("image mirror failed for %s: %s", (item.get("title") or "")[:60], exc)
+
+        # A story may only enter the feed (and occupy a dedup slot) when it
+        # has a publishable lead image. Imageless or unmirrored leads stay
+        # out of `recent`, so a later duplicate that does have an image can
+        # still be published.
+        if lead_mirror_failed(mirror, item):
+            item["extraction_status"] = PENDING_IMAGE_STATUS
+            item["skip_reason"] = "mirror_failed"
+            stats["pending_image"] += 1
+            insert_article(conn, _persist_fields(item, started))
+            conn.commit()
+            log.info(
+                "pending image (mirror failed, will retry): %s",
+                (item.get("title") or "")[:80],
+            )
+            continue
+        if not has_publishable_image(item):
+            status = missing_image_status(item)
+            item["skip_reason"] = item.get("skip_reason") or status
+            item["extraction_status"] = status
+            if status == PENDING_IMAGE_STATUS:
+                stats["pending_image"] += 1
+            else:
+                stats["skipped_no_image"] += 1
+            insert_article(conn, _persist_fields(item, started))
+            conn.commit()
+            log.info(
+                "skip (%s): %s",
+                status,
+                (item.get("title") or "")[:80],
+            )
+            continue
+
         row_id = insert_article(conn, _persist_fields(item, started))
         item["id"] = row_id
         recent.append(item)
@@ -713,12 +758,25 @@ def main(argv: list[str] | None = None) -> int:
             purge["restored"],
         )
 
+    purged_imageless = apply_imageless_purge(conn)
+    expired_pending = expire_pending_images(conn, max_age_minutes)
+    conn.commit()
+    stats["purged_imageless"] = purged_imageless
+    stats["expired_pending_image"] = expired_pending
+    if purged_imageless or expired_pending:
+        log.info(
+            "image requirement: removed %d imageless item(s) from output, expired %d pending",
+            purged_imageless,
+            expired_pending,
+        )
+
     rows = [dict(r) for r in feed_candidates(
         conn,
         max_age_days=int(retention["max_age_days"]),
         max_items=int(retention["max_items"]),
         include_failed=bool(extract_cfg["include_failed"]),
     )]
+    rows = [r for r in rows if has_publishable_image(r)]
     if mirror is not None:
         try:
             bf = mirror.backfill(rows)
@@ -816,6 +874,7 @@ def main(argv: list[str] | None = None) -> int:
         "done in %.1fs: rss=%d seen=%d keyword_matched=%d keyword_filtered=%d filtered_new=%d purged=%d "
         "skipped_too_old=%d scraped_unreliable=%d "
         "dropped_page_too_old=%d no_date=%d fetched=%d fresh=%d ok=%d partial=%d failed=%d "
+        "no_image=%d pending_image=%d purged_imageless=%d expired_pending=%d "
         "url_dup=%d title_dup=%d content_dup=%d semantic_dup=%d capped=%d feed_items=%d (ok=%d other=%d) near_dups=%d",
         stats["seconds"],
         stats["rss_items"],
@@ -833,6 +892,10 @@ def main(argv: list[str] | None = None) -> int:
         stats["extracted_ok"],
         stats["extracted_partial"],
         stats["extracted_failed"],
+        stats["skipped_no_image"],
+        stats["pending_image"],
+        stats["purged_imageless"],
+        stats["expired_pending_image"],
         stats["url_duplicates"],
         stats["title_duplicates"],
         stats["content_duplicates"],

@@ -35,6 +35,8 @@ window:
 
 extraction:
   # Never use the RSS body as the article: always scrape the publisher page.
+  # Failed scrapes may still be kept when include_failed is true, but only if
+  # the item also has a publishable lead image (see newsfeed/require_image.py).
   include_failed: true
   min_text_chars: 250
   timeout_seconds: 15

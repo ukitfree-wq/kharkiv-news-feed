@@ -7,6 +7,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from newsfeed.require_image import (
+    NO_IMAGE_STATUS,
+    PENDING_IMAGE_STATUS,
+    has_publishable_image,
+)
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS articles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -201,21 +207,28 @@ def _chunked_in(conn, sql_template: str, values: list, key: str = "") -> set[str
 
 def seen_source_urls(conn: sqlite3.Connection, urls: Iterable[str]) -> set[str]:
     urls = [u for u in urls if u]
-    a = _chunked_in(conn, "SELECT source_url FROM articles WHERE source_url IN ({placeholders})", urls)
-    b = _chunked_in(conn, "SELECT google_url FROM articles WHERE google_url IN ({placeholders})", urls)
+    # pending_image rows are retried, so they must not count as already seen.
+    skip = "AND extraction_status != 'pending_image'"
+    a = _chunked_in(conn, "SELECT source_url FROM articles WHERE source_url IN ({placeholders}) " + skip, urls)
+    b = _chunked_in(conn, "SELECT google_url FROM articles WHERE google_url IN ({placeholders}) " + skip, urls)
     return a | b
 
 
 def seen_guids(conn: sqlite3.Connection, guids: Iterable[str]) -> set[str]:
     guids = [g for g in guids if g]
-    return _chunked_in(conn, "SELECT guid FROM articles WHERE guid IN ({placeholders})", guids)
+    return _chunked_in(
+        conn,
+        "SELECT guid FROM articles WHERE guid IN ({placeholders}) AND extraction_status != 'pending_image'",
+        guids,
+    )
 
 
 def has_url_hash(conn: sqlite3.Connection, h: str) -> sqlite3.Row | None:
     if not h:
         return None
     return conn.execute(
-        "SELECT * FROM articles WHERE url_hash = ? AND extraction_status NOT LIKE 'duplicate_%' ORDER BY id DESC LIMIT 1",
+        "SELECT * FROM articles WHERE url_hash = ? AND extraction_status NOT LIKE 'duplicate_%' "
+        "AND extraction_status != 'pending_image' ORDER BY id DESC LIMIT 1",
         (h,),
     ).fetchone()
 
@@ -244,6 +257,18 @@ def insert_article(conn: sqlite3.Connection, item: dict[str, Any]) -> int:
         payload["google_url"] = None
     if payload.get("content_len") is None:
         payload["content_len"] = len(item.get("content_text") or "")
+    src = payload.get("source_url")
+    if src:
+        existing = conn.execute(
+            "SELECT id, extraction_status FROM articles WHERE source_url = ?",
+            (src,),
+        ).fetchone()
+        if existing:
+            # A pending_image row is retried in place. Other statuses stay as-is
+            # so a later pass cannot overwrite a published or terminal story.
+            if existing["extraction_status"] == PENDING_IMAGE_STATUS:
+                update_article(conn, int(existing["id"]), payload)
+            return int(existing["id"])
     cols = ", ".join(ARTICLE_COLUMNS)
     params = ", ".join(":" + c for c in ARTICLE_COLUMNS)
     cur = conn.execute(f"INSERT INTO articles ({cols}) VALUES ({params})", payload)
@@ -285,7 +310,10 @@ def feed_candidates(
         FROM articles
         WHERE canonical_url IS NOT NULL AND canonical_url != ''
           AND extraction_status NOT LIKE 'duplicate_%'
-          AND extraction_status NOT IN ('decode_failed', 'too_old', 'no_date', 'filtered_keyword')
+          AND extraction_status NOT IN (
+              'decode_failed', 'too_old', 'no_date', 'filtered_keyword',
+              'no_image', 'pending_image'
+          )
           AND datetime(published_at) >= datetime('now', ?)
           {status_filter}
         ORDER BY datetime(published_at) DESC, id DESC
@@ -293,7 +321,7 @@ def feed_candidates(
         """,
         (f"-{int(max_age_days)} days", int(max_items)),
     ).fetchall()
-    return list(rows)
+    return [row for row in rows if has_publishable_image(row)]
 
 
 def apply_title_keyword_purge(conn: sqlite3.Connection, matcher) -> dict[str, int]:
@@ -336,6 +364,53 @@ def apply_title_keyword_purge(conn: sqlite3.Connection, matcher) -> dict[str, in
                 )
                 removed += 1
     return {"removed": removed, "restored": restored}
+
+
+def apply_imageless_purge(conn: sqlite3.Connection) -> int:
+    """Retag already-collected stories that have no lead image so they leave the feed.
+
+    ``ok`` / ``partial`` / ``failed`` rows without a publishable lead become
+    ``no_image``. Content is kept, but they no longer appear in the output
+    feed or in dedup reference sets, so a later duplicate with an image can
+    take the slot. ``pending_image`` rows are left for ``expire_pending_images``.
+    """
+    rows = conn.execute(
+        """
+        SELECT id, lead_image, images_json, extraction_status
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        """
+    ).fetchall()
+    removed = 0
+    for row in rows:
+        if has_publishable_image(row):
+            continue
+        prev = row["extraction_status"] or "ok"
+        conn.execute(
+            "UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+            (NO_IMAGE_STATUS, f"no_image:{prev}", row["id"]),
+        )
+        removed += 1
+    return removed
+
+
+def expire_pending_images(conn: sqlite3.Connection, max_age_minutes: int) -> int:
+    """Turn stale pending_image rows into terminal no_image after the intake window."""
+    cur = conn.execute(
+        """
+        UPDATE articles
+        SET extraction_status = ?,
+            skip_reason = CASE
+              WHEN skip_reason IS NULL OR skip_reason = '' THEN 'pending_image_expired'
+              WHEN skip_reason LIKE '%;expired' THEN skip_reason
+              ELSE skip_reason || ';expired'
+            END
+        WHERE extraction_status = ?
+          AND datetime(COALESCE(published_at, fetched_at)) < datetime('now', ?)
+        """,
+        (NO_IMAGE_STATUS, PENDING_IMAGE_STATUS, f"-{int(max_age_minutes)} minutes"),
+    )
+    return int(cur.rowcount)
 
 
 def record_run(

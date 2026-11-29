@@ -388,3 +388,31 @@ def test_suspilne_automatic_og_not_appended_when_article_has_photos():
     # And _ensure_media itself does not invent a trailing og tag if we do not pass it.
     out = _ensure_media("<p>body</p>", [lead], lead)
     assert og not in out
+
+
+def test_mykharkov_weather_svg_hero_has_no_lead_image():
+    """Daily weather briefs on mykharkov.info use an inline SVG hero, not a photo."""
+    url = "https://mykharkov.info/news/pohoda-u-kharkovi-29-lystopada-23542.html"
+    html = """
+    <article class="article-instance">
+      <div class="article-layout">
+        <div class="art-main">
+          <figure class="hero-img hero-fallback k3">
+            <div class="hero-img-media">
+              <svg class="illu" viewBox="0 0 400 225" aria-hidden="true"></svg>
+            </div>
+          </figure>
+          <p><strong>Сьогодні, 29 листопада, у Харкові вранці −5° (відчувається як −10°), вдень до −3°.</strong> Дощу не буде, вітер слабкий. Ранок: −5°, переважно ясно. День: −4…−3°, мінлива хмарність. Вечір: −4°, хмарно.</p>
+        </div>
+        <aside class="related-mini">
+          <h2>Матеріали по темі</h2>
+          <a href="https://mykharkov.info/news/other.html">Інша новина</a>
+        </aside>
+      </div>
+    </article>
+    <img class="ph wp-post-image" src="https://mykharkov.info/wp-content/uploads/2026/11/unrelated.webp" alt="Інша новина">
+    """
+    _html, images, text_out = _extract(html, url)
+    assert "Сьогодні, 29 листопада" in text_out
+    assert images == []
+    assert "unrelated.webp" not in images

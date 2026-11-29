@@ -14,10 +14,12 @@ canonical links are left untouched) so a later import sees working URLs.
 ``finalize`` writes exactly the files the current feed references into the
 staging directory; publish.sh mirrors that directory onto main, so files of
 items that left the feed are deleted. A download that fails is retried with
-backoff; if every attempt fails the original URL is kept, so an image is never
-lost because of the mirror. Suspilne's CDN intermittently answers 403 when
-many images are fetched at once; retries and a short gap between requests
-are the countermeasure.
+backoff; if every attempt fails ``apply`` leaves the original URL on the item
+so a later run can retry. The aggregator will not *publish* that item until
+the lead is successfully mirrored (see ``newsfeed.require_image``) — an
+unmirrored URL that importers cannot fetch is not written to the feed.
+Suspilne's CDN intermittently answers 403 when many images are fetched at
+once; retries and a short gap between requests are the countermeasure.
 """
 from __future__ import annotations
 
