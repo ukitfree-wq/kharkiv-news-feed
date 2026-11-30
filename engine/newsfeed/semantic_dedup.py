@@ -14,7 +14,9 @@ Signals for a candidate pair (new item vs. an earlier kept story):
 
 Decision (thresholds in config.yaml -> dedup.semantic), calibrated on state.db:
   vetoes: same source (an outlet's own follow-ups / daily series), disjoint explicit
-          dates, or published more than max_hours_apart apart;
+          dates (of the report itself: recaps of earlier days - "Нагадаємо", "Вчора,
+          29 листопада", "Напередодні", a sentence opening with an earlier date - are cut
+          off, also for the incident slots), or published more than max_hours_apart apart;
   duplicate if
      strong_embedding: emb >= emb_strong and kw >= kw_min_for_strong
   or combined:         emb >= emb_min and 0.40*norm(emb) + 0.35*kw + 0.25*ent >= score_threshold
@@ -26,6 +28,11 @@ Decision (thresholds in config.yaml -> dedup.semantic), calibrated on state.db:
                        same places (Jaccard >= 0.5), no conflicting specific weapon, target
                        type or clock time, and a shared weapon / target / time (see
                        incident_slots / incident_match).
+  or event:            local non-strike incidents (rabies case, ASF / bird-flu outbreak, …):
+                       the same EVENT_TYPES type in both headlines (not statistics,
+                       vaccination or advice pieces), <= event_max_hours apart,
+                       emb >= event_emb_min and the same set of places (village and/or
+                       hromada, Jaccard >= event_min_place_jaccard).
 
 The model is downloaded once from the Hugging Face hub and cached in
 ``model_cache_dir`` (cache that directory on CI).
@@ -121,6 +128,75 @@ BACKGROUND_RE = re.compile(
     r"^(як писав|як повідомля|нагадаємо|раніше|нагадуємо|також раніше|до цього|перед цим|окрім того, раніше)",
     re.IGNORECASE,
 )
+# Recaps of earlier days that sources append without a "Нагадаємо" marker
+# ("Вчора, 29 листопада, …", "Напередодні росіяни …", "Цілий день 29 листопада …").
+# Only checked after the first sentence: a morning report about last evening may
+# legitimately open with "Вчора ввечері …".
+PRIOR_DAY_RE = re.compile(
+    r"^(вчора|учора|позавчора|напередодні|днем раніше|минулого тижня|минулими вихідними|"
+    r"цілий день|протягом (?:усього|всього) дня)\b",
+    re.IGNORECASE,
+)
+# A sentence that opens with a calendar date before the publish day (Kyiv) is a recap too.
+_KYIV_TZ = None
+
+
+def _kyiv_day(published_at: str | None):
+    """Publish date in Kyiv (stored timestamps are naive UTC), or None."""
+    global _KYIV_TZ
+    if not published_at:
+        return None
+    try:
+        from datetime import timezone
+        from zoneinfo import ZoneInfo
+
+        if _KYIV_TZ is None:
+            _KYIV_TZ = ZoneInfo("Europe/Kyiv")
+        dt = datetime.fromisoformat(str(published_at).replace("Z", "").replace("T", " ")[:19])
+        return dt.replace(tzinfo=timezone.utc).astimezone(_KYIV_TZ).date()
+    except Exception:
+        return None
+
+
+def _opens_with_earlier_date(sent: str, day) -> bool:
+    if day is None:
+        return False
+    m = DATE_RE.search(_norm(sent)[:40])
+    if not m:
+        return False
+    d, mon = int(m.group(1)), MONTHS[m.group(2).casefold()]
+    if not 1 <= d <= 31:
+        return False
+    try:
+        from datetime import date
+
+        cand = date(day.year, mon, d)
+        if cand > day:
+            cand = date(day.year - 1, mon, d)
+    except ValueError:
+        return False
+    return 1 <= (day - cand).days <= 14
+
+
+def is_background(sent: str, index: int, day=None) -> bool:
+    """True if this sentence starts the background / recap part of a report."""
+    s = sent.lstrip("«\"“—–- ")
+    if BACKGROUND_RE.match(s):
+        return True
+    if index == 0:
+        return False
+    return bool(PRIOR_DAY_RE.match(s)) or _opens_with_earlier_date(s, day)
+
+
+def report_body(text: str, published_at: str | None = None) -> str:
+    """The report itself: sentences up to the first background recap."""
+    day = _kyiv_day(published_at)
+    keep = []
+    for i, sent in enumerate(_sentences(text)):
+        if is_background(sent, i, day):
+            break
+        keep.append(sent)
+    return " ".join(keep)
 # Weapon classes: specific ones conflict when disjoint; "drone" is generic.
 WEAPONS = {
     "lancet": r"ланцет",
@@ -185,8 +261,12 @@ def configure_region(s: dict | None = None) -> None:
     targets = dict(TARGET_RES)
     for k, v in (s.get("incident_targets_extra") or {}).items():
         targets[str(k)] = re.compile(str(v), re.IGNORECASE)
+    events = dict(EVENT_RES)
+    for k, v in (s.get("event_types_extra") or {}).items():
+        events[str(k)] = re.compile(str(v), re.IGNORECASE)
     _REGION.clear()
     _REGION.update(
+        events=events,
         places=list(s.get("incident_places") or DEFAULT_PLACES),
         city_prefixes=tuple(str(x).casefold() for x in (s.get("incident_city_prefixes") or ["харк"])),
         weapons=weapons,
@@ -199,12 +279,13 @@ def _sentences(text: str) -> list[str]:
     return [p.strip() for p in re.split(r"(?<=[.!?])\s+|\n+", text or "") if p.strip()]
 
 
-def incident_lead(title: str, text: str, chars: int = 700) -> str:
+def incident_lead(title: str, text: str, chars: int = 700, published_at: str | None = None) -> str:
     """Title + the first sentences of the report, without background recaps."""
     keep = []
     total = 0
-    for sent in _sentences(text):
-        if BACKGROUND_RE.match(sent):
+    day = _kyiv_day(published_at)
+    for i, sent in enumerate(_sentences(text)):
+        if is_background(sent, i, day):
             # Recaps of earlier events come last; everything after is background too.
             break
         keep.append(sent)
@@ -214,8 +295,9 @@ def incident_lead(title: str, text: str, chars: int = 700) -> str:
     return _norm(title) + ". " + _norm(" ".join(keep))
 
 
-def incident_slots(title: str, text: str, places: list[str] | None = None) -> dict:
-    lead = incident_lead(title, text)
+def incident_slots(title: str, text: str, places: list[str] | None = None,
+                   published_at: str | None = None) -> dict:
+    lead = incident_lead(title, text, published_at=published_at)
     low = lead.casefold().replace("'", "’")
     if not _REGION:
         configure_region()
@@ -243,11 +325,58 @@ def incident_slots(title: str, text: str, places: list[str] | None = None) -> di
         # The headline itself must be about a strike (not an outage or digest story).
         "attack": bool(ATTACK_RE.search(_norm(title).casefold())),
         "summary": bool(SUMMARY_RE.search(low)),
+        # Non-strike local events (rabies case, ASF outbreak, …) named in the headline.
+        "events": event_types(title),
+        "event_roundup": bool(EVENT_ROUNDUP_RE.search(_norm(title).casefold())),
         "weapons": weapons,
         "targets": targets,
         "places": plc,
         "times": times,
     }
+
+
+# ---------------------------------------------------------------------------
+# Event rule for local non-strike incidents (animal disease outbreaks and the
+# quarantines that follow). Two outlets rarely share a headline, and often name
+# the village in one and the hromada in the other, but both name the same set of
+# places; a different outbreak is in a different village / hromada.
+EVENT_TYPES = {
+    "rabies": r"\bсказ(?:у|ом|і)?\b",
+    "asf": r"\bачс\b|африканськ\w* чум",
+    "bird_flu": r"пташин\w* грип|грип\w* птиц",
+    "anthrax": r"сибірк|сибірськ\w* виразк",
+    "botulism": r"ботулізм",
+    "leptospirosis": r"лептоспіроз",
+}
+EVENT_RES = {k: re.compile(v, re.IGNORECASE) for k, v in EVENT_TYPES.items()}
+# Statistics, campaigns and advice about the disease are not one outbreak.
+EVENT_ROUNDUP_RE = re.compile(
+    r"\d+\s+випадк|випадк(?:ів|и)\b|за (?:рік|тиждень|місяць|добу|\d{4})|вакцинац|щеплен|кампані|"
+    r"статистик|як (?:захистит|вберегт|розпізнат)|що (?:треба|потрібно|варто) знати|симптом",
+    re.IGNORECASE,
+)
+
+
+def event_types(title: str) -> set[str]:
+    low = _norm(title).casefold()
+    if not _REGION:
+        configure_region()
+    return {k for k, rx in _REGION.get("events", EVENT_RES).items() if rx.search(low)}
+
+
+def event_match(a: dict, b: dict, s: dict) -> tuple[bool, str]:
+    """Same local (non-strike) event? Returns (match, reason or veto)."""
+    shared_types = a.get("events", set()) & b.get("events", set())
+    if not shared_types:
+        return False, "no_shared_event"
+    if a.get("event_roundup") or b.get("event_roundup") or a["summary"] or b["summary"]:
+        return False, "roundup"
+    shared_places = a["places"] & b["places"]
+    if not shared_places:
+        return False, "no_shared_place"
+    if len(shared_places) / len(a["places"] | b["places"]) < float(s["event_min_place_jaccard"]):
+        return False, "place_mismatch"
+    return True, sorted(shared_types)[0] + "+place"
 
 
 def incident_match(a: dict, b: dict, s: dict) -> tuple[bool, str]:
@@ -356,7 +485,8 @@ class Doc:
     source: str = ""
     stems: Counter = field(default_factory=Counter)
     ents: set = field(default_factory=set)
-    dates: set = field(default_factory=set)
+    dates: set = field(default_factory=set)  # dates in the title + report (no recaps)
+    all_dates: set = field(default_factory=set)  # dates anywhere in the story
     slots: dict = field(default_factory=dict)
     emb: object = None
 
@@ -367,8 +497,11 @@ def make_doc(key, title: str, text: str, published_at: str | None, source: str =
     # Title weighted twice in the bag of words.
     doc.stems = Counter(content_stems(doc.title) * 2 + content_stems(body))
     doc.ents = extract_entities(doc.title, body)
-    doc.dates = extract_dates(doc.title + "\n" + body)
-    doc.slots = incident_slots(doc.title, body)
+    # Dates of the report itself: a recap of yesterday's strikes must not make a
+    # same-day report look like a different day's story (date veto).
+    doc.dates = extract_dates(doc.title + "\n" + report_body(body, published_at))
+    doc.all_dates = extract_dates(doc.title + "\n" + body)
+    doc.slots = incident_slots(doc.title, body, published_at=published_at)
     return doc
 
 
@@ -482,6 +615,12 @@ DEFAULTS = {
     # A report listing more damaged target types than this is a round-up; its targets
     # do not count as evidence of the same strike.
     "incident_max_targets": 3,
+    # Event rule: local non-strike incidents of the same type (EVENT_TYPES, in both
+    # headlines; extended by event_types_extra) about the same set of places.
+    "event_enabled": True,
+    "event_emb_min": 0.88,
+    "event_max_hours": 18,
+    "event_min_place_jaccard": 0.5,
 }
 
 
@@ -555,6 +694,17 @@ def embed_input(doc: Doc, chars: int) -> str:
     return (doc.title + ". " + doc.text.replace("\n", " ")[:chars]).strip()
 
 
+def _date_conflict(a: Doc, b: Doc) -> bool:
+    """Both stories name explicit calendar dates and they are disjoint.
+
+    Dates in the report itself win: a same-day strike report that recaps
+    yesterday's attacks is not a different day's story. Only when neither story
+    names a date of its own are the dates anywhere in the text compared."""
+    if a.dates or b.dates:
+        return bool(a.dates and b.dates and not (a.dates & b.dates))
+    return bool(a.all_dates and b.all_dates and not (a.all_dates & b.all_dates))
+
+
 def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
     emb = float((a.emb * b.emb).sum()) if a.emb is not None and b.emb is not None else 0.0
     kw = tfidf_cos(a, b, idf)
@@ -563,7 +713,7 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
     veto = ""
     if s.get("skip_same_source") and a.source and a.source == b.source:
         veto = "same_source"
-    elif s.get("date_veto") and a.dates and b.dates and not (a.dates & b.dates):
+    elif s.get("date_veto") and _date_conflict(a, b):
         veto = "date_conflict"
     elif hours is not None and hours > float(s["max_hours_apart"]):
         veto = "too_far_apart"
@@ -605,6 +755,16 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
             ok, why = incident_match(a.slots, b.slots, s)
             if ok:
                 rule = "incident:" + why
+        if (
+            not rule
+            and s.get("event_enabled")
+            and emb >= float(s["event_emb_min"])
+            and hours is not None
+            and hours <= float(s["event_max_hours"])
+        ):
+            ok, why = event_match(a.slots, b.slots, s)
+            if ok:
+                rule = "event:" + why
         if not rule:
             rule = topic_match(a, b, hours, s)
     return {

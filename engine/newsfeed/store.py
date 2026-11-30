@@ -94,6 +94,8 @@ ARTICLE_COLUMNS = {
     "content_text",
     "summary",
     "skip_reason",
+    "attachments_json",
+    "ad_json",
 }
 
 EXTRA_COLUMNS = [
@@ -105,6 +107,10 @@ EXTRA_COLUMNS = [
     ("embeds_json", "TEXT"),
     ("minhash", "TEXT"),
     ("content_len", "INTEGER DEFAULT 0"),
+    # newsfeed/attachments.py scan of the page body; NULL = not scanned yet.
+    ("attachments_json", "TEXT"),
+    # newsfeed/advertorial.py page markers; NULL = not scanned yet.
+    ("ad_json", "TEXT"),
 ]
 
 
@@ -312,7 +318,7 @@ def feed_candidates(
           AND extraction_status NOT LIKE 'duplicate_%'
           AND extraction_status NOT IN (
               'decode_failed', 'too_old', 'no_date', 'filtered_keyword',
-              'no_image', 'pending_image'
+              'no_image', 'pending_image', 'attachment_only', 'advertorial'
           )
           AND datetime(published_at) >= datetime('now', ?)
           {status_filter}
@@ -394,6 +400,32 @@ def apply_imageless_purge(conn: sqlite3.Connection) -> int:
     return removed
 
 
+def unscanned_attachment_rows(conn: sqlite3.Connection, ids: list[int]) -> list[sqlite3.Row]:
+    """Rows among ``ids`` stored before attachment scanning existed (attachments_json NULL)."""
+    if not ids:
+        return []
+    marks = ",".join("?" for _ in ids)
+    return conn.execute(
+        f"SELECT id, title, canonical_url, content_text FROM articles WHERE id IN ({marks}) "
+        "AND attachments_json IS NULL",
+        [int(i) for i in ids],
+    ).fetchall()
+
+
+def mark_attachment_scan(conn: sqlite3.Connection, article_id: int, scan_json: str, reason: str) -> None:
+    """Store a late attachment scan; with a reason the story leaves the feed as attachment_only."""
+    if reason:
+        conn.execute(
+            "UPDATE articles SET attachments_json = ?, extraction_status = 'attachment_only', skip_reason = ? "
+            "WHERE id = ? AND extraction_status IN ('ok', 'partial', 'failed')",
+            (scan_json, reason, int(article_id)),
+        )
+    conn.execute(
+        "UPDATE articles SET attachments_json = ? WHERE id = ? AND attachments_json IS NULL",
+        (scan_json, int(article_id)),
+    )
+
+
 def expire_pending_images(conn: sqlite3.Connection, max_age_minutes: int) -> int:
     """Turn stale pending_image rows into terminal no_image after the intake window."""
     cur = conn.execute(
@@ -451,3 +483,29 @@ def semantic_reference(
         (f"-{int(idf_days)} days",),
     ).fetchall()
     return [dict(r) for r in ref], [dict(r) for r in corpus]
+
+
+def unscanned_ad_rows(conn: sqlite3.Connection, ids: list[int]) -> list[sqlite3.Row]:
+    """Rows among ``ids`` stored before the advertorial scan existed (ad_json NULL)."""
+    if not ids:
+        return []
+    marks = ",".join("?" for _ in ids)
+    return conn.execute(
+        f"SELECT id, title, canonical_url, content_text, content_html FROM articles WHERE id IN ({marks}) "
+        "AND ad_json IS NULL",
+        [int(i) for i in ids],
+    ).fetchall()
+
+
+def mark_ad_scan(conn: sqlite3.Connection, article_id: int, scan_json: str, reason: str) -> None:
+    """Store a late advertorial scan; with a reason the story leaves the feed as advertorial."""
+    if reason:
+        conn.execute(
+            "UPDATE articles SET ad_json = ?, extraction_status = 'advertorial', skip_reason = ? "
+            "WHERE id = ? AND extraction_status IN ('ok', 'partial', 'failed')",
+            (scan_json, reason, int(article_id)),
+        )
+    conn.execute(
+        "UPDATE articles SET ad_json = ? WHERE id = ? AND ad_json IS NULL",
+        (scan_json, int(article_id)),
+    )

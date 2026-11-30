@@ -16,6 +16,8 @@ import trafilatura
 from bs4 import BeautifulSoup, NavigableString, Tag
 from trafilatura.settings import use_config
 
+from newsfeed.advertorial import scan_ad_markers
+from newsfeed.attachments import scan_attachments
 from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
 
@@ -587,6 +589,53 @@ def _clean_iframe(tag: Tag, page_url: str) -> bool:
     return True
 
 
+# Video players we cannot carry into the feed. serialize_body swaps them for an
+# empty marker <div data-nf-video="1"> so feed_html can put the cited social
+# post (bare t.me/… URL) at that spot; markers never reach the feed.
+VIDEO_MARKER = '<div data-nf-video="1"></div>'
+PAGE_VIDEO_MARKER = '<div data-nf-video="page"></div>'
+_PLAYER_CLASS_RE = re.compile(
+    r"(?:^|[\s_-])(?:jwplayer|jw-player|video-js|videojs|vjs-tech|plyr|mejs|flowplayer|"
+    r"brightcove|video-player|videoplayer|player-video|video_player|js-player|fluid_video)(?:$|[\s_-])",
+    re.I,
+)
+_VIDEO_IFRAME_RE = re.compile(
+    r"player|video|\.mp4|\.m3u8|ok\.ru|rumble\.com|dailymotion|streamable|jwplatform|kinescope|vk\.com/video_ext",
+    re.I,
+)
+_NOT_VIDEO_IFRAME_RE = re.compile(r"google\.[a-z.]+/maps|docs\.google|forms\.|calendar|soundcloud|spotify", re.I)
+
+
+def _is_player_container(tag: Tag) -> bool:
+    attrs = " ".join(
+        " ".join(v) if isinstance(v, list) else str(v)
+        for k, v in tag.attrs.items()
+        if k in {"class", "id"}
+    )
+    if _PLAYER_CLASS_RE.search(attrs):
+        return True
+    for key in ("data-video", "data-video-src", "data-video-url", "data-video-id", "data-hls", "data-mp4"):
+        if tag.get(key):
+            return True
+    src = _attr_str(tag.get("data-src"))
+    return bool(re.search(r"\.(?:mp4|m3u8|webm)(?:[?#]|$)", src, re.I))
+
+
+def _video_marker() -> Tag:
+    return BeautifulSoup(VIDEO_MARKER, "lxml").div
+
+
+def page_has_video(soup: BeautifulSoup) -> bool:
+    """og:video / twitter:player / schema.org VideoObject on the page."""
+    for key in ("og:video", "og:video:url", "og:video:secure_url", "twitter:player"):
+        if _meta(soup, key):
+            return True
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        if re.search(r'"@type"\s*:\s*"VideoObject"', script.string or script.get_text() or ""):
+            return True
+    return False
+
+
 def serialize_body(root: Tag, page_url: str) -> str:
     """Return clean HTML for content:encoded, keeping images and social embeds."""
     working = BeautifulSoup(str(root), "lxml")
@@ -619,8 +668,15 @@ def serialize_body(root: Tag, page_url: str) -> str:
                 # keep widget subtree as-is (minus junk scripts of unknown origin)
                 continue
             if name == "iframe":
+                raw = _abs(child.get("src") or child.get("data-src") or "", page_url)
                 if not _clean_iframe(child, page_url):
-                    child.decompose()
+                    if raw and _VIDEO_IFRAME_RE.search(raw) and not _NOT_VIDEO_IFRAME_RE.search(raw):
+                        child.replace_with(_video_marker())
+                    else:
+                        child.decompose()
+                continue
+            if name in {"div", "section", "figure", "span"} and _is_player_container(child) and not child.find(["video", "iframe"]):
+                child.replace_with(_video_marker())
                 continue
             if name == "img":
                 src = image_url(child, page_url)
@@ -778,6 +834,15 @@ def extract_article(
             for c in list(body.find_all(string=lambda t: isinstance(t, Comment))):
                 c.extract()
         _strip_junk(body, profile.get("remove") or [])
+        # Before link stripping / trafilatura: which document files the body links
+        # and how much text it has besides them (newsfeed/attachments.py).
+        result["attachments"] = scan_attachments(body, final_url)
+        # Paid / partner material: the story's own section, breadcrumbs, category
+        # links and explicit labels (newsfeed/advertorial.py).
+        try:
+            result["ad_markers"] = scan_ad_markers(soup, body, final_url)
+        except Exception as exc:  # never lose a story to the ad scan
+            log.warning("ad scan failed for %s: %s", final_url, exc)
         if profile.get("link_image_selector"):
             # Thumbnails that link to the full-size photo (grad.ua highslide): use the link.
             for a in body.select(profile["link_image_selector"]):
@@ -827,6 +892,7 @@ def extract_article(
     result["lead_image"] = images[0] if images else (og_image if og_ok else "")
 
     content_html = serialize_body(body, final_url) if body is not None else ""
+    body_had_video = "data-nf-video" in content_html or "<video" in content_html
     content_text = _text_of(content_html)
 
     # If the site body is too thin, fill text from trafilatura but keep our images/embeds.
@@ -860,6 +926,12 @@ def extract_article(
                         content_html += "\n" + "\n".join(extras)
 
     content_html = _ensure_media(content_html, images, result["lead_image"])
+    # The page has a video we could not place (header player, og:video, or the
+    # in-body marker got lost in the trafilatura fallback): let feed_html add
+    # the cited social post after the first paragraph, if there is one.
+    if "data-nf-video" not in content_html and "<video" not in content_html and "<iframe" not in content_html \
+            and "data-telegram-post" not in content_html and (body_had_video or page_has_video(soup)):
+        content_html += "\n" + PAGE_VIDEO_MARKER
     result["content_html"] = content_html
     result["content_text"] = content_text or _text_of(content_html)
 
@@ -875,6 +947,69 @@ def extract_article(
         result["extraction_status"] = "failed"
         result["skip_reason"] = result["skip_reason"] or "no_text"
     return result
+
+
+def scan_page_attachments(url: str, session: requests.Session, timeout: float) -> dict[str, Any] | None:
+    """Fetch one page and scan its article body for document links (no full extraction).
+
+    Used once for stories stored before attachment scanning existed. None on any
+    fetch / parse problem, so the caller can retry on a later run.
+    """
+    try:
+        resp = session.get(url, timeout=timeout, allow_redirects=True)
+    except requests.RequestException:
+        return None
+    if resp.status_code >= 400:
+        return None
+    resp.encoding = resp.apparent_encoding or resp.encoding or "utf-8"
+    final_url = resp.url or url
+    try:
+        soup = BeautifulSoup(resp.text, "lxml")
+    except Exception:
+        return None
+    profile = profile_for(final_url)
+    body = None
+    if profile.get("api") == "cis":
+        api_html, _ = _cis_api_body(final_url, session, timeout, profile)
+        if api_html:
+            body = BeautifulSoup(f"<div>{api_html}</div>", "lxml").div
+    if body is None:
+        body = _pick_body(soup, profile)
+    if body is None:
+        body = soup.find("article") or soup.find("main") or soup.body
+    if body is None:
+        return None
+    if profile.get("strip_comments"):
+        from bs4 import Comment
+
+        for c in list(body.find_all(string=lambda t: isinstance(t, Comment))):
+            c.extract()
+    _strip_junk(body, profile.get("remove") or [])
+    return scan_attachments(body, final_url)
+
+
+def scan_page_ad_markers(url: str, session: requests.Session, timeout: float) -> dict[str, Any] | None:
+    """Fetch one page and collect advertorial markers only (stories stored before the ad scan).
+
+    None on any fetch / parse problem, so the caller can retry on a later run.
+    """
+    try:
+        resp = session.get(url, timeout=timeout, allow_redirects=True)
+    except requests.RequestException:
+        return None
+    if resp.status_code >= 400:
+        return None
+    resp.encoding = resp.apparent_encoding or resp.encoding or "utf-8"
+    final_url = resp.url or url
+    try:
+        soup = BeautifulSoup(resp.text, "lxml")
+        profile = profile_for(final_url)
+        body = _pick_body(soup, profile) or soup.find("article") or soup.find("main") or soup.body
+        if body is not None:
+            _strip_junk(body, profile.get("remove") or [])
+        return scan_ad_markers(soup, body, final_url)
+    except Exception:
+        return None
 
 
 def extract_many(

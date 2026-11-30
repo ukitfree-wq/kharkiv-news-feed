@@ -31,6 +31,32 @@ It is triggered every 5 minutes by an external cron (cron-job.org calling the
   still be published. The same rule applies to the Odesa and Dnipro feeds.
 - Feed commits on `main` are squashed once a day to keep the repository small.
 
+### Videos from social networks
+
+Some sources re-upload a Telegram (or YouTube, Instagram, …) video to their own
+player, which the feed cannot carry, and cite the original post in the text. The
+user's WordPress sites turn a bare post URL alone in a paragraph into an embed
+widget, so the feed puts that post there instead (`engine/newsfeed/social_video.py`):
+
+- A video is a `<video>` tag, a JS player (video.js, Plyr, JW Player, MediaElement,
+  `data-video…` containers) or an unknown video iframe in the article body. If the
+  page only declares a video (og:video, twitter:player, schema.org VideoObject) and
+  the body has no video or embed, the post goes after the first paragraph, and only
+  from Telegram, YouTube, TikTok, Instagram or Facebook.
+- A candidate is a post-level link in the article text or links: `t.me/<channel>/<id>`
+  (`telegram.me` and `t.me/s/…` are normalized), YouTube watch/shorts/youtu.be,
+  Instagram p/reel/tv, Facebook videos/reel/posts/watch/share and fb.watch, X/Twitter
+  status, TikTok video, Threads post. Channel homepages and subscribe/promo lines
+  never qualify.
+- Each video takes a candidate within 3 blocks of it (8 if that line mentions
+  video, e.g. «Відео: …»), Telegram first, then the nearest. A distant link is used only
+  when it is the article's only social post, so live blogs do not mix stories. At
+  most 2 per article; a URL that is already an embed is not repeated. A video with
+  no candidate stays as it was.
+- The URL replaces the video as plain text: `<p>https://t.me/channel/123</p>`, with no `<a>`.
+- Telegram post widgets (`<script data-telegram-post>`) and `t.me/…?embed=1` iframes
+  also become a bare `t.me` URL. Before this change they were dropped or turned into a link.
+
 `Probe sources` (manual workflow) checks that every source can be fetched and scraped.
 
 ## Regions

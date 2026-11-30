@@ -120,3 +120,104 @@ def test_incident_rule_in_score_pair_respects_window():
     assert sc["duplicate"] and sc["rule"].startswith("incident:")
     b.published_at = "2026-11-27 12:00:00"  # 4h later: outside incident_max_hours
     assert not sd.score_pair(b, a, _idf(a, b), s)["rule"].startswith("incident")
+
+
+# 30 Nov 2026: three reports of one AZS strike; two recap the previous day without
+# a "Нагадаємо" marker ("Вчора, 29 листопада, …", "Напередодні …").
+AZS_OBJ = ("Перший вибух у Харкові пролунав близько 07:33. Міський голова Ігор Терехов уточнив: "
+           "прилетіло по АЗС у Київському районі. Відомо, що ворог випустив по місту дрон.\n"
+           "Нагадаємо, що цілий день 29 листопада Харків був під атакою росіян. «Прильоти» були у "
+           "трьох районах: Немишлянському, Київському та Шевченківському.")
+AZS_SQ = ("30 листопада о 7:33 росіяни вдарили по АЗС у Київському районі Харкова. За даними мера "
+          "Ігоря Терехова, зафіксовано влучення по автозаправці.\nВчора, 29 листопада, російські "
+          "FPV-дрони атакували три райони Харкова: Київський, Салтівський, Немишлянський.")
+AZS_2DAY = ("Вранці 30 листопада росіяни атакували Харків.\nЯк повідомив міський голова Ігор Терехов, "
+            "ворожий дрон влучив у заправку в Київському районі міста.\nНапередодні\nросіяни увесь день "
+            "тероризували місто обстрілами. У місті пошкоджені п'ять багатоквартирних будинків, десять "
+            "автомобілів, два магазини, аптека та медичний заклад.")
+
+
+def test_prior_day_recap_does_not_leak_into_incident_slots():
+    s = sd.settings({})
+    obj = sd.incident_slots("Ранок у Харкові розпочався з вибухів: атакована АЗС", AZS_OBJ, None,
+                            "2026-11-30 05:40:14")
+    sq = sd.incident_slots("Вранці 30 листопада росіяни вдарили по АЗС у Харкові", AZS_SQ, None,
+                           "2026-11-30 06:17:00")
+    day2 = sd.incident_slots("Ворог вдарив дроном по заправці в Харкові", AZS_2DAY, None,
+                             "2026-11-30 08:06:00")
+    assert sq["places"] == {"київськ"} and day2["targets"] == {"fuel"}
+    assert sd.incident_match(sq, obj, s)[0]
+    assert sd.incident_match(day2, obj, s)[0]
+
+
+def test_recap_dates_do_not_trigger_date_veto():
+    a = _doc(1, "Ранок у Харкові розпочався з вибухів: атакована АЗС", AZS_OBJ,
+             "2026-11-30 05:40:14", "objectiv", [1, 0])
+    b = _doc(2, "Ворог вдарив дроном по заправці в Харкові", AZS_2DAY,
+             "2026-11-30 08:06:00", "2day", _emb_with_cos(0.93))
+    assert a.dates == set() and a.all_dates == {(29, 11)} and b.dates == {(30, 11)}
+    sc = sd.score_pair(b, a, _idf(a, b), sd.settings({"anchor_emb_min": 0.99}))
+    assert sc["veto"] == "" and sc["rule"].startswith("incident:")
+
+
+def test_first_sentence_about_yesterday_is_kept():
+    # A morning report about last evening's strike opens with "Вчора ввечері" - that is the news.
+    lead = sd.incident_lead("Удар по Харкову", "Вчора ввечері дрон влучив у школу. Інше речення.",
+                            published_at="2026-11-30 06:00:00")
+    assert "школу" in lead
+    # Different days' stories that only name dates in the body still get the date veto.
+    a = _doc(1, "Графік відключень", "Ключове: 29 листопада діятимуть відключення. " * 10,
+             "2026-11-28 21:00:00", "a", [1, 0])
+    b = _doc(2, "Графік відключень", "Ключове: 28 листопада діятимуть відключення. " * 10,
+             "2026-11-28 09:00:00", "b", [1, 0])
+    assert sd.score_pair(a, b, _idf(a, b), sd.settings({}))["veto"] == "date_conflict"
+
+
+# 30 Nov 2026: one rabies case reported by Інфосіті (hromada in the headline) and
+# Суспільне (village in the headline); neither headline is a strike.
+RABIES_INFOCITY = ("26 листопада в селі Козіївка загинула домашня кішка. Власниця звернулася до "
+                   "Краснокутської дільниці ветеринарної медицини. На території села Козіївка "
+                   "Краснокутської громади введено карантинні обмеження.")
+RABIES_SUSPILNE = ("У Краснокутській громаді зафіксували випадок сказу у домашнього кота. У селі ввели "
+                   "карантин. На території села Козіївка Краснокутської громади введено карантинні обмеження.")
+RABIES_OTHER = ("У селі Пісочин Харківської громади собака покусала дитину, у тварини підтвердили сказ. "
+                "На території села Пісочин введено карантинні обмеження.")
+
+
+# Tiny test corpus makes every shared word "rare": isolate the rule under test.
+NO_SCORE_RULES = {"anchor_emb_min": 0.99, "score_threshold": 9, "emb_strong": 0.999}
+
+
+def test_event_rule_same_rabies_case_matches():
+    s = sd.settings({})
+    a = sd.incident_slots("У Краснокутській громаді на Харківщині запровадили карантин через сказ у кішки",
+                          RABIES_INFOCITY)
+    b = sd.incident_slots("Сказ у домашнього кота на Харківщині: у селі Козіївці ввели карантин",
+                          RABIES_SUSPILNE)
+    assert a["events"] == b["events"] == {"rabies"}
+    assert sd.event_match(a, b, s) == (True, "rabies+place")
+    da = _doc(1, "У Краснокутській громаді на Харківщині запровадили карантин через сказ у кішки",
+              RABIES_INFOCITY * 2, "2026-11-30 11:38:00", "infocity", [1, 0])
+    db = _doc(2, "Сказ у домашнього кота на Харківщині: у селі Козіївці ввели карантин",
+              RABIES_SUSPILNE * 2, "2026-11-30 12:02:02", "suspilne", _emb_with_cos(0.945))
+    sc = sd.score_pair(db, da, _idf(da, db), sd.settings(NO_SCORE_RULES))
+    assert sc["duplicate"] and sc["rule"] == "event:rabies+place"
+    db.published_at = "2026-12-01 08:00:00"  # 20h later: outside event_max_hours
+    assert not sd.score_pair(db, da, _idf(da, db), sd.settings(NO_SCORE_RULES))["duplicate"]
+
+
+def test_event_rule_different_outbreaks_and_roundups_do_not_match():
+    s = sd.settings({})
+    a = sd.incident_slots("У Краснокутській громаді запровадили карантин через сказ у кішки", RABIES_INFOCITY)
+    other = sd.incident_slots("На Харківщині через сказ у собаки ввели карантин", RABIES_OTHER)
+    assert sd.event_match(a, other, s)[0] is False
+    stats = sd.incident_slots("За рік на Харківщині зафіксували 44 випадки сказу", RABIES_INFOCITY)
+    assert sd.event_match(a, stats, s) == (False, "roundup")
+    vacc = sd.incident_slots("На Харківщині триває вакцинація домашніх тварин проти сказу", RABIES_INFOCITY)
+    assert sd.event_match(a, vacc, s) == (False, "roundup")
+    # "сказав" is not rabies.
+    assert sd.event_types("Терехов сказав, що карантину не буде") == set()
+    # Same hromada, different village: different outbreak.
+    v2 = sd.incident_slots("Сказ у кота: у селі Мурафа ввели карантин",
+                           "На території села Мурафа Краснокутської громади введено карантинні обмеження.")
+    assert sd.event_match(a, v2, s)[0] is False

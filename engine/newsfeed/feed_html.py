@@ -7,6 +7,12 @@ from urllib.parse import parse_qs, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from newsfeed.social_video import (
+    convert_social_widgets,
+    normalize_social_post_url,
+    replace_unreproducible_videos,
+)
+
 _WEBP_EXPRESS_RE = re.compile(
     r"^(https?://[^/]+)/wp-content/webp-express/webp-images/uploads/(.+)\.webp(?:[?#].*)?$",
     re.I,
@@ -325,6 +331,10 @@ def sanitize_feed_html(
     soup = BeautifulSoup(html or "<div></div>", "lxml")
     body = soup.body or soup
 
+    # Telegram post widgets are <script data-telegram-post=…>: turn them into a
+    # bare t.me URL before scripts are dropped (the user's sites auto-embed it).
+    convert_social_widgets(body)
+
     for junk in body.find_all(["script", "style", "noscript", "form", "button", "svg", "link", "meta"]):
         junk.decompose()
 
@@ -365,7 +375,12 @@ def sanitize_feed_html(
             continue
         if _convert_embed(iframe, tweet_status_url(raw_src)):
             continue
-        # Telegram widget or t.me embed → ordinary link, not a bare oEmbed paragraph.
+        # Telegram post embed → bare t.me/<channel>/<id> (the user's sites
+        # auto-embed it); anything else from Telegram → ordinary link.
+        tg = normalize_social_post_url(raw_src) if raw_src and "t.me/" in raw_src else None
+        if tg and tg[0] == "telegram":
+            _convert_embed(iframe, tg[1])
+            continue
         if raw_src and ("t.me/" in raw_src or "telegram.org" in raw_src):
             a = BeautifulSoup("", "lxml").new_tag("a", href=raw_src)
             a.string = raw_src
@@ -396,6 +411,11 @@ def sanitize_feed_html(
             # Only convert known embed blockquotes, not ordinary quoted text that happens to contain a link.
             if re.search(r"twitter-tweet|tiktok-embed|instagram-media", classes) or tweet_status_url(blob) or tiktok_watch_url(cite):
                 _convert_embed(bq, url)
+
+    # Self-hosted / JS-player videos we cannot carry → the cited social post
+    # (bare URL paragraph at the video's position). Must run before empty
+    # wrappers (extraction markers) are removed.
+    replace_unreproducible_videos(body)
 
     # Drop leftover "Watch on YouTube" fallbacks from earlier feed versions.
     for p in list(body.find_all("p")):

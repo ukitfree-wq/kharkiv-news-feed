@@ -6,6 +6,7 @@ import json
 import logging
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
 from datetime import datetime, timezone
@@ -34,7 +35,9 @@ from newsfeed.dedup import (
     titles_similar,
     url_hash,
 )
-from newsfeed.extract import extract_many
+from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
+from newsfeed.attachments import ATTACHMENT_ONLY_STATUS, attachment_only_reason
+from newsfeed.extract import _session, extract_many, scan_page_ad_markers, scan_page_attachments
 from newsfeed.feed_write import render_feed, write_feed
 from newsfeed.keywords import (
     compile_keywords,
@@ -63,7 +66,11 @@ from newsfeed.store import (
     apply_imageless_purge,
     apply_title_keyword_purge,
     expire_pending_images,
+    mark_ad_scan,
+    mark_attachment_scan,
     recent_for_dedup,
+    unscanned_ad_rows,
+    unscanned_attachment_rows,
     record_run,
     seen_guids,
     seen_source_urls,
@@ -176,7 +183,91 @@ def _persist_fields(item: dict, started: str) -> dict:
         "content_text": text,
         "summary": item.get("summary") or "",
         "skip_reason": item.get("skip_reason") or "",
+        "attachments_json": (
+            json.dumps(item["attachments"], ensure_ascii=False)
+            if isinstance(item.get("attachments"), dict) else None
+        ),
+        "ad_json": (
+            json.dumps(item["ad_markers"], ensure_ascii=False)
+            if isinstance(item.get("ad_markers"), dict) else None
+        ),
     }
+
+
+def backfill_attachment_scan(conn, rows: list[dict], extract_cfg: dict, limit: int = 40) -> int:
+    """Scan feed stories that have no attachments_json yet; retag attachment-only ones.
+
+    Returns how many left the feed. Fetch failures leave the row unscanned so a
+    later run retries it.
+    """
+    pending = unscanned_attachment_rows(conn, [int(r["id"]) for r in rows if r.get("id") is not None])[:limit]
+    if not pending:
+        return 0
+    session = _session(extract_cfg["user_agent"], extract_cfg.get("accept_language") or "uk,en;q=0.8")
+    timeout = float(extract_cfg.get("timeout_seconds") or 15)
+
+    def work(row):
+        try:
+            return row, scan_page_attachments(row["canonical_url"] or "", session, timeout)
+        except Exception as exc:  # never fail the run on a late scan
+            log.warning("attachment scan failed for %s: %s", (row["title"] or "")[:60], exc)
+            return row, None
+
+    removed = 0
+    with ThreadPoolExecutor(max_workers=max(1, min(int(extract_cfg.get("concurrency") or 5), len(pending)))) as pool:
+        results = list(pool.map(work, pending))
+    for row, scan in results:
+        if scan is None:
+            continue
+        reason = attachment_only_reason(
+            {"title": row["title"] or "", "content_text": row["content_text"] or "", "attachments": scan}
+        )
+        mark_attachment_scan(conn, int(row["id"]), json.dumps(scan, ensure_ascii=False), reason)
+        if reason:
+            removed += 1
+            log.info("attachment-only, removed from feed (%s): %s", reason, (row["title"] or "")[:80])
+    conn.commit()
+    return removed
+
+
+def backfill_ad_scan(conn, rows: list[dict], extract_cfg: dict, limit: int = 40) -> int:
+    """Scan feed stories that have no ad_json yet; retag paid / partner material.
+
+    Returns how many left the feed. Fetch failures leave the row unscanned so a
+    later run retries it.
+    """
+    pending = unscanned_ad_rows(conn, [int(r["id"]) for r in rows if r.get("id") is not None])[:limit]
+    if not pending:
+        return 0
+    session = _session(extract_cfg["user_agent"], extract_cfg.get("accept_language") or "uk,en;q=0.8")
+    timeout = float(extract_cfg.get("timeout_seconds") or 15)
+
+    def work(row):
+        try:
+            return row, scan_page_ad_markers(row["canonical_url"] or "", session, timeout)
+        except Exception as exc:  # never fail the run on a late scan
+            log.warning("ad scan failed for %s: %s", (row["title"] or "")[:60], exc)
+            return row, None
+
+    removed = 0
+    with ThreadPoolExecutor(max_workers=max(1, min(int(extract_cfg.get("concurrency") or 5), len(pending)))) as pool:
+        results = list(pool.map(work, pending))
+    for row, scan in results:
+        if scan is None:
+            continue
+        reason = advertorial_reason({
+            "title": row["title"] or "",
+            "canonical_url": row["canonical_url"] or "",
+            "content_text": row["content_text"] or "",
+            "content_html": row["content_html"] or "",
+            "ad_markers": scan,
+        })
+        mark_ad_scan(conn, int(row["id"]), json.dumps(scan, ensure_ascii=False), reason)
+        if reason:
+            removed += 1
+            log.info("advertorial, removed from feed (%s): %s", reason, (row["title"] or "")[:80])
+    conn.commit()
+    return removed
 
 
 def scan_feed_duplicates(rows, title_th: int, content_th: float) -> list[dict]:
@@ -301,6 +392,10 @@ def main(argv: list[str] | None = None) -> int:
         "fresh_collected": 0,
         "skipped_no_image": 0,
         "pending_image": 0,
+        "attachment_only": 0,
+        "purged_attachment_only": 0,
+        "advertorial": 0,
+        "purged_advertorial": 0,
         "purged_imageless": 0,
         "expired_pending_image": 0,
         "capped": 0,
@@ -645,6 +740,27 @@ def main(argv: list[str] | None = None) -> int:
         stats["semantic_seconds"] = round(time.monotonic() - t_sem, 2)
 
     for item in fresh:
+        # Paid / partner material (newsfeed/advertorial.py) is terminal too.
+        ad_reason = advertorial_reason(item)
+        if ad_reason:
+            item["extraction_status"] = ADVERTORIAL_STATUS
+            item["skip_reason"] = ad_reason
+            stats["advertorial"] += 1
+            insert_article(conn, _persist_fields(item, started))
+            conn.commit()
+            log.info("skip (%s): %s", ad_reason, (item.get("title") or "")[:80])
+            continue
+        # A story that is essentially attached files (budget tables, reports) is
+        # terminal: stored, never in the feed, never a dedup reference.
+        att_reason = attachment_only_reason(item)
+        if att_reason:
+            item["extraction_status"] = ATTACHMENT_ONLY_STATUS
+            item["skip_reason"] = att_reason
+            stats["attachment_only"] += 1
+            insert_article(conn, _persist_fields(item, started))
+            conn.commit()
+            log.info("skip (%s): %s", att_reason, (item.get("title") or "")[:80])
+            continue
         match, reason = _choose_existing_match(item, recent, title_th, content_th)
         sem_scores = None
         if match is None and semantic is not None:
@@ -770,13 +886,30 @@ def main(argv: list[str] | None = None) -> int:
             expired_pending,
         )
 
-    rows = [dict(r) for r in feed_candidates(
-        conn,
-        max_age_days=int(retention["max_age_days"]),
-        max_items=int(retention["max_items"]),
-        include_failed=bool(extract_cfg["include_failed"]),
-    )]
-    rows = [r for r in rows if has_publishable_image(r)]
+    def _candidates() -> list[dict]:
+        found = [dict(r) for r in feed_candidates(
+            conn,
+            max_age_days=int(retention["max_age_days"]),
+            max_items=int(retention["max_items"]),
+            include_failed=bool(extract_cfg["include_failed"]),
+        )]
+        return [r for r in found if has_publishable_image(r)]
+
+    rows = _candidates()
+    # Stories stored before attachment scanning: scan the ones in the feed once.
+    for _ in range(3):
+        purged = backfill_attachment_scan(conn, rows, extract_cfg)
+        stats["purged_attachment_only"] += purged
+        if not purged:
+            break
+        rows = _candidates()
+    # Stories stored before the advertorial scan: scan the ones in the feed once.
+    for _ in range(3):
+        purged = backfill_ad_scan(conn, rows, extract_cfg)
+        stats["purged_advertorial"] += purged
+        if not purged:
+            break
+        rows = _candidates()
     if mirror is not None:
         try:
             bf = mirror.backfill(rows)
@@ -875,6 +1008,7 @@ def main(argv: list[str] | None = None) -> int:
         "skipped_too_old=%d scraped_unreliable=%d "
         "dropped_page_too_old=%d no_date=%d fetched=%d fresh=%d ok=%d partial=%d failed=%d "
         "no_image=%d pending_image=%d purged_imageless=%d expired_pending=%d "
+        "attachment_only=%d purged_attachment_only=%d advertorial=%d purged_advertorial=%d "
         "url_dup=%d title_dup=%d content_dup=%d semantic_dup=%d capped=%d feed_items=%d (ok=%d other=%d) near_dups=%d",
         stats["seconds"],
         stats["rss_items"],
@@ -896,6 +1030,10 @@ def main(argv: list[str] | None = None) -> int:
         stats["pending_image"],
         stats["purged_imageless"],
         stats["expired_pending_image"],
+        stats["attachment_only"],
+        stats["purged_attachment_only"],
+        stats["advertorial"],
+        stats["purged_advertorial"],
         stats["url_duplicates"],
         stats["title_duplicates"],
         stats["content_duplicates"],
