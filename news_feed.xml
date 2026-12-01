@@ -9,10 +9,41 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 10:43:16 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 10:45:34 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Понад 500 га землі на Харківщині повернуть громаді через суд</title>
+<link>https://atn.ua/ukraine/ponad-500-ha-zemli-na-kharkivshchyni-povernut-hromadi-cherez-sud-532373</link>
+<guid isPermaLink="true">https://atn.ua/ukraine/ponad-500-ha-zemli-na-kharkivshchyni-povernut-hromadi-cherez-sud-532373</guid>
+<pubDate>Tue, 01 Dec 2026 10:44:42 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/ukraine/ponad-500-ha-zemli-na-kharkivshchyni-povernut-hromadi-cherez-sud-532373">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/08/molotok.jpg"/></p>
+<div>
+<p>Прокурори Ізюмської окружної прокуратури домоглися розірвання незаконної оренди сільськогосподарських угідь. Орієнтовна вартість цих земель становить близько 23,4 мільйона гривень.</p>
+<p>Про це <a href="https://t.me/prokuratura_kharkiv/31566">повідомляє</a> Харківська обласна прокуратура.</p>
+<p>Як встановили прокурори, у 2014 році мешканцю Берестина передали в оренду 20 ділянок ріллі площею понад 520 га в Ізюмському районі. Землю надали за пільговою процедурою — без земельних торгів, нібито для ведення фермерського господарства.</p>
+<p>Однак чоловік не мав ані власної техніки, ані ресурсів для обробітку такої площі. Реально господарювати він не планував: за кілька місяців усі ділянки перейшли в суборенду комбінату хлібопродуктів, а саме фермерське господарство орендар зареєстрував лише через сім років — у січні 2022-го.</p>
+<p>Судова тяганина за позовом прокуратури тривала з 2017 року і доходила до Верховного Суду. Зрештою Господарський суд Харківської області визнав договори оренди та суборенди недійсними й зобов’язав повернути землі у комунальну власність Балаклійської міської ради.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/08/molotok.jpg"/></p>
+<div>
+<p>Прокурори Ізюмської окружної прокуратури домоглися розірвання незаконної оренди сільськогосподарських угідь. Орієнтовна вартість цих земель становить близько 23,4 мільйона гривень.</p>
+<p>Про це <a href="https://t.me/prokuratura_kharkiv/31566">повідомляє</a> Харківська обласна прокуратура.</p>
+<p>Як встановили прокурори, у 2014 році мешканцю Берестина передали в оренду 20 ділянок ріллі площею понад 520 га в Ізюмському районі. Землю надали за пільговою процедурою — без земельних торгів, нібито для ведення фермерського господарства.</p>
+<p>Однак чоловік не мав ані власної техніки, ані ресурсів для обробітку такої площі. Реально господарювати він не планував: за кілька місяців усі ділянки перейшли в суборенду комбінату хлібопродуктів, а саме фермерське господарство орендар зареєстрував лише через сім років — у січні 2022-го.</p>
+<p>Судова тяганина за позовом прокуратури тривала з 2017 року і доходила до Верховного Суду. Зрештою Господарський суд Харківської області визнав договори оренди та суборенди недійсними й зобов’язав повернути землі у комунальну власність Балаклійської міської ради.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2026/08/molotok.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2026/08/molotok.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/08/molotok.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Енергетики повернули світло для понад 900 тисяч жителів Харківщини</title>
 <link>https://infocity.kharkiv.ua/obshchestvo/enerhetyky-povernuly-svitlo-dlia-ponad-900-tysiach-zhyteliv-kharkivshchyny</link>
@@ -1104,29 +1135,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/75b304f22d679bbb9208.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/75b304f22d679bbb9208.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/75b304f22d679bbb9208.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Ізюмі після удару РФ дев&apos;ятьма КАБами постраждали 10 осіб, серед них — 9-річна дівчинка</title>
-<link>https://sq.com.ua/ukr/novini/30.11.2026/u-izyumi-pislya-udaru-rf-devyatma-kabami-postrazdali-10-osib-sered-nix-9-ricna-divcinka</link>
-<guid isPermaLink="true">https://sq.com.ua/ukr/novini/30.11.2026/u-izyumi-pislya-udaru-rf-devyatma-kabami-postrazdali-10-osib-sered-nix-9-ricna-divcinka</guid>
-<pubDate>Mon, 30 Nov 2026 20:39:00 +0000</pubDate>
-<dc:creator>Status Quo</dc:creator>
-<source url="https://sq.com.ua/ukr/novini/30.11.2026/u-izyumi-pislya-udaru-rf-devyatma-kabami-postrazdali-10-osib-sered-nix-9-ricna-divcinka">Status Quo</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/11/30/Screenshot_421.jpg"/></p>
-<div><p>Російські війська завдали удару по Ізюму дев’ятьма керованими авіабомбами. Екстрені служби працюють у посиленому режимі. Про це повідомив голова Харківської ОДА Олег Синєгубов.</p>
-<h2>Що відомо про наслідки</h2>
-<p>У результаті удару постраждали десять осіб. Серед них — 9-річна дівчинка, у неї зафіксовано гостру стресову реакцію. Усім постраждалим надають медичну допомогу.</p>
-<p>Пошкоджено понад 40 приватних житлових будинків, будівлю дитячого садка та два автомобілі. На місці працюють усі екстрені служби — ліквідують наслідки атаки.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/11/30/Screenshot_421.jpg"/></p>
-<div><p>Російські війська завдали удару по Ізюму дев’ятьма керованими авіабомбами. Екстрені служби працюють у посиленому режимі. Про це повідомив голова Харківської ОДА Олег Синєгубов.</p>
-<h2>Що відомо про наслідки</h2>
-<p>У результаті удару постраждали десять осіб. Серед них — 9-річна дівчинка, у неї зафіксовано гостру стресову реакцію. Усім постраждалим надають медичну допомогу.</p>
-<p>Пошкоджено понад 40 приватних житлових будинків, будівлю дитячого садка та два автомобілі. На місці працюють усі екстрені служби — ліквідують наслідки атаки.</p></div>]]></content:encoded>
-<enclosure url="https://www.sq.com.ua/img/news/2026/11/30/Screenshot_421.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://www.sq.com.ua/img/news/2026/11/30/Screenshot_421.jpg"/>
-<media:content url="https://www.sq.com.ua/img/news/2026/11/30/Screenshot_421.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
