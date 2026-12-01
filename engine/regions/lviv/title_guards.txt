@@ -1,0 +1,40 @@
+# Exclusion guards for title keywords (Lviv region). One regex per line,
+# matched against the lower-cased title with apostrophes normalized to '.
+# A guarded phrase is blanked out before keyword matching, so a title still
+# matches on any other, unguarded keyword (e.g. "Львівщина" in the same title).
+# Keep every guard narrow: it must never hide real Lviv-region news.
+
+# Золочів / Золочівська громада / Золочівщина in Kharkiv oblast (frontline news).
+# War words or a Kharkiv place in the same sentence mean the Kharkiv namesake.
+(?:атак\w*|удар\w*|обстріл\w*|обстрілю\w*|дрон\w*|бпла|fpv|окупант\w*|росіян\w*|рф|каб\w*|ракет\w*|снаряд\w*|шахед\w*|евакуац\w*|фронт\w*|ворог\w*|артилері\w*)[^.!?]{0,80}?золоч\w*
+золоч\w*[^.!?]{0,80}?(?:атак\w*|удар\w*|обстріл\w*|дрон\w*|бпла|fpv|окупант\w*|росіян\w*|рф|каб\w*|ракет\w*|снаряд\w*|шахед\w*|евакуац\w*|фронт\w*|ворог\w*|артилері\w*)
+(?:харків\w*|харков\w*|богодух\w*|одноробів\w*|уди)[^.!?]{0,80}?золоч\w*
+золоч\w*[^.!?]{0,80}?(?:харків\w*|харков\w*|богодух\w*)
+
+# Городок in Khmelnytskyi oblast; "городок" as a common noun (military / student / Christmas town)
+(?:хмельниц\w*|хмельниччин\w*|поділл\w*)[^.!?]{0,60}?городк?\w*
+городо?к\w*[^.!?]{0,60}?(?:хмельниц\w*|хмельниччин\w*)
+(?:військов\w*|студентськ\w*|різдвян\w*|новорічн\w*|дитяч\w*|спортивн\w*|казков\w*|наметов\w*|ігров\w*|інклюзивн\w*|модульн\w*|містечко\s+і)\s+городо?к\w*
+городо?к\w*\s+(?:для|з|із|на)\s
+
+# Metropolitan Andrey Sheptytsky and things named after him, not the city/raion Шептицький
+(?:андре\w*|андрій|митрополит\w*|климент\w*|святого|святий|св\.|блаженн\w*|праведн\w*|вулиц\w*|вул\.|проспект\w*|площ\w*|музе\w*|премі\w*|ім\.|імені|родин\w*|граф\w*|отц\w*|отця|о\.|ордена?|орден\w*|медал\w*)\s+шептицьк\w*
+шептицьк\w*\s+(?:андре\w*|андрій|климент\w*|центр\w*)
+шептицьк\w*\s+(?:—|-|–)\s+(?:митрополит\w*|святий)
+
+# Львівська площа / вулиця in Kyiv and other cities
+львівськ\w*\s+(?:площ\w*|вулиц\w*|брам\w*)[^.!?]{0,40}?(?:києв\w*|столиц\w*|харков\w*|харків\w*|одес\w*|дніпр\w*)
+(?:києв\w*|столиц\w*|харков\w*|харків\w*|одес\w*|дніпр\w*)[^.!?]{0,40}?львівськ\w*\s+(?:площ\w*|вулиц\w*)
+(?:на|до|з|біля)\s+львівськ\w*\s+площ\w*
+
+# Kulykivka / Kulykivska hromada in Chernihiv oblast (Куликів is a Lviv village)
+куликів\w*[^.!?]{0,60}?чернігів\w*
+чернігів\w*[^.!?]{0,60}?куликів\w*
+
+# Mykolaiv: the Lviv-oblast town Миколаїв is not a keyword, but Стрийський район
+# phrases must not drag in the southern city; nothing to guard here.
+
+# Буська (a stork's name) and Броди (fords) are too rare to guard.
+
+# "Яворів" village in Ivano-Frankivsk oblast (Kosiv raion)
+яворів\w*[^.!?]{0,40}?(?:франківщин\w*|косівськ\w*|гуцульщин\w*)

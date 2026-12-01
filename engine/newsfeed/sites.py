@@ -507,9 +507,99 @@ SITE_PROFILES: dict[str, dict] = {
         "remove": ["div.b-related", "script", "ins", "style"],
         "drop_text_re": r"^джерело\s*$",
     },
+    # ---- Lviv region (engine/regions/lviv) ----
+    "zaxid.net": {
+        "strip_comments": True,
+        "name": "ZAXID.NET",
+        # The lead photo (div.news_photo_wrap) is the first child of this block.
+        "selectors": ["div.article_wrap_main_content"],
+        "lead_image_selectors": [],
+        "remove": ["div.text_error", "div.tags_wrapper", "div.recomendation_list", "a.google-source-block",
+                   "div.mobile-branding-wrapper", "style", "script", "ins"],
+        "drop_text_re": r"^(читайте також|якщо хочете читати головні новини)\b",
+    },
+    "portal.lviv.ua": {
+        "strip_comments": True,
+        "name": "Львівський портал",
+        "selectors": ["div.article-content"],
+        "lead_image_selectors": [],
+        # wonderpluginslider = an unrelated photo carousel; _mgwidget = MGID ads.
+        "remove": ["div.wonderpluginslider-container", "div[data-type='_mgwidget']", "script", "style", "ins"],
+        "truncate_at_re": r"^дізнавайтеся першими найважливіші",
+    },
+    "tvoemisto.tv": {
+        "strip_comments": True,
+        "name": "Твоє місто",
+        # Tailwind page: the text column is the flex/gap-5 block inside <article>.
+        "selectors": ["article div.flex.flex-col.gap-5"],
+        "lead_image_selectors": [],
+        "remove": ["script", "style", "ins"],
+        "drop_text_re": r"^(читайте також|читайте нас у)\b",
+    },
+    "dyvys.info": {
+        "strip_comments": True,
+        "name": "Дивись.info",
+        # Whole post: hero figure, lead paragraph and body; page chrome removed.
+        "selectors": ["article.full-post"],
+        "lead_image_selectors": [],
+        "remove": ["ul.post-labels", "h1.page-title", "ul.full-post__meta", "div.full-post__foot",
+                   "ul.post-shares", "div.full-post__comments", "aside.poster-place", "div.mistape_caption",
+                   "script", "style", "ins"],
+    },
+    "leopolis.news": {
+        "strip_comments": True,
+        "name": "Leopolis.news",
+        "selectors": ["div.leopolis-post__content"],
+        "lead_image_selectors": ["img.leopolis-post__thumbnail"],
+        "remove": ["script", "style", "ins"],
+        "drop_text_re": r"^leopolis\.news\s*$",
+    },
+    "zahid.espreso.tv": {
+        "strip_comments": True,
+        "name": "Еспресо.Захід",
+        "selectors": ["section.content_current_article"],
+        "lead_image_selectors": ["div.in_news_single__image picture img"],
+        # news-content-list = table of contents; the closing <ul> is a "read also" link.
+        "remove": ["div.news-content-list", "div.news-content > ul:last-child", "script", "style", "ins",
+                   "noindex"],
+    },
+    "dailylviv.com": {
+        "strip_comments": True,
+        "name": "Daily Lviv",
+        # Lead paragraph, main photo and text; header, share buttons and author line removed.
+        "selectors": ["article.space-y-7"],
+        "lead_image_selectors": [],
+        "remove": ["header", "div.hidden", "div[class~='sm:hidden']", "div.article-link-wrap",
+                   "div.in-article-ad", "script", "style"],
+    },
+    "varta1.com.ua": {
+        "strip_comments": True,
+        "name": "Varta1",
+        "selectors": ["div.content-editor"],
+        # header holds the author's avatar (lazy) and the hero (fetchpriority=high).
+        "lead_image_selectors": ["#article-content header img[fetchpriority='high']"],
+        "skip_og_when_lead": True,
+        # In-text photos are <ins class="ova-engine-processed-insert">; other <ins> are ads.
+        "remove": ["div.ova-ins-block", "ins:not(.ova-engine-processed-insert)", "script", "style"],
+    },
+    "www.032.ua": {
+        # Same CIS city-site platform as www.048.ua (Angular SSR + /api3/news/<id>).
+        "strip_comments": True,
+        "name": "032.ua",
+        "api": "cis",
+        "allow_image_re": r"^https://s\.032\.ua/",
+        "selectors": ["div.article-details__text app-model-content", "div.article-details__text"],
+        "lead_image_selectors": [],
+        "skip_image_re": r"/dist-assets/images/",
+        "truncate_at_re": r"^читайте також\s*:?\s*$",
+        "drop_text_re": r"^(нагадуємо|читайте також|раніше ми писали)\s*:",
+        "remove": ["script"],
+    },
     "www.ukrinform.ua": {
         "strip_comments": True,
         "name": "Укрінформ",
+        # The first <h1> on the page is the site logo ("Укрінформ - актуальні новини …").
+        "title_selector": "h1.newsTitle",
         "selectors": ["article.news div.newsText"],
         "lead_image_selectors": ["article.news figure img.newsImage"],
         "remove": ["aside", "script", "ins"],

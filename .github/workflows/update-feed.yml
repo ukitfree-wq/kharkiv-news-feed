@@ -12,12 +12,13 @@ permissions:
   contents: write
 
 # Never run two updates at once; a new trigger waits (at most one queued run).
-# Each run has three independent jobs that run in parallel: `update` (Kharkiv,
+# Each run has four independent jobs that run in parallel: `update` (Kharkiv,
 # news_feed.xml, state branch `state`), `update-odesa` (odesa/news_feed.xml,
-# state branch `state-odesa`) and `update-dnipro` (dnipro/news_feed.xml, state
-# branch `state-dnipro`). None waits for another; publish.sh rebuilds every
+# state branch `state-odesa`), `update-dnipro` (dnipro/news_feed.xml, state
+# branch `state-dnipro`) and `update-lviv` (lviv/news_feed.xml, state branch
+# `state-lviv`). None waits for another; publish.sh rebuilds every
 # commit on a freshly fetched main, and only the Kharkiv job squashes.
-# One cron-job.org dispatch of this workflow runs all three jobs.
+# One cron-job.org dispatch of this workflow runs all four jobs.
 concurrency:
   group: update-feed
   cancel-in-progress: false
@@ -55,7 +56,7 @@ jobs:
 
       # Shared copy of the national Suspilne RSS and the polite-host backoff
       # (engine/newsfeed/shared_cache.py). Fetched by the Kharkiv job at most every
-      # 15 min and read by all three jobs. Missing branch = first run, nothing to restore.
+      # 15 min and read by the Kharkiv, Odesa and Dnipro jobs. Missing branch = first run, nothing to restore.
       - name: Restore shared source cache
         run: |
           mkdir -p engine/data/source-cache
@@ -126,7 +127,7 @@ jobs:
 
       # Shared copy of the national Suspilne RSS and the polite-host backoff
       # (engine/newsfeed/shared_cache.py). Fetched by the Kharkiv job at most every
-      # 15 min and read by all three jobs. Missing branch = first run, nothing to restore.
+      # 15 min and read by the Kharkiv, Odesa and Dnipro jobs. Missing branch = first run, nothing to restore.
       - name: Restore shared source cache
         run: |
           mkdir -p engine/data/source-cache
@@ -202,7 +203,7 @@ jobs:
 
       # Shared copy of the national Suspilne RSS and the polite-host backoff
       # (engine/newsfeed/shared_cache.py). Fetched by the Kharkiv job at most every
-      # 15 min and read by all three jobs. Missing branch = first run, nothing to restore.
+      # 15 min and read by the Kharkiv, Odesa and Dnipro jobs. Missing branch = first run, nothing to restore.
       - name: Restore shared source cache
         run: |
           mkdir -p engine/data/source-cache
@@ -238,5 +239,65 @@ jobs:
           FEED_LABEL: Update Dnipro feed
           IMG_SRC: engine/output/dnipro/img
           IMG_DEST: dnipro/img
+          SQUASH: '0'
+        run: engine/ci/publish.sh
+
+  # Lviv city + Lviv oblast. No Suspilne source here (owner's decision, 01.12.2026),
+  # so this job does not restore the shared source cache.
+  update-lviv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: UTC
+      PYTHONUNBUFFERED: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      NEWSFEED_CONFIG: regions/lviv/config.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --disable-pip-version-check -q -r engine/requirements.txt
+
+      # Same model and cache key as the Kharkiv job (shared cache entry).
+      - name: Cache semantic dedup model
+        uses: actions/cache@v6
+        with:
+          path: engine/data/models
+          key: hf-e5-small-q-761b726d
+
+      - name: Restore state.db from the state-lviv branch
+        run: |
+          git fetch --no-tags origin +refs/heads/state-lviv:refs/remotes/origin/state-lviv
+          mkdir -p engine/data/lviv
+          git show origin/state-lviv:state.db > engine/data/lviv/state.db
+          test -s engine/data/lviv/state.db
+          ls -l engine/data/lviv/state.db
+
+      - name: Fetch, scrape, filter, dedup, build feed
+        working-directory: engine
+        run: python -m newsfeed
+
+      - name: Compact state.db (old bodies and run history only)
+        working-directory: engine
+        run: python -m ci.compact data/lviv/state.db
+
+      - name: Save state and publish feed
+        env:
+          STATE_BRANCH: state-lviv
+          STATE_DB: engine/data/lviv/state.db
+          FEED_SRC: engine/output/lviv/feed.xml
+          FEED_DEST: lviv/news_feed.xml
+          FEED_LABEL: Update Lviv feed
+          IMG_SRC: engine/output/lviv/img
+          IMG_DEST: lviv/img
           SQUASH: '0'
         run: engine/ci/publish.sh

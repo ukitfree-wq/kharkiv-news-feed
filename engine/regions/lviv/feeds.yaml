@@ -1,0 +1,80 @@
+# Lviv city + Lviv oblast sources. List order does not affect dedup: the
+# earliest publisher of a story always wins. Disable a source with
+# enabled: false. Every item must also match regions/lviv/title_keywords.txt.
+#
+# Suspilne Lviv is left out on purpose: the owner asked not to include it for
+# now (01.12.2026); suspilne.media also answers 403 to GitHub runners.
+#
+# Not used (checked 01.12.2026): galinfo.com.ua (Cloudflare "Just a moment"
+# challenge), loda.gov.ua (Akamai "Access Denied"), city-adm.lviv.ua and lviv.com
+# (no RSS feed), wz.lviv.ua (RSS stopped updating months ago), zik.ua and
+# lvivinfo.com.ua (sites down), lviv-online.com (feed 5 days stale, lifestyle),
+# lvivpost.net (no feed), nta.ua (feed HTTP 500), lviv.unian.ua (the national
+# UNIAN feed, not Lviv news).
+
+feeds:
+  # ZAXID.NET: all news (national + Lviv); the title filter keeps the Lviv ones.
+  - id: zaxid
+    url: https://zaxid.net/rss/all.xml
+    enabled: true
+    category: Львів
+    name: ZAXID.NET
+
+  # Львівський портал (portal.lviv.ua); only the 10 newest items in the feed.
+  - id: portal-lviv
+    url: https://portal.lviv.ua/feed
+    enabled: true
+    category: Львів
+    name: Львівський портал
+
+  - id: tvoemisto
+    url: https://tvoemisto.tv/rss.xml
+    enabled: true
+    category: Львів
+    name: Твоє місто
+
+  - id: dyvys
+    url: https://dyvys.info/feed/
+    enabled: true
+    category: Львівщина
+    name: Дивись.info
+
+  - id: leopolis
+    url: https://leopolis.news/feed/
+    enabled: true
+    category: Львівщина
+    name: Leopolis.news
+
+  # Еспресо.Захід
+  - id: zahid-espreso
+    url: https://zahid.espreso.tv/rss
+    enabled: true
+    category: Львів
+    name: Еспресо.Захід
+
+  - id: dailylviv
+    url: https://dailylviv.com/rss
+    enabled: true
+    category: Львів
+    name: Daily Lviv
+
+  # Varta1 (ex-Lvivinfo): police / crime news from all western oblasts.
+  - id: varta1
+    url: https://varta1.com.ua/sitemap/rss/feed.xml
+    enabled: true
+    category: Львівщина
+    name: Varta1
+
+  # 032.ua (same platform as 048.ua / 056.ua)
+  - id: lviv-032
+    url: https://032.ua/rss
+    enabled: true
+    category: Львів
+    name: 032.ua
+
+  # Укрінформ, regional news rubric (all oblasts): only Lviv-oblast titles pass.
+  - id: ukrinform-regions
+    url: https://www.ukrinform.ua/rss/rubric-regions
+    enabled: true
+    category: Львівщина
+    name: Укрінформ

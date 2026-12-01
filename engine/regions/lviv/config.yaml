@@ -1,0 +1,132 @@
+# Lviv city + Lviv oblast feed. Same engine and rules as the Kharkiv, Odesa and
+# Dnipro feeds; only the region-specific parts differ.
+# Run from engine/:  NEWSFEED_CONFIG=regions/lviv/config.yaml python -m newsfeed
+
+feeds_file: regions/lviv/feeds.yaml
+# Generated from the official KATOTTH (see the file header). An item is kept
+# only if its title contains one of these as a whole word (Unicode-aware; apostrophes and hyphens count as
+# word boundaries, so "Рені" never matches inside "тренінг").
+title_keywords_file: regions/lviv/title_keywords.txt
+# Narrow exclusion phrases (Kharkiv's Золочів, Khmelnytskyi's Городок, Metropolitan Sheptytsky, …).
+title_keyword_guards_file: regions/lviv/title_guards.txt
+
+region:
+  language: uk
+  feed_title: "Львів та Львівщина — агреговані новини"
+  feed_description: "Повний текст, світлини та вбудовані відео зі львівських і обласних видань."
+  feed_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml"
+  hl: uk
+  gl: UA
+  ceid: "UA:uk"
+
+max_age_minutes: 30
+future_grace_minutes: 5
+default_timezone: Europe/Kiev
+
+# Published feed: the newest max_items stories, and none older than
+# max_age_days. Dedup history lives in state.db and is not trimmed by this cap.
+feed_retention:
+  max_age_days: 3
+  max_items: 30
+
+window:
+  max_items: 30
+  max_age_days: 3
+  ttl_minutes: 5
+
+extraction:
+  # Failed scrapes may still be kept when include_failed is true, but only if
+  # the item also has a publishable lead image (see newsfeed/require_image.py).
+  include_failed: true
+  min_text_chars: 250
+  timeout_seconds: 15
+  concurrency: 5
+  max_new_articles_per_run: 150
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  accept_language: "uk-UA,uk;q=0.9,ru;q=0.5,en;q=0.4"
+
+decode:
+  timeout_seconds: 20
+  chunk_size: 5
+  interval: 0.35
+  pause_between_chunks: 1.0
+  wave_size: 20
+
+# No Suspilne here: the owner asked to leave Suspilne Lviv out of this feed
+# (01.12.2026), so there is no suspilne.media override.
+site_overrides: {}
+
+dedup:
+  # Same thresholds as Kharkiv (calibrated there; see engine/config.yaml).
+  title_similarity_threshold: 87
+  content_similarity_threshold: 0.58
+  lookback_days: 14
+  semantic:
+    enabled: true
+    model_cache_dir: data/models
+    lookback_hours: 48
+    max_hours_apart: 20
+    emb_min: 0.86
+    emb_strong: 0.955
+    kw_min_for_strong: 0.33
+    score_threshold: 0.62
+    # Same anchor threshold as Odesa and Dnipro (stricter than Kharkiv's 0.86).
+    anchor_emb_min: 0.89
+    anchor_kw_min: 0.20
+    anchor_max_hours: 12
+    anchor_max_df: 3
+    skip_same_source: true
+    incident_enabled: true
+    incident_emb_min: 0.85
+    incident_max_hours: 3
+    incident_time_tolerance_min: 30
+    incident_min_place_jaccard: 0.5
+    incident_max_targets: 3
+    # Daily round-ups are never merged with (or instead of) single stories.
+    digest_title_re: "^(?:головні новини (?:львова|львівщини)|львів сьогодні|\\d+-й день війни|хроніка подій|головне за (?:день|тиждень)|новини (?:львова|львівщини) за|дайджест|підсумки дня)"
+    # The same day's weather forecast from different sites is one story.
+    topic_rules:
+      - name: weather
+        title_re: "^(?:(?:яка|якою)\\s+(?:буде\\s+)?)?погод[аиі]\\b|прогноз погоди"
+        max_hours: 12
+    # --- Lviv lexicon for the incident rule (stems, matched at word start) ---
+    incident_city_prefixes: ["львів", "львов"]
+    incident_places: [
+      # Lviv city districts and well-known neighbourhoods
+      # (Галицький / Залізничний / Франківський / Шевченківський are left out: the same
+      # words mean Galicia, railways, Ivano-Frankivsk and Kyiv's district.)
+      "личаків", "сихів", "сихов", "левандівк", "рясне", "рясного", "рясному", "збоїщ",
+      "кульпарк", "клепар", "голоск", "білогорщ", "брюхович", "винник", "рудно", "сокільник",
+      "зимна вода", "зимної води", "зимній воді", "зимноводівськ", "солонк", "давидів",
+      # Raions, cities and hromadas of the oblast
+      "дрогобич", "борислав", "трускав", "стебник", "самбір", "самбор", "старий самбір",
+      "старого самбора", "стрий", "стрия", "стрию", "стриє", "стриї", "стрийськ", "сколе", "сколів", "моршин", "жидач", "ходор",
+      "новий розділ", "нового роздолу", "золоч", "броди", "бродів", "бродах", "бродам", "бродівськ", "буськ", "яворів", "яворов",
+      "новояворівськ", "мостиськ", "судова вишня", "судової вишні", "шептицьк", "червоноград",
+      "сокал", "радех", "белз", "великі мости", "великих мостах", "жовкв", "рава-руськ",
+      "городок", "городку", "городоцьк", "пустомит", "перемишлян", "бібрк", "глинян", "комарн",
+      "дубля", "добромил", "хирів", "хиров", "турці", "туркою", "турківськ", "рудки", "рудках", "рудок", "новий калинів", "нового калинова",
+      "кам’янка-бузьк", "шегин", "краковец", "краківц", "добротвір", "славськ", "східниц",
+    ]
+    # Source names that appear in every article and say nothing about the event.
+    entity_stop_extra: ["zaxid", "захід", "львів", "порта", "дивис", "варта", "varta", "leopo", "еспре", "espre", "daily", "googl", "whats", "новин", "укрін", "телег"]
+
+feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml"
+
+# Images on these hosts are copied next to the feed on GitHub Pages (new items
+# and, on later runs, any leftovers still in the feed) because the hosts refuse
+# WordPress importers: portal.lviv.ua and dailylviv.com answer 403 to any foreign
+# Referer (checked 01.12.2026). See engine/newsfeed/image_mirror.py. Every other
+# image keeps its original URL. GUIDs and item links are never changed by the rewrite.
+image_mirror:
+  hosts: [portal.lviv.ua, dailylviv.com]
+  public_dir: lviv/img
+  base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/"
+
+paths:
+  database: data/lviv/state.db
+  output_feed: output/lviv/feed.xml
+  extra_output_feed: null
+
+request:
+  rss_timeout_seconds: 20
