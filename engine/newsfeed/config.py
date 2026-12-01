@@ -103,6 +103,8 @@ def _normalize_feed(entry: Any, index: int) -> dict[str, Any] | None:
         # Optional: one cached copy shared by all region jobs (newsfeed/shared_cache.py).
         **({"shared_cache": str(entry["shared_cache"])} if entry.get("shared_cache") else {}),
         **({"min_interval_minutes": float(entry["min_interval_minutes"])} if entry.get("min_interval_minutes") else {}),
+        # Optional per-source intake window (minutes) instead of the global max_age_minutes.
+        **({"intake_minutes": int(entry["intake_minutes"])} if entry.get("intake_minutes") else {}),
     }
 
 

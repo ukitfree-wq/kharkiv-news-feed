@@ -426,10 +426,13 @@ def mark_attachment_scan(conn: sqlite3.Connection, article_id: int, scan_json: s
     )
 
 
-def expire_pending_images(conn: sqlite3.Connection, max_age_minutes: int) -> int:
-    """Turn stale pending_image rows into terminal no_image after the intake window."""
-    cur = conn.execute(
-        """
+def expire_pending_images(conn: sqlite3.Connection, max_age_minutes: int,
+                          overrides: dict[str, int] | None = None) -> int:
+    """Turn stale pending_image rows into terminal no_image after the intake window.
+
+    ``overrides`` maps feed id -> that source's own intake window (feeds.yaml
+    intake_minutes); every other row uses ``max_age_minutes``."""
+    sql = """
         UPDATE articles
         SET extraction_status = ?,
             skip_reason = CASE
@@ -439,9 +442,20 @@ def expire_pending_images(conn: sqlite3.Connection, max_age_minutes: int) -> int
             END
         WHERE extraction_status = ?
           AND datetime(COALESCE(published_at, fetched_at)) < datetime('now', ?)
-        """,
-        (NO_IMAGE_STATUS, PENDING_IMAGE_STATUS, f"-{int(max_age_minutes)} minutes"),
-    )
+    """
+    overrides = {k: int(v) for k, v in (overrides or {}).items() if k}
+    total = 0
+    if overrides:
+        marks = ",".join("?" for _ in overrides)
+        cur = conn.execute(sql + f" AND COALESCE(feed_id, '') NOT IN ({marks})",
+                           (NO_IMAGE_STATUS, PENDING_IMAGE_STATUS, f"-{int(max_age_minutes)} minutes", *overrides))
+        total += int(cur.rowcount)
+        for feed_id, minutes in overrides.items():
+            cur = conn.execute(sql + " AND feed_id = ?",
+                               (NO_IMAGE_STATUS, PENDING_IMAGE_STATUS, f"-{minutes} minutes", feed_id))
+            total += int(cur.rowcount)
+        return total
+    cur = conn.execute(sql, (NO_IMAGE_STATUS, PENDING_IMAGE_STATUS, f"-{int(max_age_minutes)} minutes"))
     return int(cur.rowcount)
 
 

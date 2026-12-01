@@ -1,0 +1,85 @@
+"""Per-source intake window (feeds.yaml intake_minutes): Suspilne 90 min, others 30."""
+from datetime import datetime, timedelta, timezone
+
+from newsfeed.config import load_config
+from newsfeed.dates import classify_feed_date
+from newsfeed.dedup import normalize_title, title_hash, url_hash
+from newsfeed.main import _choose_existing_match, intake_windows
+from newsfeed.require_image import NO_IMAGE_STATUS, PENDING_IMAGE_STATUS
+from newsfeed.store import connect, expire_pending_images, feed_candidates, insert_article
+
+UTC = timezone.utc
+
+
+def _ago(minutes):
+    return (datetime.now(UTC) - timedelta(minutes=minutes)).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _row(conn, url, feed_id, published_at, status="ok", lead="https://ex/img.jpg"):
+    return insert_article(conn, {
+        "source_url": url, "canonical_url": url, "guid": url, "feed_id": feed_id,
+        "title": url, "title_norm": url, "title_hash": url, "url_hash": url_hash(url),
+        "publisher": feed_id, "published_at": published_at, "fetched_at": published_at,
+        "extraction_status": status, "lead_image": lead, "images_json": "[]",
+        "content_text": "x" * 250, "content_len": 250, "skip_reason": "",
+    })
+
+
+def test_all_regions_give_suspilne_90_and_others_default(monkeypatch):
+    for cfg_path, sid in (("config.yaml", "suspilne"), ("regions/odesa/config.yaml", "suspilne-odesa"),
+                          ("regions/dnipro/config.yaml", "suspilne-dnipro")):
+        monkeypatch.setenv("NEWSFEED_CONFIG", cfg_path)
+        cfg = load_config()
+        default = int(cfg.get("max_age_minutes") or 30)
+        windows = intake_windows(cfg["feeds_enabled"], default)
+        assert default == 30
+        assert windows == {sid: 90}, (cfg_path, windows)
+
+
+def test_late_item_is_fresh_only_inside_its_own_window():
+    now = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
+    raw = "Tue, 01 Dec 2026 10:40:00 +0200"  # 80 min before now (08:40 UTC)
+    assert classify_feed_date(raw, now, max_age_minutes=30)["status"] == "too_old"
+    assert classify_feed_date(raw, now, max_age_minutes=90)["status"] == "fresh"
+    assert classify_feed_date("Tue, 01 Dec 2026 10:20:00 +0200", now, max_age_minutes=90)["status"] == "too_old"
+
+
+def test_pending_rows_expire_per_source_window(tmp_path):
+    conn = connect(tmp_path / "s.db")
+    _row(conn, "https://suspilne.media/kharkiv/1/", "suspilne", _ago(45), PENDING_IMAGE_STATUS, "")
+    _row(conn, "https://suspilne.media/kharkiv/2/", "suspilne", _ago(100), PENDING_IMAGE_STATUS, "")
+    _row(conn, "https://objectiv.tv/a/", "objectiv", _ago(45), PENDING_IMAGE_STATUS, "")
+    n = expire_pending_images(conn, 30, overrides={"suspilne": 90})
+    st = dict(conn.execute("SELECT source_url, extraction_status FROM articles").fetchall())
+    assert n == 2
+    assert st["https://suspilne.media/kharkiv/1/"] == PENDING_IMAGE_STATUS  # still inside 90 min
+    assert st["https://suspilne.media/kharkiv/2/"] == NO_IMAGE_STATUS
+    assert st["https://objectiv.tv/a/"] == NO_IMAGE_STATUS
+    # Without overrides the old behaviour is unchanged.
+    _row(conn, "https://suspilne.media/kharkiv/3/", "suspilne", _ago(45), PENDING_IMAGE_STATUS, "")
+    assert expire_pending_images(conn, 30) == 2  # rows 1 and 3
+
+
+def test_late_item_sorts_by_pubdate_and_cap_still_applies(tmp_path):
+    conn = connect(tmp_path / "s.db")
+    for i in range(35):
+        _row(conn, f"https://objectiv.tv/n{i}/", "objectiv", _ago(5 + i * 10))
+    late = _row(conn, "https://suspilne.media/kharkiv/late/", "suspilne", _ago(80))  # added last
+    rows = feed_candidates(conn, max_age_days=3, max_items=30, include_failed=True)
+    assert len(rows) == 30
+    ids = [r["id"] for r in rows]
+    # Placed by its publish time (between the 70- and 85-min items), not at the top.
+    assert late in ids and ids.index(late) == 8
+
+
+def test_late_item_on_a_kept_story_is_a_duplicate():
+    title = "Росіяни вдарили по АЗС у Київському районі Харкова"
+    kept = {"title": title, "title_norm": normalize_title(title), "title_hash": title_hash(normalize_title(title)),
+            "url_hash": url_hash("https://objectiv.tv/azs/"), "published_at": _ago(40), "minhash": [],
+            "content_text": ""}
+    late = {"title": title + " (фото)", "title_norm": normalize_title(title + " (фото)"),
+            "url_hash": url_hash("https://suspilne.media/kharkiv/azs/"), "published_at": _ago(80),
+            "minhash": [], "content_text": ""}
+    match, reason = _choose_existing_match(late, [kept], title_th=87, content_th=0.58)
+    # Already kept wins even though the late item was published earlier.
+    assert match is kept and reason == "duplicate_title"

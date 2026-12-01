@@ -94,6 +94,16 @@ def setup_logging() -> None:
     logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 
+def intake_windows(feeds: list[dict], default_minutes: int) -> dict[str, int]:
+    """feed id -> intake window in minutes, only for feeds that override the default."""
+    out = {}
+    for f in feeds:
+        m = int(f.get("intake_minutes") or 0)
+        if m and m != int(default_minutes):
+            out[f.get("id") or f.get("url") or ""] = m
+    return out
+
+
 def _row_as_item(row) -> dict:
     images = []
     embeds = []
@@ -338,6 +348,12 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.now(timezone.utc)
     paths = cfg["paths"]
     feeds = cfg.get("feeds_enabled") or []
+    # Per-source intake window (feeds.yaml intake_minutes), e.g. 90 min for Suspilne,
+    # whose polls pause for 30+ min after a refusal; everything else uses max_age_minutes.
+    intake_by_feed = intake_windows(feeds, max_age_minutes)
+
+    def window_for(it: dict) -> int:
+        return intake_by_feed.get(it.get("feed_id") or "", max_age_minutes)
     apply_overrides(cfg.get("site_overrides"))
     keywords = load_title_keywords(cfg["title_keywords_file"])
     guards = load_title_guards(cfg.get("title_keyword_guards_file"))
@@ -356,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
         len(keywords),
         cfg["title_keywords_file"],
     )
+    if intake_by_feed:
+        log.info("per-source intake windows: %s", ", ".join(f"{k}={v} min" for k, v in sorted(intake_by_feed.items())))
     if not feeds:
         log.error("no enabled feeds in feeds.yaml / config — nothing to do")
         return 1
@@ -441,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
         verdict = classify_feed_date(
             it.get("feed_published_raw") or it.get("published_at") or "",
             now,
-            max_age_minutes=max_age_minutes,
+            max_age_minutes=window_for(it),
             future_grace_minutes=future_grace_minutes,
             default_tz=tz,
         )
@@ -590,7 +608,7 @@ def main(argv: list[str] | None = None) -> int:
         verdict = classify_feed_date(
             raw_pub,
             now,
-            max_age_minutes=max_age_minutes,
+            max_age_minutes=window_for(it),
             future_grace_minutes=future_grace_minutes,
             default_tz=tz,
         )
@@ -672,7 +690,7 @@ def main(argv: list[str] | None = None) -> int:
         verdict = freshness_of(
             chosen_dt,
             now,
-            max_age_minutes=max_age_minutes,
+            max_age_minutes=window_for(item),
             future_grace_minutes=future_grace_minutes,
         )
         if chosen_dt is None:
@@ -887,7 +905,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     purged_imageless = apply_imageless_purge(conn)
-    expired_pending = expire_pending_images(conn, max_age_minutes)
+    expired_pending = expire_pending_images(conn, max_age_minutes, overrides=intake_by_feed)
     conn.commit()
     stats["purged_imageless"] = purged_imageless
     stats["expired_pending_image"] = expired_pending
