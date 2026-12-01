@@ -9,10 +9,41 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 14:49:44 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 14:52:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Росіяни вдруге за два дні атакували Держпром у Харкові: виникла пожежа</title>
+<link>https://slk.kh.ua/news/suspilstvo/rosiani-vdruge-za-dva-dni-atakuvali-derzprom-u-harkovi-1-grudna.html</link>
+<guid isPermaLink="true">https://slk.kh.ua/news/suspilstvo/rosiani-vdruge-za-dva-dni-atakuvali-derzprom-u-harkovi-1-grudna.html</guid>
+<pubDate>Tue, 01 Dec 2026 14:49:00 +0000</pubDate>
+<dc:creator>Слобідський край</dc:creator>
+<source url="https://slk.kh.ua/news/suspilstvo/rosiani-vdruge-za-dva-dni-atakuvali-derzprom-u-harkovi-1-grudna.html">Слобідський край</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/58/74/e44ee085cc33443f782d0de2670a8f79_w694h0.jpeg"/></p><div>
+<div>
+ Будівля Держпрому в Харкові зазнала повторної російської атаки. / Фото: Слобідський край
+<div><p><em>1 грудня російські війська завдали удару по центру Харкова. Під атакою знову опинилася будівля Держпрому. Внаслідок удару виникла пожежа.</em></p></div>
+<p><span>Про це повідомляє медіа «Слобідський край» із посиланням на Харківського міського голову Ігоря Терехова та начальника Харківської обласної військової адміністрації Олега Синєгубова.</span></p>
+<p><span>За інформацією міського голови, це вже друга російська атака на будівлю Держпрому за останні два дні.</span></p>
+<p><span>На місці працюють профільні служби, які ліквідовують наслідки ворожого удару.</span></p>
+<p><span>Нагадаємо, Держпром є пам’яткою архітектури національного значення та одним із найвизначніших зразків конструктивізму. Будівля неодноразово зазнавала пошкоджень унаслідок російських обстрілів. Триває робота над збереженням та відновленням архітектурної пам’ятки.</span></p> </div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/58/74/e44ee085cc33443f782d0de2670a8f79_w694h0.jpeg"/></p><div>
+<div>
+ Будівля Держпрому в Харкові зазнала повторної російської атаки. / Фото: Слобідський край
+<div><p><em>1 грудня російські війська завдали удару по центру Харкова. Під атакою знову опинилася будівля Держпрому. Внаслідок удару виникла пожежа.</em></p></div>
+<p><span>Про це повідомляє медіа «Слобідський край» із посиланням на Харківського міського голову Ігоря Терехова та начальника Харківської обласної військової адміністрації Олега Синєгубова.</span></p>
+<p><span>За інформацією міського голови, це вже друга російська атака на будівлю Держпрому за останні два дні.</span></p>
+<p><span>На місці працюють профільні служби, які ліквідовують наслідки ворожого удару.</span></p>
+<p><span>Нагадаємо, Держпром є пам’яткою архітектури національного значення та одним із найвизначніших зразків конструктивізму. Будівля неодноразово зазнавала пошкоджень унаслідок російських обстрілів. Триває робота над збереженням та відновленням архітектурної пам’ятки.</span></p> </div>
+</div>]]></content:encoded>
+<enclosure url="https://www.slk.kh.ua/storage_cache/58/74/e44ee085cc33443f782d0de2670a8f79_w694h0.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.slk.kh.ua/storage_cache/58/74/e44ee085cc33443f782d0de2670a8f79_w694h0.jpeg"/>
+<media:content url="https://www.slk.kh.ua/storage_cache/58/74/e44ee085cc33443f782d0de2670a8f79_w694h0.jpeg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>РФ другий день поспіль атакувала «Держпром» у Харкові: сталася пожежа</title>
 <link>https://objectiv.tv/uk/objectively/2026/12/01/rf-drugij-den-pospil-atakuvala-derzhprom-u-harkovi-stalasya-pozhezha</link>
@@ -1002,37 +1033,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/0a8a990d6b42858ed074.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/0a8a990d6b42858ed074.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d3fe18b81f16361dae2b.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Харкові БпЛА окупантів влучив у багатоповерхівку в Київському районі</title>
-<link>https://atn.ua/kharkiv/u-kharkovi-bpla-okupantiv-vluchyv-u-bahatopoverkhivku-v-kyivskomu-rajoni-532342</link>
-<guid isPermaLink="true">https://atn.ua/kharkiv/u-kharkovi-bpla-okupantiv-vluchyv-u-bahatopoverkhivku-v-kyivskomu-rajoni-532342</guid>
-<pubDate>Tue, 01 Dec 2026 08:04:20 +0000</pubDate>
-<dc:creator>АТН</dc:creator>
-<source url="https://atn.ua/kharkiv/u-kharkovi-bpla-okupantiv-vluchyv-u-bahatopoverkhivku-v-kyivskomu-rajoni-532342">АТН</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg"/></p>
-<div>
-<p>Окупанти атакували Київський район міста безпілотником.</p>
-<p>Про це <a href="https://t.me/synegubov/28238">повідомив</a> Голова ХОВА Олег Синєгубов.</p>
-<p>«Армія рф атакувала БпЛА Київський район Харкова», – зазначив Синєгубов.</p>
-<p>За його словами, попередньо, влучання — в шостий поверх багатоквартирного будинку.</p>
-<p>На місце події прямують екстрені служби. Інформація щодо постраждалих та масштабів руйнувань наразі уточнюється.</p>
-<!-- AI CONTENT END 2 -->
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg"/></p>
-<div>
-<p>Окупанти атакували Київський район міста безпілотником.</p>
-<p>Про це <a href="https://t.me/synegubov/28238">повідомив</a> Голова ХОВА Олег Синєгубов.</p>
-<p>«Армія рф атакувала БпЛА Київський район Харкова», – зазначив Синєгубов.</p>
-<p>За його словами, попередньо, влучання — в шостий поверх багатоквартирного будинку.</p>
-<p>На місце події прямують екстрені служби. Інформація щодо постраждалих та масштабів руйнувань наразі уточнюється.</p>
-<!-- AI CONTENT END 2 -->
-</div>]]></content:encoded>
-<enclosure url="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg"/>
-<media:content url="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
