@@ -9,7 +9,7 @@
 <link>https://suspilne.media/dnipro/</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 13:32:32 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 13:34:01 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -129,6 +129,29 @@
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/juni-sportsmeni-z-krivogo-rogu-viboroli-nagorodi-na-chempionati-ukrayini-z-dzhiu-dzhitsu-ta-projshli-vidbir-do-nacionalnoyi-zbirnoyi-9cd7bef.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/juni-sportsmeni-z-krivogo-rogu-viboroli-nagorodi-na-chempionati-ukrayini-z-dzhiu-dzhitsu-ta-projshli-vidbir-do-nacionalnoyi-zbirnoyi-53996ca.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/juni-sportsmeni-z-krivogo-rogu-viboroli-nagorodi-na-chempionati-ukrayini-z-dzhiu-dzhitsu-ta-projshli-vidbir-do-nacionalnoyi-zbirnoyi-d732463.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Дніпрі пролунали вибухи: в ОВА повідомили про роботу ППО</title>
+<link>https://sobitie.com.ua/dnipro/u-dnipri-prolunaly-vybuhy-v-ova-povidomyly-pro-robotu-ppo-446428</link>
+<guid isPermaLink="true">https://sobitie.com.ua/dnipro/u-dnipri-prolunaly-vybuhy-v-ova-povidomyly-pro-robotu-ppo-446428</guid>
+<pubDate>Tue, 01 Dec 2026 13:20:02 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/dnipro/u-dnipri-prolunaly-vybuhy-v-ova-povidomyly-pro-robotu-ppo-446428">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/praczyuvala-ppo.jpg"/></p>
+<div>
+<p>Вдень 1 грудня у Дніпрі під час повітряної тривоги було чутно звуки вибухів. Як <a href="https://t.me/dnipropetrovskaODA/33697">повідомив</a> начальник Дніпропетровської ОВА Олександр Ганжа, у місті велася бойова робота сил протиповітряної оборони.</p>
+<p>Зазначимо, що перед вибухами Повітряні сили <a href="https://t.me/kpszsu/101123">попереджали</a> про реактивний БпЛА курсом на Дніпро з півночі.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/praczyuvala-ppo.jpg"/></p>
+<div>
+<p>Вдень 1 грудня у Дніпрі під час повітряної тривоги було чутно звуки вибухів. Як <a href="https://t.me/dnipropetrovskaODA/33697">повідомив</a> начальник Дніпропетровської ОВА Олександр Ганжа, у місті велася бойова робота сил протиповітряної оборони.</p>
+<p>Зазначимо, що перед вибухами Повітряні сили <a href="https://t.me/kpszsu/101123">попереджали</a> про реактивний БпЛА курсом на Дніпро з півночі.</p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/praczyuvala-ppo.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/praczyuvala-ppo.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/praczyuvala-ppo.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Коли наводити красу кам’янчанам у грудні 2026 року: місячний календар стрижок та фарбування</title>
@@ -1545,45 +1568,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e47996257e14ec7e0498.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/be0c7947e095162b8ccc.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b88dc8bb9b999cb36f0a.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>У Дніпрі витратять майже 7 млн грн на обслуговування світлофорів</title>
-<link>https://dnepr.info/uk/news/u-dnipri-vitratyat-mayzhe-7-mln-grn-na-obslugovuvannya-svitloforiv</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/u-dnipri-vitratyat-mayzhe-7-mln-grn-na-obslugovuvannya-svitloforiv</guid>
-<pubDate>Tue, 01 Dec 2026 08:40:27 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/u-dnipri-vitratyat-mayzhe-7-mln-grn-na-obslugovuvannya-svitloforiv">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/01/58a28732-2510-4921-a5e8-391fc117bd17.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-vitratyat-mayzhe-7-mln-grn-na-obslugovuvannya-svitloforiv">
-<figure>
-
-<figcaption>Світлофори в Дніпрі. Фото ДМР </figcaption>
-</figure>
-<p>У Дніпрі планують витратити 6,83 млн грн на технічне обслуговування 231 світлофора та чотирьох нерегульованих пішохідних переходів. Послуги мають надавати до 30 червня 2027 року.</p>
-<p>Тендер оголосило КП Транспортна інфраструктура міста. Очікувана вартість закупівлі становить 5,69 млн грн без ПДВ. Фінансування передбачене з міського бюджету. </p>
-<p>Деталі закупівлі оприлюднили в системі <a href="https://prozorro.gov.ua/uk/tender/UA-2026-11-27-010059-a">Prozorro</a>.</p>
-<p>Згідно з технічним завданням, підрядник обслуговуватиме транспортні, пішохідні та трамвайні світлофори, дорожні контролери, кабельні мережі, табло зворотного відліку, звуковий супровід та освітлення переходів.</p>
-<p>Також до робіт входитимуть перевірка справності обладнання, ремонт або заміна несправних елементів, відновлення програмного забезпечення та фарбування металевих конструкцій.</p>
-<p>Перевірки проводитимуть щомісяця, щокварталу, раз на пів року та щороку.</p>
-<p>Пропозиції учасників прийматимуть до 13 грудня 2026 року, аукціон запланований на 14 грудня. Переможця визначатимуть за найнижчою ціною.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/01/58a28732-2510-4921-a5e8-391fc117bd17.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-vitratyat-mayzhe-7-mln-grn-na-obslugovuvannya-svitloforiv">
-<figure>
-
-<figcaption>Світлофори в Дніпрі. Фото ДМР </figcaption>
-</figure>
-<p>У Дніпрі планують витратити 6,83 млн грн на технічне обслуговування 231 світлофора та чотирьох нерегульованих пішохідних переходів. Послуги мають надавати до 30 червня 2027 року.</p>
-<p>Тендер оголосило КП Транспортна інфраструктура міста. Очікувана вартість закупівлі становить 5,69 млн грн без ПДВ. Фінансування передбачене з міського бюджету. </p>
-<p>Деталі закупівлі оприлюднили в системі <a href="https://prozorro.gov.ua/uk/tender/UA-2026-11-27-010059-a">Prozorro</a>.</p>
-<p>Згідно з технічним завданням, підрядник обслуговуватиме транспортні, пішохідні та трамвайні світлофори, дорожні контролери, кабельні мережі, табло зворотного відліку, звуковий супровід та освітлення переходів.</p>
-<p>Також до робіт входитимуть перевірка справності обладнання, ремонт або заміна несправних елементів, відновлення програмного забезпечення та фарбування металевих конструкцій.</p>
-<p>Перевірки проводитимуть щомісяця, щокварталу, раз на пів року та щороку.</p>
-<p>Пропозиції учасників прийматимуть до 13 грудня 2026 року, аукціон запланований на 14 грудня. Переможця визначатимуть за найнижчою ціною.</p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/01/58a28732-2510-4921-a5e8-391fc117bd17.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/01/58a28732-2510-4921-a5e8-391fc117bd17.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/01/58a28732-2510-4921-a5e8-391fc117bd17.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
