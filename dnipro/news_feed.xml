@@ -9,10 +9,71 @@
 <link>https://suspilne.media/dnipro/</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 12:37:24 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 12:39:39 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Чи заблокували Claude у Кривому Розі: які обмеження Anthropic запровадила для України</title>
+<link>https://krivbass.city/news/view/chi-zablokuvali-claude-u-krivomu-rozi-yaki-obmezhennya-anthropic-zaprovadila-dlya-ukraini</link>
+<guid isPermaLink="true">https://krivbass.city/news/view/chi-zablokuvali-claude-u-krivomu-rozi-yaki-obmezhennya-anthropic-zaprovadila-dlya-ukraini</guid>
+<pubDate>Tue, 01 Dec 2026 12:35:00 +0000</pubDate>
+<dc:creator>KRIVBASS.CITY</dc:creator>
+<source url="https://krivbass.city/news/view/chi-zablokuvali-claude-u-krivomu-rozi-yaki-obmezhennya-anthropic-zaprovadila-dlya-ukraini">KRIVBASS.CITY</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://krivbass.city/uploads/news/1200x675/wwbi6nypn5l7wytiy5qowg6thgemi6z7.jpg"/></p>
+<div>
+<p>Після повідомлень про недоступність штучного інтелекту Claude у Запоріжжі користувачі з інших міст України можуть цікавитися, чи не поширилися обмеження на їхні регіони. Зокрема, у новій політиці американської компанії <a href="https://krivbass.city/search?tag=Anthropic">Anthropic</a> є територіальні винятки, однак Дніпропетровська область до цього переліку не потрапила.</p><h2><strong>Які області України потрапили під обмеження Anthropic</strong></h2>
+<p>12 листопада 2026 року набула чинності оновлена політика Anthropic щодо регіонів, у яких доступні продукти компанії. Україна залишилася серед підтримуваних країн, проте з територіальними винятками.</p>
+<p>Згідно з офіційним документом компанії, доступ обмежили для таких територій:</p>
+<ul>
+<li>
+<p>Автономної Республіки Крим;</p></li>
+<li>
+<p>Донецької області;</p></li>
+<li>
+<p>Луганської області;</p></li>
+<li>
+<p>Херсонської області;</p></li>
+<li>
+<p>Запорізької області.</p></li>
+</ul>
+<p>Важливо, що документ не розділяє ці області на тимчасово окуповані та підконтрольні Україні території. Тобто обмеження за формулюванням компанії поширюються на всю територію зазначених областей.</p><h2><strong>Чи стосуються обмеження Кривого Рогу</strong></h2>
+<p>Дніпропетровська область не зазначена серед винятків в офіційному переліку Anthropic. Це означає, що за чинними правилами компанії Кривий Ріг залишається на території, де доступ до Claude підтримується.</p>
+<p>Окремих повідомлень про блокування сервісу для мешканців Кривого Рогу у зв'язку з оновленням політики поки немає.</p>
+<p>Водночас сама відсутність області серед винятків не виключає окремих технічних проблем із доступом. Такі випадки не варто автоматично пов'язувати з територіальними обмеженнями.</p><h2><strong>Які сервіси Anthropic охоплюють нові правила</strong></h2>
+<p>Обмеження стосуються не тільки звичайного чат-бота Claude. В оприлюдненій політиці компанія зазначає також Claude Code, Cowork, API та доступ до моделей через хмарні платформи й авторизованих партнерів.</p>
+<p>Тобто йдеться про загальну політику територіальної доступності продуктів Anthropic, а не про окреме рішення щодо вебверсії чат-бота.</p>
+<p>Офіційний документ компанії: <a href="https://www.anthropic.com/legal/supported-regions?swcfpc=1&amp;utm_source=chatgpt.com">Supported Regions Policy — Anthropic</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://krivbass.city/uploads/news/1200x675/wwbi6nypn5l7wytiy5qowg6thgemi6z7.jpg"/></p>
+<div>
+<p>Після повідомлень про недоступність штучного інтелекту Claude у Запоріжжі користувачі з інших міст України можуть цікавитися, чи не поширилися обмеження на їхні регіони. Зокрема, у новій політиці американської компанії <a href="https://krivbass.city/search?tag=Anthropic">Anthropic</a> є територіальні винятки, однак Дніпропетровська область до цього переліку не потрапила.</p><h2><strong>Які області України потрапили під обмеження Anthropic</strong></h2>
+<p>12 листопада 2026 року набула чинності оновлена політика Anthropic щодо регіонів, у яких доступні продукти компанії. Україна залишилася серед підтримуваних країн, проте з територіальними винятками.</p>
+<p>Згідно з офіційним документом компанії, доступ обмежили для таких територій:</p>
+<ul>
+<li>
+<p>Автономної Республіки Крим;</p></li>
+<li>
+<p>Донецької області;</p></li>
+<li>
+<p>Луганської області;</p></li>
+<li>
+<p>Херсонської області;</p></li>
+<li>
+<p>Запорізької області.</p></li>
+</ul>
+<p>Важливо, що документ не розділяє ці області на тимчасово окуповані та підконтрольні Україні території. Тобто обмеження за формулюванням компанії поширюються на всю територію зазначених областей.</p><h2><strong>Чи стосуються обмеження Кривого Рогу</strong></h2>
+<p>Дніпропетровська область не зазначена серед винятків в офіційному переліку Anthropic. Це означає, що за чинними правилами компанії Кривий Ріг залишається на території, де доступ до Claude підтримується.</p>
+<p>Окремих повідомлень про блокування сервісу для мешканців Кривого Рогу у зв'язку з оновленням політики поки немає.</p>
+<p>Водночас сама відсутність області серед винятків не виключає окремих технічних проблем із доступом. Такі випадки не варто автоматично пов'язувати з територіальними обмеженнями.</p><h2><strong>Які сервіси Anthropic охоплюють нові правила</strong></h2>
+<p>Обмеження стосуються не тільки звичайного чат-бота Claude. В оприлюдненій політиці компанія зазначає також Claude Code, Cowork, API та доступ до моделей через хмарні платформи й авторизованих партнерів.</p>
+<p>Тобто йдеться про загальну політику територіальної доступності продуктів Anthropic, а не про окреме рішення щодо вебверсії чат-бота.</p>
+<p>Офіційний документ компанії: <a href="https://www.anthropic.com/legal/supported-regions?swcfpc=1&amp;utm_source=chatgpt.com">Supported Regions Policy — Anthropic</a></p></div>]]></content:encoded>
+<enclosure url="https://krivbass.city/uploads/news/1200x675/wwbi6nypn5l7wytiy5qowg6thgemi6z7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://krivbass.city/uploads/news/1200x675/wwbi6nypn5l7wytiy5qowg6thgemi6z7.jpg"/>
+<media:content url="https://krivbass.city/uploads/news/1200x675/wwbi6nypn5l7wytiy5qowg6thgemi6z7.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>ЕКСКЛЮЗИВ Нові гойдалки та лавки: у Дніпрі оновлюють дитячі майданчики у віддалених районах</title>
 <link>https://nashemisto.dp.ua/2026/12/01/novi-hoidalky-ta-lavky-u-dnipri-onovliuiut-dytiachi-maidanchyky-u-viddalenykh-raionakh</link>
@@ -1972,56 +2033,6 @@
 <enclosure url="https://img.dnepr.info/@media/uploads/2026/12/01/8a7bee13-9834-4bbc-bf20-c9ea1c5bdf61.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/01/8a7bee13-9834-4bbc-bf20-c9ea1c5bdf61.jpg"/>
 <media:content url="https://img.dnepr.info/@media/uploads/2026/12/01/8a7bee13-9834-4bbc-bf20-c9ea1c5bdf61.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Зимовий відпочинок на мальовничій Буковині: ще 100 дітей з Дніпропетровщини долучилися до «Карпатської зміни»</title>
-<link>https://dnipro.tv/news-dnipro/zymovyi-vidpochynok-na-malovnychii-bukovyni-shche-100-ditei-z-dnipropetrovshchyny-doluchylysia-do-karpatskoi-zminy</link>
-<guid isPermaLink="true">https://dnipro.tv/news-dnipro/zymovyi-vidpochynok-na-malovnychii-bukovyni-shche-100-ditei-z-dnipropetrovshchyny-doluchylysia-do-karpatskoi-zminy</guid>
-<pubDate>Tue, 01 Dec 2026 07:21:03 +0000</pubDate>
-<dc:creator>Телеканал «ДніпроTV»</dc:creator>
-<source url="https://dnipro.tv/news-dnipro/zymovyi-vidpochynok-na-malovnychii-bukovyni-shche-100-ditei-z-dnipropetrovshchyny-doluchylysia-do-karpatskoi-zminy">Телеканал «ДніпроTV»</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/9-32.jpg"/></p><div>
-<p><strong>100 дітей з Дніпропетровщини вирушили на відпочинок до Чернівецької області за проєктом «Карпатська зміна». Це діти з родин військовослужбовців, рятувальників, поліцейських та переселенців. «Карпатська зміна» – частина Всеукраїнського проєкту, ініційованого Президентом Володимиром Зеленським. Відпочинок – безкоштовний. </strong></p>
-<p>400 хлопців та дівчат з Дніпропетровської області вже відпочивають на Волині, Закарпатті та Львівщині. Ще 230 дітей відпочинуть у Чернівецькій та Закарпатської областях.</p>
-<p></p>
-<p><em>«Сьогодні ми відправляємо ще додатково сто дітей. І за планом, скільки буде охочих, стільки ми будемо відправляти, максимально, наскільки це можливо. Завдяки Президенту нашої країни та уряду, саме за їхньою ініціативою цей проєкт працює», – зазначив начальник Дніпропетровської обласної військової адміністрації Олександр Ганжа.</em></p>
-<p><em><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/2-137.jpg"/></em></p>
-<p>9-річний Володимир їде відпочивати разом зі своєю сестрою Поліною. Найголовніше, каже їхня мати Анастасія, – діти відпочинуть від повітряних тривог.</p>
-<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/3-125.jpg"/></p>
-<p><em>«Ми з Кривого Рогу. Наші діти відпочинуть від вибухів. Побудуть у спокої та тиші»</em><strong><em>,</em></strong><em> – розповіла Анастасія.</em></p>
-<p><em><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/4-106.jpg"/></em></p>
-<p>Плавати в басейні та грати у футбол – такий план на подорож у її сина Володимира. Познайомитися з однолітками та завести нових друзів хоче 14-річна Мілана.</p>
-<p><em>«Перший раз їду, друзів немає. Буду знайомитися. Вже подружилася з однією дівчиною»</em>, – повідомила Мілана.</p>
-<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/5-88.jpg"/></p>
-<p>На дітей чекає насичена програма: спортивні та культурні заходи, екскурсії, спілкування та можливість відпочити в мальовничих куточках Західної України. Ще 130 хлопців і дівчат з Дніпропетровщини незабаром вирушають у подорож.</p>
-<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/11-12.jpg"/></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/9-32.jpg"/></p><div>
-<p><strong>100 дітей з Дніпропетровщини вирушили на відпочинок до Чернівецької області за проєктом «Карпатська зміна». Це діти з родин військовослужбовців, рятувальників, поліцейських та переселенців. «Карпатська зміна» – частина Всеукраїнського проєкту, ініційованого Президентом Володимиром Зеленським. Відпочинок – безкоштовний. </strong></p>
-<p>400 хлопців та дівчат з Дніпропетровської області вже відпочивають на Волині, Закарпатті та Львівщині. Ще 230 дітей відпочинуть у Чернівецькій та Закарпатської областях.</p>
-<p></p>
-<p><em>«Сьогодні ми відправляємо ще додатково сто дітей. І за планом, скільки буде охочих, стільки ми будемо відправляти, максимально, наскільки це можливо. Завдяки Президенту нашої країни та уряду, саме за їхньою ініціативою цей проєкт працює», – зазначив начальник Дніпропетровської обласної військової адміністрації Олександр Ганжа.</em></p>
-<p><em><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/2-137.jpg"/></em></p>
-<p>9-річний Володимир їде відпочивати разом зі своєю сестрою Поліною. Найголовніше, каже їхня мати Анастасія, – діти відпочинуть від повітряних тривог.</p>
-<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/3-125.jpg"/></p>
-<p><em>«Ми з Кривого Рогу. Наші діти відпочинуть від вибухів. Побудуть у спокої та тиші»</em><strong><em>,</em></strong><em> – розповіла Анастасія.</em></p>
-<p><em><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/4-106.jpg"/></em></p>
-<p>Плавати в басейні та грати у футбол – такий план на подорож у її сина Володимира. Познайомитися з однолітками та завести нових друзів хоче 14-річна Мілана.</p>
-<p><em>«Перший раз їду, друзів немає. Буду знайомитися. Вже подружилася з однією дівчиною»</em>, – повідомила Мілана.</p>
-<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/5-88.jpg"/></p>
-<p>На дітей чекає насичена програма: спортивні та культурні заходи, екскурсії, спілкування та можливість відпочити в мальовничих куточках Західної України. Ще 130 хлопців і дівчат з Дніпропетровщини незабаром вирушають у подорож.</p>
-<p><img alt="" src="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/11-12.jpg"/></p>
-</div>]]></content:encoded>
-<enclosure url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/9-32.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/9-32.jpg"/>
-<media:content url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/9-32.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/2-137.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/3-125.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/4-106.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/5-88.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://adm.dp.gov.ua/storage/app/media/releases/2026/November/30.11.2026/19.45/11-12.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
