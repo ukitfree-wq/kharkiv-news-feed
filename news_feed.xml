@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 06:25:15 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 06:27:57 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -73,6 +73,65 @@
 <enclosure url="https://atn.ua/assets/uploads/2022/05/ukrzaliznytsia.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://atn.ua/assets/uploads/2022/05/ukrzaliznytsia.jpg"/>
 <media:content url="https://atn.ua/assets/uploads/2022/05/ukrzaliznytsia.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Де у Харківській області немає світла: список населених пунктів</title>
+<link>https://sq.com.ua/ukr/korisno_znati/01.12.2026/de-u-xarkivskii-oblasti-nemaje-svitla-spisok-naselenix-punktiv</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/korisno_znati/01.12.2026/de-u-xarkivskii-oblasti-nemaje-svitla-spisok-naselenix-punktiv</guid>
+<pubDate>Tue, 01 Dec 2026 06:23:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/korisno_znati/01.12.2026/de-u-xarkivskii-oblasti-nemaje-svitla-spisok-naselenix-punktiv">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/03/20260703112928-25c51d4b.jpg"/></p>
+<div><p>1 грудня в частині Балаклійської громади Харківської області діє графік аварійних відключень електроенергії.</p>
+<p>Без світла такі населені пункти:</p>
+<ul>
+<li>частково центр міста Балаклія;</li>
+<li>с. Петрівське;</li>
+<li>с. Протопопівка;</li>
+<li>с. Волобуївка;</li>
+<li>с. Волвенкове;</li>
+<li>с. Чепіль;</li>
+<li>с. Берестянки;</li>
+<li>с. Шевелівка (частково);</li>
+<li>с. Вільне;</li>
+<li>с. Нова Серпухівка;</li>
+<li>с. Байрак;</li>
+<li>с. Гусарівка;</li>
+<li>с. Нова Гусарівка;</li>
+<li>с. Щурівка;</li>
+<li>с. Янохіне;</li>
+<li>с. Вітровка;</li>
+<li>с. Завгороднє.</li>
+</ul>
+<p>Джерело: <a href="https://t.me/balakleyamer/41544">Балаклійська МВА</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/03/20260703112928-25c51d4b.jpg"/></p>
+<div><p>1 грудня в частині Балаклійської громади Харківської області діє графік аварійних відключень електроенергії.</p>
+<p>Без світла такі населені пункти:</p>
+<ul>
+<li>частково центр міста Балаклія;</li>
+<li>с. Петрівське;</li>
+<li>с. Протопопівка;</li>
+<li>с. Волобуївка;</li>
+<li>с. Волвенкове;</li>
+<li>с. Чепіль;</li>
+<li>с. Берестянки;</li>
+<li>с. Шевелівка (частково);</li>
+<li>с. Вільне;</li>
+<li>с. Нова Серпухівка;</li>
+<li>с. Байрак;</li>
+<li>с. Гусарівка;</li>
+<li>с. Нова Гусарівка;</li>
+<li>с. Щурівка;</li>
+<li>с. Янохіне;</li>
+<li>с. Вітровка;</li>
+<li>с. Завгороднє.</li>
+</ul>
+<p>Джерело: <a href="https://t.me/balakleyamer/41544">Балаклійська МВА</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/07/03/20260703112928-25c51d4b.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/03/20260703112928-25c51d4b.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/07/03/20260703112928-25c51d4b.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Новини Харкова 1 грудня 2026 року – головне за день</title>
@@ -913,23 +972,6 @@
 <enclosure url="https://infocity.kharkiv.ua/wp-content/uploads/2026/11/928450689_1445615341069409_2690424571249048621_n.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://infocity.kharkiv.ua/wp-content/uploads/2026/11/928450689_1445615341069409_2690424571249048621_n.jpg"/>
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/11/928450689_1445615341069409_2690424571249048621_n.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Російські удари по Харкову та області: загинув чоловік, ще 12 людей постраждали, серед них 15-річний підліток</title>
-<link>https://mykharkov.info/news/rosijski-udary-po-harkovu-ta-oblasti-zagynuv-cholovik-shhe-12-lyudej-postrazhdaly-sered-nyh-15-richnyj-pidlitok-33446.html</link>
-<guid isPermaLink="true">https://mykharkov.info/news/rosijski-udary-po-harkovu-ta-oblasti-zagynuv-cholovik-shhe-12-lyudej-postrazhdaly-sered-nyh-15-richnyj-pidlitok-33446.html</guid>
-<pubDate>Mon, 30 Nov 2026 14:55:15 +0000</pubDate>
-<dc:creator>Мій Харків</dc:creator>
-<source url="https://mykharkov.info/news/rosijski-udary-po-harkovu-ta-oblasti-zagynuv-cholovik-shhe-12-lyudej-postrazhdaly-sered-nyh-15-richnyj-pidlitok-33446.html">Мій Харків</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://mykharkov.info/wp-content/uploads/2026/11/3-33-1280x720.webp"/></p><div><figure><div></div><figcaption><b>Фото</b>
-										t.me/prokuratura_kharkiv									</figcaption></figure><p data-path-to-node="1"><strong>Упродовж дня 30 листопада росіяни завдали серії ударів ракетами та безпілотниками по місту Харкову, а також містах Чугуїв і Балаклія. Унаслідок ворожих атак загинув 63-річний чоловік, ще 12 людей зазнали поранень та травм.</strong></p><p data-path-to-node="1">Про це повідомили в Харківській обласній прокуратурі.</p><h2 data-path-to-node="2">Хронологія та наслідки ударів</h2><ul><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,0,0">Місто Чугуїв (близько 11:25):</b> росіяни завдали ударів, попередньо двома ракетами типу «Бандероль», по території цивільного підприємства. Пошкоджено будівлю та транспортні засоби. Унаслідок атаки <b data-index-in-node="206" data-path-to-node="3,0,0">загинув 63-річний працівник</b>, ще <b data-index-in-node="238" data-path-to-node="3,0,0">двоє співробітників постраждали</b>.</li><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,1,0">Місто Балаклія, Ізюмський район (орієнтовно о 13:30):</b> безпілотник, попередньо типу «Герань-4», атакував станцію технічного обслуговування. Загорілися гаражний бокс та автомобіль, <b data-index-in-node="179" data-path-to-node="3,1,0">постраждали троє чоловіків</b>.</li><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,2,0">Місто Харків, Київський район (близько 13:50):</b> зафіксовано влучання FPV-дрона в дорожнє покриття парковки супермаркету. Пошкоджено п’ять автомобілів, <b data-index-in-node="150" data-path-to-node="3,2,0">поранено 42-річного чоловіка</b>.</li><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,3,0">Місто Харків, Київський район:</b> ще один ворожий FPV-дрон влучив у дорожнє покриття. Пошкоджено автомобілі та скління зупинки громадського транспорту. Поранення й травми дістали <b data-index-in-node="176" data-path-to-node="3,3,0">шестеро людей</b>: четверо чоловіків, жінка та <b data-index-in-node="219" data-path-to-node="3,3,0">15-річний хлопець</b>.</li></ul><h2 data-path-to-node="4">Правова кваліфікація</h2><p data-path-to-node="5">За процесуального керівництва прокурорів розпочато досудові розслідування за фактами вчинення воєнних злочинів (стаття 438 Кримінального кодексу України). Документування наслідків збройної агресії російської федерації триває.</p><div><a href="https://mykharkov.info/tag/novini-harkova">#новини Харкова</a> <a href="https://mykharkov.info/tag/novyny-harkiv">#новини харків</a> <a href="https://mykharkov.info/tag/harkiv">#харків</a> <a href="https://mykharkov.info/tag/harkivska-oblast">#Харківська область</a> <a href="https://mykharkov.info/tag/chuguyiv">#чугуїв</a> <a href="https://mykharkov.info/tag/fpv-drony">#FPV-дрони</a> <a href="https://mykharkov.info/tag/balakliya">#Балаклія</a> <a href="https://mykharkov.info/tag/harkivska-oblasna-prokuratura">#Харківська обласна прокуратура</a> <a href="https://mykharkov.info/tag/raketa-banderol">#ракета Бандероль</a> <a href="https://mykharkov.info/tag/postrazhdala-dytyna">#постраждала дитина</a> <a href="https://mykharkov.info/tag/novyny-harkivskoyi-oblasti">#новини Харківської області</a> <a href="https://mykharkov.info/tag/kyyivskyj-rajon-harkova">#Київський район Харкова</a> <a href="https://mykharkov.info/tag/bpla-geran-4">#БпЛА Герань-4</a> <a href="https://mykharkov.info/tag/stattya-438-kryminalnogo-kodeksu-ukrayiny">#стаття 438 Кримінального кодексу України</a> <a href="https://mykharkov.info/tag/voyenni-zlochyny-rosijskoyi-federatsiyi">#воєнні злочини Російської Федерації</a> <a href="https://mykharkov.info/tag/obstrily-harkivskoyi-oblasti">#обстріли Харківської області</a> </div><div><div><span>Підсумувати:</span></div><div data-post-id="351065"><span>Корисно?</span></div></div></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://mykharkov.info/wp-content/uploads/2026/11/3-33-1280x720.webp"/></p><div><figure><div></div><figcaption><b>Фото</b>
-										t.me/prokuratura_kharkiv									</figcaption></figure><p data-path-to-node="1"><strong>Упродовж дня 30 листопада росіяни завдали серії ударів ракетами та безпілотниками по місту Харкову, а також містах Чугуїв і Балаклія. Унаслідок ворожих атак загинув 63-річний чоловік, ще 12 людей зазнали поранень та травм.</strong></p><p data-path-to-node="1">Про це повідомили в Харківській обласній прокуратурі.</p><h2 data-path-to-node="2">Хронологія та наслідки ударів</h2><ul><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,0,0">Місто Чугуїв (близько 11:25):</b> росіяни завдали ударів, попередньо двома ракетами типу «Бандероль», по території цивільного підприємства. Пошкоджено будівлю та транспортні засоби. Унаслідок атаки <b data-index-in-node="206" data-path-to-node="3,0,0">загинув 63-річний працівник</b>, ще <b data-index-in-node="238" data-path-to-node="3,0,0">двоє співробітників постраждали</b>.</li><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,1,0">Місто Балаклія, Ізюмський район (орієнтовно о 13:30):</b> безпілотник, попередньо типу «Герань-4», атакував станцію технічного обслуговування. Загорілися гаражний бокс та автомобіль, <b data-index-in-node="179" data-path-to-node="3,1,0">постраждали троє чоловіків</b>.</li><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,2,0">Місто Харків, Київський район (близько 13:50):</b> зафіксовано влучання FPV-дрона в дорожнє покриття парковки супермаркету. Пошкоджено п’ять автомобілів, <b data-index-in-node="150" data-path-to-node="3,2,0">поранено 42-річного чоловіка</b>.</li><li data-path-to-node="3,0,0"><b data-index-in-node="0" data-path-to-node="3,3,0">Місто Харків, Київський район:</b> ще один ворожий FPV-дрон влучив у дорожнє покриття. Пошкоджено автомобілі та скління зупинки громадського транспорту. Поранення й травми дістали <b data-index-in-node="176" data-path-to-node="3,3,0">шестеро людей</b>: четверо чоловіків, жінка та <b data-index-in-node="219" data-path-to-node="3,3,0">15-річний хлопець</b>.</li></ul><h2 data-path-to-node="4">Правова кваліфікація</h2><p data-path-to-node="5">За процесуального керівництва прокурорів розпочато досудові розслідування за фактами вчинення воєнних злочинів (стаття 438 Кримінального кодексу України). Документування наслідків збройної агресії російської федерації триває.</p><div><a href="https://mykharkov.info/tag/novini-harkova">#новини Харкова</a> <a href="https://mykharkov.info/tag/novyny-harkiv">#новини харків</a> <a href="https://mykharkov.info/tag/harkiv">#харків</a> <a href="https://mykharkov.info/tag/harkivska-oblast">#Харківська область</a> <a href="https://mykharkov.info/tag/chuguyiv">#чугуїв</a> <a href="https://mykharkov.info/tag/fpv-drony">#FPV-дрони</a> <a href="https://mykharkov.info/tag/balakliya">#Балаклія</a> <a href="https://mykharkov.info/tag/harkivska-oblasna-prokuratura">#Харківська обласна прокуратура</a> <a href="https://mykharkov.info/tag/raketa-banderol">#ракета Бандероль</a> <a href="https://mykharkov.info/tag/postrazhdala-dytyna">#постраждала дитина</a> <a href="https://mykharkov.info/tag/novyny-harkivskoyi-oblasti">#новини Харківської області</a> <a href="https://mykharkov.info/tag/kyyivskyj-rajon-harkova">#Київський район Харкова</a> <a href="https://mykharkov.info/tag/bpla-geran-4">#БпЛА Герань-4</a> <a href="https://mykharkov.info/tag/stattya-438-kryminalnogo-kodeksu-ukrayiny">#стаття 438 Кримінального кодексу України</a> <a href="https://mykharkov.info/tag/voyenni-zlochyny-rosijskoyi-federatsiyi">#воєнні злочини Російської Федерації</a> <a href="https://mykharkov.info/tag/obstrily-harkivskoyi-oblasti">#обстріли Харківської області</a> </div><div><div><span>Підсумувати:</span></div><div data-post-id="351065"><span>Корисно?</span></div></div></div>]]></content:encoded>
-<enclosure url="https://mykharkov.info/wp-content/uploads/2026/11/3-33-1280x720.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://mykharkov.info/wp-content/uploads/2026/11/3-33-1280x720.webp"/>
-<media:content url="https://mykharkov.info/wp-content/uploads/2026/11/3-33-1280x720.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
