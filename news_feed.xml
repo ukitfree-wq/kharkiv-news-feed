@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 15:13:52 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 15:16:00 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -77,6 +77,55 @@
 <enclosure url="https://www.slk.kh.ua/storage_cache/24/70/22eb63787dc910a260e5bf02f36147a3_w694h0.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.slk.kh.ua/storage_cache/24/70/22eb63787dc910a260e5bf02f36147a3_w694h0.jpg"/>
 <media:content url="https://www.slk.kh.ua/storage_cache/24/70/22eb63787dc910a260e5bf02f36147a3_w694h0.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Скажена собака покусала двох жінок у Харкові</title>
+<link>https://2day.kh.ua/ua/kharkow/u-kharkovi-cherez-skaz-sobaky-zaprovadzhuyut-karantyn</link>
+<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/u-kharkovi-cherez-skaz-sobaky-zaprovadzhuyut-karantyn</guid>
+<pubDate>Tue, 01 Dec 2026 15:08:00 +0000</pubDate>
+<dc:creator>Харків Тудей</dc:creator>
+<source url="https://2day.kh.ua/ua/kharkow/u-kharkovi-cherez-skaz-sobaky-zaprovadzhuyut-karantyn">Харків Тудей</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89560fdfa0201da573b8.jpg"/></p>
+<div>
+<div> <div>
+<div><p><strong>У Холодногірському районі Харкова запроваджують карантин через випадок сказу у безпритульної собаки. </strong></p>
+<p>26 листопада лабораторні дослідження підтвердили сказ у безпритульної собаки. У досліджених зразках виявили антиген вірусу сказу.</p>
+<p>"Дві жінки, які контактували з твариною та постраждали від укусів, проходять антирабічне лікування в одному із закладів охорони здоров’я Харкова", — <a href="https://www.facebook.com/share/p/1CNT6UKZo3/">повідомили</a> у Харківській районній державній адміністрації</p>
+<p>Котів, які могли контактувати із собакою, вакцинували проти сказу.</p>
+<p>Через виявлений випадок у Холодногірському районі запроваджують карантинні обмеження. Відповідне рішення ухвалила місцева протиепізоотична комісія, яка також затвердила план ліквідації осередку сказу.</p>
+<p>У Держпродспоживслужбі нагадують, що домашніх тварин потрібно щороку вакцинувати проти сказу, починаючи з тримісячного віку. Щеплення безкоштовні в державних ветеринарних лікарнях.</p>
+<p><strong>Де у Харкові безкоштовно вакцинувати тварин:</strong></p>
+<ul><li>Вул. Золочівська, 8Б — (067) 796 14 59, (057) 372 02 44.</li>
+<li>Вул. Кравченка, 19 — (057) 721 03 01.</li>
+<li>Вул. Брюссельська, 1 — (067) 733 99 18.</li>
+<li>Вул. Максима Рильського, 1 — (066) 717 84 97, (057) 707 03 93.</li>
+</ul><p>У разі укусу або подряпини твариною необхідно негайно звернутися по медичну допомогу.</p></div>
+</div>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89560fdfa0201da573b8.jpg"/></p>
+<div>
+<div> <div>
+<div><p><strong>У Холодногірському районі Харкова запроваджують карантин через випадок сказу у безпритульної собаки. </strong></p>
+<p>26 листопада лабораторні дослідження підтвердили сказ у безпритульної собаки. У досліджених зразках виявили антиген вірусу сказу.</p>
+<p>"Дві жінки, які контактували з твариною та постраждали від укусів, проходять антирабічне лікування в одному із закладів охорони здоров’я Харкова", — <a href="https://www.facebook.com/share/p/1CNT6UKZo3/">повідомили</a> у Харківській районній державній адміністрації</p>
+<p>Котів, які могли контактувати із собакою, вакцинували проти сказу.</p>
+<p>Через виявлений випадок у Холодногірському районі запроваджують карантинні обмеження. Відповідне рішення ухвалила місцева протиепізоотична комісія, яка також затвердила план ліквідації осередку сказу.</p>
+<p>У Держпродспоживслужбі нагадують, що домашніх тварин потрібно щороку вакцинувати проти сказу, починаючи з тримісячного віку. Щеплення безкоштовні в державних ветеринарних лікарнях.</p>
+<p><strong>Де у Харкові безкоштовно вакцинувати тварин:</strong></p>
+<ul><li>Вул. Золочівська, 8Б — (067) 796 14 59, (057) 372 02 44.</li>
+<li>Вул. Кравченка, 19 — (057) 721 03 01.</li>
+<li>Вул. Брюссельська, 1 — (067) 733 99 18.</li>
+<li>Вул. Максима Рильського, 1 — (066) 717 84 97, (057) 707 03 93.</li>
+</ul><p>У разі укусу або подряпини твариною необхідно негайно звернутися по медичну допомогу.</p></div>
+</div>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89560fdfa0201da573b8.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89560fdfa0201da573b8.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89560fdfa0201da573b8.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Харків’янка Олена Тихонова святкує 101 день народження (фото)</title>
@@ -1028,41 +1077,6 @@
 <enclosure url="https://www.sq.com.ua/img/news/2026/12/01/vagon-sq.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.sq.com.ua/img/news/2026/12/01/vagon-sq.jpg"/>
 <media:content url="https://www.sq.com.ua/img/news/2026/12/01/vagon-sq.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Викрав понад 45 тис. грн із машини на кладовищі: на Харківщині затримано зловмисника</title>
-<link>https://atn.ua/ukraine/vykrav-ponad-45-tys-hrn-iz-mashyny-na-kladovyshchi-na-kharkivshchyni-zatrymano-zlovmysnyka-532355</link>
-<guid isPermaLink="true">https://atn.ua/ukraine/vykrav-ponad-45-tys-hrn-iz-mashyny-na-kladovyshchi-na-kharkivshchyni-zatrymano-zlovmysnyka-532355</guid>
-<pubDate>Tue, 01 Dec 2026 09:05:17 +0000</pubDate>
-<dc:creator>АТН</dc:creator>
-<source url="https://atn.ua/ukraine/vykrav-ponad-45-tys-hrn-iz-mashyny-na-kladovyshchi-na-kharkivshchyni-zatrymano-zlovmysnyka-532355">АТН</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/imgonline-com-ua-frame-blurred-t71lsn35nea-1170x785.jpg"/></p>
-<div>
-<p>На Харківщині чоловік обікрав припарковане на кладовищі авто. Зловмисника затримано.</p>
-<p>Про це <a href="https://t.me/police_kh_region/60968">повідомляє</a> ГУНП в Харківській області.</p>
-<p>Інцидент стався 13 листопада на території кладовища у місті Люботин. Як з’ясувало слідство, зловмисник скористався відсутністю власника, проник до салону машини та викрав сумку з готівкою у національній та іноземній валютах. Загальна сума збитків перевищила 45 тисяч гривень.</p>
-<p>У межах кримінального провадження працівники поліції встановили причетного до правопорушення чоловіка.</p>
-<p>Під час обшуку у чоловіка вилучили частину вкраденого — 400 доларів та 1700 гривень, а ще 500 євро він уже встиг витратити на власні потреби. Сумку від грошей правоохоронці розшукали на смітнику.</p>
-<p>Слідчі відділення поліції № 2 Харківського РУП № 1 повідомили фігуранту про підозру за ч. 4 ст. 185 (крадіжка) Кримінального кодексу України. </p>
-<p>Санкція статті передбачає покарання у вигляді позбавлення волі на строк від п’яти до восьми років.</p>
-<!-- AI CONTENT END 2 -->
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/imgonline-com-ua-frame-blurred-t71lsn35nea-1170x785.jpg"/></p>
-<div>
-<p>На Харківщині чоловік обікрав припарковане на кладовищі авто. Зловмисника затримано.</p>
-<p>Про це <a href="https://t.me/police_kh_region/60968">повідомляє</a> ГУНП в Харківській області.</p>
-<p>Інцидент стався 13 листопада на території кладовища у місті Люботин. Як з’ясувало слідство, зловмисник скористався відсутністю власника, проник до салону машини та викрав сумку з готівкою у національній та іноземній валютах. Загальна сума збитків перевищила 45 тисяч гривень.</p>
-<p>У межах кримінального провадження працівники поліції встановили причетного до правопорушення чоловіка.</p>
-<p>Під час обшуку у чоловіка вилучили частину вкраденого — 400 доларів та 1700 гривень, а ще 500 євро він уже встиг витратити на власні потреби. Сумку від грошей правоохоронці розшукали на смітнику.</p>
-<p>Слідчі відділення поліції № 2 Харківського РУП № 1 повідомили фігуранту про підозру за ч. 4 ст. 185 (крадіжка) Кримінального кодексу України. </p>
-<p>Санкція статті передбачає покарання у вигляді позбавлення волі на строк від п’яти до восьми років.</p>
-<!-- AI CONTENT END 2 -->
-</div>]]></content:encoded>
-<enclosure url="https://atn.ua/assets/uploads/2026/12/imgonline-com-ua-frame-blurred-t71lsn35nea-1170x785.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://atn.ua/assets/uploads/2026/12/imgonline-com-ua-frame-blurred-t71lsn35nea-1170x785.jpg"/>
-<media:content url="https://atn.ua/assets/uploads/2026/12/imgonline-com-ua-frame-blurred-t71lsn35nea-1170x785.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
