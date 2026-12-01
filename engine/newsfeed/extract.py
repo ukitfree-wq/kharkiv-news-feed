@@ -18,6 +18,7 @@ from trafilatura.settings import use_config
 
 from newsfeed.advertorial import scan_ad_markers
 from newsfeed.attachments import scan_attachments
+from newsfeed import polite
 from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
 
@@ -95,7 +96,7 @@ def _session(user_agent: str, accept_language: str) -> requests.Session:
             "Cache-Control": "no-cache",
         }
     )
-    return relay.install(sess)
+    return polite.install(relay.install(sess))
 
 
 def guess_image_type(url: str) -> str:

@@ -59,6 +59,18 @@ DEFAULTS: dict[str, Any] = {
         "extra_output_feed": "/workspace/news_feed.xml",
     },
     "request": {"rss_timeout_seconds": 20},
+    # Hosts that rate-limit us get an honest bot User-Agent, a gap between requests
+    # and an exponential pause after 403/429 (newsfeed/polite.py). Suffix match.
+    "polite": {
+        "hosts": ["suspilne.media", "www.suspilne.media", "cdn4.suspilne.media"],
+        "user_agent": "KharkivNewsFeedBot/1.0 (+https://github.com/ukitfree-wq/kharkiv-news-feed)",
+        "min_gap_seconds": 2,
+        "backoff_minutes": 30,
+        "backoff_max_minutes": 240,
+    },
+    # Feeds with `shared_cache: <key>` are fetched by the owner job only and read
+    # by the others from the source-cache branch (newsfeed/shared_cache.py).
+    "shared_cache": {"dir": "data/source-cache", "owner": False},
 }
 
 
@@ -88,6 +100,9 @@ def _normalize_feed(entry: Any, index: int) -> dict[str, Any] | None:
         "enabled": bool(entry.get("enabled", True)),
         "category": str(entry.get("category") or ""),
         "name": str(entry.get("name") or ""),
+        # Optional: one cached copy shared by all region jobs (newsfeed/shared_cache.py).
+        **({"shared_cache": str(entry["shared_cache"])} if entry.get("shared_cache") else {}),
+        **({"min_interval_minutes": float(entry["min_interval_minutes"])} if entry.get("min_interval_minutes") else {}),
     }
 
 

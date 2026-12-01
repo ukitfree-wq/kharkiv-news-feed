@@ -37,6 +37,7 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from newsfeed import polite
 from newsfeed.feed_html import _unwrap_picture, image_stem, is_social_card_image, resolve_img_src
 
 log = logging.getLogger(__name__)
@@ -77,6 +78,8 @@ class ImageMirror:
             "Sec-Fetch-Mode": "no-cors",
             "Sec-Fetch-Site": "cross-site",
         })
+        # Polite hosts (Suspilne CDN): honest bot UA, no Sec-Fetch-*, pause after 403/429.
+        polite.install(self.session)
         self.downloaded = 0
         self.failed = 0
         self._done: dict[str, str] = {}

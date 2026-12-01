@@ -16,6 +16,7 @@ import requests
 
 from newsfeed.config import load_config
 from newsfeed.extract import _session, extract_article
+from newsfeed import polite
 from newsfeed.proxy import install as install_relay
 from newsfeed.sites import apply_overrides
 
@@ -33,6 +34,8 @@ def main() -> int:
         "Accept-Language": ex["accept_language"],
     })
     install_relay(rss)
+    polite.configure(cfg)  # honest UA / gap / pause for polite hosts; nothing persisted
+    polite.install(rss)
     page = _session(ex["user_agent"], ex["accept_language"])
     failures = 0
     feeds = [f for f in cfg["feeds"] if f["enabled"]]

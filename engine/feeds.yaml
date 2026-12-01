@@ -47,6 +47,10 @@ feeds:
   - id: suspilne
     url: https://suspilne.media/rss/all.rss
     enabled: true
+    # One copy for all three regions, fetched by the Kharkiv job at most every
+    # 15 min (Suspilne's Cloudflare refused ~45 % of our 2-minute polls).
+    shared_cache: suspilne-all
+    min_interval_minutes: 15
     category: Харків
     name: Суспільне Харків
 

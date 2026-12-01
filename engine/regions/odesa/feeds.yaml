@@ -79,6 +79,9 @@ feeds:
   - id: suspilne-odesa
     url: https://suspilne.media/rss/all.rss
     enabled: true
+    # Read from the shared copy that the Kharkiv job fetches every 15 min.
+    shared_cache: suspilne-all
+    min_interval_minutes: 15
     category: Одеса
     name: Суспільне Одеса
 

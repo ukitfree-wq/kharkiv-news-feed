@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 import feedparser
 import requests
 
+from newsfeed import polite
 from newsfeed import proxy as relay
 from newsfeed.dedup import is_google_news_url
 from newsfeed.store import get_feed_meta, upsert_feed_meta
@@ -81,6 +82,7 @@ def fetch_feeds(
     user_agent: str,
     timeout: float,
     accept_language: str,
+    shared=None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Download enabled feeds. Returns (items, stats).
 
@@ -96,13 +98,27 @@ def fetch_feeds(
         }
     )
     relay.install(session)
+    polite.install(session)
     items: list[dict[str, Any]] = []
     seen_links: set[str] = set()
-    stats = {"feeds_ok": 0, "feeds_not_modified": 0, "feeds_failed": 0, "items": 0}
+    stats = {"feeds_ok": 0, "feeds_not_modified": 0, "feeds_failed": 0, "items": 0, "feeds_cached": 0}
 
     for feed in feeds:
         url = feed["url"]
         feed_id = feed.get("id") or url
+        if feed.get("shared_cache"):
+            content = _shared_feed_content(feed, session, conn, shared, timeout, stats)
+            if content is None:
+                continue
+            parsed = feedparser.parse(content)
+            if getattr(parsed, "bozo", False) and not parsed.entries:
+                log.error("failed to parse shared copy of feed %s", feed_id)
+                stats["feeds_failed"] += 1
+                continue
+            count = _collect(parsed, feed, url, items, seen_links)
+            log.info("feed %s (%s): %d items", feed_id, urlparse(url).hostname or feed_id, count)
+            stats["items"] += count
+            continue
         meta = get_feed_meta(conn, url)
         headers: dict[str, str] = {}
         if meta.get("etag"):
@@ -145,47 +161,113 @@ def fetch_feeds(
             last_error=None,
         )
         stats["feeds_ok"] += 1
-        feed_title = (parsed.feed.get("title") or feed.get("name") or "").strip()
-        count = 0
-        for entry in parsed.entries:
-            link = _entry_link(entry)
-            if not link or link in seen_links:
-                continue
-            seen_links.add(link)
-            raw_title = clean_title(entry.get("title") or "")
-            headline, suffix_pub = _publisher_from_title(raw_title)
-            # For Google News titles the suffix is the publisher; otherwise use the feed title.
-            publisher = feed.get("name") or feed_title
-            if is_google_news_url(link) and suffix_pub:
-                headline = headline or raw_title
-                publisher = suffix_pub
-            else:
-                headline = raw_title or headline
-            author = ""
-            if entry.get("author"):
-                author = entry.get("author")
-            raw_pub = (entry.get("published") or entry.get("updated") or "").strip()
-            items.append(
-                {
-                    "source_url": link,
-                    "google_url": link if is_google_news_url(link) else None,
-                    "guid": _entry_guid(entry),
-                    "feed_id": feed_id,
-                    "feed_url": url,
-                    "title": headline or raw_title,
-                    "raw_title": raw_title,
-                    "publisher": publisher,
-                    "author": author,
-                    "category": feed.get("category") or "",
-                    "published_at": _pub_iso(entry),
-                    "feed_published_raw": raw_pub,
-                    # Kept only as a short teaser / fallback description — never as full text.
-                    "summary": "",
-                }
-            )
-            count += 1
+        count = _collect(parsed, feed, url, items, seen_links)
         host = urlparse(url).hostname or feed_id
         log.info("feed %s (%s): %d items", feed_id, host, count)
         stats["items"] += count
 
     return items, stats
+
+
+def _shared_feed_content(feed, session, conn, shared, timeout, stats) -> bytes | None:
+    """Body of a ``shared_cache`` feed: fetched by the owner job when due, else the cached copy."""
+    url = feed["url"]
+    feed_id = feed.get("id") or url
+    key = str(feed["shared_cache"])
+    interval = float(feed.get("min_interval_minutes") or 15)
+    if shared is None:
+        log.error("feed %s needs shared_cache in the config; skipped", feed_id)
+        stats["feeds_failed"] += 1
+        return None
+    fetched_now = False
+    if shared.due(key, interval):
+        until = polite.POLITE.blocked_until(url)
+        if until:
+            log.info("feed %s: host backed off for %.0f more min; using the cached copy",
+                     feed_id, (until - datetime.now(timezone.utc).timestamp()) / 60)
+        else:
+            e = shared.entry(key)
+            headers = {}
+            if e.get("etag"):
+                headers["If-None-Match"] = e["etag"]
+            if e.get("last_modified"):
+                headers["If-Modified-Since"] = e["last_modified"]
+            try:
+                resp = session.get(url, headers=headers, timeout=timeout)
+            except Exception as exc:  # noqa: BLE001 (HostBackoff, network errors)
+                log.error("failed to fetch feed %s (%s): %s", feed_id, url, exc)
+                shared.record(key, url, 0, error=str(exc)[:200])
+                upsert_feed_meta(conn, url, feed_id=feed_id, last_status=0, last_error=str(exc)[:200])
+                resp = None
+            if resp is not None:
+                if resp.status_code == 304:
+                    shared.record(key, url, 304)
+                    stats["feeds_not_modified"] += 1
+                    log.info("feed %s not modified (304)", feed_id)
+                elif resp.status_code >= 400:
+                    log.error("feed %s HTTP %s (%s)", feed_id, resp.status_code, url)
+                    shared.record(key, url, resp.status_code, error=f"http:{resp.status_code}")
+                else:
+                    shared.record(key, url, resp.status_code, body=resp.content,
+                                  etag=resp.headers.get("ETag"), last_modified=resp.headers.get("Last-Modified"))
+                    fetched_now = True
+                upsert_feed_meta(conn, url, feed_id=feed_id, last_status=resp.status_code,
+                                 last_error=None if resp.status_code < 400 else f"http:{resp.status_code}")
+    body = shared.body(key)
+    if body is None:
+        log.warning("feed %s: no shared copy yet (%s)", feed_id, "owner job fetches it" if not shared.owner else "fetch failed")
+        stats["feeds_failed"] += 1
+        return None
+    age = shared.age_minutes(key) or 0.0
+    if fetched_now:
+        stats["feeds_ok"] += 1
+    else:
+        stats["feeds_cached"] += 1
+        log.info("feed %s: shared copy from %.0f min ago (fetched every %.0f min by one job)", feed_id, age, interval)
+        if age > 3 * interval + 15:
+            log.warning("feed %s: shared copy is stale (%.0f min)", feed_id, age)
+    return body
+
+
+def _collect(parsed, feed: dict[str, Any], url: str, items: list, seen_links: set) -> int:
+    feed_id = feed.get("id") or url
+    feed_title = (parsed.feed.get("title") or feed.get("name") or "").strip()
+    count = 0
+    for entry in parsed.entries:
+        link = _entry_link(entry)
+        if not link or link in seen_links:
+            continue
+        seen_links.add(link)
+        raw_title = clean_title(entry.get("title") or "")
+        headline, suffix_pub = _publisher_from_title(raw_title)
+        # For Google News titles the suffix is the publisher; otherwise use the feed title.
+        publisher = feed.get("name") or feed_title
+        if is_google_news_url(link) and suffix_pub:
+            headline = headline or raw_title
+            publisher = suffix_pub
+        else:
+            headline = raw_title or headline
+        author = ""
+        if entry.get("author"):
+            author = entry.get("author")
+        raw_pub = (entry.get("published") or entry.get("updated") or "").strip()
+        items.append(
+            {
+                "source_url": link,
+                "google_url": link if is_google_news_url(link) else None,
+                "guid": _entry_guid(entry),
+                "feed_id": feed_id,
+                "feed_url": url,
+                "title": headline or raw_title,
+                "raw_title": raw_title,
+                "publisher": publisher,
+                "author": author,
+                "category": feed.get("category") or "",
+                "published_at": _pub_iso(entry),
+                "feed_published_raw": raw_pub,
+                # Kept only as a short teaser / fallback description — never as full text.
+                "summary": "",
+            }
+        )
+        count += 1
+    return count

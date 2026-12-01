@@ -49,6 +49,7 @@ from newsfeed.keywords import (
 )
 from newsfeed.rss_fetch import fetch_feeds
 from newsfeed.sites import apply_overrides, item_url_allowed, profile_for
+from newsfeed import polite
 from newsfeed.semantic_dedup import extract_dates
 from newsfeed.require_image import (
     PENDING_IMAGE_STATUS,
@@ -360,6 +361,15 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     conn = connect(paths["database"])
+    # Shared copy of heavily shared feeds (Suspilne RSS) and polite-host backoff.
+    shared = None
+    try:
+        from newsfeed.shared_cache import from_config as _shared_from_config
+
+        shared = _shared_from_config(cfg, ROOT)
+    except Exception as exc:
+        log.warning("shared source cache disabled for this run: %s", exc)
+    polite.configure(cfg, paths["database"], shared, conn=conn)
     mirror = None
     try:
         from newsfeed.image_mirror import from_config as _mirror_from_config
@@ -371,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
         "feeds_ok": 0,
         "feeds_not_modified": 0,
         "feeds_failed": 0,
+        "feeds_cached": 0,
         "rss_items": 0,
         "already_seen": 0,
         "keyword_matched": 0,
@@ -417,9 +428,10 @@ def main(argv: list[str] | None = None) -> int:
         user_agent=extract_cfg["user_agent"],
         timeout=cfg["request"]["rss_timeout_seconds"],
         accept_language=extract_cfg.get("accept_language") or "uk,en;q=0.8",
+        shared=shared,
     )
     conn.commit()
-    stats.update({k: feed_stats.get(k, 0) for k in ("feeds_ok", "feeds_not_modified", "feeds_failed")})
+    stats.update({k: feed_stats.get(k, 0) for k in ("feeds_ok", "feeds_not_modified", "feeds_failed", "feeds_cached")})
     stats["rss_items"] = len(items)
     log.info("fetched %d unique feed items", len(items))
 

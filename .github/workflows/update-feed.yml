@@ -1,6 +1,7 @@
 name: Update feed
 
-# Triggered every 5 minutes by cron-job.org (workflow_dispatch via the REST API).
+# Triggered by cron-job.org (workflow_dispatch via the REST API); 5 minutes is plenty.
+# The national Suspilne RSS is fetched at most every 15 min whatever the cadence.
 # The schedule below is only a backup: GitHub may delay or skip scheduled runs.
 on:
   workflow_dispatch:
@@ -52,6 +53,19 @@ jobs:
           path: engine/data/models
           key: hf-e5-small-q-761b726d
 
+      # Shared copy of the national Suspilne RSS and the polite-host backoff
+      # (engine/newsfeed/shared_cache.py). Fetched by the Kharkiv job at most every
+      # 15 min and read by all three jobs. Missing branch = first run, nothing to restore.
+      - name: Restore shared source cache
+        run: |
+          mkdir -p engine/data/source-cache
+          if git fetch --no-tags origin +refs/heads/source-cache:refs/remotes/origin/source-cache 2>/dev/null; then
+            git archive refs/remotes/origin/source-cache | tar -x -C engine/data/source-cache
+            ls -l engine/data/source-cache
+          else
+            echo "no source-cache branch yet"
+          fi
+
       - name: Restore state.db from the state branch
         run: |
           # No --depth: a shallow fetch marks the whole repo shallow, which can make
@@ -70,6 +84,12 @@ jobs:
       - name: Compact state.db (old bodies and run history only)
         working-directory: engine
         run: python -m ci.compact data/state.db
+
+      # Owner of the shared source cache: save it even if the update failed,
+      # so a recorded 403/429 backoff is kept.
+      - name: Save shared source cache
+        if: always()
+        run: engine/ci/save_source_cache.sh
 
       - name: Save state and publish feed
         run: engine/ci/publish.sh
@@ -103,6 +123,19 @@ jobs:
         with:
           path: engine/data/models
           key: hf-e5-small-q-761b726d
+
+      # Shared copy of the national Suspilne RSS and the polite-host backoff
+      # (engine/newsfeed/shared_cache.py). Fetched by the Kharkiv job at most every
+      # 15 min and read by all three jobs. Missing branch = first run, nothing to restore.
+      - name: Restore shared source cache
+        run: |
+          mkdir -p engine/data/source-cache
+          if git fetch --no-tags origin +refs/heads/source-cache:refs/remotes/origin/source-cache 2>/dev/null; then
+            git archive refs/remotes/origin/source-cache | tar -x -C engine/data/source-cache
+            ls -l engine/data/source-cache
+          else
+            echo "no source-cache branch yet"
+          fi
 
       - name: Restore state.db from the state-odesa branch
         run: |
@@ -166,6 +199,19 @@ jobs:
         with:
           path: engine/data/models
           key: hf-e5-small-q-761b726d
+
+      # Shared copy of the national Suspilne RSS and the polite-host backoff
+      # (engine/newsfeed/shared_cache.py). Fetched by the Kharkiv job at most every
+      # 15 min and read by all three jobs. Missing branch = first run, nothing to restore.
+      - name: Restore shared source cache
+        run: |
+          mkdir -p engine/data/source-cache
+          if git fetch --no-tags origin +refs/heads/source-cache:refs/remotes/origin/source-cache 2>/dev/null; then
+            git archive refs/remotes/origin/source-cache | tar -x -C engine/data/source-cache
+            ls -l engine/data/source-cache
+          else
+            echo "no source-cache branch yet"
+          fi
 
       - name: Restore state.db from the state-dnipro branch
         run: |

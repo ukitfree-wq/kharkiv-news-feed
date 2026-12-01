@@ -42,6 +42,9 @@ feeds:
   - id: suspilne-dnipro
     url: https://suspilne.media/rss/all.rss
     enabled: true
+    # Read from the shared copy that the Kharkiv job fetches every 15 min.
+    shared_cache: suspilne-all
+    min_interval_minutes: 15
     category: Дніпро
     name: Суспільне Дніпро
 
