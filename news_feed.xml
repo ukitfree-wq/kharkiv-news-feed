@@ -9,10 +9,41 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 01 Dec 2026 08:03:43 +0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 08:05:38 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Харкові БпЛА окупантів влучив у багатоповерхівку в Київському районі</title>
+<link>https://atn.ua/kharkiv/u-kharkovi-bpla-okupantiv-vluchyv-u-bahatopoverkhivku-v-kyivskomu-rajoni-532342</link>
+<guid isPermaLink="true">https://atn.ua/kharkiv/u-kharkovi-bpla-okupantiv-vluchyv-u-bahatopoverkhivku-v-kyivskomu-rajoni-532342</guid>
+<pubDate>Tue, 01 Dec 2026 08:04:20 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/kharkiv/u-kharkovi-bpla-okupantiv-vluchyv-u-bahatopoverkhivku-v-kyivskomu-rajoni-532342">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg"/></p>
+<div>
+<p>Окупанти атакували Київський район міста безпілотником.</p>
+<p>Про це <a href="https://t.me/synegubov/28238">повідомив</a> Голова ХОВА Олег Синєгубов.</p>
+<p>«Армія рф атакувала БпЛА Київський район Харкова», – зазначив Синєгубов.</p>
+<p>За його словами, попередньо, влучання — в шостий поверх багатоквартирного будинку.</p>
+<p>На місце події прямують екстрені служби. Інформація щодо постраждалих та масштабів руйнувань наразі уточнюється.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg"/></p>
+<div>
+<p>Окупанти атакували Київський район міста безпілотником.</p>
+<p>Про це <a href="https://t.me/synegubov/28238">повідомив</a> Голова ХОВА Олег Синєгубов.</p>
+<p>«Армія рф атакувала БпЛА Київський район Харкова», – зазначив Синєгубов.</p>
+<p>За його словами, попередньо, влучання — в шостий поверх багатоквартирного будинку.</p>
+<p>На місце події прямують екстрені служби. Інформація щодо постраждалих та масштабів руйнувань наразі уточнюється.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2024/04/ia019-1.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Кусачка, Буся, Хвостик та інші: історія харків&apos;янки, яка не проходить повз</title>
 <link>https://sq.com.ua/ukr/novini/01.12.2026/kusacka-busya-xvostik-ta-insi-istoriya-xarkivyanki-yaka-ne-proxodit-povz</link>
@@ -1050,47 +1081,6 @@
 <enclosure url="https://mykharkov.info/wp-content/uploads/2026/05/1-1.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://mykharkov.info/wp-content/uploads/2026/05/1-1.jpg"/>
 <media:content url="https://mykharkov.info/wp-content/uploads/2026/05/1-1.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>«Поля погоріли»: на Харківщині аграрії не змогли зібрати весь урожай через обстріли</title>
-<link>https://slk.kh.ua/news/suspilstvo/pola-pogorili-na-harkivsini-agrarii-ne-zmogli-zibrati-ves-urozaj-cerez-obstrili.html</link>
-<guid isPermaLink="true">https://slk.kh.ua/news/suspilstvo/pola-pogorili-na-harkivsini-agrarii-ne-zmogli-zibrati-ves-urozaj-cerez-obstrili.html</guid>
-<pubDate>Mon, 30 Nov 2026 17:36:00 +0000</pubDate>
-<dc:creator>Слобідський край</dc:creator>
-<source url="https://slk.kh.ua/news/suspilstvo/pola-pogorili-na-harkivsini-agrarii-ne-zmogli-zibrati-ves-urozaj-cerez-obstrili.html">Слобідський край</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/68/35/433320ebe2ecab500889513d2a572bdf_w694h0.png"/></p><div>
-<div>
- Аграрії Харківщини / Фото: Слобідський край
-<div><p><em>На Харківщині частина аграріїв не змогла зібрати весь урожай через російські обстріли. Внаслідок атак горіли поля, а господарства були змушені залишати частину посівів.</em></p></div>
-<p><span>Про це розповів харківський агроном Сергій Авраменко у коментарі Слобідському краю.</span></p>
-<p><span>За його словами, цьогоріч зібрати весь урожай вдалося не всім господарствам. Найбільше труднощів виникало у прифронтових районах, де російські військові атакували сільськогосподарські угіддя.</span></p>
-<p><span><em>«Частково не все зібрали, звичайно. Вони почали ж бити, спалювали поля, і частково змушені були залишати аграрії. Поля погоріли»</em>, — розповів Авраменко.</span></p>
-<p><span>Він уточнив, що така ситуація була, зокрема, у прифронтових районах Харківщини. </span></p>
-<div>
-<div>
-<p>Раніше ми писали, що повномасштабна війна завдала серйозного удару по <a href="https://www.slk.kh.ua/news/agroprom/tvarinnictvo-harkivsini-vtratilo-majze-polovinu-pogoliva-ak-vijna-zminila-galuz.html">тваринництву Харківської області</a>. Понад 60 підприємств втратили свої господарства або були змушені повністю відмовитися від цього напряму діяльності.</p>
-</div>
-</div> </div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/68/35/433320ebe2ecab500889513d2a572bdf_w694h0.png"/></p><div>
-<div>
- Аграрії Харківщини / Фото: Слобідський край
-<div><p><em>На Харківщині частина аграріїв не змогла зібрати весь урожай через російські обстріли. Внаслідок атак горіли поля, а господарства були змушені залишати частину посівів.</em></p></div>
-<p><span>Про це розповів харківський агроном Сергій Авраменко у коментарі Слобідському краю.</span></p>
-<p><span>За його словами, цьогоріч зібрати весь урожай вдалося не всім господарствам. Найбільше труднощів виникало у прифронтових районах, де російські військові атакували сільськогосподарські угіддя.</span></p>
-<p><span><em>«Частково не все зібрали, звичайно. Вони почали ж бити, спалювали поля, і частково змушені були залишати аграрії. Поля погоріли»</em>, — розповів Авраменко.</span></p>
-<p><span>Він уточнив, що така ситуація була, зокрема, у прифронтових районах Харківщини. </span></p>
-<div>
-<div>
-<p>Раніше ми писали, що повномасштабна війна завдала серйозного удару по <a href="https://www.slk.kh.ua/news/agroprom/tvarinnictvo-harkivsini-vtratilo-majze-polovinu-pogoliva-ak-vijna-zminila-galuz.html">тваринництву Харківської області</a>. Понад 60 підприємств втратили свої господарства або були змушені повністю відмовитися від цього напряму діяльності.</p>
-</div>
-</div> </div>
-</div>]]></content:encoded>
-<enclosure url="https://www.slk.kh.ua/storage_cache/68/35/433320ebe2ecab500889513d2a572bdf_w694h0.png" type="image/png" length="0"/>
-<media:thumbnail url="https://www.slk.kh.ua/storage_cache/68/35/433320ebe2ecab500889513d2a572bdf_w694h0.png"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/68/35/433320ebe2ecab500889513d2a572bdf_w694h0.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
