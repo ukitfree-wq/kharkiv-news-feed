@@ -46,9 +46,10 @@ feeds:
     shared_cache: suspilne-all
     min_interval_minutes: 15
     # Intake window for this source only (others: max_age_minutes = 30). Suspilne is
-    # polled every 15 min and paused 30+ min after a refusal; items published during
-    # a pause are still taken when it ends. Dedup still applies (already kept wins).
-    intake_minutes: 90
+    # polled every 15 min and paused 30, then 60 min (cap) after a refusal; items
+    # published during a pause are still taken when it ends, and pending-image rows
+    # expire after the same 120 min. Dedup still applies (already kept wins).
+    intake_minutes: 120
     category: Дніпро
     name: Суспільне Дніпро
 

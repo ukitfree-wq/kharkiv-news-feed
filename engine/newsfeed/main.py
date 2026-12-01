@@ -348,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.now(timezone.utc)
     paths = cfg["paths"]
     feeds = cfg.get("feeds_enabled") or []
-    # Per-source intake window (feeds.yaml intake_minutes), e.g. 90 min for Suspilne,
+    # Per-source intake window (feeds.yaml intake_minutes), e.g. 120 min for Suspilne,
     # whose polls pause for 30+ min after a refusal; everything else uses max_age_minutes.
     intake_by_feed = intake_windows(feeds, max_age_minutes)
 

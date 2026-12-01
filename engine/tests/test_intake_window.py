@@ -1,4 +1,4 @@
-"""Per-source intake window (feeds.yaml intake_minutes): Suspilne 90 min, others 30."""
+"""Per-source intake window (feeds.yaml intake_minutes): Suspilne 120 min, others 30."""
 from datetime import datetime, timedelta, timezone
 
 from newsfeed.config import load_config
@@ -25,7 +25,7 @@ def _row(conn, url, feed_id, published_at, status="ok", lead="https://ex/img.jpg
     })
 
 
-def test_all_regions_give_suspilne_90_and_others_default(monkeypatch):
+def test_all_regions_give_suspilne_120_and_others_default(monkeypatch):
     for cfg_path, sid in (("config.yaml", "suspilne"), ("regions/odesa/config.yaml", "suspilne-odesa"),
                           ("regions/dnipro/config.yaml", "suspilne-dnipro")):
         monkeypatch.setenv("NEWSFEED_CONFIG", cfg_path)
@@ -33,26 +33,28 @@ def test_all_regions_give_suspilne_90_and_others_default(monkeypatch):
         default = int(cfg.get("max_age_minutes") or 30)
         windows = intake_windows(cfg["feeds_enabled"], default)
         assert default == 30
-        assert windows == {sid: 90}, (cfg_path, windows)
+        assert windows == {sid: 120}, (cfg_path, windows)
 
 
 def test_late_item_is_fresh_only_inside_its_own_window():
     now = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
     raw = "Tue, 01 Dec 2026 10:40:00 +0200"  # 80 min before now (08:40 UTC)
     assert classify_feed_date(raw, now, max_age_minutes=30)["status"] == "too_old"
-    assert classify_feed_date(raw, now, max_age_minutes=90)["status"] == "fresh"
-    assert classify_feed_date("Tue, 01 Dec 2026 10:20:00 +0200", now, max_age_minutes=90)["status"] == "too_old"
+    assert classify_feed_date(raw, now, max_age_minutes=120)["status"] == "fresh"
+    # 110 min: a full 60-min pause plus the 15-min poll gap still fits; 130 min does not.
+    assert classify_feed_date("Tue, 01 Dec 2026 10:10:00 +0200", now, max_age_minutes=120)["status"] == "fresh"
+    assert classify_feed_date("Tue, 01 Dec 2026 09:50:00 +0200", now, max_age_minutes=120)["status"] == "too_old"
 
 
 def test_pending_rows_expire_per_source_window(tmp_path):
     conn = connect(tmp_path / "s.db")
-    _row(conn, "https://suspilne.media/kharkiv/1/", "suspilne", _ago(45), PENDING_IMAGE_STATUS, "")
-    _row(conn, "https://suspilne.media/kharkiv/2/", "suspilne", _ago(100), PENDING_IMAGE_STATUS, "")
+    _row(conn, "https://suspilne.media/kharkiv/1/", "suspilne", _ago(100), PENDING_IMAGE_STATUS, "")
+    _row(conn, "https://suspilne.media/kharkiv/2/", "suspilne", _ago(130), PENDING_IMAGE_STATUS, "")
     _row(conn, "https://objectiv.tv/a/", "objectiv", _ago(45), PENDING_IMAGE_STATUS, "")
-    n = expire_pending_images(conn, 30, overrides={"suspilne": 90})
+    n = expire_pending_images(conn, 30, overrides={"suspilne": 120})
     st = dict(conn.execute("SELECT source_url, extraction_status FROM articles").fetchall())
     assert n == 2
-    assert st["https://suspilne.media/kharkiv/1/"] == PENDING_IMAGE_STATUS  # still inside 90 min
+    assert st["https://suspilne.media/kharkiv/1/"] == PENDING_IMAGE_STATUS  # still inside 120 min
     assert st["https://suspilne.media/kharkiv/2/"] == NO_IMAGE_STATUS
     assert st["https://objectiv.tv/a/"] == NO_IMAGE_STATUS
     # Without overrides the old behaviour is unchanged.

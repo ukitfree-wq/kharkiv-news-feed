@@ -10,8 +10,9 @@ engine (RSS, article pages, image mirror) goes through ``PoliteAdapter``, which
 * serialises requests to the host with a minimum gap (``min_gap_seconds``);
 * after a 403 or 429 stops talking to the whole host group (suspilne.media and
   cdn4.suspilne.media are one group) for ``backoff_minutes``, doubling on every
-  further refusal up to ``backoff_max_minutes`` (Retry-After is honoured when
-  longer); a successful answer resets the count. While backed off, requests
+  further refusal up to ``backoff_max_minutes`` (60: 30, 60, 60, ...). A longer
+  Retry-After from the server is honoured up to ``retry_after_max_minutes``
+  (240); a successful answer resets the count. While backed off, requests
   raise ``HostBackoff`` without touching the network.
 
 The backoff is kept in the region's state.db (table ``host_backoff``) and,
@@ -66,7 +67,8 @@ class Polite:
         self.user_agent = str(pc.get("user_agent") or DEFAULT_UA)
         self.min_gap = float(pc.get("min_gap_seconds") if pc.get("min_gap_seconds") is not None else 2.0)
         self.base_min = float(pc.get("backoff_minutes") or 30)
-        self.max_min = float(pc.get("backoff_max_minutes") or 240)
+        self.max_min = float(pc.get("backoff_max_minutes") or 60)
+        self.retry_after_max_min = max(self.max_min, float(pc.get("retry_after_max_minutes") or 240))
         self.state: dict[str, HostState] = {}
         self._locks: dict[str, threading.Lock] = {}
         self._last: dict[str, float] = {}
@@ -111,7 +113,7 @@ class Polite:
                 wait = minutes * 60
                 ra = _retry_after_seconds(retry_after, now)
                 if ra and ra > wait:
-                    wait = min(ra, self.max_min * 60)
+                    wait = min(ra, self.retry_after_max_min * 60)
                 st.until = max(st.until, now + wait)
                 self.refusals += 1
             elif status < 400:

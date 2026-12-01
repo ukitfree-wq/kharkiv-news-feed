@@ -15,7 +15,8 @@ RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>S</title>
 <pubDate>Tue, 01 Dec 2026 11:00:00 +0200</pubDate></item></channel></rss>"""
 
 CFG = {"polite": {"hosts": ["suspilne.media", "cdn4.suspilne.media"], "min_gap_seconds": 0,
-                  "backoff_minutes": 30, "backoff_max_minutes": 240}}
+                  "backoff_minutes": 30, "backoff_max_minutes": 60,
+                  "retry_after_max_minutes": 240}}
 
 
 class FakeNet:
@@ -96,7 +97,33 @@ def test_retry_after_and_cap(net, pol):
     pol.state["suspilne.media"].until = 0
     net.headers = {}
     s.get("https://suspilne.media/rss/all.rss")
+    assert pol.blocked_until("suspilne.media") == pytest.approx(t[0] + 60 * 60)
+
+
+def test_backoff_steps_30_60_60_and_retry_after_limit(net, pol):
+    s = _session(pol)
+    t = [3_000_000.0]
+    pol._clock = lambda: t[0]
+    net.status = 403
+    for expected in (30, 60, 60, 60):
+        s.get("https://suspilne.media/rss/all.rss")
+        assert pol.blocked_until("suspilne.media") == pytest.approx(t[0] + expected * 60)
+        t[0] += expected * 60 + 1
+    # A reasonable Retry-After longer than the cap is honoured ...
+    net.status, net.headers = 429, {"Retry-After": "5400"}
+    s.get("https://suspilne.media/rss/all.rss")
+    assert pol.blocked_until("suspilne.media") == pytest.approx(t[0] + 5400)
+    t[0] += 5401
+    # ... an unreasonable one is limited to retry_after_max_minutes.
+    net.headers = {"Retry-After": "86400"}
+    s.get("https://suspilne.media/rss/all.rss")
     assert pol.blocked_until("suspilne.media") == pytest.approx(t[0] + 240 * 60)
+
+
+def test_default_config_caps_backoff_at_60():
+    from newsfeed.config import DEFAULTS
+    p = polite.Polite({"polite": DEFAULTS["polite"]})
+    assert (p.base_min, p.max_min, p.retry_after_max_min) == (30, 60, 240)
 
 
 def test_backoff_persists_in_state_db(tmp_path, net, pol):

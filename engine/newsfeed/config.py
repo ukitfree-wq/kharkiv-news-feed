@@ -66,7 +66,11 @@ DEFAULTS: dict[str, Any] = {
         "user_agent": "KharkivNewsFeedBot/1.0 (+https://github.com/ukitfree-wq/kharkiv-news-feed)",
         "min_gap_seconds": 2,
         "backoff_minutes": 30,
-        "backoff_max_minutes": 240,
+        # Pause 30, then 60, 60, ... min (capped) so items published during a pause
+        # still fit Suspilne's 120-min intake window when it ends.
+        "backoff_max_minutes": 60,
+        # An explicit Retry-After from the server is honoured up to this long.
+        "retry_after_max_minutes": 240,
     },
     # Feeds with `shared_cache: <key>` are fetched by the owner job only and read
     # by the others from the source-cache branch (newsfeed/shared_cache.py).
