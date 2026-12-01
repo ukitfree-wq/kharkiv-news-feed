@@ -221,3 +221,59 @@ def test_event_rule_different_outbreaks_and_roundups_do_not_match():
     v2 = sd.incident_slots("Сказ у кота: у селі Мурафа ввели карантин",
                            "На території села Мурафа Краснокутської громади введено карантинні обмеження.")
     assert sd.event_match(a, v2, s)[0] is False
+
+
+# 1 Dec 2026: one police release (theft from a car at a Lyubotyn cemetery) rewritten
+# with synonyms; ATN names only "Харківщина" in its headline, Обʼєктив omits the 45k total.
+THEFT_ATN = ("На Харківщині чоловік обікрав припарковане на кладовищі авто. Зловмисника затримано. "
+             "Інцидент стався 13 листопада на території кладовища у місті Люботин. Загальна сума збитків "
+             "перевищила 45 тисяч гривень. Під час обшуку у чоловіка вилучили 400 доларів та 1700 гривень, "
+             "а ще 500 євро він уже встиг витратити. Йому повідомили про підозру за ч. 4 ст. 185 ККУ.")
+THEFT_OBJ = ("Подія сталася ще 13 листопада у Люботині, пишуть у поліції. Злодій помітив припарковане авто "
+             "на території цвинтаря та вирішив вкрасти з нього гроші. Правоохоронці вилучили у нього 400 "
+             "доларів та 1700 гривень. Ще 500 євро порушник встиг витратити. Підозра за ч. 4 ст. 185 ККУ.")
+THEFT_OTHER = ("У Люботині чоловік викрав велосипед з під'їзду. Подія сталася 29 листопада. Вартість "
+               "велосипеда - 12 000 гривень. Йому повідомили про підозру за ч. 4 ст. 185 ККУ.")
+
+
+def _crime_docs(text_b, title_b="У Люботині чоловік украв гроші із припаркованого на цвинтарі авто",
+                pub_b="2026-12-01 09:07:39"):
+    a = _doc(1, "Викрав понад 45 тис. грн із машини на кладовищі: на Харківщині затримано зловмисника",
+             THEFT_ATN, "2026-12-01 09:05:17", "atn", [1, 0])
+    b = _doc(2, title_b, text_b, pub_b, "objectiv", _emb_with_cos(0.948))
+    return a, b
+
+
+def test_crime_rule_same_case_matches():
+    a, b = _crime_docs(THEFT_OBJ)
+    assert a.slots["crimes"] == b.slots["crimes"] == {"theft"}
+    assert a.slots["places"] == b.slots["places"] == {"люботин"}
+    sc = sd.score_pair(b, a, _idf(a, b), sd.settings(NO_SCORE_RULES))
+    assert sc["duplicate"] and sc["rule"].startswith("crime:theft+place+")
+    # The criminal-code article (ст. 185) is not a case fact; amounts and the crime date are.
+    facts = sd.crime_facts(a, b, _idf(a, b), sd.settings({}))
+    assert "#185" not in facts and "#1700" in facts and "date:13.11" in facts
+
+
+def test_crime_rule_different_case_digest_and_window():
+    s = sd.settings(NO_SCORE_RULES)
+    # Same town and crime type, different case: no shared amounts or date.
+    a, b = _crime_docs(THEFT_OTHER, "У Люботині чоловік украв велосипед")
+    assert sd.crime_match(a, b, _idf(a, b), s) == (False, "few_facts")
+    # A police digest with several thefts.
+    a, b = _crime_docs(THEFT_OBJ + " У Мерефі викрали телефон. У Зміїві - гаманець.",
+                       "За тиждень поліція Харківщини розкрила кілька крадіжок")
+    assert sd.crime_match(a, b, _idf(a, b), s)[1] in {"roundup", "place_mismatch"}
+    # Not a crime headline.
+    a, b = _crime_docs(THEFT_OBJ, "У Люботині відкрили новий сквер")
+    assert sd.crime_match(a, b, _idf(a, b), s) == (False, "no_shared_crime")
+    # Outside crime_max_hours.
+    a, b = _crime_docs(THEFT_OBJ, pub_b="2026-12-02 06:00:00")
+    assert not sd.score_pair(b, a, _idf(a, b), s)["duplicate"]
+
+
+def test_crime_types_headlines():
+    assert sd.crime_types("Викрав понад 45 тис. грн із машини") == {"theft"}
+    assert sd.crime_types("У Люботині чоловік украв гроші") == {"theft"}
+    assert sd.crime_types("Терехов розповів про кладовище") == set()
+    assert sd.CRIME_ROUNDUP_RE.search("за добу поліція затримала 5 осіб".casefold())

@@ -33,6 +33,10 @@ Decision (thresholds in config.yaml -> dedup.semantic), calibrated on state.db:
                        vaccination or advice pieces), <= event_max_hours apart,
                        emb >= event_emb_min and the same set of places (village and/or
                        hromada, Jaccard >= event_min_place_jaccard).
+  or crime:            police / court reports: the same crime type in both headlines (not
+                       digests), <= crime_max_hours apart, emb >= crime_emb_min, the same
+                       places in the leads and >= 2 shared case facts (uncommon amounts /
+                       seized sums, or the date of the crime if older than yesterday).
 
 The model is downloaded once from the Hugging Face hub and cached in
 ``model_cache_dir`` (cache that directory on CI).
@@ -328,6 +332,9 @@ def incident_slots(title: str, text: str, places: list[str] | None = None,
         # Non-strike local events (rabies case, ASF outbreak, …) named in the headline.
         "events": event_types(title),
         "event_roundup": bool(EVENT_ROUNDUP_RE.search(_norm(title).casefold())),
+        # Police / court reports: crime type named in the headline.
+        "crimes": crime_types(title),
+        "crime_roundup": bool(CRIME_ROUNDUP_RE.search(_norm(title).casefold())),
         "weapons": weapons,
         "targets": targets,
         "places": plc,
@@ -362,6 +369,95 @@ def event_types(title: str) -> set[str]:
     if not _REGION:
         configure_region()
     return {k for k, rx in _REGION.get("events", EVENT_RES).items() if rx.search(low)}
+
+
+# ---------------------------------------------------------------------------
+# Crime rule for police / court reports. Outlets rewrite the same press release
+# with synonyms (цвинтар / кладовище, авто / машина, украв / викрав) and one may
+# name only the oblast in its headline, so wording barely overlaps. What they do
+# share are the case facts: the town in the lead and the exact amounts / seized
+# sums / the date of the crime. Police digests list several cases in different
+# towns, so the place sets differ, and their headlines are excluded.
+CRIME_TYPES = {
+    "theft": r"\bвкра|\bукра[вл]|викра[вдл]|обікра|крадіж|\bкрав\b|поцуп|\bкраде",
+    "fraud": r"шахра|ошука|ошуку",
+    "robbery": r"пограбув|грабіж|грабу|розбій|розбійн",
+    "drugs": r"наркот|амфетамін|метадон|канабіс|марихуан",
+    "bribe": r"хабар|неправомірн\w* вигод",
+    "murder": r"\bвбив|\bубив|вбивств|убивств",
+    "traffic": r"\bдтп\b|збив\w* (?:пішох|жінк|чолов|дитин|хлоп|дівч)|потрапи\w* в аварі",
+}
+CRIME_RES = {k: re.compile(v, re.IGNORECASE) for k, v in CRIME_TYPES.items()}
+CRIME_ROUNDUP_RE = re.compile(
+    r"за (?:добу|тиждень|місяць|рік|вихідні)|протягом (?:доби|тижня|місяця)|кільк(?:а|ох)\b|низк|"
+    r"сері[яюї]\b|\d+\s+\w*(?:крадіж|злочин|шахра|випадк|фігурант|осіб|людей)|зведенн|дайджест|резонансн",
+    re.IGNORECASE,
+)
+
+
+LEGAL_REF_RE = re.compile(
+    r"(?:\bст\.|\bстатт\w*|\bч\.|\bчастин\w*|\bп\.|\bпункт\w*|\bкк\b|\bкупап\b)\s*(\d{1,4})",
+    re.IGNORECASE,
+)
+
+
+def crime_types(title: str) -> set[str]:
+    low = _norm(title).casefold()
+    return {k for k, rx in CRIME_RES.items() if rx.search(low)}
+
+
+def crime_facts(a: "Doc", b: "Doc", idf: "Idf", s: dict) -> list[str]:
+    """Shared case facts: uncommon numbers (amounts, seized sums) and the date of
+    the crime when it is not the publish day or the day before."""
+    max_df = int(s["crime_max_num_df"])
+    # Criminal-code article / part numbers (ч. 4 ст. 185) are shared by every case of a kind.
+    legal = {m.group(1) for d in (a, b) for m in LEGAL_REF_RE.finditer(_norm(d.text))}
+    facts = []
+    for e in a.ents & b.ents:
+        if not e.startswith("#"):
+            continue
+        v = e[1:]
+        if v in legal:
+            continue
+        if re.fullmatch(r"(19|20)\d\d", v) or len(v.replace(".", "")) >= 6:
+            continue
+        if idf.df_ent.get(e, 0) > max_df:
+            continue
+        facts.append(e)
+    day = _kyiv_day(a.published_at) or _kyiv_day(b.published_at)
+    for d, mon in a.dates & b.dates:
+        if day is None:
+            continue
+        try:
+            from datetime import date
+
+            cand = date(day.year, mon, d)
+            if cand > day:
+                cand = date(day.year - 1, mon, d)
+        except ValueError:
+            continue
+        if (day - cand).days >= 2:
+            facts.append(f"date:{d}.{mon}")
+    return sorted(facts)
+
+
+def crime_match(a: "Doc", b: "Doc", idf: "Idf", s: dict) -> tuple[bool, str]:
+    """Same police / court case? Returns (match, reason or veto)."""
+    sa, sb = a.slots, b.slots
+    shared_types = sa.get("crimes", set()) & sb.get("crimes", set())
+    if not shared_types:
+        return False, "no_shared_crime"
+    if sa.get("crime_roundup") or sb.get("crime_roundup") or sa["summary"] or sb["summary"]:
+        return False, "roundup"
+    shared_places = sa["places"] & sb["places"]
+    if not shared_places:
+        return False, "no_shared_place"
+    if len(shared_places) / len(sa["places"] | sb["places"]) < float(s["crime_min_place_jaccard"]):
+        return False, "place_mismatch"
+    facts = crime_facts(a, b, idf, s)
+    if len(facts) < int(s["crime_min_facts"]):
+        return False, "few_facts"
+    return True, sorted(shared_types)[0] + "+place+" + ",".join(facts[:4])
 
 
 def event_match(a: dict, b: dict, s: dict) -> tuple[bool, str]:
@@ -621,6 +717,15 @@ DEFAULTS = {
     "event_emb_min": 0.88,
     "event_max_hours": 18,
     "event_min_place_jaccard": 0.5,
+    # Crime rule: the same crime type (CRIME_TYPES) in both headlines (no digests),
+    # the same set of places in the leads, and >= crime_min_facts shared case facts
+    # (numbers seen in <= crime_max_num_df stories, or the date of the crime).
+    "crime_enabled": True,
+    "crime_emb_min": 0.90,
+    "crime_max_hours": 18,
+    "crime_min_place_jaccard": 0.5,
+    "crime_min_facts": 2,
+    "crime_max_num_df": 10,
 }
 
 
@@ -765,6 +870,16 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
             ok, why = event_match(a.slots, b.slots, s)
             if ok:
                 rule = "event:" + why
+        if (
+            not rule
+            and s.get("crime_enabled")
+            and emb >= float(s["crime_emb_min"])
+            and hours is not None
+            and hours <= float(s["crime_max_hours"])
+        ):
+            ok, why = crime_match(a, b, idf, s)
+            if ok:
+                rule = "crime:" + why
         if not rule:
             rule = topic_match(a, b, hours, s)
     return {
