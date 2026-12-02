@@ -1,0 +1,22 @@
+{
+ "feeds": {
+  "suspilne-all": {
+   "attempt_at": 1796197734.3587513,
+   "bytes": 209468,
+   "error": null,
+   "etag": null,
+   "fetched_at": 1796197734.3587513,
+   "last_modified": null,
+   "status": 200,
+   "url": "https://suspilne.media/rss/all.rss"
+  }
+ },
+ "hosts": {
+  "suspilne.media": {
+   "failures": 1,
+   "last_status": 403,
+   "until": 1796199552.1466389,
+   "updated": 1796197752.1466389
+  }
+ }
+}
