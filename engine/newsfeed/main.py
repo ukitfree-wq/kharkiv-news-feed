@@ -65,6 +65,7 @@ from newsfeed.store import (
     now_iso,
     normalize_ts,
     apply_imageless_purge,
+    apply_title_badge_cleanup,
     apply_title_keyword_purge,
     expire_pending_images,
     mark_ad_scan,
@@ -902,6 +903,17 @@ def main(argv: list[str] | None = None) -> int:
             "keyword purge of already-collected items: removed %d from output, restored %d",
             purge["removed"],
             purge["restored"],
+        )
+
+    badge_fix = apply_title_badge_cleanup(conn)
+    conn.commit()
+    stats["titles_unbadge"] = badge_fix["cleaned"]
+    stats["purged_advertorial"] = stats.get("purged_advertorial", 0) + badge_fix["advertorial"]
+    if badge_fix["cleaned"] or badge_fix["advertorial"]:
+        log.info(
+            "title badges: cleaned %d headline(s), dropped %d advertorial(s)",
+            badge_fix["cleaned"],
+            badge_fix["advertorial"],
         )
 
     purged_imageless = apply_imageless_purge(conn)

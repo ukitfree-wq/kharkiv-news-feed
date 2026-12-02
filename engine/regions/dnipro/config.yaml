@@ -14,7 +14,7 @@ region:
   language: uk
   feed_title: "Дніпро та Дніпропетровщина — агреговані новини"
   feed_description: "Повний текст, світлини та вбудовані відео з дніпровських і обласних видань."
-  feed_link: "https://suspilne.media/dnipro/"
+  feed_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml"
   hl: uk
   gl: UA
   ceid: "UA:uk"
@@ -52,8 +52,8 @@ decode:
   pause_between_chunks: 1.0
   wave_size: 20
 
-# Suspilne's national all.rss is shared with the other feeds: here keep only
-# the Dnipro newsroom (and national sections), drop every other regional newsroom.
+# Extraction rules for suspilne.media, kept for reference only: the Suspilne
+# source was removed on 02.12.2026 (403 to GitHub runners), nothing fetches it.
 site_overrides:
   suspilne.media:
     name: Суспільне Дніпро

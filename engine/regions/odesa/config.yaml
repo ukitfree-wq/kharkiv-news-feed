@@ -52,8 +52,8 @@ decode:
   pause_between_chunks: 1.0
   wave_size: 20
 
-# Suspilne's national all.rss is shared with the Kharkiv feed: here keep only
-# the Odesa newsroom (and national sections), drop every other regional newsroom.
+# Extraction rules for suspilne.media, kept for reference only: the Suspilne
+# source was removed on 02.12.2026 (403 to GitHub runners), nothing fetches it.
 site_overrides:
   suspilne.media:
     name: Суспільне Одеса

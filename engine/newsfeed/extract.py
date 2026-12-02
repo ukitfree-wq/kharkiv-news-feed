@@ -18,9 +18,11 @@ from trafilatura.settings import use_config
 
 from newsfeed.advertorial import scan_ad_markers
 from newsfeed.attachments import scan_attachments
+from newsfeed.title_badges import resolve_page_title
 from newsfeed import polite
 from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
+from newsfeed.feed_html import prepare_iframes, resolve_embed_src
 
 log = logging.getLogger(__name__)
 
@@ -277,7 +279,7 @@ def _good_image(url: str) -> bool:
 def _blob(tag: Tag) -> str:
     parts = [tag.name or ""]
     for attr in (
-        "src", "href", "class", "cite", "data-src", "id",
+        "src", "href", "class", "cite", "data-src", "data-lazy-src", "id",
         "data-telegram-post", "data-instgrm-permalink", "data-video-id",
     ):
         val = tag.get(attr)
@@ -347,7 +349,8 @@ def classify_embeds(root: Tag) -> list[dict[str, str]]:
             continue
         kind = embed_kind(tag) or "embed"
         key = (
-            tag.get("src")
+            resolve_embed_src(tag)
+            or tag.get("src")
             or tag.get("cite")
             or tag.get("data-telegram-post")
             or tag.get("data-instgrm-permalink")
@@ -577,7 +580,7 @@ def _rewrite_images(root: Tag, page_url: str) -> None:
 
 
 def _clean_iframe(tag: Tag, page_url: str) -> bool:
-    src = _abs(tag.get("src") or tag.get("data-src") or "", page_url)
+    src = resolve_embed_src(tag, page_url)
     if not src or not _iframe_allowed(src):
         return False
     attrs = {"src": src}
@@ -642,6 +645,10 @@ def serialize_body(root: Tag, page_url: str) -> str:
     working = BeautifulSoup(str(root), "lxml")
     body = working.body or working
 
+    # Promote WP Rocket data-lazy-src and rescue <noscript> iframes first,
+    # otherwise the real YouTube/Facebook URL is lost with src="about:blank".
+    prepare_iframes(body, page_url)
+
     for junk in body.find_all(["style", "noscript", "form", "button", "svg", "link"]):
         junk.decompose()
 
@@ -669,7 +676,7 @@ def serialize_body(root: Tag, page_url: str) -> str:
                 # keep widget subtree as-is (minus junk scripts of unknown origin)
                 continue
             if name == "iframe":
-                raw = _abs(child.get("src") or child.get("data-src") or "", page_url)
+                raw = resolve_embed_src(child, page_url)
                 if not _clean_iframe(child, page_url):
                     if raw and _VIDEO_IFRAME_RE.search(raw) and not _NOT_VIDEO_IFRAME_RE.search(raw):
                         child.replace_with(_video_marker())
@@ -798,17 +805,24 @@ def extract_article(
     page_title = _meta(soup, "og:title", "twitter:title") or (
         soup.title.string.strip() if soup.title and soup.title.string else ""
     )
-    # Prefer the on-page headline if present
+    # Prefer the on-page headline, but drop badge/label elements inside the
+    # heading (nashemisto.dp.ua puts «Ексклюзив» / «Офіційно» in <span>s in
+    # the <h1>). Fall back to og:title, then the RSS title. Advertorial
+    # badges such as «Реклама» are recorded from the raw heading first.
     h1 = soup.select_one(profile["title_selector"]) if profile.get("title_selector") else None
     if h1 is None:
         h1 = soup.find("h1")
-    if h1 and h1.get_text(strip=True):
-        result["title"] = h1.get_text(" ", strip=True)
-    elif page_title:
-        result["title"] = page_title
     site = _meta(soup, "og:site_name") or profile.get("name") or result["publisher"]
     if site:
         result["publisher"] = site
+    title, ad_title_badges = resolve_page_title(
+        h1,
+        og_title=page_title,
+        rss_title=fallback_title,
+        site_name=site or profile.get("name") or "",
+    )
+    if title:
+        result["title"] = title
     # Some sites print a wrong machine-readable date (chis-chernomorsk.com.ua);
     # for those the RSS pubDate is the publish time.
     page_published = None if profile.get("ignore_page_date") else extract_page_published(soup)
@@ -844,6 +858,15 @@ def extract_article(
             result["ad_markers"] = scan_ad_markers(soup, body, final_url)
         except Exception as exc:  # never lose a story to the ad scan
             log.warning("ad scan failed for %s: %s", final_url, exc)
+        if ad_title_badges:
+            markers = result.get("ad_markers") or {}
+            if not isinstance(markers, dict):
+                markers = {}
+            strong = list(markers.get("strong") or [])
+            for badge in ad_title_badges:
+                strong.append(f"title-badge={badge}")
+            markers["strong"] = list(dict.fromkeys(strong))[:6]
+            result["ad_markers"] = markers
         if profile.get("link_image_selector"):
             # Thumbnails that link to the full-size photo (grad.ua highslide): use the link.
             for a in body.select(profile["link_image_selector"]):
@@ -859,6 +882,14 @@ def extract_article(
             for img in list(body.find_all("img")):
                 if not _profile_image_ok(img.get("src") or "", profile):
                     img.decompose()
+
+    if ad_title_badges:
+        markers = result.get("ad_markers") if isinstance(result.get("ad_markers"), dict) else {}
+        strong = list(markers.get("strong") or [])
+        for badge in ad_title_badges:
+            strong.append(f"title-badge={badge}")
+        markers["strong"] = list(dict.fromkeys(strong))[:6]
+        result["ad_markers"] = markers
 
     lead_from_profile = _lead_images(soup, profile, final_url)
     if api_poster and api_poster not in lead_from_profile:

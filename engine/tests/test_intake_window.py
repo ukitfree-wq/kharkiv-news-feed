@@ -25,15 +25,23 @@ def _row(conn, url, feed_id, published_at, status="ok", lead="https://ex/img.jpg
     })
 
 
-def test_all_regions_give_suspilne_120_and_others_default(monkeypatch):
-    for cfg_path, sid in (("config.yaml", "suspilne"), ("regions/odesa/config.yaml", "suspilne-odesa"),
-                          ("regions/dnipro/config.yaml", "suspilne-dnipro")):
+def test_intake_windows_override_only_listed_feeds():
+    feeds = [{"id": "a", "intake_minutes": 120}, {"id": "b"}, {"id": "c", "intake_minutes": 30}]
+    assert intake_windows(feeds, 30) == {"a": 120}
+
+
+def test_no_region_fetches_suspilne(monkeypatch):
+    """Suspilne was removed from all feeds on 02.12.2026 (article pages 403 to
+    GitHub runners); every region is back to the default 30-min window."""
+    for cfg_path in ("config.yaml", "regions/odesa/config.yaml", "regions/dnipro/config.yaml",
+                     "regions/lviv/config.yaml"):
         monkeypatch.setenv("NEWSFEED_CONFIG", cfg_path)
         cfg = load_config()
-        default = int(cfg.get("max_age_minutes") or 30)
-        windows = intake_windows(cfg["feeds_enabled"], default)
-        assert default == 30
-        assert windows == {sid: 120}, (cfg_path, windows)
+        feeds = cfg["feeds_enabled"]
+        assert feeds, cfg_path
+        assert not [f for f in feeds if "suspilne" in (f.get("url") or "") or "suspilne" in (f.get("id") or "")], cfg_path
+        assert not [f for f in feeds if f.get("shared_cache")], cfg_path
+        assert intake_windows(feeds, int(cfg.get("max_age_minutes") or 30)) == {}, cfg_path
 
 
 def test_late_item_is_fresh_only_inside_its_own_window():

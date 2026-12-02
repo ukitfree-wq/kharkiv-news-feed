@@ -135,6 +135,61 @@ def resolve_img_src(img: Tag, base: str) -> str:
     return ""
 
 
+def resolve_embed_src(tag: Tag, base: str = "") -> str:
+    """Real iframe/embed URL, including WP Rocket ``data-lazy-src`` when src is about:blank."""
+    for attr in _LAZY_ATTRS + ("src", "cite"):
+        val = tag.get(attr)
+        if isinstance(val, list):
+            val = val[0] if val else ""
+        val = (val or "").strip()
+        if val and not _is_placeholder(val):
+            url = force_https(_abs(val, base))
+            if url and not _is_placeholder(url):
+                return url
+    return ""
+
+
+def prepare_iframes(body: Tag, base: str = "") -> None:
+    """Promote lazy-load URLs onto ``src`` and rescue iframes hidden in ``<noscript>``.
+
+    WP Rocket and similar loaders leave ``src="about:blank"`` and put the real
+    YouTube/Facebook URL in ``data-lazy-src`` (plus a ``<noscript>`` fallback).
+    If we only read ``src`` and then drop ``<noscript>``, the embed disappears.
+    """
+    existing: set[str] = set()
+    for iframe in list(body.find_all("iframe")):
+        if iframe.find_parent("noscript"):
+            continue
+        src = resolve_embed_src(iframe, base)
+        if src:
+            iframe["src"] = src
+            existing.add(src)
+
+    for ns in list(body.find_all("noscript")):
+        iframes = list(ns.find_all("iframe"))
+        detached = False
+        if not iframes:
+            raw = ns.decode_contents()
+            if raw and "<iframe" in raw.lower():
+                iframes = list(BeautifulSoup(raw, "lxml").find_all("iframe"))
+                detached = True
+        for iframe in iframes:
+            src = resolve_embed_src(iframe, base)
+            if not src or src in existing:
+                continue
+            if detached or iframe.find_parent("noscript") is None:
+                new = BeautifulSoup("", "lxml").new_tag("iframe", src=src)
+                for key in ("width", "height", "allow", "allowfullscreen", "title", "frameborder", "scrolling"):
+                    if iframe.get(key) is not None:
+                        new[key] = iframe.get(key)
+                ns.insert_before(new)
+            else:
+                iframe.extract()
+                iframe["src"] = src
+                ns.insert_before(iframe)
+            existing.add(src)
+
+
 def image_stem(url: str) -> str:
     """Identity used to drop the same photo at multiple WordPress sizes."""
     parsed = urlparse(url or "")
@@ -335,6 +390,9 @@ def sanitize_feed_html(
     # bare t.me URL before scripts are dropped (the user's sites auto-embed it).
     convert_social_widgets(body)
 
+    # Resolve WP Rocket / lazy iframes before <noscript> fallbacks are dropped.
+    prepare_iframes(body, base_url)
+
     for junk in body.find_all(["script", "style", "noscript", "form", "button", "svg", "link", "meta"]):
         junk.decompose()
 
@@ -354,7 +412,7 @@ def sanitize_feed_html(
         img.attrs = {"src": src, "alt": alt}
 
     def _embed_src(tag: Tag) -> str:
-        return force_https(_abs(tag.get("src") or tag.get("data-src") or tag.get("cite") or "", base_url))
+        return resolve_embed_src(tag, base_url)
 
     def _convert_embed(tag: Tag, url: str | None) -> bool:
         if not url:
@@ -391,8 +449,11 @@ def sanitize_feed_html(
             continue
         if raw_src and urlparse(raw_src).scheme == "https":
             # Facebook / Instagram / anything else: visible link (core oEmbed does not apply).
-            a = BeautifulSoup("", "lxml").new_tag("a", href=raw_src)
-            a.string = raw_src
+            # Prefer the canonical post/reel URL over plugins/video.php?href=…
+            norm = normalize_social_post_url(raw_src)
+            href = norm[1] if norm else raw_src
+            a = BeautifulSoup("", "lxml").new_tag("a", href=href)
+            a.string = href
             wrap = BeautifulSoup("", "lxml").new_tag("p")
             wrap.append(a)
             target = _widget_only_parent(iframe) or iframe
@@ -416,6 +477,44 @@ def sanitize_feed_html(
     # (bare URL paragraph at the video's position). Must run before empty
     # wrappers (extraction markers) are removed.
     replace_unreproducible_videos(body)
+
+    # YouTube / Vimeo / TikTok / X <a href> → the same bare oEmbed <p> as iframes.
+    # The WP plugin only turns a URL *alone in a paragraph* into a video; an
+    # inline «Дивіться повний випуск» link would otherwise stay a hyperlink.
+    existing_oembed: set[str] = set()
+    for p in body.find_all("p"):
+        only = p.get_text(" ", strip=True)
+        url = youtube_watch_url(only) or vimeo_watch_url(only) or tiktok_watch_url(only)
+        if url and not p.find(["a", "img", "iframe"]):
+            existing_oembed.add(url)
+
+    for a in list(body.find_all("a")):
+        if a.parent is None:
+            continue
+        href = force_https(_abs(a.get("href") or "", base_url))
+        url = youtube_watch_url(href) or vimeo_watch_url(href) or tiktok_watch_url(href)
+        if not url:
+            continue
+        target = _widget_only_parent(a)
+        if target is not None:
+            if url in existing_oembed:
+                target.decompose()
+            else:
+                _replace_with_oembed(target, url)
+                existing_oembed.add(url)
+            continue
+        block: Tag = a
+        for parent in a.parents:
+            if isinstance(parent, Tag) and parent.name in {"p", "li", "div", "blockquote", "figure"}:
+                block = parent
+                break
+        a.unwrap()
+        if url not in existing_oembed:
+            para = _oembed_paragraph(url)
+            block.insert_after(para)
+            para.insert_before("\n\n")
+            para.insert_after("\n\n")
+            existing_oembed.add(url)
 
     # Drop leftover "Watch on YouTube" fallbacks from earlier feed versions.
     for p in list(body.find_all("p")):

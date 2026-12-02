@@ -350,7 +350,13 @@ def advertorial_reason(item: dict[str, Any]) -> str:
         except Exception:
             markers = None
     markers = markers if isinstance(markers, dict) else {}
-    strong = markers.get("strong") or []
+    strong = list(markers.get("strong") or [])
+    # Leading «Реклама» / «Партнерський матеріал» labels in the raw title are
+    # strong evidence. Detect them before any later title-badge stripping.
+    if not any(str(s).startswith("title-badge=") for s in strong):
+        from newsfeed.title_badges import leading_ad_title_badges
+        for badge in leading_ad_title_badges(item.get("title") or ""):
+            strong.append(f"title-badge={badge}")
     if strong:
         return "advertorial:" + ";".join(strong[:3])
     score, notes = text_score(item)

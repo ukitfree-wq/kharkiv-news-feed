@@ -113,7 +113,8 @@ request:
   rss_timeout_seconds: 20
 
 # Kharkiv owns the shared source cache: it alone fetches feeds marked
-# `shared_cache:` in feeds.yaml (the national Suspilne RSS, at most every 15 min)
+# `shared_cache:` in feeds.yaml (none since Suspilne was removed on 02.12.2026;
+# the branch still carries the polite-host backoff state)
 # and its CI step saves engine/data/source-cache to the source-cache branch,
 # which the Odesa and Dnipro jobs read. See newsfeed/shared_cache.py.
 # Polite-host settings (honest UA, backoff after 403/429) default in

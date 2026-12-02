@@ -112,9 +112,14 @@ def test_credit_line_below_video_wins_and_telegram_preferred():
         '<p><em>Відео: ХОВА</em></p>'
     )
     clean = _clean(html)
-    assert _bare(clean) == ["https://t.me/synegubov/28129"]
-    # The YouTube link stays an ordinary link (it was not an embed).
-    assert '<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">' in clean
+    # Self-hosted video → cited Telegram post; the YouTube watch link also
+    # becomes a bare oEmbed <p> so the WP plugin can turn it into a player.
+    assert _bare(clean) == [
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "https://t.me/synegubov/28129",
+    ]
+    assert '<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">' not in clean
+    assert "ролик" in clean
 
 
 def test_promo_subscribe_links_are_ignored():
@@ -208,3 +213,30 @@ def test_page_marker_ignored_when_body_has_youtube_embed():
         '<div data-nf-video="page"></div>'
     )
     assert _bare(_clean(html)) == ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"]
+
+
+def test_serialize_keeps_lazy_facebook_iframe_for_sanitizer():
+    """Odessa Life (WP Rocket): lazy Facebook reel must survive serialize_body."""
+    root = BeautifulSoup(
+        """<div class="entry-content">
+        <p>Після шторму узбережжя Національного природного парку змінилось.</p>
+        <iframe loading="lazy" src="about:blank" width="267" height="476"
+          data-rocket-lazyload="fitvidscompatible"
+          data-lazy-src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1883905996144471%2F&amp;show_text=false&amp;width=267&amp;t=0"></iframe>
+        <noscript>
+          <iframe src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1883905996144471%2F&amp;show_text=false&amp;width=267&amp;t=0" width="267" height="476"></iframe>
+        </noscript>
+        <p>Це природне явище.</p>
+        </div>""",
+        "lxml",
+    ).div
+    html = serialize_body(root, "https://odessa-life.od.ua/uk/news-uk/x")
+    assert "about:blank" not in html
+    assert "facebook.com/plugins/video.php" in html
+    assert html.lower().count("<iframe") == 1
+    clean = _clean(html)
+    assert "<iframe" not in clean.lower()
+    assert _bare(clean) == []  # Facebook stays an ordinary <a>, not a bare oEmbed <p>
+    assert '<a href="https://www.facebook.com/reel/1883905996144471">' in clean
+    assert clean.count('<a href="https://www.facebook.com/reel/1883905996144471">') == 1
+    assert "facebook.com/reel/1883905996144471" in clean

@@ -16,6 +16,7 @@ from dateutil import parser as dateparser
 
 from newsfeed.extract import guess_image_type
 from newsfeed.feed_html import sanitize_feed_html
+from newsfeed.title_badges import strip_leading_title_badges
 
 log = logging.getLogger(__name__)
 
@@ -107,7 +108,7 @@ def render_feed(channel: dict[str, str], items: list[Any], self_link: str | None
         lines.append(f'<atom:link href="{_text(self_link)}" rel="self" type="application/rss+xml"/>')
 
     for row in items:
-        title = row["title"] or ""
+        title = strip_leading_title_badges(row["title"] or "")
         link = row["canonical_url"] or ""
         publisher = row["publisher"] or ""
         category = row["category"] or ""

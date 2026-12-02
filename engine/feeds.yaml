@@ -42,22 +42,8 @@ feeds:
     category: Харків
     name: Обʼєктив
 
-  # National Suspilne feed; only items whose title matches title_keywords.txt
-  # are kept, and other regional newsrooms (/chernihiv/, /lviv/, …) are dropped.
-  - id: suspilne
-    url: https://suspilne.media/rss/all.rss
-    enabled: true
-    # One copy for all three regions, fetched by the Kharkiv job at most every
-    # 15 min (Suspilne's Cloudflare refused ~45 % of our 2-minute polls).
-    shared_cache: suspilne-all
-    min_interval_minutes: 15
-    # Intake window for this source only (others: max_age_minutes = 30). Suspilne is
-    # polled every 15 min and paused 30, then 60 min (cap) after a refusal; items
-    # published during a pause are still taken when it ends, and pending-image rows
-    # expire after the same 120 min. Dedup still applies (already kept wins).
-    intake_minutes: 120
-    category: Харків
-    name: Суспільне Харків
+  # Suspilne (suspilne.media) removed 02.12.2026: its article pages answer HTTP 403
+  # to GitHub runners, so there is no full text (owner's decision 01.12.2026).
 
   # Use nakypilo.ua, not the stale nakipelo.ua/feed/ (stuck in May 2024).
   - id: nakypilo

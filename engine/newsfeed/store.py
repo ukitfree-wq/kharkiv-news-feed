@@ -523,3 +523,51 @@ def mark_ad_scan(conn: sqlite3.Connection, article_id: int, scan_json: str, reas
         "UPDATE articles SET ad_json = ? WHERE id = ? AND ad_json IS NULL",
         (scan_json, int(article_id)),
     )
+
+
+def apply_title_badge_cleanup(conn: sqlite3.Connection) -> dict[str, int]:
+    """Clean leading editorial badges on already-collected titles.
+
+    A leading «Реклама» / partner-content label is treated as advertorial
+    first (the story leaves the feed). Other badges are stripped and the
+    stored title / title_norm / title_hash updated so the next feed write
+    is clean without re-fetching the page.
+    """
+    from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
+    from newsfeed.dedup import normalize_title, title_hash
+    from newsfeed.title_badges import leading_ad_title_badges, strip_leading_title_badges
+
+    rows = conn.execute(
+        """
+        SELECT id, title, content_text, content_html, canonical_url, ad_json
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        """
+    ).fetchall()
+    cleaned = 0
+    dropped = 0
+    for row in rows:
+        title = row["title"] or ""
+        if leading_ad_title_badges(title):
+            reason = advertorial_reason({
+                "title": title,
+                "content_text": row["content_text"] or "",
+                "content_html": row["content_html"] or "",
+                "canonical_url": row["canonical_url"] or "",
+            })
+            if reason:
+                conn.execute(
+                    "UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+                    (ADVERTORIAL_STATUS, reason, row["id"]),
+                )
+                dropped += 1
+                continue
+        cleaned_title = strip_leading_title_badges(title)
+        if cleaned_title and cleaned_title != title:
+            norm = normalize_title(cleaned_title)
+            conn.execute(
+                "UPDATE articles SET title = ?, title_norm = ?, title_hash = ? WHERE id = ?",
+                (cleaned_title, norm, title_hash(norm), row["id"]),
+            )
+            cleaned += 1
+    return {"cleaned": cleaned, "advertorial": dropped}

@@ -135,3 +135,97 @@ def test_drops_already_mirrored_automatic_og_file():
     assert out_lead == lead
     assert og not in clean
     assert all("16f4f187930859366531" not in u for u in images)
+
+
+def test_lazy_facebook_video_iframe_becomes_canonical_link():
+    """WP Rocket leaves src=about:blank and the reel URL in data-lazy-src + noscript."""
+    html = """
+    <p>Після шторму узбережжя змінилось.</p>
+    <iframe loading="lazy" src="about:blank" width="267" height="476" frameborder="0"
+      data-rocket-lazyload="fitvidscompatible"
+      data-lazy-src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1883905996144471%2F&amp;show_text=false&amp;width=267&amp;t=0"></iframe>
+    <noscript>
+      <iframe src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1883905996144471%2F&amp;show_text=false&amp;width=267&amp;t=0" width="267" height="476"></iframe>
+    </noscript>
+    <p>Причина природна.</p>
+    """
+    clean, *_ = sanitize_feed_html(html, base_url="https://odessa-life.od.ua/uk/news-uk/x")
+    assert "<iframe" not in clean.lower()
+    assert "about:blank" not in clean
+    assert clean.count('<a href="https://www.facebook.com/reel/1883905996144471">') == 1
+    assert '<a href="https://www.facebook.com/reel/1883905996144471">' in clean
+    assert "plugins/video.php" not in clean
+
+
+def test_lazy_youtube_iframe_becomes_bare_watch_url():
+    html = (
+        "<p>Дивіться сюжет.</p>"
+        '<iframe src="about:blank" data-lazy-src="https://www.youtube.com/embed/Xc_Qn-Ok-FY?rel=0" '
+        'allowfullscreen="allowfullscreen" width="560" height="315"></iframe>'
+        '<noscript><iframe src="https://www.youtube.com/embed/Xc_Qn-Ok-FY?rel=0"></iframe></noscript>'
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "<iframe" not in clean.lower()
+    assert clean.count("Xc_Qn-Ok-FY") == 1
+    assert re.search(r"<p>https://www.youtube.com/watch\?v=Xc_Qn-Ok-FY</p>", clean)
+
+
+def test_noscript_only_facebook_iframe_is_rescued():
+    html = (
+        "<p>Відео нижче.</p>"
+        "<noscript>"
+        '<iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D123456789012345"></iframe>'
+        "</noscript>"
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "<iframe" not in clean.lower()
+    assert "facebook.com/watch/?v=123456789012345" in clean
+    assert "plugins/video.php" not in clean
+
+
+def test_inline_youtube_anchor_becomes_bare_watch_paragraph():
+    """Odessa Life «Червоний Хрест»: YouTube is a sentence link, not an iframe.
+
+    The WP plugin only auto-embeds a URL that stands alone in a <p>.
+    """
+    html = (
+        "<p>Хочете побачити ці місця, старі карти та інші подробиці? "
+        '<a href="https://www.youtube.com/watch?v=Xc_Qn-Ok-FY">Дивіться повний випуск</a> '
+        "проєкту «Одеські історії» на YouTube-каналі «Одеського життя».</p>"
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "<a" not in clean
+    assert "Дивіться повний випуск" in clean
+    assert "проєкту «Одеські історії»" in clean
+    assert re.search(r"\n\n<p>https://www.youtube.com/watch\?v=Xc_Qn-Ok-FY</p>\n\n", clean)
+    assert clean.count("Xc_Qn-Ok-FY") == 1
+
+
+def test_link_only_youtube_paragraph_and_live_url():
+    html = (
+        '<p><a href="https://www.youtube.com/live/BMny53uLwAM?si=abc">Дивіться трансляцію</a></p>'
+        '<p>Далі текст без посилання.</p>'
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "Дивіться трансляцію" not in clean
+    assert "<a" not in clean
+    assert re.search(r"<p>https://www.youtube.com/watch\?v=BMny53uLwAM</p>", clean)
+    assert clean.count("BMny53uLwAM") == 1
+
+
+def test_youtube_channel_link_is_not_turned_into_oembed():
+    html = '<p>Канал: <a href="https://www.youtube.com/@OdessaLife">Одеське життя</a>.</p>'
+    clean, *_ = sanitize_feed_html(html)
+    assert '<a href="https://www.youtube.com/@OdessaLife">' in clean
+    assert not re.search(r"<p>https://www.youtube.com/", clean)
+
+
+def test_duplicate_youtube_anchors_yield_one_bare_paragraph():
+    html = (
+        '<p>Дивіться <a href="https://youtu.be/Xc_Qn-Ok-FY">тут</a> '
+        'і ще <a href="https://www.youtube.com/watch?v=Xc_Qn-Ok-FY">тут</a>.</p>'
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "<a" not in clean
+    assert clean.count("Xc_Qn-Ok-FY") == 1
+    assert "тут" in clean
