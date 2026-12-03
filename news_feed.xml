@@ -9,10 +9,45 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 03 Dec 2026 10:05:40 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 10:07:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Харківщині у собаки підтвердили сказ: тварина загинула через три дні після появи симптомів</title>
+<link>https://atn.ua/ukraine/na-kharkivshchyni-u-sobaky-pidtverdyly-skaz-tvaryna-zahynula-cherez-try-dni-pislia-poiavy-symptomiv-532662</link>
+<guid isPermaLink="true">https://atn.ua/ukraine/na-kharkivshchyni-u-sobaky-pidtverdyly-skaz-tvaryna-zahynula-cherez-try-dni-pislia-poiavy-symptomiv-532662</guid>
+<pubDate>Thu, 03 Dec 2026 10:05:17 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/ukraine/na-kharkivshchyni-u-sobaky-pidtverdyly-skaz-tvaryna-zahynula-cherez-try-dni-pislia-poiavy-symptomiv-532662">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2024/07/beshenstvo-sobaka.jpg"/></p>
+<div>
+<p>У селі Хворостове Валківської громади зафіксовано випадок сказу собаки.</p>
+<p>Про це <a href="https://t.me/khdpssgovua/5603">повідомляє </a>Головне управління Держпродспоживслужби в Харківській області.</p>
+<p>Перші ознаки захворювання у тварини спостерігалися 26 листопада 2026 року. Собака мала сильну спрагу, параліч нижньої щелепи та рясне слиновиділення. Власник намагався самостійно оглянути ротову порожнину тварини та знайти можливі сторонні предмети, не використовуючи належного захисту рук.</p>
+<p>27 листопада ветлікарі зафіксували у тварини ще й параліч задніх кінцівок, а ввечері 29 листопада собака загинув.</p>
+<p>Наступного дня ветлікарі відібрали біоматеріал для аналізу. Лабораторне дослідження 30 листопада підтвердило у тварини сказ.</p>
+<p>Власник собаки, який контактував із хворою твариною, звернувся по медичну допомогу до закладу охорони здоров’я.</p>
+<p>У селі Хворостове запровадили карантин та затвердили план ліквідації осередку сказу.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2024/07/beshenstvo-sobaka.jpg"/></p>
+<div>
+<p>У селі Хворостове Валківської громади зафіксовано випадок сказу собаки.</p>
+<p>Про це <a href="https://t.me/khdpssgovua/5603">повідомляє </a>Головне управління Держпродспоживслужби в Харківській області.</p>
+<p>Перші ознаки захворювання у тварини спостерігалися 26 листопада 2026 року. Собака мала сильну спрагу, параліч нижньої щелепи та рясне слиновиділення. Власник намагався самостійно оглянути ротову порожнину тварини та знайти можливі сторонні предмети, не використовуючи належного захисту рук.</p>
+<p>27 листопада ветлікарі зафіксували у тварини ще й параліч задніх кінцівок, а ввечері 29 листопада собака загинув.</p>
+<p>Наступного дня ветлікарі відібрали біоматеріал для аналізу. Лабораторне дослідження 30 листопада підтвердило у тварини сказ.</p>
+<p>Власник собаки, який контактував із хворою твариною, звернувся по медичну допомогу до закладу охорони здоров’я.</p>
+<p>У селі Хворостове запровадили карантин та затвердили план ліквідації осередку сказу.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2024/07/beshenstvo-sobaka.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2024/07/beshenstvo-sobaka.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2024/07/beshenstvo-sobaka.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Масштабна побутова пожежа спалахнула на Харківщині</title>
 <link>https://2day.kh.ua/ua/kharkow/u-maliy-danylivtsi-vnochi-zhorily-dvi-hospodarski-sporudy</link>
@@ -1016,21 +1051,6 @@
 <enclosure url="https://atn.ua/assets/uploads/2026/12/image-18-1170x726.jpeg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://atn.ua/assets/uploads/2026/12/image-18-1170x726.jpeg"/>
 <media:content url="https://atn.ua/assets/uploads/2026/12/image-18-1170x726.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Харків 2 грудня : російський удар по автовокзалу</title>
-<link>https://mykharkov.info/news/harkiv-2-grudnya-rosijskyj-udar-po-avtovokzalu-27809.html</link>
-<guid isPermaLink="true">https://mykharkov.info/news/harkiv-2-grudnya-rosijskyj-udar-po-avtovokzalu-27809.html</guid>
-<pubDate>Wed, 02 Dec 2026 17:39:48 +0000</pubDate>
-<dc:creator>Мій Харків</dc:creator>
-<source url="https://mykharkov.info/news/harkiv-2-grudnya-rosijskyj-udar-po-avtovokzalu-27809.html">Мій Харків</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://mykharkov.info/wp-content/uploads/2026/05/2-1.jpg"/></p><div><figure><div></div></figure><p><strong>Російський удар по автовокзалу в Харкові забрав життя шести людей, 13 постраждали, а на 3 грудня в місті оголосили День жалоби.</strong></p><p><b>Удар по автовокзалу.</b> <a href="https://mykharkov.info/news/raketnyj-udar-rosiyan-po-avtovokzalu-v-osnov-yanskomu-rajoni-harkova-shestero-lyudej-zagynuly-ponad-10-poranenyh-video-63895.html">Загинули шестеро людей, 13 постраждали</a>, одна жінка перебуває у вкрай важкому стані. Зеленський назвав удар «терором заради терору».</p><p><b>День жалоби.</b> Харків оголосив <a href="https://mykharkov.info/news/u-harkovi-3-grudnya-ogolosyly-dnem-zhaloby-za-zagyblymy-vnaslidok-rosijskogo-raketnogo-udaru-po-avtovokzalu-40065.html">День жалоби 3 грудня</a> за загиблими.</p><div><a href="https://t.me/+4P9ChlVSQ9FiNDVi"> <span> <b>Повідомляємо про небезпеку - у Telegram.</b> <span>головне за день тут · t.me/mykharkov_info</span> </span> <span>Підписатись</span> </a></div><p><b>Знеструмлення і транспорт.</b> Після удару місто частково залишилося без світла; через проблеми з електропостачанням змінили маршрути трамваїв і тролейбусів.</p><p><b>Музей ХАІ.</b> Дрон прямим ударом зруйнував музей історії ХАІ. Окремо реактивний дрон влучив у Салтівський район.</p><p><b>Область.</b> Від атак дронів загинули двоє чоловіків, 45 і 46 років. В Ізюмі після 15 авіабомб за два дні світло повернули 8 тисячам споживачів.</p><p><b>Газ і проїзд.</b> 3 грудня частина будинків на восьми вулицях лишиться без газу. Уряд поширить безкоштовний проїзд на автобусні маршрути з Харкова в радіусі 20 км.</p><div><a href="https://mykharkov.info/tag/golovni-novyny-harkova">#головні новини харкова</a> <a href="https://mykharkov.info/tag/dajdzhest">#дайджест</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="351164"><span>Корисно?</span></div></div></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://mykharkov.info/wp-content/uploads/2026/05/2-1.jpg"/></p><div><figure><div></div></figure><p><strong>Російський удар по автовокзалу в Харкові забрав життя шести людей, 13 постраждали, а на 3 грудня в місті оголосили День жалоби.</strong></p><p><b>Удар по автовокзалу.</b> <a href="https://mykharkov.info/news/raketnyj-udar-rosiyan-po-avtovokzalu-v-osnov-yanskomu-rajoni-harkova-shestero-lyudej-zagynuly-ponad-10-poranenyh-video-63895.html">Загинули шестеро людей, 13 постраждали</a>, одна жінка перебуває у вкрай важкому стані. Зеленський назвав удар «терором заради терору».</p><p><b>День жалоби.</b> Харків оголосив <a href="https://mykharkov.info/news/u-harkovi-3-grudnya-ogolosyly-dnem-zhaloby-za-zagyblymy-vnaslidok-rosijskogo-raketnogo-udaru-po-avtovokzalu-40065.html">День жалоби 3 грудня</a> за загиблими.</p><div><a href="https://t.me/+4P9ChlVSQ9FiNDVi"> <span> <b>Повідомляємо про небезпеку - у Telegram.</b> <span>головне за день тут · t.me/mykharkov_info</span> </span> <span>Підписатись</span> </a></div><p><b>Знеструмлення і транспорт.</b> Після удару місто частково залишилося без світла; через проблеми з електропостачанням змінили маршрути трамваїв і тролейбусів.</p><p><b>Музей ХАІ.</b> Дрон прямим ударом зруйнував музей історії ХАІ. Окремо реактивний дрон влучив у Салтівський район.</p><p><b>Область.</b> Від атак дронів загинули двоє чоловіків, 45 і 46 років. В Ізюмі після 15 авіабомб за два дні світло повернули 8 тисячам споживачів.</p><p><b>Газ і проїзд.</b> 3 грудня частина будинків на восьми вулицях лишиться без газу. Уряд поширить безкоштовний проїзд на автобусні маршрути з Харкова в радіусі 20 км.</p><div><a href="https://mykharkov.info/tag/golovni-novyny-harkova">#головні новини харкова</a> <a href="https://mykharkov.info/tag/dajdzhest">#дайджест</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="351164"><span>Корисно?</span></div></div></div>]]></content:encoded>
-<enclosure url="https://mykharkov.info/wp-content/uploads/2026/05/2-1.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://mykharkov.info/wp-content/uploads/2026/05/2-1.jpg"/>
-<media:content url="https://mykharkov.info/wp-content/uploads/2026/05/2-1.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
