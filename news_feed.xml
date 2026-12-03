@@ -9,10 +9,45 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 03 Dec 2026 10:21:52 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 10:23:38 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Люботині на Харківщині оновили електромережі та встановили нову підстанцію</title>
+<link>https://atn.ua/ukraine/u-liubotyni-na-kharkivshchyni-onovyly-elektromerezhi-ta-vstanovyly-novu-pidstantsiiu-532663</link>
+<guid isPermaLink="true">https://atn.ua/ukraine/u-liubotyni-na-kharkivshchyni-onovyly-elektromerezhi-ta-vstanovyly-novu-pidstantsiiu-532663</guid>
+<pubDate>Thu, 03 Dec 2026 10:21:27 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/ukraine/u-liubotyni-na-kharkivshchyni-onovyly-elektromerezhi-ta-vstanovyly-novu-pidstantsiiu-532663">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42-2.jpg"/></p>
+<div>
+<p>У Люботині завершили масштабну реконструкцію електромереж: встановили дві підстанції та збільшили кількість ліній.</p>
+<p>Про це <a href="https://t.me/kharkivenergy/2466">повідомляє </a>Харківобленерго.</p>
+<p>Енергетики замінили стару трансформаторну підстанцію на нову, встановили додаткову розвантажувальну ТП. Кількість ліній 0,4 кВ збільшили з двох до семи.</p>
+<figure><img alt="У Люботині на Харківщині оновили електромережі та встановили нову підстанцію 7" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-12-58-1024x625.jpg"/></figure>
+<figure><img alt="У Люботині на Харківщині оновили електромережі та встановили нову підстанцію 9" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42.jpg"/></figure>
+<p>Під час робіт оновили понад 5 км мереж: замінили 266 опор, неізольований провід – на сучасний СІП, а також 225 відгалужень до споживачів. Крім того, встановили нові лічильники з можливістю дистанційного зчитування.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42-2.jpg"/></p>
+<div>
+<p>У Люботині завершили масштабну реконструкцію електромереж: встановили дві підстанції та збільшили кількість ліній.</p>
+<p>Про це <a href="https://t.me/kharkivenergy/2466">повідомляє </a>Харківобленерго.</p>
+<p>Енергетики замінили стару трансформаторну підстанцію на нову, встановили додаткову розвантажувальну ТП. Кількість ліній 0,4 кВ збільшили з двох до семи.</p>
+<figure><img alt="У Люботині на Харківщині оновили електромережі та встановили нову підстанцію 7" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-12-58-1024x625.jpg"/></figure>
+<figure><img alt="У Люботині на Харківщині оновили електромережі та встановили нову підстанцію 9" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42.jpg"/></figure>
+<p>Під час робіт оновили понад 5 км мереж: замінили 266 опор, неізольований провід – на сучасний СІП, а також 225 відгалужень до споживачів. Крім того, встановили нові лічильники з можливістю дистанційного зчитування.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42-2.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42-2.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42-2.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-12-58-1024x625.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-03_12-08-42.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Що мотивує молодь Харківщини покращувати володіння українською – опитування</title>
 <link>https://objectiv.tv/uk/objectively/2026/12/03/shho-motivuye-molod-harkivshhini-pokrashhuvati-volodinnya-ukrayinskoyu-opituvannya</link>
@@ -1007,34 +1042,6 @@
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/image-55.png" medium="image" type="image/png"/>
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/image-56.png" medium="image" type="image/png"/>
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/image-57.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Удар по автовокзалу у Харкові: енергетики відновили електропостачання</title>
-<link>https://objectiv.tv/uk/objectively/2026/12/02/udar-po-avtovokzalu-u-harkovi-energetiki-vidnovili-elektropostachannya</link>
-<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/02/udar-po-avtovokzalu-u-harkovi-energetiki-vidnovili-elektropostachannya</guid>
-<pubDate>Wed, 02 Dec 2026 18:04:47 +0000</pubDate>
-<dc:creator>МГ «Обʼєктив»</dc:creator>
-<source url="https://objectiv.tv/uk/objectively/2026/12/02/udar-po-avtovokzalu-u-harkovi-energetiki-vidnovili-elektropostachannya">МГ «Обʼєктив»</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b8cee88a9b6c2142e0cb.webp"/></p>
-<div><p><em><span><span>У Харкові енергетики усунули пошкодження після варварського удару по автовокзалу. В АТ “Харківобленерго” </span></span><a href="https://t.me/kharkivenergy/2457"><span><span>повідомили</span></span></a><span><span>, що електропостачання відновлено для всіх споживачів.</span></span></em></p><p><span><span>Більшість знеструмлених споживачів енергетики змогли оперативно запитати за резервними схемами. Пошкодження ремонтували до вечора.</span></span></p><p><span><span>“Ремонтні бригади працювали в найскладніших умовах – під постійною загрозою повторних ворожих ударів. У місті не вщухали сигнали повітряної тривоги, проте навіть із настанням темряви роботи з відновлення електромереж не припинялися”, – розповіли у “Харківобленерго”.</span></span></p><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/61ba0baf5088ad07015a.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e2504b0011f62ede0ad3.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/66f8c03f7aa2f49f7d95.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e5238cfbf8e474c1fceb.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4eff499e42f47f27ec3a.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><p><span><span>Нагадаємо, вранці 2 грудня близько 10:10 </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/02/prilit-po-avtovokzalu-v-harkovi-znikaye-svitlo-ye-zagibli-ta-poraneni/"><span><span>у Харкові пролунав вибух</span></span></a><span><span>. Незабаром мер Ігор Терехов повідомив про «приліт» по автовокзалу. Відомо про шість загиблих та 13 постраждалих. У частині міста виникли проблеми зі світлом. </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/02/z-yavilis-foto-ta-video-naslidkiv-udaru-po-avtovokzalu-v-harkovi/"><span><span>У ДСНС опублікували фото та відео наслідків.</span></span></a></p></div>
-<p></p>
-<p></p>
-<p></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b8cee88a9b6c2142e0cb.webp"/></p>
-<div><p><em><span><span>У Харкові енергетики усунули пошкодження після варварського удару по автовокзалу. В АТ “Харківобленерго” </span></span><a href="https://t.me/kharkivenergy/2457"><span><span>повідомили</span></span></a><span><span>, що електропостачання відновлено для всіх споживачів.</span></span></em></p><p><span><span>Більшість знеструмлених споживачів енергетики змогли оперативно запитати за резервними схемами. Пошкодження ремонтували до вечора.</span></span></p><p><span><span>“Ремонтні бригади працювали в найскладніших умовах – під постійною загрозою повторних ворожих ударів. У місті не вщухали сигнали повітряної тривоги, проте навіть із настанням темряви роботи з відновлення електромереж не припинялися”, – розповіли у “Харківобленерго”.</span></span></p><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/61ba0baf5088ad07015a.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e2504b0011f62ede0ad3.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/66f8c03f7aa2f49f7d95.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e5238cfbf8e474c1fceb.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4eff499e42f47f27ec3a.webp"/><figcaption>Фото: АТ “Харківобленерго”</figcaption></figure><p><span><span>Нагадаємо, вранці 2 грудня близько 10:10 </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/02/prilit-po-avtovokzalu-v-harkovi-znikaye-svitlo-ye-zagibli-ta-poraneni/"><span><span>у Харкові пролунав вибух</span></span></a><span><span>. Незабаром мер Ігор Терехов повідомив про «приліт» по автовокзалу. Відомо про шість загиблих та 13 постраждалих. У частині міста виникли проблеми зі світлом. </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/02/z-yavilis-foto-ta-video-naslidkiv-udaru-po-avtovokzalu-v-harkovi/"><span><span>У ДСНС опублікували фото та відео наслідків.</span></span></a></p></div>
-<p></p>
-<p></p>
-<p></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b8cee88a9b6c2142e0cb.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b8cee88a9b6c2142e0cb.webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b8cee88a9b6c2142e0cb.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/61ba0baf5088ad07015a.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e2504b0011f62ede0ad3.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/66f8c03f7aa2f49f7d95.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e5238cfbf8e474c1fceb.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4eff499e42f47f27ec3a.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
