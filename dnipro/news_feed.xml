@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 03 Dec 2026 07:37:35 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 07:39:19 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -107,7 +107,7 @@
 <source url="https://ukrinform.ua/rubric-regions/4191181-u-kievi-zacinili-dla-pasaziriv-stanciu-metro-geroiv-dnipra.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2021_04/thumb_files/630_360_1619529497-373.jpg"/></p>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6c3d8e5c329c1562ab67.jpg"/></p>
 <div>
 <div>У Києві станція метро "Героїв Дніпра" тимчасово зачинена для пасажирських перевезень у звичайному режимі.</div>
 <div>
@@ -119,7 +119,7 @@
 <p><em>Фото: Офіційний портал Києва</em></p>
 </div>
 </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2021_04/thumb_files/630_360_1619529497-373.jpg"/></p>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6c3d8e5c329c1562ab67.jpg"/></p>
 <div>
 <div>У Києві станція метро "Героїв Дніпра" тимчасово зачинена для пасажирських перевезень у звичайному режимі.</div>
 <div>
@@ -131,9 +131,9 @@
 <p><em>Фото: Офіційний портал Києва</em></p>
 </div>
 </div>]]></content:encoded>
-<enclosure url="https://static.ukrinform.com/photos/2021_04/thumb_files/630_360_1619529497-373.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://static.ukrinform.com/photos/2021_04/thumb_files/630_360_1619529497-373.jpg"/>
-<media:content url="https://static.ukrinform.com/photos/2021_04/thumb_files/630_360_1619529497-373.jpg" medium="image" type="image/jpeg"/>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6c3d8e5c329c1562ab67.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6c3d8e5c329c1562ab67.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6c3d8e5c329c1562ab67.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Проліска Кривий Ріг забезпечила 905 родин Апостолового наборами для утеплення</title>
@@ -319,7 +319,7 @@
 <source url="https://ukrinform.ua/rubric-regions/4191154-armia-rf-majze-10-raziv-atakuvala-nikopolskij-rajon-bezpilotnikami.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2025_07/thumb_files/630_360_1753941730-778.jpg"/></p>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e6560c6fe6d292216740.jpg"/></p>
 <div>
 <div>Російська армія з вечора 2 грудня майже 10 разів атакувала Нікопольський район Дніпропетровської області безпілотниками.</div>
 <div>
@@ -329,7 +329,7 @@
 <p>Як повідомляв Укрінформ, 2 грудня протягом дня росіяни понад 40 разів атакували БПЛА чотири райони Дніпропетровщини,<a href="https://www.ukrinform.ua/rubric-regions/4191035-rosiani-protagom-dna-ponad-40-raziv-atakuvali-dnipropetrovsinu-troe-poranenih.html"> троє людей дістали поранень.</a></p>
 </div>
 </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2025_07/thumb_files/630_360_1753941730-778.jpg"/></p>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e6560c6fe6d292216740.jpg"/></p>
 <div>
 <div>Російська армія з вечора 2 грудня майже 10 разів атакувала Нікопольський район Дніпропетровської області безпілотниками.</div>
 <div>
@@ -339,9 +339,9 @@
 <p>Як повідомляв Укрінформ, 2 грудня протягом дня росіяни понад 40 разів атакували БПЛА чотири райони Дніпропетровщини,<a href="https://www.ukrinform.ua/rubric-regions/4191035-rosiani-protagom-dna-ponad-40-raziv-atakuvali-dnipropetrovsinu-troe-poranenih.html"> троє людей дістали поранень.</a></p>
 </div>
 </div>]]></content:encoded>
-<enclosure url="https://static.ukrinform.com/photos/2025_07/thumb_files/630_360_1753941730-778.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://static.ukrinform.com/photos/2025_07/thumb_files/630_360_1753941730-778.jpg"/>
-<media:content url="https://static.ukrinform.com/photos/2025_07/thumb_files/630_360_1753941730-778.jpg" medium="image" type="image/jpeg"/>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e6560c6fe6d292216740.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e6560c6fe6d292216740.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e6560c6fe6d292216740.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Двоє гравців «Кривбаса» потрапили до збірної туру УПЛ: перед матчем із «Шахтарем» повертається капітан</title>
@@ -1026,7 +1026,7 @@
 <source url="https://ukrinform.ua/rubric-regions/4191134-dnipropetrovsina-otrimae-dodatkovo-96-generatoriv.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2026_05/thumb_files/630_360_1779103664-552.jpg"/></p>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/246dc8d1c0dffd60ec45.jpg"/></p>
 <div>
 <div>Загальна потужність додаткового обладнання, яке отримає Дніпропетровська область, становить майже 34 МВт.</div>
 <div>
@@ -1040,7 +1040,7 @@
 <p><em>Фото ілюстративне</em></p>
 </div>
 </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2026_05/thumb_files/630_360_1779103664-552.jpg"/></p>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/246dc8d1c0dffd60ec45.jpg"/></p>
 <div>
 <div>Загальна потужність додаткового обладнання, яке отримає Дніпропетровська область, становить майже 34 МВт.</div>
 <div>
@@ -1054,9 +1054,9 @@
 <p><em>Фото ілюстративне</em></p>
 </div>
 </div>]]></content:encoded>
-<enclosure url="https://static.ukrinform.com/photos/2026_05/thumb_files/630_360_1779103664-552.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://static.ukrinform.com/photos/2026_05/thumb_files/630_360_1779103664-552.jpg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_05/thumb_files/630_360_1779103664-552.jpg" medium="image" type="image/jpeg"/>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/246dc8d1c0dffd60ec45.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/246dc8d1c0dffd60ec45.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/246dc8d1c0dffd60ec45.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Пішов добровольцем на другий день війни: у Дніпрі вшанували пам’ять полеглих Героїв</title>
@@ -1145,40 +1145,29 @@
 <source url="https://ukrinform.ua/rubric-regions/4191106-dnipro-i-zaporizza-otrimaut-dodatkovi-generatori-j-avtobusi-prezident.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg"/></p>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0955f9d702844ae01d61.jpg"/></p>
 <div>
 <div>Президент України Володимир Зеленський зустрівся із представниками громад Дніпропетровщини та Запоріжжя. </div>
 <div>
 <p>Він обговорив із ними посилення протиповітряної оборони, забезпечення електроенергією, опаленням і транспортом. Про це Глава держави повідомив у <a href="https://www.facebook.com/reel/1179314361091309?locale=uk_UA">Фейсбуці</a>, передає Укрінформ.</p>
 <p>
 <a href="https://www.ukrinform.ua/rubric-regions/4191106-dnipro-i-zaporizza-otrimaut-dodatkovi-generatori-j-avtobusi-prezident.html">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-5181.jpeg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b8397f96234daa8b0a71.jpg"/>
 <span>
 <span>Президент Володимир Зеленський зустрівся із представниками громад Дніпропетровщини та Запоріжжя/Фото: president.gov.ua</span>
 </span>
 <span>1 / 10</span>
 </a>
-</p><div> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-5181.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5181.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3826.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3826.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-5973.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5973.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3461.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3461.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3142.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3142.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-7786.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241508-1438.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241508-1438.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241509-1435.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-1435.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241509-3455.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-3455.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241509-5041.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-5041.jpeg"/>
-</a></div>
+</p><div>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6eb4bbda761342c41312.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/cab391a1869c91aa699b.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3688922734e2d5659ffe.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e9de59e10d1966dc8249.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8ad24430dbdb37d62659.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/eba9be54ce51fe4ea306.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f268a68e6a59d9925f6b.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3bbe46643379cccd0a57.jpg"/>
+</div>
 «Зустрівся з представниками громад Дніпровщини та Запоріжжя: керівниками громад, енергетиками, медиками, освітянами, ветеранами, представниками бізнесу та громадських організацій. Вдячний кожному за те, що в цей найскладніший для нашої держави час ви підтримуєте людей і свої регіони», - зазначив <a href="https://www.ukrinform.ua/tag-zelenskij">Зеленський</a>.
 
 <p>За його словами, під час зустрічі найважливіші на сьогодні питання: посилення протиповітряної оборони для захисту енергетичних і логістичних об’єктів, опалення та електроенергію, забезпечення людей транспортом.</p>
@@ -1190,40 +1179,29 @@
 <p>Як повідомляв Укрінформ, <a href="https://www.ukrinform.ua/rubric-regions/4190052-najskladnisa-situacia-z-elektroenergieu-u-dnipri-ta-pavlogradi-zelenskij.html">Президент України Володимир Зеленський</a> заявив, що найскладніша ситуація в енергетиці зараз на Дніпропетровщині - у Дніпрі, Павлограді та деяких інших громадах.</p>
 </div>
 </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg"/></p>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0955f9d702844ae01d61.jpg"/></p>
 <div>
 <div>Президент України Володимир Зеленський зустрівся із представниками громад Дніпропетровщини та Запоріжжя. </div>
 <div>
 <p>Він обговорив із ними посилення протиповітряної оборони, забезпечення електроенергією, опаленням і транспортом. Про це Глава держави повідомив у <a href="https://www.facebook.com/reel/1179314361091309?locale=uk_UA">Фейсбуці</a>, передає Укрінформ.</p>
 <p>
 <a href="https://www.ukrinform.ua/rubric-regions/4191106-dnipro-i-zaporizza-otrimaut-dodatkovi-generatori-j-avtobusi-prezident.html">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-5181.jpeg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b8397f96234daa8b0a71.jpg"/>
 <span>
 <span>Президент Володимир Зеленський зустрівся із представниками громад Дніпропетровщини та Запоріжжя/Фото: president.gov.ua</span>
 </span>
 <span>1 / 10</span>
 </a>
-</p><div> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-5181.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5181.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3826.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3826.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-5973.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5973.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3461.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3461.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3142.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3142.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-7786.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241508-1438.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241508-1438.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241509-1435.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-1435.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241509-3455.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-3455.jpeg"/>
-</a> <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241509-5041.jpeg">
-<img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-5041.jpeg"/>
-</a></div>
+</p><div>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6eb4bbda761342c41312.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/cab391a1869c91aa699b.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3688922734e2d5659ffe.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e9de59e10d1966dc8249.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8ad24430dbdb37d62659.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/eba9be54ce51fe4ea306.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f268a68e6a59d9925f6b.jpg"/>
+<img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3bbe46643379cccd0a57.jpg"/>
+</div>
 «Зустрівся з представниками громад Дніпровщини та Запоріжжя: керівниками громад, енергетиками, медиками, освітянами, ветеранами, представниками бізнесу та громадських організацій. Вдячний кожному за те, що в цей найскладніший для нашої держави час ви підтримуєте людей і свої регіони», - зазначив <a href="https://www.ukrinform.ua/tag-zelenskij">Зеленський</a>.
 
 <p>За його словами, під час зустрічі найважливіші на сьогодні питання: посилення протиповітряної оборони для захисту енергетичних і логістичних об’єктів, опалення та електроенергію, забезпечення людей транспортом.</p>
@@ -1235,20 +1213,18 @@
 <p>Як повідомляв Укрінформ, <a href="https://www.ukrinform.ua/rubric-regions/4190052-najskladnisa-situacia-z-elektroenergieu-u-dnipri-ta-pavlogradi-zelenskij.html">Президент України Володимир Зеленський</a> заявив, що найскладніша ситуація в енергетиці зараз на Дніпропетровщині - у Дніпрі, Павлограді та деяких інших громадах.</p>
 </div>
 </div>]]></content:encoded>
-<enclosure url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-5181.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5181.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3826.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5973.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3461.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3142.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241508-1438.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-1435.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-3455.jpeg" medium="image" type="image/jpeg"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241509-5041.jpeg" medium="image" type="image/jpeg"/>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0955f9d702844ae01d61.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0955f9d702844ae01d61.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0955f9d702844ae01d61.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b8397f96234daa8b0a71.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6eb4bbda761342c41312.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/cab391a1869c91aa699b.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3688922734e2d5659ffe.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e9de59e10d1966dc8249.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8ad24430dbdb37d62659.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/eba9be54ce51fe4ea306.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f268a68e6a59d9925f6b.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3bbe46643379cccd0a57.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>На Новопавлівському (Дніпропетровщина) та Добропільському напрямках змінилися сірі зони: що відомо</title>
@@ -1790,7 +1766,7 @@
 <source url="https://ukrinform.ua/rubric-regions/4191063-zelenskij-u-dnipri-vidznaciv-nagorodami-poranenih-vijskovih-i-medikiv.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796235365-751.png"/></p>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c511aa1406ef122a8d66.png"/></p>
 <div>
 <div>Президент Володимир Зеленський відвідав у Дніпрі українських військових, які проходять лікування та реабілітацію після поранень, і відзначив їх державними нагородами. Також нагороди отримали медики, які рятують життя захисників і допомагають їм відновлюватися.</div>
 <div>
@@ -1803,7 +1779,7 @@
 <p>Як повідомляв Укрінформ, <a href="https://www.ukrinform.ua/rubric-ato/4191041-prezident-vidvidav-komandnij-punkt-ugrupovanna-azov-ta-zaaviv-pro-zacistku-dobropilla.html">Президент Володимир Зеленський</a> відвідав командний пункт угруповання військ "Азов" на Дніпропетровщині, де зустрівся з командирами бригад і підрозділів та повідомив про зачистку Добропілля.</p>
 </div>
 </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796235365-751.png"/></p>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c511aa1406ef122a8d66.png"/></p>
 <div>
 <div>Президент Володимир Зеленський відвідав у Дніпрі українських військових, які проходять лікування та реабілітацію після поранень, і відзначив їх державними нагородами. Також нагороди отримали медики, які рятують життя захисників і допомагають їм відновлюватися.</div>
 <div>
@@ -1816,9 +1792,9 @@
 <p>Як повідомляв Укрінформ, <a href="https://www.ukrinform.ua/rubric-ato/4191041-prezident-vidvidav-komandnij-punkt-ugrupovanna-azov-ta-zaaviv-pro-zacistku-dobropilla.html">Президент Володимир Зеленський</a> відвідав командний пункт угруповання військ "Азов" на Дніпропетровщині, де зустрівся з командирами бригад і підрозділів та повідомив про зачистку Добропілля.</p>
 </div>
 </div>]]></content:encoded>
-<enclosure url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796235365-751.png" type="image/png" length="0"/>
-<media:thumbnail url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796235365-751.png"/>
-<media:content url="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796235365-751.png" medium="image" type="image/png"/>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c511aa1406ef122a8d66.png" type="image/png" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c511aa1406ef122a8d66.png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c511aa1406ef122a8d66.png" medium="image" type="image/png"/>
 </item>
 <item>
 <title>На Дніпропетровщині медики врятували юнака, який п’яним упав у річку</title>
