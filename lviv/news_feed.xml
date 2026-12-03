@@ -9,10 +9,41 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 03 Dec 2026 09:39:16 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 09:41:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Термінали Starlink на Львівщині можна верифікувати без KIT-номера</title>
+<link>https://dailylviv.com/news/vlada/terminaly-starlink-na-lvivshchyni-mozhna-veryfikuvaty-bez-kit-nomera-200518</link>
+<guid isPermaLink="true">https://dailylviv.com/news/vlada/terminaly-starlink-na-lvivshchyni-mozhna-veryfikuvaty-bez-kit-nomera-200518</guid>
+<pubDate>Thu, 03 Dec 2026 09:41:03 +0000</pubDate>
+<dc:creator>DailyLviv.com</dc:creator>
+<source url="https://dailylviv.com/news/vlada/terminaly-starlink-na-lvivshchyni-mozhna-veryfikuvaty-bez-kit-nomera-200518">DailyLviv.com</source>
+<category>Львів</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/a76ace28e122e7227915.webp"/></p><p>
+            Замість нього власники можуть використати KFV-номер пристрою.
+        </p>
+<div>
+<figure><figcaption><span>Фото: Львівська обласна військова адміністрація</span></figcaption></figure>
+</div>
+<div>
+<p>На Львівщині власники терміналів Starlink можуть пройти верифікацію обладнання без KIT-номера. Про це повідомляє <a href="https://loda.gov.ua/news/184420">пресслужба Львівської обласної військової адміністрації</a>, інформує <a href="https://dailylviv.com/novyny">DailyLviv.com</a>.</p><p>Раніше відсутність KIT-номера на пакуванні чи в документах могла завадити реєстрації. Тепер для верифікації можна використати альтернативний ідентифікатор — KFV-номер.</p><p>Для заявки потрібно підготувати KIT- та/або KFV-номер і унікальний ідентифікатор термінала (UTID). За наявності можна також вказати Dish ID та номер облікового запису Starlink.</p><p>Спосіб подання заявки залежить від статусу власника обладнання:</p><ul><li>юридичні особи та їхні відокремлені підрозділи можуть пройти верифікацію онлайн через портал Дія. Послуга доступна підприємствам та організаціям, зареєстрованим у Єдиному державному реєстрі понад рік;</li><li>фізичні особи та фізичні особи-підприємці можуть подати заявку особисто в будь-якому ЦНАПі Львівщини або у відділенні Нової пошти.</li></ul><p>Фізична особа або підприємець може подати повідомлення не більш ніж на три термінали. Обладнання потрібно принести із собою, щоб адміністратор звірив його дані.</p><p>Верифікація дозволяє внести термінал до «білого списку», необхідного для його подальшої роботи в мережі.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/a76ace28e122e7227915.webp"/></p><p>
+            Замість нього власники можуть використати KFV-номер пристрою.
+        </p>
+<div>
+<figure><figcaption><span>Фото: Львівська обласна військова адміністрація</span></figcaption></figure>
+</div>
+<div>
+<p>На Львівщині власники терміналів Starlink можуть пройти верифікацію обладнання без KIT-номера. Про це повідомляє <a href="https://loda.gov.ua/news/184420">пресслужба Львівської обласної військової адміністрації</a>, інформує <a href="https://dailylviv.com/novyny">DailyLviv.com</a>.</p><p>Раніше відсутність KIT-номера на пакуванні чи в документах могла завадити реєстрації. Тепер для верифікації можна використати альтернативний ідентифікатор — KFV-номер.</p><p>Для заявки потрібно підготувати KIT- та/або KFV-номер і унікальний ідентифікатор термінала (UTID). За наявності можна також вказати Dish ID та номер облікового запису Starlink.</p><p>Спосіб подання заявки залежить від статусу власника обладнання:</p><ul><li>юридичні особи та їхні відокремлені підрозділи можуть пройти верифікацію онлайн через портал Дія. Послуга доступна підприємствам та організаціям, зареєстрованим у Єдиному державному реєстрі понад рік;</li><li>фізичні особи та фізичні особи-підприємці можуть подати заявку особисто в будь-якому ЦНАПі Львівщини або у відділенні Нової пошти.</li></ul><p>Фізична особа або підприємець може подати повідомлення не більш ніж на три термінали. Обладнання потрібно принести із собою, щоб адміністратор звірив його дані.</p><p>Верифікація дозволяє внести термінал до «білого списку», необхідного для його подальшої роботи в мережі.</p>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/a76ace28e122e7227915.webp" type="image/webp" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/a76ace28e122e7227915.webp"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/a76ace28e122e7227915.webp" medium="image" type="image/webp"/>
+</item>
 <item>
 <title>Тепер у Львові можна буде здавати протерміновані ліки. Перелік препаратів</title>
 <link>https://tvoemisto.tv/uk/news/14544-teper-u-lvovi-mozhna-bude-zdavaty-proterminovani-liky-perelik-preparativ</link>
@@ -1606,37 +1637,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/6e5fd0714af253faf5c4.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/6e5fd0714af253faf5c4.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/9d17e03e2aa71b4b718a.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Три суди одночасно намагалися «замінувати» на Львівщині</title>
-<link>https://dailylviv.com/news/sytuatsiyi-i-pryhody/try-sudy-odnochasno-namahalysya-zaminuvaty-na-lvivshchyni-200485</link>
-<guid isPermaLink="true">https://dailylviv.com/news/sytuatsiyi-i-pryhody/try-sudy-odnochasno-namahalysya-zaminuvaty-na-lvivshchyni-200485</guid>
-<pubDate>Wed, 02 Dec 2026 17:12:00 +0000</pubDate>
-<dc:creator>DailyLviv.com</dc:creator>
-<source url="https://dailylviv.com/news/sytuatsiyi-i-pryhody/try-sudy-odnochasno-namahalysya-zaminuvaty-na-lvivshchyni-200485">DailyLviv.com</source>
-<category>Львів</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/b457227239dcf46031ea.jpg"/></p><p>
-            З будівель оперативно евакуювали понад 40 людей.
-        </p>
-<div>
-
-</div>
-<div>
-<p>На Львівщині правоохоронці перевірили три районні суди через повідомлення про замінування, повідомили у <a href="https://www.facebook.com/dczlvoda">департаменті з питань цивільного захисту ЛОВА</a>, пише <a href="https://dailylviv.com/news">DailyLviv.com.</a></p><p>Учора, 1 грудня, до правоохоронних органів надійшла інформація про нібито замінування одразу трьох районних судів у Львівській області. З будівель оперативно евакуювали понад 40 людей.</p><p>За даними Національної поліції, анонімні сповіщення надходили вранці майже одночасно:</p><ul><li><p>09:26 — про замінування Городоцького районного суду в місті Городок (на безпечну відстань вивели 21 особу);</p></li><li><p>09:34 — про замінування Буського районного суду в місті Буськ (евакуйовано 13 осіб);</p></li><li><p>09:34 — про замінування Камʼянка-Бузького районного суду в місті Камʼянка-Бузька (евакуйовано 10 осіб).</p></li></ul><p>На місця подій негайно виїхали слідчо-оперативні групи та вибухотехніки. Фахівці ретельно обстежили приміщення установ та прилеглі до них території.</p><p>У результаті перевірок жодних вибухонебезпечних предметів чи речовин не виявлено — усі повідомлення виявилися хибними. Після завершення огляду суди відновили роботу у звичному режимі.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/b457227239dcf46031ea.jpg"/></p><p>
-            З будівель оперативно евакуювали понад 40 людей.
-        </p>
-<div>
-
-</div>
-<div>
-<p>На Львівщині правоохоронці перевірили три районні суди через повідомлення про замінування, повідомили у <a href="https://www.facebook.com/dczlvoda">департаменті з питань цивільного захисту ЛОВА</a>, пише <a href="https://dailylviv.com/news">DailyLviv.com.</a></p><p>Учора, 1 грудня, до правоохоронних органів надійшла інформація про нібито замінування одразу трьох районних судів у Львівській області. З будівель оперативно евакуювали понад 40 людей.</p><p>За даними Національної поліції, анонімні сповіщення надходили вранці майже одночасно:</p><ul><li><p>09:26 — про замінування Городоцького районного суду в місті Городок (на безпечну відстань вивели 21 особу);</p></li><li><p>09:34 — про замінування Буського районного суду в місті Буськ (евакуйовано 13 осіб);</p></li><li><p>09:34 — про замінування Камʼянка-Бузького районного суду в місті Камʼянка-Бузька (евакуйовано 10 осіб).</p></li></ul><p>На місця подій негайно виїхали слідчо-оперативні групи та вибухотехніки. Фахівці ретельно обстежили приміщення установ та прилеглі до них території.</p><p>У результаті перевірок жодних вибухонебезпечних предметів чи речовин не виявлено — усі повідомлення виявилися хибними. Після завершення огляду суди відновили роботу у звичному режимі.</p>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/b457227239dcf46031ea.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/b457227239dcf46031ea.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/b457227239dcf46031ea.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
