@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import requests
+
 from newsfeed.image_mirror import ImageMirror
 
 
@@ -47,12 +49,17 @@ def test_rewrites_only_listed_hosts(tmp_path):
     assert (tmp_path / "stage" / new.rsplit("/", 1)[1]).read_bytes() == b"JPEG"
 
 
-def test_failed_download_keeps_original(tmp_path):
+def test_failed_download_keeps_lead_but_drops_body(tmp_path):
     a = "https://od-news.com/wp-content/uploads/2026/11/a.jpeg"
     m, _ = _mirror(tmp_path, {a: _Resp(403, "text/html")})
-    item = {"canonical_url": "https://od-news.com/x/", "content_html": f'<img src="{a}"/>', "lead_image": a, "images": [a]}
+    item = {"canonical_url": "https://od-news.com/x/", "content_html": f'<p><img src="{a}"/></p><p>text</p>', "lead_image": a, "images": [a]}
     m.apply(item)
-    assert item["lead_image"] == a and item["images"] == [a] and a in item["content_html"]
+    # Lead stays so require_image can hold the item for a later retry.
+    assert item["lead_image"] == a
+    # Body copy is dropped so a WordPress importer is not left hanging on it.
+    assert a not in item["content_html"]
+    assert item["images"] == []
+    assert "text" in item["content_html"]
 
 
 def test_finalize_keeps_only_referenced_and_reuses_published(tmp_path):
@@ -142,7 +149,7 @@ def test_retries_on_403_then_succeeds(tmp_path):
     assert slept  # backoff between failed attempts
 
 
-def test_retries_exhausted_keeps_original(tmp_path):
+def test_retries_exhausted_keeps_lead_drops_body(tmp_path):
     a = "https://cdn4.suspilne.media/images/resize/1040x0.1/x.jpg"
     m, _ = _mirror(tmp_path, {a: _Resp(403, "text/html")})
     m.max_attempts = 3
@@ -150,9 +157,11 @@ def test_retries_exhausted_keeps_original(tmp_path):
     m.request_gap_seconds = 0
     m._sleep = lambda s: None
     # session.get always returns the same 403
-    item = {"canonical_url": "https://suspilne.media/x/", "content_html": f'<img src="{a}"/>', "lead_image": a, "images": [a]}
+    item = {"canonical_url": "https://suspilne.media/x/", "content_html": f'<p><img src="{a}"/></p>', "lead_image": a, "images": [a]}
     m.apply(item)
-    assert item["lead_image"] == a and a in item["content_html"]
+    assert item["lead_image"] == a
+    assert a not in item["content_html"]
+    assert item["images"] == []
     assert m.failed >= 1
 
 
@@ -208,3 +217,121 @@ def test_dnipro_and_lviv_mirror_ukrinform_photos():
     for cfg in (kh, oh):
         hosts = [h.lower() for h in (cfg.get("image_mirror") or {}).get("hosts") or []]
         assert "static.ukrinform.com" not in hosts
+
+
+def test_failed_adm_body_dropped_other_lead_kept(tmp_path):
+    lead = "https://dnipro.tv/wp-content/uploads/2026/12/lead.jpg"
+    body = "https://adm.dp.gov.ua/storage/app/media/releases/2026/December/02.12.2026/15.30/7-9.jpg"
+    m, _ = _mirror(tmp_path, {body: _Resp(403, "text/html")})
+    m.hosts = {"adm.dp.gov.ua"}
+    m.request_gap_seconds = 0
+    item = {
+        "canonical_url": "https://dnipro.tv/news-dnipro/karpatska-zmina/",
+        "content_html": (
+            f'<p><img src="{lead}" alt="Lead"/></p>'
+            f'<p><img src="{body}" alt="OVA"/></p>'
+            f'<p>Сто дітей повернулися.</p>'
+        ),
+        "lead_image": lead,
+        "images": [lead, body],
+    }
+    m.apply(item)
+    assert item["lead_image"] == lead
+    assert lead in item["content_html"]
+    assert body not in item["content_html"]
+    assert "adm.dp.gov.ua" not in item["content_html"]
+    assert item["images"] == [lead]
+    assert "Сто дітей повернулися." in item["content_html"]
+
+
+def test_ssl_error_is_not_retried_and_body_is_dropped(tmp_path):
+    body = "https://adm.dp.gov.ua/storage/app/media/x.jpg"
+    m, calls = _mirror(tmp_path, {})
+    m.hosts = {"adm.dp.gov.ua"}
+    m.max_attempts = 4
+    m.backoff_seconds = 0.01
+    m.request_gap_seconds = 0
+    slept = []
+    m._sleep = slept.append
+
+    def get(url, headers=None, timeout=None, stream=None):
+        calls.append(url)
+        raise requests.exceptions.SSLError("unexpected eof while reading")
+
+    m.session.get = get
+    item = {
+        "canonical_url": "https://dnipro.tv/news/x",
+        "content_html": f'<p><img src="{body}"/></p><p>ok</p>',
+        "lead_image": "https://dnipro.tv/wp-content/uploads/lead.jpg",
+        "images": ["https://dnipro.tv/wp-content/uploads/lead.jpg", body],
+    }
+    m.apply(item)
+    assert calls == [body]
+    assert body not in item["content_html"]
+    assert item["lead_image"].startswith("https://dnipro.tv/")
+    assert body not in item["images"]
+    # no backoff sleeps: the SSL failure is not retried
+    assert slept == [] or all(s == 0 for s in slept)
+
+
+def test_backfill_drops_unreachable_adm_body_images(tmp_path):
+    lead = "https://dnipro.tv/wp-content/uploads/2026/12/lead.jpg"
+    body = "https://adm.dp.gov.ua/storage/app/media/releases/2026/December/02.12.2026/15.30/1-11.jpg"
+    m, _ = _mirror(tmp_path, {body: _Resp(504, "text/html")})
+    m.hosts = {"adm.dp.gov.ua"}
+    m.max_attempts = 2
+    m.backoff_seconds = 0
+    m.request_gap_seconds = 0
+    m._sleep = lambda s: None
+    row = {
+        "id": 7,
+        "guid": "https://dnipro.tv/news-dnipro/karpatska-zmina/",
+        "canonical_url": "https://dnipro.tv/news-dnipro/karpatska-zmina/",
+        "source_url": "https://dnipro.tv/news-dnipro/karpatska-zmina/",
+        "content_html": f'<p><img src="{lead}"/></p><p><img src="{body}"/></p>',
+        "lead_image": lead,
+        "images_json": f'["{lead}", "{body}"]',
+    }
+    result = m.backfill([row])
+    assert result["items"] == 1
+    assert row["guid"] == "https://dnipro.tv/news-dnipro/karpatska-zmina/"
+    assert row["lead_image"] == lead
+    assert body not in row["content_html"]
+    assert "adm.dp.gov.ua" not in row["content_html"]
+    assert body not in row["images"]
+    assert lead in row["images"]
+
+
+def test_per_item_cap_drops_extra_mirrored_body_images(tmp_path):
+    a = "https://adm.dp.gov.ua/storage/a.jpg"
+    b = "https://adm.dp.gov.ua/storage/b.jpg"
+    m, calls = _mirror(tmp_path, {a: _Resp(200, "image/jpeg", b"AAAA"), b: _Resp(200, "image/jpeg", b"BBBB")})
+    m.hosts = {"adm.dp.gov.ua"}
+    m.max_per_item = 1
+    m.request_gap_seconds = 0
+    item = {
+        "canonical_url": "https://dnipro.tv/news/x",
+        "content_html": f'<img src="{a}" alt="A"/><img src="{b}" alt="B"/>',
+        "lead_image": "https://dnipro.tv/wp-content/uploads/lead.jpg",
+        "images": [a, b],
+    }
+    m.apply(item)
+    assert a not in item["content_html"]
+    assert b not in item["content_html"]
+    assert item["lead_image"].startswith("https://dnipro.tv/")
+    # Only the first body image is copied; the rest are dropped, not left original.
+    assert len([u for u in item["images"] if "github.io" in u]) == 1
+    assert all("adm.dp.gov.ua" not in u for u in item["images"])
+    assert len(calls) == 1
+
+
+def test_dnipro_mirrors_adm_dp_gov_ua_other_regions_do_not():
+    from newsfeed.config import ROOT, load_config
+    dnipro = load_config(ROOT / "regions" / "dnipro" / "config.yaml")
+    dh = [h.lower() for h in (dnipro.get("image_mirror") or {}).get("hosts") or []]
+    assert "adm.dp.gov.ua" in dh
+    for rel in ("config.yaml", "regions/odesa/config.yaml", "regions/lviv/config.yaml"):
+        cfg = load_config(ROOT / rel)
+        hosts = [h.lower() for h in (cfg.get("image_mirror") or {}).get("hosts") or []]
+        assert "adm.dp.gov.ua" not in hosts, rel
+
