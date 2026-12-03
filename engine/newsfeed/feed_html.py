@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from newsfeed.lead_image import image_is_usable
 from newsfeed.social_video import (
     convert_social_widgets,
     normalize_social_post_url,
@@ -667,6 +668,19 @@ def sanitize_feed_html(
             if _empty_element(tag):
                 tag.decompose()
                 changed = True
+
+    # Drop logos, default og/share cards, avatars and other site chrome so
+    # they cannot become the enclosure or the first image in the body.
+    for img in list(body.find_all("img")):
+        src = img.get("src") or ""
+        if image_is_usable(src, base_url):
+            continue
+        parent = img.parent
+        img.decompose()
+        if parent and isinstance(parent, Tag) and parent.name in {"p", "figure", "div", "span", "a"} and _empty_element(parent):
+            parent.decompose()
+    if lead_image and not image_is_usable(lead_image, base_url):
+        lead_image = ""
 
     # Collect current image URLs so we can pick a stable lead (prefer unsized).
     images: list[str] = []

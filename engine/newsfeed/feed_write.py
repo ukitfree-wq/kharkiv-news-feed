@@ -16,6 +16,7 @@ from dateutil import parser as dateparser
 
 from newsfeed.extract import guess_image_type
 from newsfeed.feed_html import sanitize_feed_html
+from newsfeed.lead_image import choose_lead
 from newsfeed.title_badges import strip_leading_title_badges
 
 log = logging.getLogger(__name__)
@@ -56,6 +57,19 @@ def _images_of(row: Any) -> tuple[str, list[str]]:
         images = [lead] + images
     elif not lead and images:
         lead = images[0]
+    payload = {"lead_image": lead, "images": images, "canonical_url": ""}
+    try:
+        payload["canonical_url"] = (row["canonical_url"] if "canonical_url" in row.keys() else "") or ""
+    except Exception:
+        payload["canonical_url"] = ""
+    chosen = choose_lead(payload)
+    if chosen:
+        lead = chosen
+        images = [u for u in images if u != chosen]
+        images.insert(0, chosen)
+    elif lead:
+        # The stored lead is chrome/placeholder and no real photo remains.
+        lead, images = "", [u for u in images if u != lead]
     return lead, images
 
 

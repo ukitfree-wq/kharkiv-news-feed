@@ -511,11 +511,14 @@ SITE_PROFILES: dict[str, dict] = {
     "zaxid.net": {
         "strip_comments": True,
         "name": "ZAXID.NET",
-        # The lead photo (div.news_photo_wrap) is the first child of this block.
-        "selectors": ["div.article_wrap_main_content"],
-        "lead_image_selectors": [],
+        # News pages use article_wrap_main_content; blogs only have
+        # article_wrap.news_content (which also wraps the author avatar).
+        "selectors": ["div.article_wrap_main_content", "div.article_wrap.news_content"],
+        "lead_image_selectors": ["div.news_photo_wrap img"],
         "remove": ["div.text_error", "div.tags_wrapper", "div.recomendation_list", "a.google-source-block",
-                   "div.mobile-branding-wrapper", "style", "script", "ins"],
+                   "div.mobile-branding-wrapper", "div.blog_author_info", "div.news_author",
+                   "a.photo_link", "style", "script", "ins"],
+        "skip_image_re": r"round_blog|/images/round_|/avatars/",
         "drop_text_re": r"^(читайте також|якщо хочете читати головні новини)\b",
     },
     "portal.lviv.ua": {

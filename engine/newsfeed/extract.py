@@ -23,16 +23,12 @@ from newsfeed import polite
 from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
 from newsfeed.feed_html import is_tiny_ukrinform_thumb, prepare_iframes, resolve_embed_src
+from newsfeed.lead_image import is_chrome_image
 
 log = logging.getLogger(__name__)
 
-_SKIP_IMG_RE = re.compile(
-    r"(sprite|pixel|spacer|blank|icon|logo|avatar|emoji|badge|button|1x1|"
-    r"tracking|doubleclick|advert|adservice|gravatar|share-|facebook\.com/tr|"
-    r"google-preferred|google-news|gnews|openweathermap|brand-icon|"
-    r"custom-logo|/fb32\.|/tg32\.|/vb32\.|/x32\.|/wa32\.|my_kiev_ico)",
-    re.I,
-)
+# Backwards-compatible alias; the pattern lives in newsfeed.lead_image.
+from newsfeed.lead_image import SKIP_IMG_RE as _SKIP_IMG_RE
 
 # Tags we keep when serializing the article body.
 _ALLOWED = {
@@ -265,13 +261,13 @@ def image_url(img: Tag, base: str) -> str:
     return _abs(url, base)
 
 
-def _good_image(url: str) -> bool:
+def _good_image(url: str, width: int | None = None, height: int | None = None) -> bool:
     if not url or _is_placeholder(url):
         return False
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         return False
-    if _SKIP_IMG_RE.search(url):
+    if is_chrome_image(url, width=width, height=height):
         return False
     return True
 
@@ -551,19 +547,22 @@ def _lead_images(soup: BeautifulSoup, profile: dict, page_url: str) -> list[str]
     return urls
 
 
+def _declared_wh(img: Tag) -> tuple[int | None, int | None]:
+    try:
+        w = int(img.get("width") or 0)
+        h = int(img.get("height") or 0)
+    except (TypeError, ValueError):
+        return None, None
+    return (w or None), (h or None)
+
+
 def _collect_images(root: Tag, page_url: str) -> list[str]:
     urls: list[str] = []
     for img in root.find_all("img"):
         src = image_url(img, page_url)
-        if not _good_image(src):
+        w, h = _declared_wh(img)
+        if not _good_image(src, width=w, height=h):
             continue
-        try:
-            w = int(img.get("width") or 0)
-            h = int(img.get("height") or 0)
-            if w and h and w <= 100 and h <= 100:
-                continue
-        except ValueError:
-            pass
         if is_tiny_ukrinform_thumb(src):
             continue
         if src not in urls:
@@ -902,21 +901,34 @@ def extract_article(
     og_image = _abs(og_image, final_url) if og_image else ""
     if og_image and not _profile_image_ok(og_image, profile):
         og_image = ""
+    og_w = og_h = None
+    try:
+        og_w = int(_meta(soup, "og:image:width") or "") or None
+    except ValueError:
+        og_w = None
+    try:
+        og_h = int(_meta(soup, "og:image:height") or "") or None
+    except ValueError:
+        og_h = None
 
     images: list[str] = []
     for src in lead_from_profile:
-        if (_good_for(src, profile) if profile.get("allow_image_re") else _good_image(src)) and src not in images:
+        if _good_for(src, profile) and src not in images:
             images.append(src)
     if body is not None:
         for src in _collect_images(body, final_url):
             if src not in images:
                 images.append(src)
-    og_ok = _good_for(og_image, profile) if profile.get("allow_image_re") else _good_image(og_image)
+    # Prefer a real in-article photo. Use og:image only when it is not a
+    # site-default / tiny placeholder, and only as the lead when the page
+    # has no other photo (never append a social-card crop at the end).
+    og_ok = bool(og_image) and _good_for(og_image, profile) and not is_chrome_image(
+        og_image, width=og_w, height=og_h
+    )
+    # allow_image_re can whitelist a path that the chrome filter would skip.
+    if og_image and profile.get("allow_image_re") and _good_for(og_image, profile):
+        og_ok = True
     if og_ok and og_image not in images and not images:
-        # Use og:image only as the lead when the page has no other photo.
-        # Never append a social-card crop (Suspilne automatic-og) at the end
-        # of an article that already has a lead or body image — _ensure_media
-        # would otherwise add a trailing <p><img>.
         images.insert(0, og_image)
 
     embeds = classify_embeds(body) if body is not None else []

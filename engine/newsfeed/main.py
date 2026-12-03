@@ -52,6 +52,7 @@ from newsfeed.sites import apply_overrides, item_url_allowed, profile_for
 from newsfeed import polite
 from newsfeed.semantic_dedup import extract_dates
 from newsfeed.feed_html import refresh_ukrinform_item_images
+from newsfeed.lead_image import refresh_feed_leads
 from newsfeed.require_image import (
     PENDING_IMAGE_STATUS,
     has_publishable_image,
@@ -955,6 +956,37 @@ def main(argv: list[str] | None = None) -> int:
         if not purged:
             break
         rows = _candidates()
+    # Stored rows may still have a site-default og/avatar as the lead: prefer
+    # a real in-article photo, or drop the item if nothing usable remains.
+    lead_fixed = 0
+    for _ in range(2):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if "images" not in row:
+                raw = row.get("images_json") or "[]"
+                try:
+                    row["images"] = json.loads(raw) if isinstance(raw, str) else list(raw or [])
+                except Exception:
+                    row["images"] = []
+        changed = refresh_feed_leads(rows)
+        for row in changed:
+            update_article(
+                conn,
+                row["id"],
+                {
+                    "lead_image": row.get("lead_image") or "",
+                    "images_json": row.get("images_json") or "[]",
+                    "content_html": row.get("content_html") or "",
+                },
+            )
+            lead_fixed += 1
+        if changed:
+            conn.commit()
+        rows = _candidates()
+        if not changed:
+            break
+    stats["lead_image_repaired"] = lead_fixed
     if mirror is not None:
         try:
             refreshed = 0
