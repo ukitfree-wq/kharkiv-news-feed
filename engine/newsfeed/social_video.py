@@ -53,9 +53,54 @@ PLATFORM_RANK = {"telegram": 0, "youtube": 1, "tiktok": 2, "instagram": 3, "face
 VIDEO_PLATFORMS = {"telegram", "youtube", "tiktok", "instagram", "facebook"}
 
 
+_REDIRECT_HOSTS = {"l.instagram.com", "l.facebook.com", "lm.facebook.com"}
+
+
+def unwrap_social_redirect(url: str) -> str:
+    """Decode percent-encoding and unwrap l.instagram.com / l.facebook.com wrappers."""
+    text = (url or "").strip().replace("&amp;", "&")
+    if not text:
+        return ""
+    for _ in range(4):
+        decoded = unquote(text)
+        if decoded == text:
+            break
+        text = decoded
+    seen: set[str] = set()
+    for _ in range(4):
+        if not text or text in seen:
+            break
+        seen.add(text)
+        raw = text
+        if not re.match(r"^[a-z][a-z0-9+.-]*://", raw, re.I):
+            if raw.startswith("//"):
+                raw = "https:" + raw
+            else:
+                break
+        try:
+            parsed = urlparse(raw)
+        except ValueError:
+            break
+        host = (parsed.hostname or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        if host not in _REDIRECT_HOSTS:
+            return raw
+        qs = parse_qs(parsed.query)
+        target = ""
+        for key in ("u", "url", "href", "redirect", "next"):
+            if qs.get(key) and qs[key][0].strip():
+                target = qs[key][0].strip()
+                break
+        if not target:
+            return raw
+        text = unquote(target).strip()
+    return text
+
+
 def normalize_social_post_url(url: str) -> tuple[str, str] | None:
     """Return (platform, canonical post URL) for a post-level social URL, else None."""
-    url = (url or "").strip().replace("&amp;", "&")
+    url = unwrap_social_redirect(url)
     if not url:
         return None
     if not re.match(r"^[a-z][a-z0-9+.-]*://", url, re.I):

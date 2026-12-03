@@ -34,7 +34,19 @@ def test_normalize_post_urls():
     assert n("https://www.youtube.com/shorts/dQw4w9WgXcQ")[0] == "youtube"
     assert n("https://www.youtube.com/@channel") is None
     assert n("https://www.instagram.com/reels/C1abcDEF/") == ("instagram", "https://www.instagram.com/reel/C1abcDEF/")
+    assert n("https://www.instagram.com/p/DgdLQJkBBk8/?utm_source=ig_embed&utm_campaign=loading") == (
+        "instagram", "https://www.instagram.com/p/DgdLQJkBBk8/")
+    assert n("https://www.instagram.com/p/DgdLQJkBBk8/embed/captioned/") == (
+        "instagram", "https://www.instagram.com/p/DgdLQJkBBk8/")
+    # Redirect wrappers and percent-encoded hrefs unwrap to the canonical post.
+    wrapped = "https://l.instagram.com/?u=https%3A%2F%2Fwww.instagram.com%2Fp%2FDgdLQJkBBk8%2F%3Futm_source%3Dig_embed&e=1"
+    assert n(wrapped) == ("instagram", "https://www.instagram.com/p/DgdLQJkBBk8/")
+    assert n("https%3A%2F%2Fwww.instagram.com%2Freel%2FCxyz12345%2F") == (
+        "instagram", "https://www.instagram.com/reel/Cxyz12345/")
+    assert n("https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.facebook.com%2Freel%2F1883905996144471%2F") == (
+        "facebook", "https://www.facebook.com/reel/1883905996144471")
     assert n("https://www.instagram.com/someone/") is None
+    assert n("https://l.instagram.com/?u=https%3A%2F%2Fwww.instagram.com%2Fzaxid_net%2F") is None
     assert n("https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1661990988902683%2F") == (
         "facebook", "https://www.facebook.com/reel/1661990988902683")
     assert n("https://www.facebook.com/fcchornomorets/posts/pfbid02Dknyb?locale=ru_RU") == (

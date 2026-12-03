@@ -291,3 +291,84 @@ def test_refresh_ukrinform_item_images_rewrites_stored_html():
     # Unrelated items are left alone.
     other = {"content_html": "<p>Hi</p>", "lead_image": "https://nashemisto.dp.ua/a.jpg", "images": []}
     assert refresh_ukrinform_item_images(other) is False
+
+
+def test_instagram_media_blockquote_becomes_bare_url():
+    """ZAXID.NET official embed: blockquote.instagram-media with permalink + inner <a>s."""
+    html = """
+    <p>Яремчук збільшив свій показник у Кубку Греції до десяти голів.</p>
+    <div class="media_embed">
+      <blockquote class="instagram-media" data-instgrm-captioned=""
+        data-instgrm-permalink="https://www.instagram.com/p/DgdLQJkBBk8/?utm_source=ig_embed&amp;utm_campaign=loading"
+        data-instgrm-version="14">
+        <div>
+          <p><a href="https://www.instagram.com/p/DgdLQJkBBk8/">Переглянути цей допис в Instagram</a></p>
+          <p><a href="https://www.instagram.com/p/DgdLQJkBBk8/">Допис, поширений Olympiacos FC (@olympiacosfc)</a></p>
+        </div>
+      </blockquote>
+    </div>
+    <h2>Найкращі українські бомбардири</h2>
+    """
+    clean, *_ = sanitize_feed_html(html, base_url="https://zaxid.net/article")
+    assert "instagram-media" not in clean
+    assert "<blockquote" not in clean.lower()
+    assert "<a" not in clean
+    assert "Переглянути цей допис" not in clean
+    assert re.search(r"\n\n<p>https://www.instagram.com/p/DgdLQJkBBk8/</p>\n\n", clean)
+    assert clean.count("DgdLQJkBBk8") == 1
+    assert "utm_source" not in clean
+    assert clean.index("десяти голів") < clean.index("<p>https://www.instagram.com/p/DgdLQJkBBk8/</p>") < clean.index("Найкращі українські бомбардири")
+
+
+def test_instagram_iframe_and_redirect_wrapper_become_bare_url():
+    html = (
+        "<p>Відео нижче.</p>"
+        '<iframe src="https://www.instagram.com/p/DgdLQJkBBk8/embed/captioned/" '
+        'width="400" height="480"></iframe>'
+        "<p>Далі текст.</p>"
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "<iframe" not in clean.lower()
+    assert re.search(r"<p>https://www.instagram.com/p/DgdLQJkBBk8/</p>", clean)
+    assert clean.count("DgdLQJkBBk8") == 1
+
+    wrapped = (
+        "<p>Дивіться "
+        '<a href="https://l.instagram.com/?u=https%3A%2F%2Fwww.instagram.com%2Freel%2FCxyz12345%2F%3Futm_source%3Dig_web_copy_link">'
+        "ролик</a> з матчу.</p>"
+    )
+    clean, *_ = sanitize_feed_html(wrapped)
+    assert "ролик" in clean
+    assert "з матчу" in clean
+    assert "<a" not in clean
+    assert re.search(r"<p>https://www.instagram.com/reel/Cxyz12345/</p>", clean)
+    assert "l.instagram.com" not in clean
+    assert "utm_source" not in clean
+
+
+def test_inline_instagram_post_link_is_lifted_and_canonical():
+    html = (
+        "<p>6 грудня "
+        '<a href="https://www.instagram.com/p/DgPtybYuWLE/?utm_source=ig_web_copy_link&amp;cnvx=MzRlODBiNWFlZA==">'
+        "відбудуться</a> дві святкові програми.</p>"
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert "відбудуться" in clean
+    assert "дві святкові програми" in clean
+    assert "<a" not in clean
+    assert re.search(r"<p>https://www.instagram.com/p/DgPtybYuWLE/</p>", clean)
+    assert "utm_source" not in clean
+    assert "cnvx" not in clean
+
+
+def test_instagram_profile_link_stays_anchor_but_is_decoded():
+    html = (
+        '<p>Сторінка видання: '
+        '<a href="https://l.instagram.com/?u=https%3A%2F%2Fwww.instagram.com%2Fzaxid_net%2F">'
+        "Instagram</a>.</p>"
+    )
+    clean, *_ = sanitize_feed_html(html)
+    assert '<a href="https://www.instagram.com/zaxid_net/">' in clean or            '<a href="https://www.instagram.com/zaxid_net">' in clean
+    assert "l.instagram.com" not in clean
+    assert not re.search(r"<p>https://www.instagram.com/zaxid_net", clean)
+    assert "Instagram" in clean

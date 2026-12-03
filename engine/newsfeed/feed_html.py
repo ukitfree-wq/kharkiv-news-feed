@@ -12,6 +12,7 @@ from newsfeed.social_video import (
     convert_social_widgets,
     normalize_social_post_url,
     replace_unreproducible_videos,
+    unwrap_social_redirect,
 )
 
 _WEBP_EXPRESS_RE = re.compile(
@@ -542,8 +543,8 @@ def sanitize_feed_html(
         _replace_with_oembed(target, url)
         return True
 
-    # YouTube / Vimeo / TikTok / Twitter → bare oEmbed URL in its own <p>.
-    # Facebook, Instagram, Telegram are not (reliably) core-oEmbed: keep a normal <a>.
+    # YouTube / Vimeo / TikTok / Twitter / Instagram → bare oEmbed URL in its own <p>.
+    # Facebook and non-post Telegram stay ordinary links (not reliable core oEmbed).
     for iframe in list(body.find_all("iframe")):
         raw_src = _embed_src(iframe)
         if _convert_embed(iframe, youtube_watch_url(raw_src)):
@@ -568,9 +569,14 @@ def sanitize_feed_html(
             target = _widget_only_parent(iframe) or iframe
             target.replace_with(wrap)
             continue
+        # Instagram post/reel iframe (or /p/ID/embed) → bare URL, same as YouTube.
+        ig = normalize_social_post_url(raw_src) if raw_src else None
+        if ig and ig[0] == "instagram":
+            _convert_embed(iframe, ig[1])
+            continue
         if raw_src and urlparse(raw_src).scheme == "https":
-            # Facebook / Instagram / anything else: visible link (core oEmbed does not apply).
-            # Prefer the canonical post/reel URL over plugins/video.php?href=…
+            # Facebook / leftover social iframes: visible canonical link
+            # (Facebook is not a reliable core-oEmbed provider).
             norm = normalize_social_post_url(raw_src)
             href = norm[1] if norm else raw_src
             a = BeautifulSoup("", "lxml").new_tag("a", href=href)
@@ -582,12 +588,27 @@ def sanitize_feed_html(
             continue
         iframe.decompose()
 
-    # twitter-tweet / tiktok-embed blockquotes → bare status/video URL.
+    # twitter-tweet / tiktok-embed / instagram-media blockquotes → bare post URL.
     for bq in list(body.find_all("blockquote")):
+        if bq.parent is None:
+            continue
         classes = " ".join(bq.get("class") or []).lower()
-        cite = bq.get("cite") or ""
+        cite = bq.get("cite") or bq.get("data-instgrm-permalink") or ""
         hrefs = [a.get("href") or "" for a in bq.find_all("a")]
         blob = " ".join([cite] + hrefs)
+        ig = None
+        for cand in [cite, *hrefs, blob]:
+            norm = normalize_social_post_url(cand)
+            if norm and norm[0] == "instagram":
+                ig = norm[1]
+                break
+        if ig and (
+            "instagram-media" in classes
+            or "instagram" in classes
+            or bq.get("data-instgrm-permalink")
+        ):
+            _convert_embed(bq, ig)
+            continue
         url = tweet_status_url(blob) or tiktok_watch_url(blob) or youtube_watch_url(blob) or vimeo_watch_url(blob)
         if url and (re.search(r"twitter-tweet|tiktok-embed|twitter|tiktok|youtube", classes) or url):
             # Only convert known embed blockquotes, not ordinary quoted text that happens to contain a link.
@@ -599,13 +620,23 @@ def sanitize_feed_html(
     # wrappers (extraction markers) are removed.
     replace_unreproducible_videos(body)
 
-    # YouTube / Vimeo / TikTok / X <a href> → the same bare oEmbed <p> as iframes.
-    # The WP plugin only turns a URL *alone in a paragraph* into a video; an
+    # YouTube / Vimeo / TikTok / Instagram post-or-reel <a href> → bare oEmbed <p>.
+    # The WP plugin only turns a URL *alone in a paragraph* into a widget; an
     # inline «Дивіться повний випуск» link would otherwise stay a hyperlink.
+    # Instagram profile links stay ordinary <a> (decoded later).
+    def _oembed_url(href: str) -> str | None:
+        url = youtube_watch_url(href) or vimeo_watch_url(href) or tiktok_watch_url(href)
+        if url:
+            return url
+        norm = normalize_social_post_url(href)
+        if norm and norm[0] == "instagram":
+            return norm[1]
+        return None
+
     existing_oembed: set[str] = set()
     for p in body.find_all("p"):
         only = p.get_text(" ", strip=True)
-        url = youtube_watch_url(only) or vimeo_watch_url(only) or tiktok_watch_url(only)
+        url = _oembed_url(only)
         if url and not p.find(["a", "img", "iframe"]):
             existing_oembed.add(url)
 
@@ -613,7 +644,7 @@ def sanitize_feed_html(
         if a.parent is None:
             continue
         href = force_https(_abs(a.get("href") or "", base_url))
-        url = youtube_watch_url(href) or vimeo_watch_url(href) or tiktok_watch_url(href)
+        url = _oembed_url(href)
         if not url:
             continue
         target = _widget_only_parent(a)
@@ -653,11 +684,17 @@ def sanitize_feed_html(
             p.decompose()
 
     # Drop javascript: and empty/broken links; absolutize the rest.
+    # Unwrap l.instagram.com / l.facebook.com and percent-encoding; posts
+    # that somehow remained as links get a canonical href.
     for a in list(body.find_all("a")):
         href = force_https(_abs(a.get("href") or "", base_url))
+        href = unwrap_social_redirect(href)
         if not href or href.lower().startswith("javascript:"):
             a.unwrap()
             continue
+        norm = normalize_social_post_url(href)
+        if norm:
+            href = norm[1]
         a.attrs = {"href": href}
 
     # Remove empty wrappers (often leftover lazy/gallery chrome).
