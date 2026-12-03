@@ -9,10 +9,47 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 03 Dec 2026 08:19:36 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 08:22:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Одна жінка — у вкрай важкому стані: що відомо про поранених після удару по автовокзалу Харкова</title>
+<link>https://slk.kh.ua/oblast-online/harkiv/udar-po-avtovokzalu-u-harkovi-u-likarnah-zalisautsa-cetvero-poranenih.html</link>
+<guid isPermaLink="true">https://slk.kh.ua/oblast-online/harkiv/udar-po-avtovokzalu-u-harkovi-u-likarnah-zalisautsa-cetvero-poranenih.html</guid>
+<pubDate>Thu, 03 Dec 2026 08:20:00 +0000</pubDate>
+<dc:creator>Слобідський край</dc:creator>
+<source url="https://slk.kh.ua/oblast-online/harkiv/udar-po-avtovokzalu-u-harkovi-u-likarnah-zalisautsa-cetvero-poranenih.html">Слобідський край</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/36/38/6d55b1a8d0bca8c793af12d18fc55691_w694h0.jpeg"/></p><div>
+<div>
+ Удар по автостанції в Харкові / Фото: Слобідський край
+<div><p><em>Четверо людей продовжують лікуватися в лікарнях після російської атаки на автостанцію Харкова 2 грудня.</em></p></div>
+<p>Про це повідомили у Харківській ОВА, передає Слобідський край.</p>
+<p>За оновленою інформацією, наразі госпіталізованими залишаються четверо людей. Троє чоловіків перебувають у стані середньої тяжкості, їхній стан стабільний.</p>
+<p>Ще одну постраждалу жінку прооперували, вона перебуває у вкрай важкому стані.</p>
+<h2>Що відомо про удар по автостанції</h2>
+<p>Нагадаємо, рф <a href="https://www.slk.kh.ua/oblast-online/harkiv/udar-po-avtostancii-v-harkovi-rosiani-vbili-sistoh-ludej-se-13-poranili.html">атакувала автостанцію</a> в Основ’янському районі Харкова 2 грудня близько 10:00. За попередніми даними, для удару застосували боєприпас типу «Бандероль».</p>
+<p>На момент влучання на території автостанції було багато людей: пасажири виходили з автобусів і пересідали на інші рейси. Загалом унаслідок атаки загинули шестеро людей, ще 13 постраждали.</p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/36/38/6d55b1a8d0bca8c793af12d18fc55691_w694h0.jpeg"/></p><div>
+<div>
+ Удар по автостанції в Харкові / Фото: Слобідський край
+<div><p><em>Четверо людей продовжують лікуватися в лікарнях після російської атаки на автостанцію Харкова 2 грудня.</em></p></div>
+<p>Про це повідомили у Харківській ОВА, передає Слобідський край.</p>
+<p>За оновленою інформацією, наразі госпіталізованими залишаються четверо людей. Троє чоловіків перебувають у стані середньої тяжкості, їхній стан стабільний.</p>
+<p>Ще одну постраждалу жінку прооперували, вона перебуває у вкрай важкому стані.</p>
+<h2>Що відомо про удар по автостанції</h2>
+<p>Нагадаємо, рф <a href="https://www.slk.kh.ua/oblast-online/harkiv/udar-po-avtostancii-v-harkovi-rosiani-vbili-sistoh-ludej-se-13-poranili.html">атакувала автостанцію</a> в Основ’янському районі Харкова 2 грудня близько 10:00. За попередніми даними, для удару застосували боєприпас типу «Бандероль».</p>
+<p>На момент влучання на території автостанції було багато людей: пасажири виходили з автобусів і пересідали на інші рейси. Загалом унаслідок атаки загинули шестеро людей, ще 13 постраждали.</p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://www.slk.kh.ua/storage_cache/36/38/6d55b1a8d0bca8c793af12d18fc55691_w694h0.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.slk.kh.ua/storage_cache/36/38/6d55b1a8d0bca8c793af12d18fc55691_w694h0.jpeg"/>
+<media:content url="https://www.slk.kh.ua/storage_cache/36/38/6d55b1a8d0bca8c793af12d18fc55691_w694h0.jpeg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Шестеро загиблих та 23 поранених внаслідок обстрілів Харківщини за добу</title>
 <link>https://atn.ua/ukraine/shestero-zahyblykh-ta-23-poranenykh-vnaslidok-obstriliv-kharkivshchyny-za-dobu-532641</link>
@@ -986,39 +1023,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/ae0d9a09d9a047880699.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/ae0d9a09d9a047880699.webp"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/ae0d9a09d9a047880699.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>«Ведмежий капкан» на Харківщині: українські військові показали знищення російської техніки</title>
-<link>https://atn.ua/ukraine/vedmezhyj-kapkan-na-kharkivshchyni-ukrainski-vijskovi-pokazaly-znyshchennia-rosijskoi-tekhniky-532565</link>
-<guid isPermaLink="true">https://atn.ua/ukraine/vedmezhyj-kapkan-na-kharkivshchyni-ukrainski-vijskovi-pokazaly-znyshchennia-rosijskoi-tekhniky-532565</guid>
-<pubDate>Wed, 02 Dec 2026 17:01:39 +0000</pubDate>
-<dc:creator>АТН</dc:creator>
-<source url="https://atn.ua/ukraine/vedmezhyj-kapkan-na-kharkivshchyni-ukrainski-vijskovi-pokazaly-znyshchennia-rosijskoi-tekhniky-532565">АТН</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/727834491_1034016749205536_1848458540262620880_n.jpeg"/></p>
-<div>
-<p>На Південно-Слобожанському напрямку оператори FPV-дронів підрозділу The Ravens 129-ї окремої важкої механізованої бригади знищили російський танк, броньовик «Тигр» та два квадроцикли. Кадри бойової роботи військових знято під час контрнаступальної операції «Ведмежий капкан».</p>
-<p>Відео <a href="https://www.facebook.com/reel/1138873468937493">оприлюднила</a> 129-та окрема важка механізована бригада.</p>
-<p>Російські військові пересувалися групою на квадроциклах. Обидва транспортні засоби українські дронарі знищили, а окупанти розбіглися.</p>
-<p>Нагадаємо, під час операції «Ведмежий капкан» <a href="https://atn.ua/ukraine/zsu-zvilnyly-14-naselenykh-punktiv-na-kharkivshchyni-bbc-rozkryla-podrobytsi-operatsii-vedmezhyj-kapkan-531270/">українські військові звільнили 14 населених пунктів</a> та майже 200 кв. км території на півночі Харківщини. Контрнаступ дозволив зірвати плани російського командування щодо оточення близько двох тисяч українських військових.</p>
-<p>На момент публікації BBC News Україна втрати росії під час операції становили близько 800 військовослужбовців та майже 400 одиниць техніки.</p>
-<p><a href="https://www.facebook.com/reel/1138873468937493">https://www.facebook.com/reel/1138873468937493</a></p>
-<!-- AI CONTENT END 2 -->
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/727834491_1034016749205536_1848458540262620880_n.jpeg"/></p>
-<div>
-<p>На Південно-Слобожанському напрямку оператори FPV-дронів підрозділу The Ravens 129-ї окремої важкої механізованої бригади знищили російський танк, броньовик «Тигр» та два квадроцикли. Кадри бойової роботи військових знято під час контрнаступальної операції «Ведмежий капкан».</p>
-<p>Відео <a href="https://www.facebook.com/reel/1138873468937493">оприлюднила</a> 129-та окрема важка механізована бригада.</p>
-<p>Російські військові пересувалися групою на квадроциклах. Обидва транспортні засоби українські дронарі знищили, а окупанти розбіглися.</p>
-<p>Нагадаємо, під час операції «Ведмежий капкан» <a href="https://atn.ua/ukraine/zsu-zvilnyly-14-naselenykh-punktiv-na-kharkivshchyni-bbc-rozkryla-podrobytsi-operatsii-vedmezhyj-kapkan-531270/">українські військові звільнили 14 населених пунктів</a> та майже 200 кв. км території на півночі Харківщини. Контрнаступ дозволив зірвати плани російського командування щодо оточення близько двох тисяч українських військових.</p>
-<p>На момент публікації BBC News Україна втрати росії під час операції становили близько 800 військовослужбовців та майже 400 одиниць техніки.</p>
-<p><a href="https://www.facebook.com/reel/1138873468937493">https://www.facebook.com/reel/1138873468937493</a></p>
-<!-- AI CONTENT END 2 -->
-</div>]]></content:encoded>
-<enclosure url="https://atn.ua/assets/uploads/2026/12/727834491_1034016749205536_1848458540262620880_n.jpeg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://atn.ua/assets/uploads/2026/12/727834491_1034016749205536_1848458540262620880_n.jpeg"/>
-<media:content url="https://atn.ua/assets/uploads/2026/12/727834491_1034016749205536_1848458540262620880_n.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
