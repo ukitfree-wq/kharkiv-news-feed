@@ -9,10 +9,35 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 03 Dec 2026 08:29:29 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 08:32:15 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Дніпропетровській області стартує заборона на вилов раків у водосховищах</title>
+<link>https://nashemisto.dp.ua/2026/12/03/u-dnipropetrovskii-oblasti-startuie-zaborona-na-vylov-rakiv-u-vodoskhovyshchakh</link>
+<guid isPermaLink="true">https://nashemisto.dp.ua/2026/12/03/u-dnipropetrovskii-oblasti-startuie-zaborona-na-vylov-rakiv-u-vodoskhovyshchakh</guid>
+<pubDate>Thu, 03 Dec 2026 08:30:00 +0000</pubDate>
+<dc:creator>Наше Місто</dc:creator>
+<source url="https://nashemisto.dp.ua/2026/12/03/u-dnipropetrovskii-oblasti-startuie-zaborona-na-vylov-rakiv-u-vodoskhovyshchakh">Наше Місто</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bc0c890e2a5870f324d2.jpg"/></p><div>
+
+<p>В Україні запроваджується сезонна заборона на вилов річкових раків. Обмеження пов’язане з необхідністю охорони їхньої популяції під час спарювання, виношування ікри та першої линьки. Про це повідомляє «Наше місто» з посиланням на <a href="https://www.facebook.com/dargua/posts/pfbid02mzFhdEhaQ2CwWW3oZ4VBiC6uqtvfBFbvrECkikqRjZiYHtGUj9NFGfZDQ7ZFkyBbl">Державне агентство меліорації та рибного господарства України</a>.</p>
+<p>На Київському, Канівському, Кременчуцькому, Кам’янському та Дніпровському водосховищах заборона діятиме з 15 грудня 2026 року до 30 червня 2027 року. На всіх інших рибогосподарських водоймах України, крім водойм Закарпатської області, вилов раків буде заборонений з 1 грудня 2026 року до 30 червня 2027 року.</p>
+<p>Водночас на Закарпатті окремих сезонних обмежень не встановлюватимуть. За науковими даними, у басейні річки Тиси в межах області переважає широкопалий рак (Astacus astacus), який занесений до Червоної книги України. Його вилов заборонений протягом усього року.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bc0c890e2a5870f324d2.jpg"/></p><div>
+
+<p>В Україні запроваджується сезонна заборона на вилов річкових раків. Обмеження пов’язане з необхідністю охорони їхньої популяції під час спарювання, виношування ікри та першої линьки. Про це повідомляє «Наше місто» з посиланням на <a href="https://www.facebook.com/dargua/posts/pfbid02mzFhdEhaQ2CwWW3oZ4VBiC6uqtvfBFbvrECkikqRjZiYHtGUj9NFGfZDQ7ZFkyBbl">Державне агентство меліорації та рибного господарства України</a>.</p>
+<p>На Київському, Канівському, Кременчуцькому, Кам’янському та Дніпровському водосховищах заборона діятиме з 15 грудня 2026 року до 30 червня 2027 року. На всіх інших рибогосподарських водоймах України, крім водойм Закарпатської області, вилов раків буде заборонений з 1 грудня 2026 року до 30 червня 2027 року.</p>
+<p>Водночас на Закарпатті окремих сезонних обмежень не встановлюватимуть. За науковими даними, у басейні річки Тиси в межах області переважає широкопалий рак (Astacus astacus), який занесений до Червоної книги України. Його вилов заборонений протягом усього року.</p>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bc0c890e2a5870f324d2.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bc0c890e2a5870f324d2.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bc0c890e2a5870f324d2.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Кривому Розі чоловік видавав себе за жінку та шантажував співрозмовників інтимними фото</title>
 <link>https://kryvyirih.dp.ua/u-krivomu-rozi-cholovik-vidavav-sebe-za-zhinku-ta-shantazhuvav-spivrozmovnikiv-intimnimi-foto</link>
@@ -2039,43 +2064,6 @@
 <enclosure url="https://krivbass.city/uploads/news/1200x675/avtevfnnezugarnz6kqye6ikhdim9kuh.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://krivbass.city/uploads/news/1200x675/avtevfnnezugarnz6kqye6ikhdim9kuh.jpg"/>
 <media:content url="https://krivbass.city/uploads/news/1200x675/avtevfnnezugarnz6kqye6ikhdim9kuh.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Йому було 24 роки: на Харківщині загинув військовий з Дніпропетровщини</title>
-<link>https://nashemisto.dp.ua/2026/12/02/iomu-bulo-24-roky-na-kharkivshchyni-zahynuv-viiskovyi-z-dnipropetrovshchyny</link>
-<guid isPermaLink="true">https://nashemisto.dp.ua/2026/12/02/iomu-bulo-24-roky-na-kharkivshchyni-zahynuv-viiskovyi-z-dnipropetrovshchyny</guid>
-<pubDate>Wed, 02 Dec 2026 19:00:00 +0000</pubDate>
-<dc:creator>Наше Місто</dc:creator>
-<source url="https://nashemisto.dp.ua/2026/12/02/iomu-bulo-24-roky-na-kharkivshchyni-zahynuv-viiskovyi-z-dnipropetrovshchyny">Наше Місто</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/52f0bbcaba1c15a3a532.jpg"/></p><div>
-
-<p>У Петриківській громаді повідомили трагічну новину – на війні загинув Захисник України Владислав Наливайко. Про це повідомляє «Наше місто» з посилання на <a href="https://www.facebook.com/smtpetrikivka/posts/%D1%89%D0%B5-%D0%BE%D0%B4%D0%BD%D0%B5-%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5-%D0%B6%D0%B8%D1%82%D1%82%D1%8F-%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D0%BB%D0%B0-%D0%B2%D1%96%D0%B9%D0%BD%D0%B0-%D0%BF%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0-%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B0-%D0%B7-%D0%B3%D0%BB%D0%B8%D0%B1%D0%BE%D0%BA%D0%B8%D0%BC-%D1%81%D1%83%D0%BC%D0%BE%D0%BC-%D1%81%D0%BF%D0%BE%D0%B2%D1%96%D1%89%D0%B0/1474114714904503/">Петриківську громаду.</a></p>
-<p>Владислав народився 24 листопада 2001 року. Дитинство та юність хлопця минули в Петриківці. Тут він навчався у школі, звідси розпочав свій дорослий життєвий шлях. Після закінчення Петриківської школи здобув професію кухаря у ПТУ №79.</p>
-<blockquote>
-<p>«Владислав був молодим, сповненим енергії, зі своїм поглядом на життя та власним характером. Мав свої мрії, плани й особисту історію, яка, на жаль, виявилася такою короткою. Для найрідніших він був турботливим сином і братом. Особливою любов’ю у його житті була маленька сестричка, для якої він назавжди залишиться старшим братом», – йдеться у повідомленні.</p>
-</blockquote>
-<p>У вересні 2026 року Владислав підписав контракт і долучився до лав захисників України. Служив у бригаді «Шквал», обіймав посаду кулеметника 1-го відділення 1-го штурмового спеціалізованого взводу 1-ї спеціалізованої штурмової роти стрілецького спеціалізованого батальйону.</p>
-<p>15 листопада 2026 року під час виконання бойового завдання, пов’язаного із захистом Батьківщини, поблизу населеного пункту Хатнє на Харківщині Владислав загинув.</p>
-<p>Йому було лише 24 роки.</p>
-<p>Також говорили, що у Кривому Розі провели <a href="https://nashemisto.dp.ua/2025/02/17/skhyliaiemo-holovy-u-skorboti-u-kryvomu-rozi-provely-v-ostanniu-put-viiskovoho/">в останню путь військового</a>, 31-річного снайпера на псевдо «Моджахед». На нього чекали любляча дружина, батьки та старші брати.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/52f0bbcaba1c15a3a532.jpg"/></p><div>
-
-<p>У Петриківській громаді повідомили трагічну новину – на війні загинув Захисник України Владислав Наливайко. Про це повідомляє «Наше місто» з посилання на <a href="https://www.facebook.com/smtpetrikivka/posts/%D1%89%D0%B5-%D0%BE%D0%B4%D0%BD%D0%B5-%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5-%D0%B6%D0%B8%D1%82%D1%82%D1%8F-%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D0%BB%D0%B0-%D0%B2%D1%96%D0%B9%D0%BD%D0%B0-%D0%BF%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0-%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B0-%D0%B7-%D0%B3%D0%BB%D0%B8%D0%B1%D0%BE%D0%BA%D0%B8%D0%BC-%D1%81%D1%83%D0%BC%D0%BE%D0%BC-%D1%81%D0%BF%D0%BE%D0%B2%D1%96%D1%89%D0%B0/1474114714904503/">Петриківську громаду.</a></p>
-<p>Владислав народився 24 листопада 2001 року. Дитинство та юність хлопця минули в Петриківці. Тут він навчався у школі, звідси розпочав свій дорослий життєвий шлях. Після закінчення Петриківської школи здобув професію кухаря у ПТУ №79.</p>
-<blockquote>
-<p>«Владислав був молодим, сповненим енергії, зі своїм поглядом на життя та власним характером. Мав свої мрії, плани й особисту історію, яка, на жаль, виявилася такою короткою. Для найрідніших він був турботливим сином і братом. Особливою любов’ю у його житті була маленька сестричка, для якої він назавжди залишиться старшим братом», – йдеться у повідомленні.</p>
-</blockquote>
-<p>У вересні 2026 року Владислав підписав контракт і долучився до лав захисників України. Служив у бригаді «Шквал», обіймав посаду кулеметника 1-го відділення 1-го штурмового спеціалізованого взводу 1-ї спеціалізованої штурмової роти стрілецького спеціалізованого батальйону.</p>
-<p>15 листопада 2026 року під час виконання бойового завдання, пов’язаного із захистом Батьківщини, поблизу населеного пункту Хатнє на Харківщині Владислав загинув.</p>
-<p>Йому було лише 24 роки.</p>
-<p>Також говорили, що у Кривому Розі провели <a href="https://nashemisto.dp.ua/2025/02/17/skhyliaiemo-holovy-u-skorboti-u-kryvomu-rozi-provely-v-ostanniu-put-viiskovoho/">в останню путь військового</a>, 31-річного снайпера на псевдо «Моджахед». На нього чекали любляча дружина, батьки та старші брати.</p>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/52f0bbcaba1c15a3a532.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/52f0bbcaba1c15a3a532.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/52f0bbcaba1c15a3a532.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
