@@ -126,10 +126,12 @@ feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_fee
 # and intermittently 403s GitHub runners (retries with backoff); nashemisto.dp.ua
 # and dnepr.express answer 403 to any foreign Referer (checked 29.11.2026).
 # suspilne.media covers all Suspilne CDNs (cdn4, …).
+# static.ukrinform.com is the Ukrinform photo CDN; 80x80 slider thumbs are
+# promoted or dropped before the copy (a long gallery was stalling WP importers).
 # See engine/newsfeed/image_mirror.py. Every other image keeps its original URL.
 # GUIDs and item links are never changed by the rewrite.
 image_mirror:
-  hosts: [cdn4.suspilne.media, suspilne.media, nashemisto.dp.ua, dnepr.express]
+  hosts: [cdn4.suspilne.media, suspilne.media, nashemisto.dp.ua, dnepr.express, static.ukrinform.com]
   public_dir: dnipro/img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/"
 

@@ -116,10 +116,12 @@ feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.
 # Images on these hosts are copied next to the feed on GitHub Pages (new items
 # and, on later runs, any leftovers still in the feed) because the hosts refuse
 # WordPress importers: portal.lviv.ua and dailylviv.com answer 403 to any foreign
-# Referer (checked 01.12.2026). See engine/newsfeed/image_mirror.py. Every other
+# Referer (checked 01.12.2026). static.ukrinform.com is the Ukrinform photo CDN;
+# 80x80 slider thumbs are promoted or dropped before the copy (a long gallery
+# was stalling WP importers). See engine/newsfeed/image_mirror.py. Every other
 # image keeps its original URL. GUIDs and item links are never changed by the rewrite.
 image_mirror:
-  hosts: [portal.lviv.ua, dailylviv.com]
+  hosts: [portal.lviv.ua, dailylviv.com, static.ukrinform.com]
   public_dir: lviv/img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/"
 

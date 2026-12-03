@@ -18,6 +18,13 @@ _WEBP_EXPRESS_RE = re.compile(
     re.I,
 )
 _SIZE_SUFFIX_RE = re.compile(r"-(\d+)x(\d+)(?=\.(?:jpe?g|png|gif|webp)$)", re.I)
+_IMAGE_FILE_RE = re.compile(r"\.(?:jpe?g|png|webp|gif)(?:[?#].*)?$", re.I)
+# Ukrinform photo CDN: /photos/YYYY_MM/thumb_files/{W}_{H}_{id}.{ext}
+_UKRINFORM_THUMB_RE = re.compile(
+    r"^(?P<pre>https://static\.ukrinform\.com/photos/\d{4}_\d{2}/thumb_files/)"
+    r"(?P<w>\d+)_(?P<h>\d+)_(?P<id>[^/?#]+)$",
+    re.I,
+)
 _YT_ID_RE = re.compile(
     r"(?:youtube(?:-nocookie)?\.com/(?:embed/|shorts/|live/|watch\?.*?v=)|youtu\.be/)([A-Za-z0-9_-]{11})",
     re.I,
@@ -198,7 +205,117 @@ def image_stem(url: str) -> str:
     if path.lower().endswith(".webp") and re.search(r"\.(jpe?g|png)\.webp$", path, re.I):
         path = path[:-5]
     path = _SIZE_SUFFIX_RE.sub("", path)
+    # Same Ukrinform photo at 80x80 / 630x360 / 1080x600.
+    path = re.sub(r"/thumb_files/\d+_\d+_", "/thumb_files/", path, flags=re.I)
     return path.lower()
+
+
+
+def ukrinform_thumb(url: str) -> tuple[str, int, int, str] | None:
+    """Return (prefix, width, height, id) for a static.ukrinform.com thumb URL."""
+    m = _UKRINFORM_THUMB_RE.match((url or "").strip())
+    if not m:
+        return None
+    return m.group("pre"), int(m.group("w")), int(m.group("h")), m.group("id")
+
+
+def is_tiny_ukrinform_thumb(url: str) -> bool:
+    """True for Ukrinform filmstrip thumbs (80x80 and other <=100px sides)."""
+    parts = ukrinform_thumb(url)
+    return bool(parts and min(parts[1], parts[2]) <= 100)
+
+
+def _is_image_file_url(url: str) -> bool:
+    return bool(url and _IMAGE_FILE_RE.search(url.split("?")[0]))
+
+
+def promote_linked_images(body: Tag, base_url: str = "") -> None:
+    """If an <img> is wrapped in <a href=image-file>, use the linked file as src.
+
+    Ukrinform's ``newsSlider`` keeps 80x80 filmstrip thumbs as ``src`` and the
+    1080x600 photo on the anchor. WordPress importers download every ``<img>``,
+    so a 10-photo gallery became 10 tiny files plus the lead — enough to stall
+    the importer when the CDN is slow from the hosting network.
+    """
+    for img in list(body.find_all("img")):
+        parent = img.parent
+        if not isinstance(parent, Tag) or parent.name != "a":
+            continue
+        href = force_https(_abs(parent.get("href") or "", base_url))
+        if not _is_image_file_url(href):
+            continue
+        src = img.get("src") or ""
+        chosen = href
+        a, b = ukrinform_thumb(src), ukrinform_thumb(href)
+        if a and b and a[3].lower() == b[3].lower() and (a[1] * a[2]) > (b[1] * b[2]):
+            chosen = src
+        elif src and not b and not a:
+            chosen = href
+        img["src"] = chosen
+        if force_https(href) == force_https(img.get("src") or ""):
+            parent.unwrap()
+
+
+def upgrade_ukrinform_thumbs(body: Tag, lead_image: str = "") -> str:
+    """Rewrite same-photo Ukrinform URLs to the largest size seen; drop leftover filmstrip thumbs.
+
+    Returns a possibly upgraded ``lead_image``. Does not invent a larger size
+    that was not already present in the document (or the lead).
+    """
+    best: dict[str, tuple[int, str]] = {}
+
+    def consider(url: str) -> None:
+        parts = ukrinform_thumb(url or "")
+        if not parts:
+            return
+        pre, w, h, ident = parts
+        key = ident.lower()
+        area = w * h
+        prev = best.get(key)
+        if not prev or area > prev[0]:
+            best[key] = (area, f"{pre}{w}_{h}_{ident}")
+
+    consider(lead_image)
+    for img in body.find_all("img"):
+        consider(img.get("src") or "")
+
+    parts = ukrinform_thumb(lead_image)
+    if parts and parts[3].lower() in best:
+        lead_image = best[parts[3].lower()][1]
+
+    for img in list(body.find_all("img")):
+        src = img.get("src") or ""
+        p = ukrinform_thumb(src)
+        if not p:
+            continue
+        key = p[3].lower()
+        if is_tiny_ukrinform_thumb(src) and (key not in best or best[key][0] <= 100 * 100):
+            parent = img.parent
+            img.decompose()
+            if parent and isinstance(parent, Tag) and parent.name == "a" and _empty_element(parent):
+                parent.unwrap()
+            continue
+        if key in best:
+            img["src"] = best[key][1]
+    return lead_image
+
+
+def refresh_ukrinform_item_images(item: dict) -> bool:
+    """Sanitize an item that still has static.ukrinform.com URLs. True if it changed."""
+    html = item.get("content_html") or ""
+    lead = item.get("lead_image") or ""
+    images = item.get("images") or []
+    parts = [html, lead, *([u for u in images if isinstance(u, str)])]
+    if "static.ukrinform.com" not in " ".join(parts).lower():
+        return False
+    link = item.get("canonical_url") or item.get("source_url") or ""
+    new_html, new_lead, new_images = sanitize_feed_html(html, base_url=link, lead_image=lead)
+    if new_html == html and new_lead == lead and list(new_images) == list(images):
+        return False
+    item["content_html"] = new_html
+    item["lead_image"] = new_lead
+    item["images"] = new_images
+    return True
 
 
 def youtube_id(url: str) -> str | None:
@@ -410,6 +527,9 @@ def sanitize_feed_html(
             continue
         alt = img.get("alt") or ""
         img.attrs = {"src": src, "alt": alt}
+
+    promote_linked_images(body, base_url)
+    lead_image = upgrade_ukrinform_thumbs(body, lead_image)
 
     def _embed_src(tag: Tag) -> str:
         return resolve_embed_src(tag, base_url)

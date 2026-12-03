@@ -192,3 +192,19 @@ def test_both_regions_list_suspilne_image_hosts():
     assert "objectiv.tv" in kh_hosts
     od_hosts = [h.lower() for h in od["image_mirror"]["hosts"]]
     assert "objectiv.tv" not in od_hosts and "www.objectiv.tv" not in od_hosts
+
+
+def test_dnipro_and_lviv_mirror_ukrinform_photos():
+    from newsfeed.config import ROOT, load_config
+    dnipro = load_config(ROOT / "regions" / "dnipro" / "config.yaml")
+    dh = [h.lower() for h in (dnipro.get("image_mirror") or {}).get("hosts") or []]
+    assert "static.ukrinform.com" in dh
+    lviv = load_config(ROOT / "regions" / "lviv" / "config.yaml")
+    lh = [h.lower() for h in (lviv.get("image_mirror") or {}).get("hosts") or []]
+    assert "static.ukrinform.com" in lh
+    # Kharkiv / Odesa do not carry the Ukrinform source.
+    kh = load_config(ROOT / "config.yaml")
+    oh = load_config(ROOT / "regions" / "odesa" / "config.yaml")
+    for cfg in (kh, oh):
+        hosts = [h.lower() for h in (cfg.get("image_mirror") or {}).get("hosts") or []]
+        assert "static.ukrinform.com" not in hosts

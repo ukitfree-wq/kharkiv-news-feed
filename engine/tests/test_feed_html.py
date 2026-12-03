@@ -229,3 +229,65 @@ def test_duplicate_youtube_anchors_yield_one_bare_paragraph():
     assert "<a" not in clean
     assert clean.count("Xc_Qn-Ok-FY") == 1
     assert "тут" in clean
+
+
+def test_ukrinform_slider_thumbs_promoted_and_deduped():
+    lead = "https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg"
+    p1 = "https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-5181.jpeg"
+    p2 = "https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-7786.jpeg"
+    p3 = "https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-3826.jpeg"
+    html = f"""
+    <p><img alt="" src="{lead}"/></p>
+    <p>Президент зустрівся із представниками громад.</p>
+    <div>
+      <a href="{p1}"><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5181.jpeg"/></a>
+      <a href="{p2}"><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg"/></a>
+      <a href="{p3}"><img alt="" src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-3826.jpeg"/></a>
+    </div>
+    """
+    clean, out_lead, images = sanitize_feed_html(html, lead_image=lead)
+    assert "80_80_" not in clean
+    assert "thumb_files/80_80_" not in " ".join(images)
+    # Same photo as the lead (…7786) is upgraded to 1080 and not kept twice.
+    assert out_lead == p2
+    assert images[0] == p2
+    assert p1 in images and p3 in images
+    assert clean.count(p2) == 1
+    assert all("1080_600_" in u for u in images)
+    assert len(images) == 3
+
+
+def test_ukrinform_orphan_80px_thumb_is_dropped():
+    # No larger sibling in the document: do not invent a 1080 URL.
+    tiny = "https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-9999.jpeg"
+    lead = "https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-1111.jpeg"
+    html = f'<p><img src="{lead}" alt=""/></p><p><img src="{tiny}" alt=""/></p><p>Текст новини.</p>'
+    clean, out_lead, images = sanitize_feed_html(html, lead_image=lead)
+    assert tiny not in clean
+    assert tiny not in images
+    assert out_lead == lead
+    assert images == [lead]
+
+
+def test_refresh_ukrinform_item_images_rewrites_stored_html():
+    from newsfeed.feed_html import refresh_ukrinform_item_images
+
+    lead = "https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg"
+    big = "https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-7786.jpeg"
+    item = {
+        "canonical_url": "https://www.ukrinform.ua/rubric-regions/4191106-x.html",
+        "lead_image": lead,
+        "images": [lead, "https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg"],
+        "content_html": (
+            f'<p><img src="{lead}" alt=""/></p>'
+            f'<a href="{big}"><img src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg"/></a>'
+            "<p>Текст.</p>"
+        ),
+    }
+    assert refresh_ukrinform_item_images(item) is True
+    assert "80_80_" not in item["content_html"]
+    assert item["lead_image"] == big
+    assert item["images"] == [big]
+    # Unrelated items are left alone.
+    other = {"content_html": "<p>Hi</p>", "lead_image": "https://nashemisto.dp.ua/a.jpg", "images": []}
+    assert refresh_ukrinform_item_images(other) is False

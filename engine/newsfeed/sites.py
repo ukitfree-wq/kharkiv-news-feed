@@ -602,6 +602,8 @@ SITE_PROFILES: dict[str, dict] = {
         "title_selector": "h1.newsTitle",
         "selectors": ["article.news div.newsText"],
         "lead_image_selectors": ["article.news figure img.newsImage"],
+        # newsSlider: 80x80 thumbs whose <a href> is the 1080x600 photo.
+        "link_image_selector": "div.newsSlider a",
         "remove": ["aside", "script", "ins"],
         "drop_text_re": r"^(читайте також|приєднуйтесь до наших каналів)\b",
     },

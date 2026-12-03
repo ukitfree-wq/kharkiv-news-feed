@@ -416,3 +416,30 @@ def test_mykharkov_weather_svg_hero_has_no_lead_image():
     assert "Сьогодні, 29 листопада" in text_out
     assert images == []
     assert "unrelated.webp" not in images
+
+
+def test_ukrinform_promotes_news_slider_thumbs():
+    html = """
+    <html><body>
+      <article class="news">
+        <h1 class="newsTitle">Дніпро отримає генератори</h1>
+        <figure><img class="newsImage" src="https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1796241507-7786.jpeg"></figure>
+        <div class="newsText">
+          <p>Президент України Володимир Зеленський зустрівся із представниками громад Дніпропетровщини та Запоріжжя і обговорив генератори.</p>
+          <div class="newsSlider">
+            <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-5181.jpeg">
+              <img src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-5181.jpeg">
+            </a>
+            <a href="https://static.ukrinform.com/photos/2026_12/thumb_files/1080_600_1796241507-7786.jpeg">
+              <img src="https://static.ukrinform.com/photos/2026_12/thumb_files/80_80_1796241507-7786.jpeg">
+            </a>
+          </div>
+        </div>
+      </article>
+    </body></html>
+    """
+    out, images, text = _extract(html, "https://www.ukrinform.ua/rubric-regions/4191106-x.html")
+    assert "зустрівся" in text
+    assert all("80_80_" not in u for u in images)
+    assert any("1080_600_1796241507-5181.jpeg" in u for u in images)
+    assert "80_80_" not in out

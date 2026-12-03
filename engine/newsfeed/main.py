@@ -51,6 +51,7 @@ from newsfeed.rss_fetch import fetch_feeds
 from newsfeed.sites import apply_overrides, item_url_allowed, profile_for
 from newsfeed import polite
 from newsfeed.semantic_dedup import extract_dates
+from newsfeed.feed_html import refresh_ukrinform_item_images
 from newsfeed.require_image import (
     PENDING_IMAGE_STATUS,
     has_publishable_image,
@@ -838,6 +839,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             continue
 
+        refresh_ukrinform_item_images(item)
+
         if mirror is not None:
             try:
                 mirror.apply(item)
@@ -954,6 +957,32 @@ def main(argv: list[str] | None = None) -> int:
         rows = _candidates()
     if mirror is not None:
         try:
+            refreshed = 0
+            for row in rows:
+                # sqlite Row has no .get; normalize to a dict of writable keys.
+                if not isinstance(row, dict):
+                    continue
+                # images_json -> images for the sanitizer
+                if "images" not in row:
+                    raw = row.get("images_json") or "[]"
+                    try:
+                        row["images"] = json.loads(raw) if isinstance(raw, str) else list(raw or [])
+                    except Exception:
+                        row["images"] = []
+                if refresh_ukrinform_item_images(row):
+                    row["images_json"] = json.dumps(row.get("images") or [], ensure_ascii=False)
+                    update_article(
+                        conn,
+                        row["id"],
+                        {
+                            "lead_image": row.get("lead_image") or "",
+                            "images_json": row["images_json"],
+                            "content_html": row.get("content_html") or "",
+                        },
+                    )
+                    refreshed += 1
+            if refreshed:
+                conn.commit()
             bf = mirror.backfill(rows)
             updated = 0
             for row in rows:

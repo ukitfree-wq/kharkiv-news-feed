@@ -22,7 +22,7 @@ from newsfeed.title_badges import resolve_page_title
 from newsfeed import polite
 from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
-from newsfeed.feed_html import prepare_iframes, resolve_embed_src
+from newsfeed.feed_html import is_tiny_ukrinform_thumb, prepare_iframes, resolve_embed_src
 
 log = logging.getLogger(__name__)
 
@@ -560,10 +560,12 @@ def _collect_images(root: Tag, page_url: str) -> list[str]:
         try:
             w = int(img.get("width") or 0)
             h = int(img.get("height") or 0)
-            if w and h and w < 80 and h < 80:
+            if w and h and w <= 100 and h <= 100:
                 continue
         except ValueError:
             pass
+        if is_tiny_ukrinform_thumb(src):
+            continue
         if src not in urls:
             urls.append(src)
     return urls
