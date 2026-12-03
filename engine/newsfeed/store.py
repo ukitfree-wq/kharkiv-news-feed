@@ -571,3 +571,39 @@ def apply_title_badge_cleanup(conn: sqlite3.Connection) -> dict[str, int]:
             )
             cleaned += 1
     return {"cleaned": cleaned, "advertorial": dropped}
+
+
+def apply_advertorial_rescan(conn: sqlite3.Connection) -> int:
+    """Re-apply current advertorial heuristics to already-stored stories.
+
+    Page markers are stored once in ``ad_json``; text scoring can get stricter
+    later, so feed rows that passed an older scan are checked again from the
+    stored title and body, without refetching the page.
+    """
+    from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
+
+    rows = conn.execute(
+        """
+        SELECT id, title, content_text, content_html, canonical_url, ad_json
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        """
+    ).fetchall()
+    removed = 0
+    for row in rows:
+        reason = advertorial_reason({
+            "title": row["title"] or "",
+            "content_text": row["content_text"] or "",
+            "content_html": row["content_html"] or "",
+            "canonical_url": row["canonical_url"] or "",
+            "ad_markers": row["ad_json"] or {},
+        })
+        if not reason:
+            continue
+        conn.execute(
+            "UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+            (ADVERTORIAL_STATUS, reason, row["id"]),
+        )
+        removed += 1
+    return removed
+

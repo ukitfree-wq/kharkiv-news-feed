@@ -67,6 +67,7 @@ from newsfeed.store import (
     now_iso,
     normalize_ts,
     apply_imageless_purge,
+    apply_advertorial_rescan,
     apply_title_badge_cleanup,
     apply_title_keyword_purge,
     expire_pending_images,
@@ -955,6 +956,13 @@ def main(argv: list[str] | None = None) -> int:
         stats["purged_advertorial"] += purged
         if not purged:
             break
+        rows = _candidates()
+    # Already-scanned rows: re-apply text heuristics (they can get stricter).
+    rescanned = apply_advertorial_rescan(conn)
+    if rescanned:
+        stats["purged_advertorial"] += rescanned
+        conn.commit()
+        log.info("advertorial rescan: removed %d already-stored item(s)", rescanned)
         rows = _candidates()
     # Stored rows may still have a site-default og/avatar as the lead: prefer
     # a real in-article photo, or drop the item if nothing usable remains.

@@ -17,9 +17,13 @@ Two kinds of evidence:
   the body. Any one is enough.
 * **Weak, text-level**: links with ``utm_*`` tracking to a commercial site,
   several links to one outside shop, sales calls to action (знижка N%,
-  спеціальна пропозиція, запишіться на консультацію, промокод, чому обирають
-  ...), a consumer-guide title (Як обрати / ТОП-N / Де купити ...), phone
-  numbers. Each counts a little; only a combination reaches ``WEAK_THRESHOLD``.
+  спеціальна пропозиція, запишіться на консультацію, замовити онлайн,
+  оформити замовлення, промокод, чому обирають ...), a consumer-guide title
+  (Як обрати / ТОП-N / Де купити ...), a company-branded title (Flower Market,
+  ON Clinic) especially with "заснований у 20xx", puff / catalogue wording,
+  phone numbers and a cluster of prices / знижка / промокод. Each counts a
+  little; only a combination reaches ``WEAK_THRESHOLD``. Unlabelled company
+  profiles sitting in a regular news rubric are caught here, not by page markers.
 
 Site navigation is never read (every page of dnepr.express has a "Реклама"
 menu link and a "Новини партнерів" teaser widget), only markers tied to the
@@ -96,7 +100,9 @@ _CTA = [
     ("offer", re.compile(r"спеціальн\w+\s+пропозиці|спецпропозиці|специальн\w+\s+предложени|акці[яї]\s+(?:діє|триває)|"
                          r"діє\s+акці|вигідн\w+\s+пропозиці|промокод|promo\s?code", re.I)),
     ("signup", re.compile(r"запиш[іи]ться|записатися\s+на\s+(?:консультаці|прийом|огляд)|запис\s+(?:на\s+консультацію|у\s+день)|"
-                          r"замовт[еи]\b|замовити\s+(?:онлайн|зараз|можна\s+на\s+сайті)|оформіть\s+замовлення|"
+                          r"замовт[еи]\b|замовити.{0,40}онлайн|замовити\s+(?:зараз|можна\s+на\s+сайті)|можна\s+замовити|"
+                          r"оформ[іи]ть?\s+замовлення|для\s+замовлення|прийма\w*\s+замовлення|"
+                          r"замовлення\s+(?:на\s+сайті|за\s+кілька\s+кліків)|кілька\s+кліків\s+на\s+сайті|"
                           r"зателефонуйте|телефонуйте\s+за|залишіть\s+заявку|бронюйте|забронюйте|переходьте\s+(?:за\s+посиланням|на\s+сайт)|"
                           r"детальніше\s+(?:на\s+(?:офіційному\s+)?сайті|за\s+посиланням)|запишитесь|звоните|закажите", re.I)),
     ("pitch", re.compile(r"чому\s+(?:обирають|варто\s+обрати|нас\s+обирають)|наші\s+переваги|переваги\s+(?:клініки|компанії|магазину|сервісу|роботи\s+з)|"
@@ -111,8 +117,37 @@ _TITLE_GUIDE = re.compile(
     r"\bпереваги\s+(?:\w+\s+)?(?:клінік|компані|сервіс|магазин|послуг)|\bрейтинг\s+(?:клінік|компан|магазин|сервіс))",
     re.I,
 )
-_COMMERCIAL_NOUN = re.compile(r"клінік|клиник|лікар|врач|стоматолог|салон|магазин|сервіс|сервис|компані|послуг|товар|бренд|курс|школ|ремонт|страхув", re.I)
+_COMMERCIAL_NOUN = re.compile(
+    r"клінік|клиник|лікар|врач|стоматолог|салон|магазин|сервіс|сервис|компані|послуг|товар|бренд|"
+    r"курс|школ|ремонт|страхув|доставк|букет|аптек|клієнт",
+    re.I,
+)
 _PHONE = re.compile(r"(?:\+?38\s?)?\(?0\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b")
+# Company profile / stealth advertorials that sit in a regular news rubric
+# (nashemisto.dp.ua published a Flower Market promo as "Новини Дніпра").
+_FOUNDING_YEAR = re.compile(
+    r"заснован[а-яіїєґы]*\s+(?:у|в)\s+(?:19|20)\d{2}|"
+    r"заснов[аан]о\s+(?:у|в)\s+(?:19|20)\d{2}|"
+    r"основан[аоы]?(?:ая|ое)?\s+в\s+(?:19|20)\d{2}|"
+    r"(?:працює|на\s+ринку)\s+з\s+(?:19|20)\d{2}|"
+    r"founded\s+in\s+(?:19|20)\d{2}",
+    re.I,
+)
+# Two or more capitalized Latin tokens: "Flower Market", "ON Clinic".
+_BRAND_TITLE = re.compile(
+    r"\b[A-Z][A-Za-z0-9&'.-]*[A-Za-z](?:\s+[A-Z][A-Za-z0-9&'.-]*[A-Za-z0-9])+\b"
+)
+_PRICE = re.compile(
+    r"(?:ціни?|вартість|стоимость)\s+від\s+\d|від\s+\d[\d\s]*\s?(?:грн|₴)|"
+    r"\b\d{2,6}\s?(?:грн|₴)\b",
+    re.I,
+)
+_DISCOUNT_WORD = re.compile(r"\bзнижк\w*|\bскидк\w*|\bпромокод|promo\s?code", re.I)
+_PUFF = [
+    ("leader", re.compile(r"лідер\w*\s+ринку|лидер\w*\s+рынка|утримує\s+позиці|удерживает\s+позиции", re.I)),
+    ("years", re.compile(r"\b\d{1,2}\s+(?:років|лет)\s+(?:поспіль|подряд)", re.I)),
+    ("catalog", re.compile(r"онлайн-?каталог|катало[гзі]\w*\s+(?:налічує\s+)?(?:близько\s+)?\d{3,}|\d{3,}\s+позицій", re.I)),
+]
 _NON_COMMERCIAL_HOST = re.compile(
     r"(?:\.gov\.ua|\.gov|\.edu\.ua|\.org\.ua|rada\.gov|diia|t\.me|telegram|facebook\.com|instagram\.com|youtube\.com|youtu\.be|"
     r"tiktok\.com|x\.com|twitter\.com|wikipedia\.org|google\.|apple\.com|ukr\.net|prozorro|mvs|npu|dsns|zakon\.rada)$|"
@@ -302,6 +337,27 @@ def _links(html: str) -> list[str]:
     return [a.get("href") or "" for a in BeautifulSoup(html, "lxml").find_all("a", href=True)]
 
 
+def _latin_title_tokens(title: str) -> list[str]:
+    return re.findall(r"[A-Za-z][A-Za-z0-9]{2,}", title or "")
+
+
+def _brand_in_title(title: str) -> bool:
+    return bool(_BRAND_TITLE.search(title or ""))
+
+
+def _brand_matches_hosts(title: str, hosts: list[str]) -> bool:
+    """True when a Latin title token also appears in an outbound shop host."""
+    tokens = [t.lower() for t in _latin_title_tokens(title) if len(t) >= 4]
+    if not tokens or not hosts:
+        return False
+    for host in hosts:
+        compact = host.lower().replace("-", "")
+        for tok in tokens:
+            if tok in compact or tok in host.lower():
+                return True
+    return False
+
+
 def text_score(item: dict[str, Any]) -> tuple[int, list[str]]:
     """Weak, text-only evidence. Returns (score, notes)."""
     title = item.get("title") or ""
@@ -325,8 +381,12 @@ def text_score(item: dict[str, Any]) -> tuple[int, list[str]]:
         notes.append("utm=" + ",".join(sorted(tracked))[:40])
     if ext_sites and ext_sites.most_common(1)[0][1] >= 2:
         site, n = ext_sites.most_common(1)[0]
-        score += 1
+        # Three or more links to the same shop is typical of a write-up-as-ad.
+        score += 2 if n >= 3 else 1
         notes.append(f"links={site}x{n}")
+    if _brand_matches_hosts(title, list(ext_sites)):
+        score += 1
+        notes.append("title=brand-host")
 
     cta = [name for name, rx in _CTA if rx.search(text)]
     if cta:
@@ -335,9 +395,38 @@ def text_score(item: dict[str, Any]) -> tuple[int, list[str]]:
     if _TITLE_GUIDE.search(title):
         score += 2 if _COMMERCIAL_NOUN.search(title) else 1
         notes.append("title=guide")
-    if len(_PHONE.findall(text)) >= 1 and cta:
+    if _brand_in_title(title):
+        score += 1
+        notes.append("title=brand")
+    if _FOUNDING_YEAR.search(title):
+        # A founding year in the headline is a company-profile tell, but real
+        # news also uses it ("завод, заснований у 1932 році, під обстрілом").
+        # Only the stronger form (brand or a commercial noun in the title) gets +2.
+        score += 2 if (_brand_in_title(title) or _COMMERCIAL_NOUN.search(title)) else 1
+        notes.append("title=founded")
+    elif _FOUNDING_YEAR.search(text):
+        score += 1
+        notes.append("founded")
+    puff = [name for name, rx in _PUFF if rx.search(text)]
+    if puff:
+        score += min(2, len(puff))
+        notes.append("puff=" + "+".join(puff))
+    phones = len(_PHONE.findall(text))
+    if phones >= 1 and cta:
         score += 1
         notes.append("phone")
+    # Density of commercial cues (price, discount wording, extra phone) that
+    # individually are too common in real news to count alone.
+    density = 0
+    if phones >= 2:
+        density += 1
+    if _PRICE.search(text):
+        density += 1
+    if _DISCOUNT_WORD.search(title) or _DISCOUNT_WORD.search(text):
+        density += 1
+    if density >= 2:
+        score += 1
+        notes.append(f"density={density}")
     return score, notes
 
 

@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 
 from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason, scan_ad_markers, text_score
 from newsfeed.store import (
+    apply_advertorial_rescan,
     connect,
     feed_candidates,
     insert_article,
@@ -235,3 +236,121 @@ def test_teaser_category_links_of_other_stories_are_ignored():
     promo = html.replace("category-news-uk", "category-promo-uk")
     soup = BeautifulSoup(promo, "lxml")
     assert scan_ad_markers(soup, soup.select_one(".entry-content"), "https://odessa-life.od.ua/uk/article-uk/shampun")["strong"]
+
+
+# Trimmed copy of nashemisto.dp.ua (03.12.2026): no ad rubric, no "на правах
+# реклами" label; three links to the shop and a company-profile write-up.
+FLOWER_TITLE = "Перша в Дніпрі кур’єрська доставка квітів: Flower Market заснований у 2008 році"
+FLOWER_BODY = """
+<p>У 2008 році, коли більшість мешканців Дніпра купували квіти виключно в уличних кіосках або стаціонарних магазинах, з’явився сервіс, що назавжди змінив звички цілого міста. <a href="https://uk.flower-market.dp.ua/">Flower Market</a> став першою в Дніпрі професійною службою кур’єрської доставки квітів — і відтоді утримує позиції лідера ринку вже 18 років поспіль, доводячи кожним замовленням: бути першим — означає бути найкращим.</p>
+<p>Компанія першою запропонувала мешканцям міста можливість замовити свіжий букет онлайн і отримати його в день замовлення — без черг, без поїздок через усе місто.</p>
+<p>Сьогодні онлайн-каталог Flower Market налічує близько 2000 позицій. Троянди, тюльпани та півонії доступні для замовлення з доставкою в будь-яку точку міста.</p>
+<p>Кур’єри працюють щодня й приймають замовлення <a href="https://uk.flower-market.dp.ua/">цілодобова доставка квітів Дніпро</a>.</p>
+<p>Оформити замовлення тепер можна за кілька кліків на сайті та обрати <a href="https://uk.flower-market.dp.ua/троянди_дніпро">троянди у Дніпрі</a>.</p>
+"""
+FLOWER_URL = "https://nashemisto.dp.ua/2026/12/03/persha-v-dnipri-kur-ierska-dostavka-kvitiv-flower-market-zasnovanyi-u-2008-rotsi"
+FLOWER_PAGE = """<html><head><title>Flower Market</title></head><body>
+<nav><a href="/reklama">Реклама</a></nav>
+<ol class="breadcrumb"><li><a href="https://nashemisto.dp.ua/">Главная страница</a></li>
+<li><a href="https://nashemisto.dp.ua/category/novini-dnipra/">Новини Дніпра</a></li></ol>
+<article class="post-1168305 post type-post category-novini-dnipra tag-ukrnet-3">
+<h1>Перша в Дніпрі кур’єрська доставка квітів: Flower Market заснований у 2008 році</h1>
+<div class="entry-content">""" + FLOWER_BODY + """
+<p><a href="https://nashemisto.dp.ua/category/novini-dnipra/" rel="category tag">Новини Дніпра</a></p>
+</div></article></body></html>"""
+
+
+def test_nashemisto_flower_market_has_no_page_markers():
+    soup = BeautifulSoup(FLOWER_PAGE, "lxml")
+    m = scan_ad_markers(soup, soup.select_one(".entry-content"), FLOWER_URL)
+    assert m["strong"] == [] and m["weak"] == [], m
+    # Site-wide "Реклама" nav must not become a marker, same as dnepr.express.
+
+
+def test_nashemisto_flower_market_text_is_advertorial():
+    reason = advertorial_reason(_item(FLOWER_TITLE, FLOWER_BODY, url=FLOWER_URL))
+    assert reason.startswith("advertorial:score="), reason
+    assert "title=founded" in reason and "title=brand" in reason, reason
+    assert "links=" in reason and "cta=" in reason, reason
+
+
+def test_company_profile_without_shop_links_is_still_caught():
+    # Same write-up if the newsroom drops the shop anchors.
+    body = """<p>Flower Market став першою в Дніпрі службою доставки квітів і утримує позиції
+    лідера ринку вже 18 років поспіль. Можна замовити свіжий букет онлайн, без черг.
+    Онлайн-каталог налічує близько 2000 позицій. Оформити замовлення можна за кілька кліків на сайті.</p>"""
+    reason = advertorial_reason(_item(FLOWER_TITLE, body, url=FLOWER_URL))
+    assert reason.startswith("advertorial:score="), reason
+
+
+def test_founding_year_war_news_is_kept():
+    title = "Завод, заснований у 1932 році, знову під обстрілом"
+    body = """<p>Уночі російські війська вдарили по території заводу, заснованого у 1932 році.
+    Працюють поліція та ДСНС, постраждалих немає. Про це повідомила міська рада.</p>"""
+    score, notes = text_score(_item(title, body, url="https://nashemisto.dp.ua/2026/12/03/zavod"))
+    assert score < 4, (score, notes)
+    assert advertorial_reason(_item(title, body, url="https://nashemisto.dp.ua/2026/12/03/zavod")) == ""
+
+
+def test_order_via_cnap_is_kept():
+    body = """<p>У Дніпрі мешканці можуть замовити дрова через ЦНАП. Запишіться або
+    зателефонуйте за номером 056 123 45 67. Детальніше на сайті
+    <a href="https://dniprorada.gov.ua/wood?utm_source=fb">міськради</a>.</p>"""
+    score, notes = text_score(_item("У Дніпрі можна замовити дрова через ЦНАП", body))
+    assert score < 4, (score, notes)
+    assert advertorial_reason(_item("У Дніпрі можна замовити дрова через ЦНАП", body)) == ""
+
+
+def test_latin_brand_in_news_title_is_kept():
+    for title, body in (
+        ("McDonald's закрив ресторан у Харкові через обстріл",
+         "<p>Мережа призупинила роботу закладу після нічного удару. Поліція працює на місці.</p>"),
+        ("НБУ випустив нові 10 грн: що змінилося в дизайні",
+         "<p>Національний банк показав оновлену банкноту. Серійний номер і захисні елементи збережено.</p>"),
+        ("АТБ відкриває новий магазин на Лівому березі",
+         "<p>Про це повідомила пресслужба мережі. Відкриття заплановане на наступний тиждень.</p>"),
+        ("NASA показала нові знімки Землі з МКС",
+         "<p>На фото — циклон над Атлантикою. Знімки опублікували в офіційному акаунті агентства.</p>"),
+    ):
+        assert advertorial_reason(_item(title, body, url="https://news.ua/n/1")) == "", title
+
+
+def test_utility_discount_news_is_kept():
+    body = "<p>У Дніпрі діє знижка 50% на проїзд для пенсіонерів. Картку можна оформити в ЦНАП.</p>"
+    assert advertorial_reason(_item("У Дніпрі діє знижка 50% на проїзд для пенсіонерів", body)) == ""
+
+
+def test_price_and_discount_density_with_phones_is_advertorial():
+    body = """<p>Запишіться на консультацію сьогодні. Знижка 15% за промокодом SPRING.
+    Ціна від 2500 грн. Телефонуйте за номером 056 123 45 67 або 067 111 22 33.</p>"""
+    reason = advertorial_reason(_item("Весняна пропозиція від клініки", body))
+    assert reason.startswith("advertorial:score="), reason
+
+
+def test_rescan_drops_already_stored_stealth_advertorial(tmp_path):
+    conn = connect(tmp_path / "s.db")
+    # Previously scanned as clean (empty markers), already in the feed.
+    a = insert_article(conn, _row(
+        1,
+        title=FLOWER_TITLE,
+        title_norm="перша в дніпрі",
+        content_text=BeautifulSoup(FLOWER_BODY, "lxml").get_text("\n", strip=True),
+        content_html=FLOWER_BODY,
+        ad_json='{"strong": [], "weak": [], "categories": ["новини дніпра"]}',
+        canonical_url=FLOWER_URL,
+        source_url=FLOWER_URL,
+    ))
+    b = insert_article(conn, _row(2, title="У Дніпрі вночі лунали вибухи"))
+    conn.commit()
+    assert {r["title"] for r in feed_candidates(conn, 3650, 50, include_failed=True)} == {
+        FLOWER_TITLE, "У Дніпрі вночі лунали вибухи",
+    }
+    assert apply_advertorial_rescan(conn) == 1
+    conn.commit()
+    titles = {r["title"] for r in feed_candidates(conn, 3650, 50, include_failed=True)}
+    assert titles == {"У Дніпрі вночі лунали вибухи"}
+    row = conn.execute("SELECT extraction_status, skip_reason FROM articles WHERE id = ?", (a,)).fetchone()
+    assert row["extraction_status"] == ADVERTORIAL_STATUS
+    assert row["skip_reason"].startswith("advertorial:score=")
+    # The ordinary news row is untouched.
+    assert conn.execute("SELECT extraction_status FROM articles WHERE id = ?", (b,)).fetchone()[0] == "ok"
