@@ -10,10 +10,28 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 04 Dec 2026 22:55:04 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 22:57:02 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Петер Мадяр звинуватив Орбана у використанні розвідки Угорщини в політичних цілях</title>
+<link>https://lb.ua/world/2026/12/05/786055_peter_madyar_zvinuvativ_orbana.html</link>
+<guid isPermaLink="true">https://lb.ua/world/2026/12/05/786055_peter_madyar_zvinuvativ_orbana.html</guid>
+<pubDate>Fri, 04 Dec 2026 22:55:00 +0000</pubDate>
+<dc:creator>LB.ua</dc:creator>
+<source url="https://lb.ua/world/2026/12/05/786055_peter_madyar_zvinuvativ_orbana.html">LB.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LB.ua" url="https://lb.ua/world/2026/12/05/786055_peter_madyar_zvinuvativ_orbana.html" published="2026-12-04T22:55:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/006/18/6b1344d061947.jpg"/></p>
+<div><p>Прем'єр-міністр Угорщини <a href="https://lb.ua/file/person/5490_peter_madyar.html">Петер Мадяр</a> заявив , що уряд <a href="https://lb.ua/file/person/3153_orban_viktor.html">Орбана</a> використовував служби національної безпеки країни в політичних цілях. Такі дані виявили під час внутрішньої перевірки.</p> <p>Про це <a href="https://www.reuters.com/world/hungarian-pm-says-former-pm-orban-used-intelligence-agencies-political-goals-2026-12-04/">пише</a> Reuters, цитуючи заяву Мадяра.</p> <p>За його словами, Головне розвідувальне агентство Угорщини, Управління захисту Конституції, використовувалося для стеження за критиками уряду та опозицією безпідставно.</p> <p>Він зазначив, що офіс також використовувався для незаконного збору інформації про представників ділового світу, публічних діячів та впливових осіб.</p> <p>«Вони стежили за Тисою, політиками Тиси, мною, моєю родиною, тими, хто реєстрував та організовував наші демонстрації, а також за нашими колегами», – сказав Мадяр.</p> <p>Мадяр сподівається, що комітет парламенту з національної безпеки незабаром вирішить розсекретити частини звіту. Він також додав, що служби національної безпеки Угорщини повинні пройти «повний та всебічний» процес перевірки.</p> <ul> <li>Угорщина <a href="https://lb.ua/world/2026/12/03/785531_ugorschina_vidnovit.html">відновить розслідування</a> щодо колишнього бізнесу Іштвана Тіборца, який є зятем Орбана. Його компанію звинуватили у шахрайстві із грошима Євросоюзу. </li> </ul></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/006/18/6b1344d061947.jpg"/></p>
+<div><p>Прем'єр-міністр Угорщини <a href="https://lb.ua/file/person/5490_peter_madyar.html">Петер Мадяр</a> заявив , що уряд <a href="https://lb.ua/file/person/3153_orban_viktor.html">Орбана</a> використовував служби національної безпеки країни в політичних цілях. Такі дані виявили під час внутрішньої перевірки.</p> <p>Про це <a href="https://www.reuters.com/world/hungarian-pm-says-former-pm-orban-used-intelligence-agencies-political-goals-2026-12-04/">пише</a> Reuters, цитуючи заяву Мадяра.</p> <p>За його словами, Головне розвідувальне агентство Угорщини, Управління захисту Конституції, використовувалося для стеження за критиками уряду та опозицією безпідставно.</p> <p>Він зазначив, що офіс також використовувався для незаконного збору інформації про представників ділового світу, публічних діячів та впливових осіб.</p> <p>«Вони стежили за Тисою, політиками Тиси, мною, моєю родиною, тими, хто реєстрував та організовував наші демонстрації, а також за нашими колегами», – сказав Мадяр.</p> <p>Мадяр сподівається, що комітет парламенту з національної безпеки незабаром вирішить розсекретити частини звіту. Він також додав, що служби національної безпеки Угорщини повинні пройти «повний та всебічний» процес перевірки.</p> <ul> <li>Угорщина <a href="https://lb.ua/world/2026/12/03/785531_ugorschina_vidnovit.html">відновить розслідування</a> щодо колишнього бізнесу Іштвана Тіборца, який є зятем Орбана. Його компанію звинуватили у шахрайстві із грошима Євросоюзу. </li> </ul></div>]]></content:encoded>
+<enclosure url="https://i.lb.ua/news/006/18/6b1344d061947.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://i.lb.ua/news/006/18/6b1344d061947.jpg"/>
+<media:content url="https://i.lb.ua/news/006/18/6b1344d061947.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Львів передав допомогу двом військовим частинам на ₴1,7 мільйона</title>
 <link>https://ukrinform.ua/rubric-regions/4191887-lviv-peredav-dopomogu-dvom-vijskovim-castinam-na-17-miljona.html</link>
