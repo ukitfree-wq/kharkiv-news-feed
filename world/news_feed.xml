@@ -10,10 +10,28 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 04 Dec 2026 22:45:06 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 22:47:05 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Зеленський привітав юдеїв України з початком свята Хануки</title>
+<link>https://lb.ua/society/2026/12/05/786053_zelenskiy_privitav_yudeyiv.html</link>
+<guid isPermaLink="true">https://lb.ua/society/2026/12/05/786053_zelenskiy_privitav_yudeyiv.html</guid>
+<pubDate>Fri, 04 Dec 2026 22:45:00 +0000</pubDate>
+<dc:creator>LB.ua</dc:creator>
+<source url="https://lb.ua/society/2026/12/05/786053_zelenskiy_privitav_yudeyiv.html">LB.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/05/786053_zelenskiy_privitav_yudeyiv.html" published="2026-12-04T22:45:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/021/43/6b13426423edd.jpg"/></p>
+<div><p>Президент України Володимир Зеленський у <a href="https://t.me/V_Zelenskiy_official/22090">Telegram</a> привітав єврейську громаду України та всіх юдеїв зі святом Хануки, яке розпочалося ввечері п'ятниці і триватиме 8 днів.</p> <p>Глава держави зазначив, що Ханука - це свято підтримки одне одного, збереження єдності, сили духу та віри навіть у важкі часи, що дуже близько та зрозуміло всім українцям.</p> <p>Зеленський побажав тим, хто сьогодні запалює свічки на менорах по всьому світу, миру та справжньої безпеки - бажання, яке є спільним для українців під час війни під обстрілами.</p> <p>Ханука, або ж Свято світла, відзначається юдеями в пам'ять про події ІІ століття до нашої ери: диво восьмиденного горіння храмового світильника від одного глечика ритуальної олії під час очищення Храму від загарбників. Традиційно упродовж восьми днів свята запалюють по одній свічці Ханукії. </p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/021/43/6b13426423edd.jpg"/></p>
+<div><p>Президент України Володимир Зеленський у <a href="https://t.me/V_Zelenskiy_official/22090">Telegram</a> привітав єврейську громаду України та всіх юдеїв зі святом Хануки, яке розпочалося ввечері п'ятниці і триватиме 8 днів.</p> <p>Глава держави зазначив, що Ханука - це свято підтримки одне одного, збереження єдності, сили духу та віри навіть у важкі часи, що дуже близько та зрозуміло всім українцям.</p> <p>Зеленський побажав тим, хто сьогодні запалює свічки на менорах по всьому світу, миру та справжньої безпеки - бажання, яке є спільним для українців під час війни під обстрілами.</p> <p>Ханука, або ж Свято світла, відзначається юдеями в пам'ять про події ІІ століття до нашої ери: диво восьмиденного горіння храмового світильника від одного глечика ритуальної олії під час очищення Храму від загарбників. Традиційно упродовж восьми днів свята запалюють по одній свічці Ханукії. </p></div>]]></content:encoded>
+<enclosure url="https://i.lb.ua/news/021/43/6b13426423edd.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://i.lb.ua/news/021/43/6b13426423edd.jpg"/>
+<media:content url="https://i.lb.ua/news/021/43/6b13426423edd.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>За листопад в українському інтернет-просторі виявили понад 500 пропозицій продажу книг РФ і Білорусі</title>
 <link>https://ukrinform.ua/rubric-culture/4191702-za-listopad-v-ukrainskomu-internetprostori-viavili-ponad-500-propozicij-prodazu-knig-rf-i-bilorusi.html</link>
