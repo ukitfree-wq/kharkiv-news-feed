@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 04 Dec 2026 23:26:57 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 23:35:40 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1196,6 +1196,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/usa/kolishnoho-radnika-trampa-z-natsbezpeki-dzhona-boltona-zasudili-do-shesti-misjatsiv-vjaznitsi-u-spravi-pro-sekretni-dokumenti.html" published="2026-12-04T21:58:00Z"/>
+<nfs:also name="УНІАН" url="https://unian.ua/world/kolishniy-radnik-trampa-dzhon-bolton-zasudzheniy-do-shesti-misyaciv-uv-yaznennya-13581366.html" published="2026-12-04T23:24:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7081/3_main-v1796421520.webp"/></p>
 <p>Суд у штаті Меріленд призначив Джону Болтону, одному з найвідоміших критиків президента США Дональда Трампа, який раніше обіймав посаду його радника з національної безпеки, шість місяців ув’язнення у справі про<a href="https://zn.ua/ukr/WORLD/fbr-provelo-obshuk-u-budinku-kolishnoho-radnika-trampa-boltona-nyt.html"> неналежне поводження з секретними документами</a>. Про це <a href="https://apnews.com/article/bolton-trump-classified-information-sentence-3651cef49f0a7c6d6ea4a0cec0a59842">повідомляє</a> Associated Press. </p>
 <p>Вирок оголосили у п’ятницю. Болтон просив призначити йому умовне покарання замість тюремного ув’язнення, але суддя назвав це покарання «недостатнім».</p>
