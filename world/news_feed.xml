@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 04 Dec 2026 22:43:03 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 22:45:06 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -306,6 +306,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/05/786047_bloomberg_rosiya_listopadi.html" published="2026-12-04T22:13:00Z"/>
+<nfs:also name="УНІАН" url="https://unian.ua/war/viyna-v-ukrajini-vtrati-rosiji-v-ukrajini-u-listopadi-dosyagli-rekordnih-pokaznikiv-13581360.html" published="2026-12-04T22:42:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/066/10/6b133aa14b6f9.jpg"/></p>
 <div><p>Агенція <a href="https://www.bloomberg.com/news/articles/2026-12-04/russia-suffers-record-military-losses-as-ukraine-regains-ground">Bloomberg</a> з посиланням на дані урядів країн Заходу стверджує, що листопад 2026 року став найгіршим місяцем за рівнем втрат для російської армії за весь час повномасштабного вторгнення в Україну.</p> <p>На основі записів з дронів, які підтверджують ураження живої сили ворога, смертельних або вкрай важких поранень зазнали щонайменше 70 тисяч росіян. Такий рівень втрат Москва не здатна компенсувати без оголошення загальної мобілізації.</p> <p>Загалом за такого темпу знищення окупантів Росія упродовж року могла втратити вбитими та скаліченими близько 500 тисяч солдатів. Такий показник досягнуто завдяки проведенню українськими Силами оборони операції, що мала наслідком <a href="https://lb.ua/society/2026/12/03/785713_viyska_dshv_pid_chas.html">звільнення 875 квадратних кілометрів території та 37 населених пунктів</a> упродовж 10 місяців. Водночас Росія практично втратила можливість просуватися на фронті.</p></div>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/066/10/6b133aa14b6f9.jpg"/></p>
