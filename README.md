@@ -7,6 +7,7 @@ Merged RSS 2.0 feed of Kharkiv-region news from local outlets.
 - Odesa city and oblast feed (same engine and rules): https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml
 - Dnipro city and Dnipropetrovsk oblast feed (same engine and rules): https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml
 - Lviv city and Lviv oblast feed (same engine and rules, no Suspilne source): https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml
+- Ukraine and world feed (national outlets, every headline, for 1bpost.com): https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml
 
 ## How it is updated
 
@@ -70,6 +71,7 @@ The workflow runs one job per region in parallel; a failing region does not stop
 | Odesa | `engine/regions/odesa/` (`config.yaml`, `feeds.yaml`, `title_keywords.txt`, `title_guards.txt`) | `state-odesa` | `odesa/news_feed.xml` |
 | Dnipro | `engine/regions/dnipro/` (`config.yaml`, `feeds.yaml`, `title_keywords.txt`, `title_guards.txt`) | `state-dnipro` | `dnipro/news_feed.xml` |
 | Lviv | `engine/regions/lviv/` (`config.yaml`, `feeds.yaml`, `title_keywords.txt`, `title_guards.txt`) | `state-lviv` | `lviv/news_feed.xml` |
+| Ukraine and world | `engine/regions/world/` (`config.yaml`, `feeds.yaml`) | `state-world` | `world/news_feed.xml` |
 
 A region config is selected with `NEWSFEED_CONFIG=regions/<name>/config.yaml` (relative to `engine/`).
 Region-only options: `title_keyword_guards_file` (regexes for headline phrases that must not count
@@ -78,6 +80,16 @@ and in `dedup.semantic`: `incident_places`, `incident_city_prefixes`, `incident_
 `incident_targets_extra`, `entity_stop_extra`, `digest_title_re`, `topic_rules`.
 `engine/ci/publish.sh` takes `STATE_BRANCH`, `STATE_DB`, `FEED_SRC`, `FEED_DEST`, `FEED_LABEL`
 and `SQUASH` (only the Kharkiv job squashes the daily history).
+
+Options used only by the world feed (other regions leave them unset, so their output is unchanged):
+- `title_keyword_filter: false`: take every headline instead of matching `title_keywords_file`.
+- `title_exclude_re` / `exclude_url_re` (region-wide) and `exclude_url_re` per feed in `feeds.yaml`:
+  skip betting tips, horoscopes, lotteries, live blogs and text broadcasts (stored as `filtered_keyword`).
+- `min_article_chars`: articles with less text and fewer than 3 photos get the terminal status
+  `too_short`. They never reach the feed and never count as a dedup reference.
+- `source_metadata: true`: every item gets `<nfs:source name url published/>`, plus one `<nfs:also .../>`
+  for each other publisher whose copy of the same story was dropped as a duplicate. The namespace is
+  `https://ukitfree-wq.github.io/kharkiv-news-feed/ns/sources/1.0`.
 
 ### 048.ua relay
 

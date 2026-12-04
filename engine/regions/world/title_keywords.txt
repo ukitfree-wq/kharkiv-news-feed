@@ -1,0 +1,2 @@
+# Unused: regions/world/config.yaml sets title_keyword_filter: false (national feed,
+# every story is considered). Kept only so the config loader finds a path.

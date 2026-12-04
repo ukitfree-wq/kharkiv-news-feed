@@ -109,6 +109,9 @@ def _normalize_feed(entry: Any, index: int) -> dict[str, Any] | None:
         **({"min_interval_minutes": float(entry["min_interval_minutes"])} if entry.get("min_interval_minutes") else {}),
         # Optional per-source intake window (minutes) instead of the global max_age_minutes.
         **({"intake_minutes": int(entry["intake_minutes"])} if entry.get("intake_minutes") else {}),
+        # Optional: item links matching this regex are ignored (opinion columns, blogs,
+        # Russian-language mirrors of a source, ...). Matched case-insensitively.
+        **({"exclude_url_re": str(entry["exclude_url_re"])} if entry.get("exclude_url_re") else {}),
     }
 
 

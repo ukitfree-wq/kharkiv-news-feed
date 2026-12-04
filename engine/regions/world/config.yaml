@@ -1,0 +1,137 @@
+# "Україна і світ": national and world news for the 1bpost.com portal. Same engine and
+# rules as the region feeds (earliest publisher wins, advertorial / empty-shell /
+# attachment-only filters, required lead image, no site-chrome images, 30-minute
+# intake, 30 items); differences: no title keyword filter and machine-readable
+# source attribution (nfs:source / nfs:also) for the WordPress companion plugin.
+# Run from engine/:  NEWSFEED_CONFIG=regions/world/config.yaml python -m newsfeed
+
+feeds_file: regions/world/feeds.yaml
+# National feed: every story is considered (no regional place-name list).
+title_keyword_filter: false
+# Unused while the filter is off; kept so the config loader has a path.
+title_keywords_file: regions/world/title_keywords.txt
+
+# Adds <nfs:source> (the publisher of the kept copy) and <nfs:also> (publishers whose
+# copies were dropped as duplicates) to every item, namespace
+# https://ukitfree-wq.github.io/kharkiv-news-feed/ns/sources/1.0
+source_metadata: true
+
+# Feed-wide exclusions (newsfeed/exclusions.py), on top of the per-source
+# exclude_url_re in feeds.yaml: betting tips, horoscopes, lotteries, folk calendars,
+# live blogs and online text broadcasts are not news stories to rewrite.
+title_exclude_re: "прогноз(?:и)? букмекер|букмекер|ставк[аиу] на (?:матч|бій|гру)|коефіцієнт(?:и)? на|гороскоп|астропрогноз|\\bтаро\\b|сонник|народні прикмет|прикмети (?:на|дня)|народн(?:ий|і) календар|іменини|що не можна робити|церковне свято сьогодні|результати лотере|тираж (?:лотере|№)|джекпот|розіграш (?:призів|лотереї)|промокод|казино|онлайн-трансляці|текстов(?:а|у) трансляці|пряма трансляція|трансляція наживо|\\b(?:онлайн|live)\\s*$|\\((?:онлайн|live)\\)|\\b(?:онлайн|live)\\s*[:|—–]|хроніка подій|хроніка війни"
+exclude_url_re: "/chronicle/|[-/]live(?:[-/.?]|$)|/online(?:[-/.?]|$)|/live-?blog|/onlayn|/translyatsi|/horoscop|/goroskop|/lottery|/loteri"
+# Drop very short stubs (e.g. two-sentence sport notes); galleries with 3+ photos stay.
+min_article_chars: 700
+
+region:
+  language: uk
+  feed_title: "Україна і світ — агреговані новини"
+  feed_description: "Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел."
+  feed_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml"
+  hl: uk
+  gl: UA
+  ceid: "UA:uk"
+
+max_age_minutes: 30
+future_grace_minutes: 5
+default_timezone: Europe/Kiev
+
+feed_retention:
+  max_age_days: 3
+  max_items: 30
+
+window:
+  max_items: 30
+  max_age_days: 3
+  ttl_minutes: 5
+
+extraction:
+  # Failed scrapes may still be kept when include_failed is true, but only if
+  # the item also has a publishable lead image (see newsfeed/require_image.py).
+  include_failed: true
+  min_text_chars: 250
+  timeout_seconds: 15
+  concurrency: 5
+  max_new_articles_per_run: 150
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  accept_language: "uk-UA,uk;q=0.9,ru;q=0.5,en;q=0.4"
+
+decode:
+  timeout_seconds: 20
+  chunk_size: 5
+  interval: 0.35
+  pause_between_chunks: 1.0
+  wave_size: 20
+
+# No Suspilne: no consent from the publisher (and it answers 403 to GitHub runners).
+site_overrides: {}
+
+dedup:
+  # Same thresholds as the region feeds.
+  title_similarity_threshold: 87
+  content_similarity_threshold: 0.58
+  lookback_days: 14
+  semantic:
+    enabled: true
+    model_cache_dir: data/models
+    lookback_hours: 48
+    max_hours_apart: 20
+    emb_min: 0.86
+    emb_strong: 0.955
+    kw_min_for_strong: 0.33
+    score_threshold: 0.62
+    anchor_emb_min: 0.89
+    anchor_kw_min: 0.20
+    anchor_max_hours: 12
+    anchor_max_df: 3
+    skip_same_source: true
+    # Strike reports ("Росія атакувала Київ…") from many outlets within 3 h are one story.
+    incident_enabled: true
+    incident_emb_min: 0.85
+    incident_max_hours: 3
+    incident_time_tolerance_min: 30
+    incident_min_place_jaccard: 0.5
+    incident_max_targets: 3
+    # National round-ups are never merged with (or instead of) single stories.
+    digest_title_re: "^(?:головні новини|головне за (?:день|ніч|тиждень)|\\d+-й день (?:війни|повномасштабної)|хроніка (?:подій|війни)|новини \\d+ [а-яіїє]+|що відомо на|дайджест|підсумки (?:дня|тижня)|війна в україні: онлайн|онлайн)"
+    topic_rules:
+      - name: weather
+        title_re: "^(?:(?:яка|якою)\\s+(?:буде\\s+)?)?погод[аиі]\\b|прогноз погоди"
+        max_hours: 12
+      - name: losses
+        title_re: "втрати (?:ворога|росії|рф|окупантів)|генштаб.*втрат|мінус \\d+ окупант"
+        max_hours: 14
+      - name: power-schedule
+        title_re: "графік\\w* (?:відключень|відключення)|відключення світла"
+        max_hours: 6
+    # --- National lexicon for the incident rule (stems, matched at word start) ---
+    incident_city_prefixes: ["київ", "києв"]
+    incident_places: [
+      "харків", "одес", "дніпр", "львів", "запоріж", "херсон", "миколаїв", "сум", "черніг",
+      "полтав", "кривий ріг", "кривому розі", "кривого рогу", "житомир", "вінниц", "черкас",
+      "хмельниц", "рівн", "луцьк", "тернопіл", "івано-франків", "ужгород", "чернівц", "кропивниц",
+      "донеч", "краматорськ", "слов'янськ", "покровськ", "костянтинівк", "ізюм", "куп'янськ",
+      "павлоград", "нікопол", "кременчук", "біла церква", "бровар", "бориспіл", "ірпін", "буч",
+      "київщин", "харківщин", "одещин", "дніпропетровщин", "запоріжж", "херсонщин", "миколаївщин",
+      "сумщин", "чернігівщин", "полтавщин", "житомирщин", "львівщин", "волин", "рівненщин",
+      "хмельниччин", "вінниччин", "черкащин", "кіровоградщин", "закарпатт", "буковин", "прикарпатт",
+    ]
+    entity_stop_extra: ["укрін", "уніан", "унiан", "інтер", "liga", "ліга", "правд", "рбк", "ракур", "свобо", "радіо", "nv", "дойче", "бабел", "цензо", "lb", "тсн", "зерка", "dw", "bbc", "телег", "googl", "новин"]
+
+feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml"
+
+# Ukrinform's photo CDN refuses WordPress importers (same as in the region feeds), so its
+# images are copied next to the feed. Every other image keeps its original URL.
+image_mirror:
+  hosts: [static.ukrinform.com]
+  public_dir: world/img
+  base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/"
+
+paths:
+  database: data/world/state.db
+  output_feed: output/world/feed.xml
+  extra_output_feed: null
+
+request:
+  rss_timeout_seconds: 20

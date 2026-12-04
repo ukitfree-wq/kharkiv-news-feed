@@ -9,7 +9,7 @@ on:
         description: Articles to scrape per feed
         default: '2'
       config:
-        description: Region config (config.yaml = Kharkiv, regions/odesa/config.yaml = Odesa, regions/dnipro/config.yaml = Dnipro, regions/lviv/config.yaml = Lviv)
+        description: Region config (config.yaml = Kharkiv, regions/odesa/config.yaml = Odesa, regions/dnipro/config.yaml = Dnipro, regions/lviv/config.yaml = Lviv, regions/world/config.yaml = Ukraine and world)
         default: config.yaml
       extra:
         description: Extra candidate feed URLs, space-separated (not counted as failures)

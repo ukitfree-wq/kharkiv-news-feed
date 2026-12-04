@@ -1,0 +1,170 @@
+# "Україна і світ" sources (national and world news, Ukrainian-language feeds).
+# List order does not affect dedup: the earliest publisher of a story always wins;
+# the others are listed as "also reported" (<nfs:also>) in the published feed.
+# Disable a source with enabled: false. exclude_url_re drops opinion columns, blogs,
+# horoscopes and Russian-language mirrors before anything is scraped.
+#
+# Not used (checked 04.12.2026 from the box; anti-bot challenges are never bypassed):
+#   suspilne.media     no consent from the publisher (and 403 to GitHub runners)
+#   kmu.gov.ua         Radware/perfdrive bot challenge
+#   mil.gov.ua, zsu.gov.ua, mfa.gov.ua   HTTP 403
+#   hromadske.ua, glavcom.ua             no public RSS feed found (404)
+
+feeds:
+  - id: ukrinform
+    url: https://www.ukrinform.ua/rss/block-lastnews
+    enabled: true
+    category: Україна
+    name: Укрінформ
+
+  - id: pravda
+    url: https://www.pravda.com.ua/rss/view_news/
+    enabled: true
+    category: Україна
+    name: Українська правда
+    exclude_url_re: "/(?:rus|eng)/|/columns/|/blogs?/"
+
+  - id: epravda
+    url: https://www.epravda.com.ua/rss/view_news/
+    enabled: true
+    category: Економіка
+    name: Економічна правда
+    exclude_url_re: "/(?:rus|eng)/|/columns/|/blogs?/"
+
+  - id: eurointegration
+    url: https://www.eurointegration.com.ua/rss/
+    enabled: true
+    category: Політика
+    name: Європейська правда
+    exclude_url_re: "/(?:rus|eng)/|/columns/|/blogs?/"
+
+  - id: liga
+    url: https://news.liga.net/ua/all/rss.xml
+    enabled: true
+    category: Україна
+    name: LIGA.net
+    exclude_url_re: "/opinion/|/blogs?/|/(?:ru|en)/|/chronicle/"
+
+  - id: rbc
+    url: https://www.rbc.ua/static/rss/newsline.ukr.rss.xml
+    enabled: true
+    category: Україна
+    name: РБК-Україна
+    exclude_url_re: "(?:styler|sport)\\.rbc\\.ua|/(?:opinion|blogs?)/|horoscop|goroskop"
+
+  - id: interfax
+    url: https://interfax.com.ua/news/last.rss
+    enabled: true
+    category: Україна
+    name: Інтерфакс-Україна
+
+  - id: unian
+    url: https://rss.unian.net/site/news_ukr.rss
+    enabled: true
+    category: Україна
+    name: УНІАН
+    exclude_url_re: "/lite/|/horoscope|/recipes?/|/pogoda/|/blogs?/|/russian/"
+
+  - id: nv
+    url: https://nv.ua/ukr/rss/all.xml
+    enabled: true
+    category: Україна
+    name: NV
+    exclude_url_re: "/opinion/|/blogs?/|/rus/|/style/|/horoscope"
+
+  - id: svoboda
+    url: https://www.radiosvoboda.org/api/zrqiteuuir
+    enabled: true
+    category: Україна
+    name: Радіо Свобода
+
+  - id: bbc-ukrainian
+    url: https://feeds.bbci.co.uk/ukrainian/rss.xml
+    enabled: true
+    category: Світ
+    name: BBC News Україна
+
+  - id: dw-ukrainian
+    url: https://rss.dw.com/xml/rss-ukr-all
+    enabled: true
+    category: Світ
+    name: DW Українською
+
+  - id: zn
+    url: https://zn.ua/ukr/rss/full.rss
+    enabled: true
+    category: Україна
+    name: ZN.UA
+    exclude_url_re: "/(?:rus|eng)/|/blogs?/|/columnists?/"
+
+  - id: censor
+    url: https://censor.net/includes/news_uk.xml
+    enabled: true
+    category: Україна
+    name: Цензор.НЕТ
+    exclude_url_re: "/ru/|/blogs?/|/resonance/"
+
+  - id: babel
+    url: https://babel.ua/rss.xml
+    enabled: true
+    category: Україна
+    name: Бабель
+    exclude_url_re: "/ru/|/en/"
+
+  - id: lb
+    url: https://lb.ua/rss/ukr/news.xml
+    enabled: true
+    category: Україна
+    name: LB.ua
+    exclude_url_re: "/blog/|/rus/"
+
+  - id: tsn
+    url: https://tsn.ua/rss/full.rss
+    enabled: true
+    category: Україна
+    name: ТСН
+    exclude_url_re: "/ru/|/lady/|/prikmeti|/goroskop|/horoscope|/tsikavinki/|/glamur/"
+
+  - id: president
+    url: https://www.president.gov.ua/rss/news/all.rss
+    enabled: true
+    category: Політика
+    name: Офіс Президента України
+
+  # ArmyInform: TLS handshake dropped from the box (04.12.2026); enabled to test from
+  # GitHub runners (probe-sources). Turn off if the runners are refused too.
+  - id: armyinform
+    url: https://armyinform.com.ua/feed/
+    enabled: true
+    category: Війна
+    name: АрміяInform
+
+  # Working feeds left off to keep the source mix close to agency/quality outlets;
+  # turn on if more volume is wanted.
+  - id: 24tv
+    url: https://24tv.ua/rss/all.xml
+    enabled: false
+    category: Україна
+    name: 24 Канал
+    exclude_url_re: "/ru/|/lifestyle/|/goroskop"
+
+  - id: espreso
+    url: https://espreso.tv/rss
+    enabled: false
+    category: Україна
+    name: Еспресо
+    exclude_url_re: "/blogs?/|/ru/"
+
+  - id: gazeta
+    url: https://gazeta.ua/rss
+    enabled: false
+    category: Україна
+    name: Gazeta.ua
+    exclude_url_re: "/blog/|/ru/"
+
+  - id: fakty
+    url: https://fakty.com.ua/ua/feed/
+    enabled: false
+    category: Україна
+    name: Факти ICTV
+    exclude_url_re: "/ru/"

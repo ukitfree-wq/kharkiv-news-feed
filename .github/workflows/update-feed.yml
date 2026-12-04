@@ -12,13 +12,14 @@ permissions:
   contents: write
 
 # Never run two updates at once; a new trigger waits (at most one queued run).
-# Each run has four independent jobs that run in parallel: `update` (Kharkiv,
+# Each run has five independent jobs that run in parallel: `update` (Kharkiv,
 # news_feed.xml, state branch `state`), `update-odesa` (odesa/news_feed.xml,
 # state branch `state-odesa`), `update-dnipro` (dnipro/news_feed.xml, state
-# branch `state-dnipro`) and `update-lviv` (lviv/news_feed.xml, state branch
-# `state-lviv`). None waits for another; publish.sh rebuilds every
+# branch `state-dnipro`), `update-lviv` (lviv/news_feed.xml, state branch
+# `state-lviv`) and `update-world` (world/news_feed.xml, Ukraine and world
+# news, state branch `state-world`). None waits for another; publish.sh rebuilds every
 # commit on a freshly fetched main, and only the Kharkiv job squashes.
-# One cron-job.org dispatch of this workflow runs all four jobs.
+# One cron-job.org dispatch of this workflow runs all five jobs.
 concurrency:
   group: update-feed
   cancel-in-progress: false
@@ -299,5 +300,64 @@ jobs:
           FEED_LABEL: Update Lviv feed
           IMG_SRC: engine/output/lviv/img
           IMG_DEST: lviv/img
+          SQUASH: '0'
+        run: engine/ci/publish.sh
+
+  update-world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: UTC
+      PYTHONUNBUFFERED: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      NEWSFEED_CONFIG: regions/world/config.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --disable-pip-version-check -q -r engine/requirements.txt
+
+      # Same model and cache key as the Kharkiv job (shared cache entry).
+      # National + world feed for 1bpost.com (all titles, no region keywords).
+      - name: Cache semantic dedup model
+        uses: actions/cache@v6
+        with:
+          path: engine/data/models
+          key: hf-e5-small-q-761b726d
+
+      - name: Restore state.db from the state-world branch
+        run: |
+          git fetch --no-tags origin +refs/heads/state-world:refs/remotes/origin/state-world
+          mkdir -p engine/data/world
+          git show origin/state-world:state.db > engine/data/world/state.db
+          test -s engine/data/world/state.db
+          ls -l engine/data/world/state.db
+
+      - name: Fetch, scrape, filter, dedup, build feed
+        working-directory: engine
+        run: python -m newsfeed
+
+      - name: Compact state.db (old bodies and run history only)
+        working-directory: engine
+        run: python -m ci.compact data/world/state.db
+
+      - name: Save state and publish feed
+        env:
+          STATE_BRANCH: state-world
+          STATE_DB: engine/data/world/state.db
+          FEED_SRC: engine/output/world/feed.xml
+          FEED_DEST: world/news_feed.xml
+          FEED_LABEL: Update World feed
+          IMG_SRC: engine/output/world/img
+          IMG_DEST: world/img
           SQUASH: '0'
         run: engine/ci/publish.sh

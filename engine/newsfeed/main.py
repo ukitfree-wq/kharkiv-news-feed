@@ -38,9 +38,11 @@ from newsfeed.dedup import (
 from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
 from newsfeed.attachments import ATTACHMENT_ONLY_STATUS, attachment_only_reason
 from newsfeed.empty_article import EMPTY_ARTICLE_STATUS, empty_article_reason
+from newsfeed.exclusions import TOO_SHORT_STATUS, compile_optional_re, excluded_by_rules, too_short_reason
 from newsfeed.extract import _session, extract_article, extract_many, scan_page_ad_markers, scan_page_attachments
 from newsfeed.feed_write import render_feed, write_feed
 from newsfeed.keywords import (
+    MatchAllKeywords,
     compile_keywords,
     guarded_out,
     load_title_guards,
@@ -74,7 +76,9 @@ from newsfeed.store import (
     EXTRACT_REV_CHROME_BODY,
     mark_extract_rev,
     apply_title_badge_cleanup,
+    also_reported,
     apply_title_keyword_purge,
+    resolve_dup_root,
     expire_pending_images,
     mark_ad_scan,
     mark_attachment_scan,
@@ -211,6 +215,7 @@ def _persist_fields(item: dict, started: str) -> dict:
             json.dumps(item["ad_markers"], ensure_ascii=False)
             if isinstance(item.get("ad_markers"), dict) else None
         ),
+        "dup_of": item.get("dup_of") or None,
     }
 
 
@@ -448,9 +453,21 @@ def main(argv: list[str] | None = None) -> int:
     def window_for(it: dict) -> int:
         return intake_by_feed.get(it.get("feed_id") or "", max_age_minutes)
     apply_overrides(cfg.get("site_overrides"))
-    keywords = load_title_keywords(cfg["title_keywords_file"])
-    guards = load_title_guards(cfg.get("title_keyword_guards_file"))
-    keyword_index = compile_keywords(keywords, guards)
+    if cfg.get("title_keyword_filter", True) is False:
+        # National / world feed: no regional title filter, every story is considered.
+        keywords = ["*"]
+        keyword_index = MatchAllKeywords()
+        cfg["title_keywords_file"] = "(title keyword filter off)"
+    else:
+        keywords = load_title_keywords(cfg["title_keywords_file"])
+        guards = load_title_guards(cfg.get("title_keyword_guards_file"))
+        keyword_index = compile_keywords(keywords, guards)
+    # Region-wide exclusions (national feed: betting tips, horoscopes, live blogs, ...).
+    title_exclude = compile_optional_re(cfg.get("title_exclude_re"), "title_exclude_re")
+    url_exclude = compile_optional_re(cfg.get("exclude_url_re"), "exclude_url_re")
+    # Stories shorter than this (and with fewer than 3 photos) are dropped after the
+    # scrape; 0 = off (region feeds). Terminal, like empty_article.
+    min_article_chars = int(cfg.get("min_article_chars") or 0)
     if not keywords:
         log.error("title keyword file is empty: %s", cfg["title_keywords_file"])
         return 1
@@ -612,6 +629,16 @@ def main(argv: list[str] | None = None) -> int:
     for it in new_items:
         title = it.get("title") or it.get("raw_title") or ""
         url = it.get("canonical_url") or it.get("source_url") or ""
+        excl = excluded_by_rules(title, url, title_exclude, url_exclude)
+        if excl:
+            stats["filtered_exclude"] = stats.get("filtered_exclude", 0) + 1
+            it["extraction_status"] = "filtered_keyword"
+            it["skip_reason"] = f"filtered_exclude:{excl}"
+            if not it.get("canonical_url"):
+                it["canonical_url"] = url
+            insert_article(conn, _persist_fields(it, started))
+            log.info("filter (%s): %s", excl, title[:100])
+            continue
         if title_match(title, keyword_index):
             if item_url_allowed(url, profile_for(url)):
                 still_new.append(it)
@@ -891,6 +918,16 @@ def main(argv: list[str] | None = None) -> int:
         empty_reason = item.get("extraction_status") == EMPTY_ARTICLE_STATUS and (item.get("skip_reason") or "")
         if not empty_reason:
             empty_reason = empty_article_reason(item)
+        if not empty_reason and min_article_chars:
+            short = too_short_reason(item, min_article_chars)
+            if short:
+                item["extraction_status"] = TOO_SHORT_STATUS
+                item["skip_reason"] = short
+                stats["too_short"] = stats.get("too_short", 0) + 1
+                insert_article(conn, _persist_fields(item, started))
+                conn.commit()
+                log.info("skip (%s): %s", short, (item.get("title") or "")[:80])
+                continue
         if empty_reason:
             item["extraction_status"] = EMPTY_ARTICLE_STATUS
             item["skip_reason"] = empty_reason
@@ -918,6 +955,11 @@ def main(argv: list[str] | None = None) -> int:
             # Once-only: never replace a story that was already added.
             item["extraction_status"] = reason
             item["skip_reason"] = reason
+            if match.get("id"):
+                try:
+                    item["dup_of"] = resolve_dup_root(conn, int(match["id"]))
+                except Exception as exc:  # metadata only; never block dedup
+                    log.debug("dup_of lookup failed: %s", exc)
             if reason == "duplicate_url":
                 stats["url_duplicates"] += 1
             elif reason == "duplicate_title":
@@ -1189,6 +1231,15 @@ def main(argv: list[str] | None = None) -> int:
             bucket["failed"] += 1
     stats["by_source"] = by_source
 
+    # Machine-readable attribution (original publisher + "also reported") for
+    # feeds that opt in; the region feeds keep their classic markup.
+    source_meta = None
+    if cfg.get("source_metadata"):
+        try:
+            source_meta = also_reported(conn, [int(r["id"]) for r in rows if "id" in r.keys() and r["id"]])
+        except Exception as exc:
+            log.warning("also-reported lookup failed, writing primary sources only: %s", exc)
+            source_meta = {}
     xml_text = render_feed(
         channel={
             "title": region["feed_title"],
@@ -1199,6 +1250,7 @@ def main(argv: list[str] | None = None) -> int:
         items=rows,
         self_link=cfg.get("feed_self_link") or None,
         ttl_minutes=int(window.get("ttl_minutes") or 5),
+        source_meta=source_meta,
     )
     write_feed(xml_text, paths["output_feed"], paths.get("extra_output_feed"))
     if mirror is not None:

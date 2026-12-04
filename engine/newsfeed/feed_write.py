@@ -25,6 +25,10 @@ CONTENT_NS = "http://purl.org/rss/1.0/modules/content/"
 MEDIA_NS = "http://search.yahoo.com/mrss/"
 DC_NS = "http://purl.org/dc/elements/1.1/"
 ATOM_NS = "http://www.w3.org/2005/Atom"
+# Machine-readable source attribution (feeds with `source_metadata: true` only):
+#   <nfs:source name="…" url="…" published="…"/>   the publisher whose copy is in the feed
+#   <nfs:also name="…" url="…" published="…"/>     other publishers dropped as duplicates
+SOURCES_NS = "https://ukitfree-wq.github.io/kharkiv-news-feed/ns/sources/1.0"
 
 
 def _rfc822(value: str | None) -> str:
@@ -100,14 +104,50 @@ def re_strip_tags(value: str) -> str:
         return re.sub(r"<[^>]+>", " ", value)
 
 
-def render_feed(channel: dict[str, str], items: list[Any], self_link: str | None = None, ttl_minutes: int = 5) -> str:
+def _iso_utc(value: str | None) -> str:
+    if not value:
+        return ""
+    try:
+        dt = dateparser.parse(value)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception:
+        return ""
+
+
+def _source_lines(row: Any, also: list[dict[str, str]]) -> list[str]:
+    name = row["publisher"] or ""
+    url = row["canonical_url"] or ""
+    pub = _iso_utc(row["published_at"] if "published_at" in row.keys() else None)
+    out = []
+    if name and url:
+        out.append(f'<nfs:source name="{_text(name)}" url="{_text(url)}" published="{_text(pub)}"/>')
+    for e in also or []:
+        out.append(
+            f'<nfs:also name="{_text(e.get("name"))}" url="{_text(e.get("url"))}" '
+            f'published="{_text(_iso_utc(e.get("published_at")))}"/>'
+        )
+    return out
+
+
+def render_feed(
+    channel: dict[str, str],
+    items: list[Any],
+    self_link: str | None = None,
+    ttl_minutes: int = 5,
+    source_meta: dict[int, list[dict[str, str]]] | None = None,
+) -> str:
+    """source_meta: None = classic feed; a dict (kept id -> also-reported list) adds nfs:* elements."""
     now = format_datetime(datetime.now(timezone.utc))
+    with_sources = source_meta is not None
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0"',
         f'    xmlns:content="{CONTENT_NS}"',
         f'    xmlns:media="{MEDIA_NS}"',
         f'    xmlns:dc="{DC_NS}"',
+        *([f'    xmlns:nfs="{SOURCES_NS}"'] if with_sources else []),
         f'    xmlns:atom="{ATOM_NS}">',
         "<channel>",
         f"<title>{_text(channel.get('title'))}</title>",
@@ -151,6 +191,9 @@ def render_feed(channel: dict[str, str], items: list[Any], self_link: str | None
             lines.append(f"<category>{_text(category)}</category>")
         if status:
             lines.append(f"<category>{_text('extraction:' + status)}</category>")
+        if with_sources:
+            rid = row["id"] if "id" in row.keys() else None
+            lines.extend(_source_lines(row, source_meta.get(int(rid), []) if rid else []))
         lines.append(f"<description><![CDATA[{safe_html}]]></description>")
         lines.append(f"<content:encoded><![CDATA[{safe_html}]]></content:encoded>")
         if lead:

@@ -104,8 +104,23 @@ def apply_guards(norm: str, compiled) -> tuple[str, list[str]]:
     return norm, fired
 
 
+class MatchAllKeywords(CompiledKeywords):
+    """Stand-in for a national/world feed with no title keyword filter.
+
+    Region config `title_keyword_filter: false` uses this instead of a keyword
+    list: every non-empty title matches, nothing is guarded, no near-misses.
+    """
+
+    match_all = True
+
+    def __init__(self):
+        super().__init__([("*", re.compile(""))], [])
+
+
 def title_match(title: str, compiled: list[tuple[str, re.Pattern[str]]]) -> str | None:
     """Return the first keyword that matches the title, or None."""
+    if getattr(compiled, "match_all", False):
+        return "*" if (title or "").strip() else None
     if not title or not compiled:
         return None
     norm = normalize_match_text(title)

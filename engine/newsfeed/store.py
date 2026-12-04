@@ -98,6 +98,7 @@ ARTICLE_COLUMNS = {
     "attachments_json",
     "ad_json",
     "extract_rev",
+    "dup_of",
 }
 
 EXTRA_COLUMNS = [
@@ -115,6 +116,9 @@ EXTRA_COLUMNS = [
     ("ad_json", "TEXT"),
     # 0 = extracted before the body.wp-custom-logo chrome-container fix.
     ("extract_rev", "INTEGER DEFAULT 0"),
+    # Duplicates: id of the kept (earliest) story this row repeats; NULL otherwise.
+    # Feeds with `source_metadata: true` list these publishers as "also reported".
+    ("dup_of", "INTEGER"),
 ]
 
 
@@ -323,7 +327,7 @@ def feed_candidates(
           AND extraction_status NOT IN (
               'decode_failed', 'too_old', 'no_date', 'filtered_keyword',
               'no_image', 'pending_image', 'attachment_only', 'advertorial',
-              'empty_article'
+              'empty_article', 'too_short'
           )
           AND datetime(published_at) >= datetime('now', ?)
           {status_filter}
@@ -741,3 +745,57 @@ def chrome_body_refresh_pending(conn: sqlite3.Connection, candidate_ids: list[in
 def mark_extract_rev(conn: sqlite3.Connection, article_id: int, rev: int) -> None:
     conn.execute("UPDATE articles SET extract_rev = ? WHERE id = ?", (int(rev), int(article_id)))
 
+
+
+def resolve_dup_root(conn: sqlite3.Connection, article_id: int | None) -> int | None:
+    """Follow dup_of links to the kept story (semantic references chain duplicates)."""
+    seen: set[int] = set()
+    cur = article_id
+    while cur and cur not in seen:
+        seen.add(int(cur))
+        row = conn.execute("SELECT dup_of FROM articles WHERE id = ?", (int(cur),)).fetchone()
+        if row is None or not row["dup_of"]:
+            return int(cur)
+        cur = int(row["dup_of"])
+    return int(cur) if cur else None
+
+
+def also_reported(conn: sqlite3.Connection, article_ids: list[int]) -> dict[int, list[dict[str, str]]]:
+    """For each kept story id: other publishers whose copy was dropped as a duplicate.
+
+    One entry per publisher (earliest copy), oldest first. The kept story's own
+    publisher is never listed.
+    """
+    out: dict[int, list[dict[str, str]]] = {}
+    ids = [int(i) for i in article_ids if i]
+    if not ids:
+        return out
+    own = {
+        int(r["id"]): (r["publisher"] or "").strip().casefold()
+        for r in conn.execute(
+            f"SELECT id, publisher FROM articles WHERE id IN ({','.join('?' * len(ids))})", ids
+        )
+    }
+    rows = conn.execute(
+        f"""
+        SELECT dup_of, publisher, canonical_url, source_url, published_at
+        FROM articles
+        WHERE dup_of IN ({','.join('?' * len(ids))})
+        ORDER BY datetime(published_at), id
+        """,
+        ids,
+    ).fetchall()
+    for r in rows:
+        root = int(r["dup_of"])
+        name = (r["publisher"] or "").strip()
+        url = (r["canonical_url"] or r["source_url"] or "").strip()
+        if not name or not url or url.startswith("https://news.google.com/"):
+            continue
+        key = name.casefold()
+        if key == own.get(root):
+            continue
+        bucket = out.setdefault(root, [])
+        if any(e["name"].casefold() == key for e in bucket):
+            continue
+        bucket.append({"name": name, "url": url, "published_at": r["published_at"] or ""})
+    return out

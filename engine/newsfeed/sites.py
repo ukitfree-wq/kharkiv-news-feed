@@ -614,6 +614,32 @@ SITE_PROFILES: dict[str, dict] = {
         "remove": ["aside", "script", "ins"],
         "drop_text_re": r"^(читайте також|приєднуйтесь до наших каналів)\b",
     },
+    # --- "Україна і світ" (national feed, regions/world) ---
+    # UNIAN: the body is div.article-text (lead photo in figure.photo_block, lazy data-src);
+    # the generic selectors picked the cookie banner ("Інформаційне агентство / cookies").
+    "unian.ua": {
+        "name": "УНІАН",
+        "title_selector": "div.article h1",
+        "selectors": ["div.article div.article-text"],
+        "lead_image_selectors": ["div.article-text figure.photo_block img"],
+        "remove": ["script", "ins", ".read-also", ".nts-video", ".subscribe-block", ".article-tags"],
+        "truncate_at_re": r"^(вас також можуть зацікавити новини|читайте також)\s*:?",
+        "drop_text_re": r"^(читайте також|раніше уніан (повідомляв|писав))\b",
+        "skip_image_re": r"/images/(unian-logo|ajax-loader|google)\.",
+    },
+    # RBC-Ukraine: the first div.txt of article.full holds the intro and div.publication-body
+    # (lazy data-src photos); og:image is a placeholder (zaglushka.jpg). The generic
+    # selectors returned nothing ("text=0"). sport.rbc.ua / styler.rbc.ua are excluded in feeds.yaml.
+    "rbc.ua": {
+        "name": "РБК-Україна",
+        "title_selector": "article.full h1",
+        "selectors": ["article.full div.txt", "article.full div.publication-body"],
+        "lead_image_selectors": ["article.full div.publication-body img"],
+        "remove": ["script", "ins", ".publication-backlink", ".read-more", ".subscribe", ".sarea-banner"],
+        "truncate_at_re": r"^(не пропустіть головне|читайте також)\b",
+        "drop_text_re": r"^(не пропустіть головне|читайте також|більше про)\b",
+        "skip_image_re": r"zaglushka\.|/big-logo\.|_90x90\.",
+    },
 }
 
 

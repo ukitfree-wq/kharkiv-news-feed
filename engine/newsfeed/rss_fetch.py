@@ -229,13 +229,27 @@ def _shared_feed_content(feed, session, conn, shared, timeout, stats) -> bytes |
     return body
 
 
+def _exclude_re(expr):
+    """Compile a feed's exclude_url_re (None when unset or invalid)."""
+    if not expr:
+        return None
+    try:
+        return re.compile(str(expr), re.IGNORECASE)
+    except re.error as exc:
+        log.warning("bad exclude_url_re %r ignored: %s", expr, exc)
+        return None
+
+
 def _collect(parsed, feed: dict[str, Any], url: str, items: list, seen_links: set) -> int:
     feed_id = feed.get("id") or url
     feed_title = (parsed.feed.get("title") or feed.get("name") or "").strip()
+    exclude = _exclude_re(feed.get("exclude_url_re"))
     count = 0
     for entry in parsed.entries:
         link = _entry_link(entry)
         if not link or link in seen_links:
+            continue
+        if exclude is not None and exclude.search(link):
             continue
         seen_links.add(link)
         raw_title = clean_title(entry.get("title") or "")
