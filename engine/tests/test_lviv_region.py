@@ -103,7 +103,9 @@ def test_lviv_config(monkeypatch):
     assert cfg["image_mirror"]["public_dir"] == "lviv/img"
     assert {"portal.lviv.ua", "dailylviv.com"} <= set(cfg["image_mirror"]["hosts"])
     ids = {f["id"] for f in cfg["feeds"] if f["enabled"]}
-    assert ids >= {"zaxid", "tvoemisto", "dyvys", "zahid-espreso"}
+    assert ids >= {"zaxid", "tvoemisto", "dyvys", "portal-lviv", "dailylviv", "varta1"}
+    # 403 to GitHub runners: kept in the file but off.
+    assert not ids & {"zahid-espreso", "lviv-032"}
     # The owner asked to leave Suspilne out of the Lviv feed.
     assert not any("suspilne" in f["url"] or "suspilne" in f["id"] for f in cfg["feeds"])
     assert not (cfg.get("site_overrides") or {}).get("suspilne.media")

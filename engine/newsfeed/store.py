@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -96,6 +97,7 @@ ARTICLE_COLUMNS = {
     "skip_reason",
     "attachments_json",
     "ad_json",
+    "extract_rev",
 }
 
 EXTRA_COLUMNS = [
@@ -111,6 +113,8 @@ EXTRA_COLUMNS = [
     ("attachments_json", "TEXT"),
     # newsfeed/advertorial.py page markers; NULL = not scanned yet.
     ("ad_json", "TEXT"),
+    # 0 = extracted before the body.wp-custom-logo chrome-container fix.
+    ("extract_rev", "INTEGER DEFAULT 0"),
 ]
 
 
@@ -318,7 +322,8 @@ def feed_candidates(
           AND extraction_status NOT LIKE 'duplicate_%'
           AND extraction_status NOT IN (
               'decode_failed', 'too_old', 'no_date', 'filtered_keyword',
-              'no_image', 'pending_image', 'attachment_only', 'advertorial'
+              'no_image', 'pending_image', 'attachment_only', 'advertorial',
+              'empty_article'
           )
           AND datetime(published_at) >= datetime('now', ?)
           {status_filter}
@@ -523,3 +528,216 @@ def mark_ad_scan(conn: sqlite3.Connection, article_id: int, scan_json: str, reas
         "UPDATE articles SET ad_json = ? WHERE id = ? AND ad_json IS NULL",
         (scan_json, int(article_id)),
     )
+
+
+def apply_title_badge_cleanup(conn: sqlite3.Connection) -> dict[str, int]:
+    """Clean leading editorial badges on already-collected titles.
+
+    A leading «Реклама» / partner-content label is treated as advertorial
+    first (the story leaves the feed). Other badges are stripped and the
+    stored title / title_norm / title_hash updated so the next feed write
+    is clean without re-fetching the page.
+    """
+    from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
+    from newsfeed.dedup import normalize_title, title_hash
+    from newsfeed.title_badges import leading_ad_title_badges, strip_leading_title_badges
+
+    rows = conn.execute(
+        """
+        SELECT id, title, content_text, content_html, canonical_url, ad_json
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        """
+    ).fetchall()
+    cleaned = 0
+    dropped = 0
+    for row in rows:
+        title = row["title"] or ""
+        if leading_ad_title_badges(title):
+            reason = advertorial_reason({
+                "title": title,
+                "content_text": row["content_text"] or "",
+                "content_html": row["content_html"] or "",
+                "canonical_url": row["canonical_url"] or "",
+            })
+            if reason:
+                conn.execute(
+                    "UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+                    (ADVERTORIAL_STATUS, reason, row["id"]),
+                )
+                dropped += 1
+                continue
+        cleaned_title = strip_leading_title_badges(title)
+        if cleaned_title and cleaned_title != title:
+            norm = normalize_title(cleaned_title)
+            conn.execute(
+                "UPDATE articles SET title = ?, title_norm = ?, title_hash = ? WHERE id = ?",
+                (cleaned_title, norm, title_hash(norm), row["id"]),
+            )
+            cleaned += 1
+    return {"cleaned": cleaned, "advertorial": dropped}
+
+
+def apply_advertorial_rescan(conn: sqlite3.Connection) -> int:
+    """Re-apply current advertorial heuristics to already-stored stories.
+
+    Page markers are stored once in ``ad_json``; text scoring can get stricter
+    later, so feed rows that passed an older scan are checked again from the
+    stored title and body, without refetching the page.
+    """
+    from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
+
+    rows = conn.execute(
+        """
+        SELECT id, title, content_text, content_html, canonical_url, ad_json
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        """
+    ).fetchall()
+    removed = 0
+    for row in rows:
+        reason = advertorial_reason({
+            "title": row["title"] or "",
+            "content_text": row["content_text"] or "",
+            "content_html": row["content_html"] or "",
+            "canonical_url": row["canonical_url"] or "",
+            "ad_markers": row["ad_json"] or {},
+        })
+        if not reason:
+            continue
+        conn.execute(
+            "UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+            (ADVERTORIAL_STATUS, reason, row["id"]),
+        )
+        removed += 1
+    return removed
+
+
+def apply_empty_article_rescan(conn: sqlite3.Connection) -> int:
+    """Strip template chrome from stored stories and drop empty shell pages.
+
+    Re-applies ``empty_article_reason`` to ``ok`` / ``partial`` / ``failed``
+    rows without refetching. Shared widget images (the same banner on many
+    stories from one outlet) are removed from the stored HTML even when the
+    story itself is kept.
+    """
+    from bs4 import BeautifulSoup
+
+    from newsfeed.empty_article import (
+        EMPTY_ARTICLE_STATUS,
+        empty_article_reason,
+        real_article_text,
+        shared_template_image_keys,
+        strip_template_from_html,
+    )
+
+    rows = conn.execute(
+        """
+        SELECT id, title, content_text, content_html, lead_image, images_json,
+               canonical_url, source_url
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        """
+    ).fetchall()
+    items = [dict(r) for r in rows]
+    shared = shared_template_image_keys(items)
+    removed = 0
+    for item in items:
+        page = item.get("canonical_url") or item.get("source_url") or ""
+        old_html = item.get("content_html") or ""
+        old_lead = item.get("lead_image") or ""
+        old_images = item.get("images_json") or "[]"
+        new_html = strip_template_from_html(old_html, page, shared)
+        item["content_html"] = new_html
+        if new_html != old_html:
+            cleaned_text = real_article_text(new_html, item.get("title") or "")
+            if cleaned_text:
+                item["content_text"] = cleaned_text
+        imgs: list[str] = []
+        if new_html:
+            soup = BeautifulSoup(new_html, "lxml")
+            for img in (soup.body or soup).find_all("img"):
+                src = (img.get("src") or "").strip()
+                if src and src not in imgs:
+                    imgs.append(src)
+        item["images"] = imgs
+        item["lead_image"] = imgs[0] if imgs else ""
+        item["images_json"] = json.dumps(imgs, ensure_ascii=False)
+        reason = empty_article_reason(item, shared)
+        if reason:
+            conn.execute(
+                """
+                UPDATE articles
+                SET extraction_status = ?, skip_reason = ?,
+                    content_html = ?, content_text = ?,
+                    lead_image = ?, images_json = ?,
+                    content_len = ?
+                WHERE id = ? AND extraction_status IN ('ok', 'partial', 'failed')
+                """,
+                (
+                    EMPTY_ARTICLE_STATUS,
+                    reason,
+                    item.get("content_html") or "",
+                    item.get("content_text") or "",
+                    item.get("lead_image") or "",
+                    item["images_json"],
+                    len(item.get("content_text") or ""),
+                    int(item["id"]),
+                ),
+            )
+            removed += 1
+            continue
+        if new_html != old_html or item["images_json"] != old_images or item["lead_image"] != old_lead:
+            conn.execute(
+                """
+                UPDATE articles
+                SET content_html = ?, content_text = ?,
+                    lead_image = ?, images_json = ?, content_len = ?
+                WHERE id = ?
+                """,
+                (
+                    item.get("content_html") or "",
+                    item.get("content_text") or "",
+                    item.get("lead_image") or "",
+                    item["images_json"],
+                    len(item.get("content_text") or ""),
+                    int(item["id"]),
+                ),
+            )
+    return removed
+
+
+# is_in_chrome_container treated <body class="wp-custom-logo"> (and similar
+# page-level theme classes) as a chrome wrapper from the empty-shell rule
+# (2026-12-03) until the 2026-12-04 fix. Stories extracted in that window
+# may be missing in-article photos and need a one-time re-extract.
+CHROME_BODY_CLASS_BUG_START = "2026-12-03 00:00:00"
+CHROME_BODY_CLASS_FIX_AT = "2026-12-04 18:00:00"  # UTC
+EXTRACT_REV_CHROME_BODY = 1
+
+
+def chrome_body_refresh_pending(conn: sqlite3.Connection, candidate_ids: list[int]) -> list[sqlite3.Row]:
+    """Feed-candidate rows extracted while body theme classes hid article photos."""
+    ids = [int(i) for i in candidate_ids if i is not None]
+    if not ids:
+        return []
+    placeholders = ",".join("?" * len(ids))
+    return list(
+        conn.execute(
+            f"""
+            SELECT *
+            FROM articles
+            WHERE id IN ({placeholders})
+              AND extraction_status IN ('ok', 'partial')
+              AND COALESCE(extract_rev, 0) < ?
+              AND datetime(fetched_at) >= datetime(?)
+              AND datetime(fetched_at) < datetime(?)
+            """,
+            [*ids, EXTRACT_REV_CHROME_BODY, CHROME_BODY_CLASS_BUG_START, CHROME_BODY_CLASS_FIX_AT],
+        ).fetchall()
+    )
+
+
+def mark_extract_rev(conn: sqlite3.Connection, article_id: int, rev: int) -> None:
+    conn.execute("UPDATE articles SET extract_rev = ? WHERE id = ?", (int(rev), int(article_id)))
+

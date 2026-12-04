@@ -18,19 +18,18 @@ from trafilatura.settings import use_config
 
 from newsfeed.advertorial import scan_ad_markers
 from newsfeed.attachments import scan_attachments
+from newsfeed.title_badges import resolve_page_title
 from newsfeed import polite
 from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
+from newsfeed.feed_html import is_tiny_ukrinform_thumb, prepare_iframes, resolve_embed_src
+from newsfeed.empty_article import empty_article_reason, is_in_chrome_container
+from newsfeed.lead_image import is_chrome_image
 
 log = logging.getLogger(__name__)
 
-_SKIP_IMG_RE = re.compile(
-    r"(sprite|pixel|spacer|blank|icon|logo|avatar|emoji|badge|button|1x1|"
-    r"tracking|doubleclick|advert|adservice|gravatar|share-|facebook\.com/tr|"
-    r"google-preferred|google-news|gnews|openweathermap|brand-icon|"
-    r"custom-logo|/fb32\.|/tg32\.|/vb32\.|/x32\.|/wa32\.|my_kiev_ico)",
-    re.I,
-)
+# Backwards-compatible alias; the pattern lives in newsfeed.lead_image.
+from newsfeed.lead_image import SKIP_IMG_RE as _SKIP_IMG_RE
 
 # Tags we keep when serializing the article body.
 _ALLOWED = {
@@ -263,13 +262,13 @@ def image_url(img: Tag, base: str) -> str:
     return _abs(url, base)
 
 
-def _good_image(url: str) -> bool:
+def _good_image(url: str, width: int | None = None, height: int | None = None) -> bool:
     if not url or _is_placeholder(url):
         return False
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         return False
-    if _SKIP_IMG_RE.search(url):
+    if is_chrome_image(url, width=width, height=height):
         return False
     return True
 
@@ -277,7 +276,7 @@ def _good_image(url: str) -> bool:
 def _blob(tag: Tag) -> str:
     parts = [tag.name or ""]
     for attr in (
-        "src", "href", "class", "cite", "data-src", "id",
+        "src", "href", "class", "cite", "data-src", "data-lazy-src", "id",
         "data-telegram-post", "data-instgrm-permalink", "data-video-id",
     ):
         val = tag.get(attr)
@@ -347,7 +346,8 @@ def classify_embeds(root: Tag) -> list[dict[str, str]]:
             continue
         kind = embed_kind(tag) or "embed"
         key = (
-            tag.get("src")
+            resolve_embed_src(tag)
+            or tag.get("src")
             or tag.get("cite")
             or tag.get("data-telegram-post")
             or tag.get("data-instgrm-permalink")
@@ -542,25 +542,35 @@ def _lead_images(soup: BeautifulSoup, profile: dict, page_url: str) -> list[str]
     urls: list[str] = []
     for sel in profile.get("lead_image_selectors") or []:
         for img in soup.select(sel):
+            if is_in_chrome_container(img):
+                continue
             src = image_url(img, page_url)
-            if _good_image(src) and src not in urls:
+            w, h = _declared_wh(img)
+            if _good_image(src, width=w, height=h) and src not in urls:
                 urls.append(src)
     return urls
+
+
+def _declared_wh(img: Tag) -> tuple[int | None, int | None]:
+    try:
+        w = int(img.get("width") or 0)
+        h = int(img.get("height") or 0)
+    except (TypeError, ValueError):
+        return None, None
+    return (w or None), (h or None)
 
 
 def _collect_images(root: Tag, page_url: str) -> list[str]:
     urls: list[str] = []
     for img in root.find_all("img"):
-        src = image_url(img, page_url)
-        if not _good_image(src):
+        if is_in_chrome_container(img):
             continue
-        try:
-            w = int(img.get("width") or 0)
-            h = int(img.get("height") or 0)
-            if w and h and w < 80 and h < 80:
-                continue
-        except ValueError:
-            pass
+        src = image_url(img, page_url)
+        w, h = _declared_wh(img)
+        if not _good_image(src, width=w, height=h):
+            continue
+        if is_tiny_ukrinform_thumb(src):
+            continue
         if src not in urls:
             urls.append(src)
     return urls
@@ -569,7 +579,8 @@ def _collect_images(root: Tag, page_url: str) -> list[str]:
 def _rewrite_images(root: Tag, page_url: str) -> None:
     for img in list(root.find_all("img")):
         src = image_url(img, page_url)
-        if not _good_image(src):
+        w, h = _declared_wh(img)
+        if is_in_chrome_container(img) or not _good_image(src, width=w, height=h):
             img.decompose()
             continue
         alt = img.get("alt") or ""
@@ -577,7 +588,7 @@ def _rewrite_images(root: Tag, page_url: str) -> None:
 
 
 def _clean_iframe(tag: Tag, page_url: str) -> bool:
-    src = _abs(tag.get("src") or tag.get("data-src") or "", page_url)
+    src = resolve_embed_src(tag, page_url)
     if not src or not _iframe_allowed(src):
         return False
     attrs = {"src": src}
@@ -642,6 +653,10 @@ def serialize_body(root: Tag, page_url: str) -> str:
     working = BeautifulSoup(str(root), "lxml")
     body = working.body or working
 
+    # Promote WP Rocket data-lazy-src and rescue <noscript> iframes first,
+    # otherwise the real YouTube/Facebook URL is lost with src="about:blank".
+    prepare_iframes(body, page_url)
+
     for junk in body.find_all(["style", "noscript", "form", "button", "svg", "link"]):
         junk.decompose()
 
@@ -669,7 +684,7 @@ def serialize_body(root: Tag, page_url: str) -> str:
                 # keep widget subtree as-is (minus junk scripts of unknown origin)
                 continue
             if name == "iframe":
-                raw = _abs(child.get("src") or child.get("data-src") or "", page_url)
+                raw = resolve_embed_src(child, page_url)
                 if not _clean_iframe(child, page_url):
                     if raw and _VIDEO_IFRAME_RE.search(raw) and not _NOT_VIDEO_IFRAME_RE.search(raw):
                         child.replace_with(_video_marker())
@@ -798,17 +813,24 @@ def extract_article(
     page_title = _meta(soup, "og:title", "twitter:title") or (
         soup.title.string.strip() if soup.title and soup.title.string else ""
     )
-    # Prefer the on-page headline if present
+    # Prefer the on-page headline, but drop badge/label elements inside the
+    # heading (nashemisto.dp.ua puts «Ексклюзив» / «Офіційно» in <span>s in
+    # the <h1>). Fall back to og:title, then the RSS title. Advertorial
+    # badges such as «Реклама» are recorded from the raw heading first.
     h1 = soup.select_one(profile["title_selector"]) if profile.get("title_selector") else None
     if h1 is None:
         h1 = soup.find("h1")
-    if h1 and h1.get_text(strip=True):
-        result["title"] = h1.get_text(" ", strip=True)
-    elif page_title:
-        result["title"] = page_title
     site = _meta(soup, "og:site_name") or profile.get("name") or result["publisher"]
     if site:
         result["publisher"] = site
+    title, ad_title_badges = resolve_page_title(
+        h1,
+        og_title=page_title,
+        rss_title=fallback_title,
+        site_name=site or profile.get("name") or "",
+    )
+    if title:
+        result["title"] = title
     # Some sites print a wrong machine-readable date (chis-chernomorsk.com.ua);
     # for those the RSS pubDate is the publish time.
     page_published = None if profile.get("ignore_page_date") else extract_page_published(soup)
@@ -844,6 +866,15 @@ def extract_article(
             result["ad_markers"] = scan_ad_markers(soup, body, final_url)
         except Exception as exc:  # never lose a story to the ad scan
             log.warning("ad scan failed for %s: %s", final_url, exc)
+        if ad_title_badges:
+            markers = result.get("ad_markers") or {}
+            if not isinstance(markers, dict):
+                markers = {}
+            strong = list(markers.get("strong") or [])
+            for badge in ad_title_badges:
+                strong.append(f"title-badge={badge}")
+            markers["strong"] = list(dict.fromkeys(strong))[:6]
+            result["ad_markers"] = markers
         if profile.get("link_image_selector"):
             # Thumbnails that link to the full-size photo (grad.ua highslide): use the link.
             for a in body.select(profile["link_image_selector"]):
@@ -860,6 +891,14 @@ def extract_article(
                 if not _profile_image_ok(img.get("src") or "", profile):
                     img.decompose()
 
+    if ad_title_badges:
+        markers = result.get("ad_markers") if isinstance(result.get("ad_markers"), dict) else {}
+        strong = list(markers.get("strong") or [])
+        for badge in ad_title_badges:
+            strong.append(f"title-badge={badge}")
+        markers["strong"] = list(dict.fromkeys(strong))[:6]
+        result["ad_markers"] = markers
+
     lead_from_profile = _lead_images(soup, profile, final_url)
     if api_poster and api_poster not in lead_from_profile:
         lead_from_profile.insert(0, api_poster)
@@ -869,21 +908,35 @@ def extract_article(
     og_image = _abs(og_image, final_url) if og_image else ""
     if og_image and not _profile_image_ok(og_image, profile):
         og_image = ""
+    og_w = og_h = None
+    try:
+        og_w = int(_meta(soup, "og:image:width") or "") or None
+    except ValueError:
+        og_w = None
+    try:
+        og_h = int(_meta(soup, "og:image:height") or "") or None
+    except ValueError:
+        og_h = None
 
     images: list[str] = []
     for src in lead_from_profile:
-        if (_good_for(src, profile) if profile.get("allow_image_re") else _good_image(src)) and src not in images:
+        if _good_for(src, profile) and src not in images:
             images.append(src)
     if body is not None:
         for src in _collect_images(body, final_url):
             if src not in images:
                 images.append(src)
-    og_ok = _good_for(og_image, profile) if profile.get("allow_image_re") else _good_image(og_image)
+    body_images = list(images)
+    # Prefer a real in-article photo. Use og:image only when it is not a
+    # site-default / tiny placeholder, and only as the lead when the page
+    # has no other photo (never append a social-card crop at the end).
+    og_ok = bool(og_image) and _good_for(og_image, profile) and not is_chrome_image(
+        og_image, width=og_w, height=og_h
+    )
+    # allow_image_re can whitelist a path that the chrome filter would skip.
+    if og_image and profile.get("allow_image_re") and _good_for(og_image, profile):
+        og_ok = True
     if og_ok and og_image not in images and not images:
-        # Use og:image only as the lead when the page has no other photo.
-        # Never append a social-card crop (Suspilne automatic-og) at the end
-        # of an article that already has a lead or body image — _ensure_media
-        # would otherwise add a trailing <p><img>.
         images.insert(0, og_image)
 
     embeds = classify_embeds(body) if body is not None else []
@@ -896,17 +949,20 @@ def extract_article(
     body_had_video = "data-nf-video" in content_html or "<video" in content_html
     content_text = _text_of(content_html)
 
-    # If the site body is too thin, fill text from trafilatura but keep our images/embeds.
+    # If the site body is too thin, fill text from trafilatura — but only
+    # from the selected article body. Whole-page favor_recall pulls sidebars,
+    # widgets and logos (Infocity "Архів випусків" banners, theme thumbs).
     if len(content_text) < min_text_chars:
+        source_html = str(body) if body is not None else html
         try:
             cfg = use_config()
             cfg.set("DEFAULT", "EXTRACTION_TIMEOUT", "0")
             t_text = trafilatura.extract(
-                html, url=final_url, include_comments=False, include_tables=False,
+                source_html, url=final_url, include_comments=False, include_tables=False,
                 favor_recall=True, config=cfg,
             ) or ""
             t_html = trafilatura.extract(
-                html, url=final_url, include_comments=False, include_tables=True,
+                source_html, url=final_url, include_comments=False, include_tables=True,
                 include_images=True, output_format="html", favor_recall=True, config=cfg,
             ) or ""
         except Exception as exc:
@@ -947,6 +1003,13 @@ def extract_article(
     else:
         result["extraction_status"] = "failed"
         result["skip_reason"] = result["skip_reason"] or "no_text"
+    # A shell page (empty article body + site chrome, maybe an og:image card)
+    # must not enter the feed even when include_failed would keep a partial.
+    result["body_images"] = body_images
+    empty_reason = empty_article_reason(result)
+    if empty_reason:
+        result["extraction_status"] = "empty_article"
+        result["skip_reason"] = empty_reason
     return result
 
 

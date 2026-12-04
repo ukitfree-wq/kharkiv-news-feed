@@ -18,16 +18,11 @@ becomes the RSS enclosure / media thumbnail). Two missing-image outcomes:
 """
 from __future__ import annotations
 
-import json
-import re
 from typing import Any
 
 NO_IMAGE_STATUS = "no_image"
 PENDING_IMAGE_STATUS = "pending_image"
 IMAGE_SKIP_STATUSES = frozenset({NO_IMAGE_STATUS, PENDING_IMAGE_STATUS})
-
-_HTTP = re.compile(r"^https?://", re.I)
-
 
 def _get(item: Any, key: str, default: Any = "") -> Any:
     if isinstance(item, dict):
@@ -40,32 +35,15 @@ def _get(item: Any, key: str, default: Any = "") -> Any:
 
 
 def publishable_lead(item: Any) -> str:
-    """First usable lead/enclosure URL from ``lead_image`` or ``images`` / ``images_json``."""
-    lead = (_get(item, "lead_image") or "").strip() if isinstance(_get(item, "lead_image") or "", str) else ""
-    images = _get(item, "images", None)
-    if images is None:
-        raw = _get(item, "images_json") or "[]"
-        if isinstance(raw, list):
-            images = raw
-        else:
-            try:
-                images = json.loads(raw or "[]")
-            except (TypeError, json.JSONDecodeError):
-                images = []
-    if not isinstance(images, list):
-        images = []
-    candidates: list[str] = []
-    if lead:
-        candidates.append(lead)
-    for url in images:
-        if isinstance(url, str):
-            url = url.strip()
-            if url and url not in candidates:
-                candidates.append(url)
-    for url in candidates:
-        if _HTTP.match(url) and " " not in url:
-            return url
-    return ""
+    """First usable lead/enclosure URL from ``lead_image`` or ``images`` / ``images_json``.
+
+    Site chrome, default Open Graph cards and placeholder images are skipped,
+    so a later in-article photo can still be the enclosure. An item with only
+    a placeholder is treated as having no lead.
+    """
+    from newsfeed.lead_image import choose_lead
+
+    return choose_lead(item)
 
 
 def has_publishable_image(item: Any) -> bool:

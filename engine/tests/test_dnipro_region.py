@@ -85,7 +85,9 @@ def test_dnipro_config(monkeypatch):
     assert cfg["max_age_minutes"] == 30
     assert cfg["image_mirror"]["public_dir"] == "dnipro/img"
     assert "nashemisto.dp.ua" in cfg["image_mirror"]["hosts"]
-    assert {f["id"] for f in cfg["feeds"] if f["enabled"]} >= {"nashemisto", "dnepr-express", "suspilne-dnipro"}
+    enabled = {f["id"] for f in cfg["feeds"] if f["enabled"]}
+    assert enabled >= {"nashemisto", "dnepr-express"}
+    assert "suspilne-dnipro" not in enabled  # removed 02.12.2026 (403 to GitHub runners)
     apply_overrides(cfg.get("site_overrides"))
     prof = profile_for("https://suspilne.media/dnipro/1458915-x/")
     assert item_url_allowed("https://suspilne.media/dnipro/1458915-x/", prof)

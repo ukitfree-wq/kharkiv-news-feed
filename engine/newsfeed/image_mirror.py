@@ -15,11 +15,14 @@ canonical links are left untouched) so a later import sees working URLs.
 unreferenced files from the staging directory only). publish.sh copies those
 files onto main without deleting already-published images, so importing sites
 that already hotlink a URL keep working after the item leaves the output
-feed. A download that fails is retried with backoff; if every attempt fails
-``apply`` leaves the original URL on the item so a later run can retry. The
-aggregator will not *publish* that item until the lead is successfully
-mirrored (see ``newsfeed.require_image``) — an
-unmirrored URL that importers cannot fetch is not written to the feed.
+feed. A download that fails is retried with backoff (HTTP 403/429/5xx and
+timeouts; TLS/SSL failures fail immediately). If every attempt fails, body
+images are dropped from the HTML and the image list so WordPress importers
+are not left hanging on a host they cannot reach. A failed *lead* keeps its
+original URL so a later run can retry; the aggregator will not *publish*
+that item until the lead is successfully mirrored (see
+``newsfeed.require_image``) — an unmirrored URL that importers cannot fetch
+is not written to the feed.
 Suspilne's CDN intermittently answers 403 when many images are fetched at
 once; retries and a short gap between requests are the countermeasure.
 """
@@ -48,7 +51,13 @@ _RETRYABLE_STATUS = (403, 408, 425, 429, 500, 502, 503, 504)
 
 
 def _retryable(exc: BaseException) -> bool:
-    if isinstance(exc, (requests.Timeout, requests.ConnectionError)):
+    # SSLError is a ConnectionError subclass; a broken handshake will not
+    # start working a second later, and retries would stall the feed job.
+    if isinstance(exc, requests.exceptions.SSLError):
+        return False
+    if isinstance(exc, requests.Timeout):
+        return True
+    if isinstance(exc, requests.ConnectionError):
         return True
     text = str(exc)
     return any(f"HTTP {code}" in text for code in _RETRYABLE_STATUS)
@@ -83,6 +92,7 @@ class ImageMirror:
         self.downloaded = 0
         self.failed = 0
         self._done: dict[str, str] = {}
+        self._failed: set[str] = set()
         if self.staging.exists():
             shutil.rmtree(self.staging)
         self.staging.mkdir(parents=True, exist_ok=True)
@@ -118,6 +128,7 @@ class ImageMirror:
         if found is None:
             found = self._download(url, stem, referer)
             if found is None:
+                self._failed.add(url)
                 self._done[url] = url
                 return url
         mirrored = self.base_url + found.name
@@ -174,21 +185,51 @@ class ImageMirror:
                     break
                 self._sleep(self.backoff_seconds * (2 ** (attempt - 1)))
         self.failed += 1
-        log.warning("image mirror: keeping original %s (%s)", url[:160], last_exc)
+        log.warning("image mirror: could not copy %s (%s)", url[:160], last_exc)
         return None
 
+    def _drop_or_mirror(self, url: str, referer: str, budget: list[int], *, drop_on_fail: bool) -> str:
+        """Return the mirrored URL, the original lead URL, or ``""`` to drop."""
+        if not url or not self._wanted(url):
+            return url
+        # Reuse a decision already paid for out of the per-item budget.
+        if url in self._done:
+            new = self._done[url]
+            if drop_on_fail and (url in self._failed or not new or (self._wanted(new) and new == url)):
+                return ""
+            return new
+        if budget[0] <= 0:
+            if drop_on_fail:
+                log.warning("image mirror: dropping %s (per-item cap)", url[:160])
+                return ""
+            return url
+        budget[0] -= 1
+        new = self.mirror_url(url, referer)
+        if drop_on_fail and (not new or url in self._failed or (self._wanted(new) and new == url)):
+            return ""
+        return new
+
+    @staticmethod
+    def _remove_img(img) -> None:
+        parent = img.parent
+        img.decompose()
+        if parent is not None and parent.name in {"p", "figure", "div"} and not parent.get_text(strip=True) and not parent.find("img"):
+            parent.decompose()
+
     def apply(self, item: dict) -> None:
-        """Rewrite a new item's images on mirrored hosts (content, lead, image list)."""
+        """Rewrite a new item's images on mirrored hosts (content, lead, image list).
+
+        Body images that cannot be copied (or that exceed ``max_per_item``) are
+        removed. A lead that cannot be copied keeps its original URL so
+        ``require_image`` can hold the item back for a later retry.
+        """
         if not self.enabled:
             return
         page = item.get("canonical_url") or ""
         budget = [self.max_per_item]
 
-        def m(url: str) -> str:
-            if not url or not self._wanted(url) or budget[0] <= 0:
-                return url
-            budget[0] -= 1
-            return self.mirror_url(url, page)
+        def m(url: str, *, drop_on_fail: bool = True) -> str:
+            return self._drop_or_mirror(url, page, budget, drop_on_fail=drop_on_fail)
 
         html = item.get("content_html") or ""
         if html and any(h in html for h in self.hosts):
@@ -201,20 +242,31 @@ class ImageMirror:
                 if src and self._wanted(src):
                     _unwrap_picture(pic, page)
                     changed = True
-            for img in body.find_all("img"):
+            for img in list(body.find_all("img")):
                 src = resolve_img_src(img, page)
                 if not src or not self._wanted(src):
                     continue
-                new = m(src)
-                if new != src:
+                new = m(src, drop_on_fail=True)
+                if not new:
+                    self._remove_img(img)
+                    changed = True
+                elif new != src:
                     img.attrs = {"src": new, "alt": img.get("alt") or ""}
                     changed = True
             if changed:
                 item["content_html"] = "".join(str(c) for c in body.contents)
         if item.get("lead_image"):
-            item["lead_image"] = m(item["lead_image"])
+            item["lead_image"] = m(item["lead_image"], drop_on_fail=False)
         if item.get("images"):
-            item["images"] = [m(u) if isinstance(u, str) else u for u in item["images"]]
+            kept = []
+            for u in item["images"]:
+                if not isinstance(u, str):
+                    kept.append(u)
+                    continue
+                new = m(u, drop_on_fail=True)
+                if new:
+                    kept.append(new)
+            item["images"] = kept
 
     def backfill(self, rows: list[dict]) -> dict:
         """Rewrite leftover mirrored-host URLs on items already in the feed.

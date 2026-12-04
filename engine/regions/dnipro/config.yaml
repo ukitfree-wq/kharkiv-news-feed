@@ -14,7 +14,7 @@ region:
   language: uk
   feed_title: "Дніпро та Дніпропетровщина — агреговані новини"
   feed_description: "Повний текст, світлини та вбудовані відео з дніпровських і обласних видань."
-  feed_link: "https://suspilne.media/dnipro/"
+  feed_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml"
   hl: uk
   gl: UA
   ceid: "UA:uk"
@@ -52,8 +52,8 @@ decode:
   pause_between_chunks: 1.0
   wave_size: 20
 
-# Suspilne's national all.rss is shared with the other feeds: here keep only
-# the Dnipro newsroom (and national sections), drop every other regional newsroom.
+# Extraction rules for suspilne.media, kept for reference only: the Suspilne
+# source was removed on 02.12.2026 (403 to GitHub runners), nothing fetches it.
 site_overrides:
   suspilne.media:
     name: Суспільне Дніпро
@@ -126,10 +126,16 @@ feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_fee
 # and intermittently 403s GitHub runners (retries with backoff); nashemisto.dp.ua
 # and dnepr.express answer 403 to any foreign Referer (checked 29.11.2026).
 # suspilne.media covers all Suspilne CDNs (cdn4, …).
+# static.ukrinform.com is the Ukrinform photo CDN; 80x80 slider thumbs are
+# promoted or dropped before the copy (a long gallery was stalling WP importers).
+# adm.dp.gov.ua is the Dnipropetrovsk OVA media store: TLS hangs or times out
+# from WordPress hosts (and some other networks), so the plugin stalling at
+# «Завантаження зображень» never returns. Body photos that cannot be copied
+# are dropped; the local dnipro.tv lead is left as-is.
 # See engine/newsfeed/image_mirror.py. Every other image keeps its original URL.
 # GUIDs and item links are never changed by the rewrite.
 image_mirror:
-  hosts: [cdn4.suspilne.media, suspilne.media, nashemisto.dp.ua, dnepr.express]
+  hosts: [cdn4.suspilne.media, suspilne.media, nashemisto.dp.ua, dnepr.express, static.ukrinform.com, adm.dp.gov.ua]
   public_dir: dnipro/img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/"
 

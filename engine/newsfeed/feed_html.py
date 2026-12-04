@@ -7,10 +7,12 @@ from urllib.parse import parse_qs, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from newsfeed.lead_image import image_is_usable
 from newsfeed.social_video import (
     convert_social_widgets,
     normalize_social_post_url,
     replace_unreproducible_videos,
+    unwrap_social_redirect,
 )
 
 _WEBP_EXPRESS_RE = re.compile(
@@ -18,6 +20,13 @@ _WEBP_EXPRESS_RE = re.compile(
     re.I,
 )
 _SIZE_SUFFIX_RE = re.compile(r"-(\d+)x(\d+)(?=\.(?:jpe?g|png|gif|webp)$)", re.I)
+_IMAGE_FILE_RE = re.compile(r"\.(?:jpe?g|png|webp|gif)(?:[?#].*)?$", re.I)
+# Ukrinform photo CDN: /photos/YYYY_MM/thumb_files/{W}_{H}_{id}.{ext}
+_UKRINFORM_THUMB_RE = re.compile(
+    r"^(?P<pre>https://static\.ukrinform\.com/photos/\d{4}_\d{2}/thumb_files/)"
+    r"(?P<w>\d+)_(?P<h>\d+)_(?P<id>[^/?#]+)$",
+    re.I,
+)
 _YT_ID_RE = re.compile(
     r"(?:youtube(?:-nocookie)?\.com/(?:embed/|shorts/|live/|watch\?.*?v=)|youtu\.be/)([A-Za-z0-9_-]{11})",
     re.I,
@@ -135,6 +144,61 @@ def resolve_img_src(img: Tag, base: str) -> str:
     return ""
 
 
+def resolve_embed_src(tag: Tag, base: str = "") -> str:
+    """Real iframe/embed URL, including WP Rocket ``data-lazy-src`` when src is about:blank."""
+    for attr in _LAZY_ATTRS + ("src", "cite"):
+        val = tag.get(attr)
+        if isinstance(val, list):
+            val = val[0] if val else ""
+        val = (val or "").strip()
+        if val and not _is_placeholder(val):
+            url = force_https(_abs(val, base))
+            if url and not _is_placeholder(url):
+                return url
+    return ""
+
+
+def prepare_iframes(body: Tag, base: str = "") -> None:
+    """Promote lazy-load URLs onto ``src`` and rescue iframes hidden in ``<noscript>``.
+
+    WP Rocket and similar loaders leave ``src="about:blank"`` and put the real
+    YouTube/Facebook URL in ``data-lazy-src`` (plus a ``<noscript>`` fallback).
+    If we only read ``src`` and then drop ``<noscript>``, the embed disappears.
+    """
+    existing: set[str] = set()
+    for iframe in list(body.find_all("iframe")):
+        if iframe.find_parent("noscript"):
+            continue
+        src = resolve_embed_src(iframe, base)
+        if src:
+            iframe["src"] = src
+            existing.add(src)
+
+    for ns in list(body.find_all("noscript")):
+        iframes = list(ns.find_all("iframe"))
+        detached = False
+        if not iframes:
+            raw = ns.decode_contents()
+            if raw and "<iframe" in raw.lower():
+                iframes = list(BeautifulSoup(raw, "lxml").find_all("iframe"))
+                detached = True
+        for iframe in iframes:
+            src = resolve_embed_src(iframe, base)
+            if not src or src in existing:
+                continue
+            if detached or iframe.find_parent("noscript") is None:
+                new = BeautifulSoup("", "lxml").new_tag("iframe", src=src)
+                for key in ("width", "height", "allow", "allowfullscreen", "title", "frameborder", "scrolling"):
+                    if iframe.get(key) is not None:
+                        new[key] = iframe.get(key)
+                ns.insert_before(new)
+            else:
+                iframe.extract()
+                iframe["src"] = src
+                ns.insert_before(iframe)
+            existing.add(src)
+
+
 def image_stem(url: str) -> str:
     """Identity used to drop the same photo at multiple WordPress sizes."""
     parsed = urlparse(url or "")
@@ -143,7 +207,117 @@ def image_stem(url: str) -> str:
     if path.lower().endswith(".webp") and re.search(r"\.(jpe?g|png)\.webp$", path, re.I):
         path = path[:-5]
     path = _SIZE_SUFFIX_RE.sub("", path)
+    # Same Ukrinform photo at 80x80 / 630x360 / 1080x600.
+    path = re.sub(r"/thumb_files/\d+_\d+_", "/thumb_files/", path, flags=re.I)
     return path.lower()
+
+
+
+def ukrinform_thumb(url: str) -> tuple[str, int, int, str] | None:
+    """Return (prefix, width, height, id) for a static.ukrinform.com thumb URL."""
+    m = _UKRINFORM_THUMB_RE.match((url or "").strip())
+    if not m:
+        return None
+    return m.group("pre"), int(m.group("w")), int(m.group("h")), m.group("id")
+
+
+def is_tiny_ukrinform_thumb(url: str) -> bool:
+    """True for Ukrinform filmstrip thumbs (80x80 and other <=100px sides)."""
+    parts = ukrinform_thumb(url)
+    return bool(parts and min(parts[1], parts[2]) <= 100)
+
+
+def _is_image_file_url(url: str) -> bool:
+    return bool(url and _IMAGE_FILE_RE.search(url.split("?")[0]))
+
+
+def promote_linked_images(body: Tag, base_url: str = "") -> None:
+    """If an <img> is wrapped in <a href=image-file>, use the linked file as src.
+
+    Ukrinform's ``newsSlider`` keeps 80x80 filmstrip thumbs as ``src`` and the
+    1080x600 photo on the anchor. WordPress importers download every ``<img>``,
+    so a 10-photo gallery became 10 tiny files plus the lead — enough to stall
+    the importer when the CDN is slow from the hosting network.
+    """
+    for img in list(body.find_all("img")):
+        parent = img.parent
+        if not isinstance(parent, Tag) or parent.name != "a":
+            continue
+        href = force_https(_abs(parent.get("href") or "", base_url))
+        if not _is_image_file_url(href):
+            continue
+        src = img.get("src") or ""
+        chosen = href
+        a, b = ukrinform_thumb(src), ukrinform_thumb(href)
+        if a and b and a[3].lower() == b[3].lower() and (a[1] * a[2]) > (b[1] * b[2]):
+            chosen = src
+        elif src and not b and not a:
+            chosen = href
+        img["src"] = chosen
+        if force_https(href) == force_https(img.get("src") or ""):
+            parent.unwrap()
+
+
+def upgrade_ukrinform_thumbs(body: Tag, lead_image: str = "") -> str:
+    """Rewrite same-photo Ukrinform URLs to the largest size seen; drop leftover filmstrip thumbs.
+
+    Returns a possibly upgraded ``lead_image``. Does not invent a larger size
+    that was not already present in the document (or the lead).
+    """
+    best: dict[str, tuple[int, str]] = {}
+
+    def consider(url: str) -> None:
+        parts = ukrinform_thumb(url or "")
+        if not parts:
+            return
+        pre, w, h, ident = parts
+        key = ident.lower()
+        area = w * h
+        prev = best.get(key)
+        if not prev or area > prev[0]:
+            best[key] = (area, f"{pre}{w}_{h}_{ident}")
+
+    consider(lead_image)
+    for img in body.find_all("img"):
+        consider(img.get("src") or "")
+
+    parts = ukrinform_thumb(lead_image)
+    if parts and parts[3].lower() in best:
+        lead_image = best[parts[3].lower()][1]
+
+    for img in list(body.find_all("img")):
+        src = img.get("src") or ""
+        p = ukrinform_thumb(src)
+        if not p:
+            continue
+        key = p[3].lower()
+        if is_tiny_ukrinform_thumb(src) and (key not in best or best[key][0] <= 100 * 100):
+            parent = img.parent
+            img.decompose()
+            if parent and isinstance(parent, Tag) and parent.name == "a" and _empty_element(parent):
+                parent.unwrap()
+            continue
+        if key in best:
+            img["src"] = best[key][1]
+    return lead_image
+
+
+def refresh_ukrinform_item_images(item: dict) -> bool:
+    """Sanitize an item that still has static.ukrinform.com URLs. True if it changed."""
+    html = item.get("content_html") or ""
+    lead = item.get("lead_image") or ""
+    images = item.get("images") or []
+    parts = [html, lead, *([u for u in images if isinstance(u, str)])]
+    if "static.ukrinform.com" not in " ".join(parts).lower():
+        return False
+    link = item.get("canonical_url") or item.get("source_url") or ""
+    new_html, new_lead, new_images = sanitize_feed_html(html, base_url=link, lead_image=lead)
+    if new_html == html and new_lead == lead and list(new_images) == list(images):
+        return False
+    item["content_html"] = new_html
+    item["lead_image"] = new_lead
+    item["images"] = new_images
+    return True
 
 
 def youtube_id(url: str) -> str | None:
@@ -335,6 +509,9 @@ def sanitize_feed_html(
     # bare t.me URL before scripts are dropped (the user's sites auto-embed it).
     convert_social_widgets(body)
 
+    # Resolve WP Rocket / lazy iframes before <noscript> fallbacks are dropped.
+    prepare_iframes(body, base_url)
+
     for junk in body.find_all(["script", "style", "noscript", "form", "button", "svg", "link", "meta"]):
         junk.decompose()
 
@@ -353,8 +530,11 @@ def sanitize_feed_html(
         alt = img.get("alt") or ""
         img.attrs = {"src": src, "alt": alt}
 
+    promote_linked_images(body, base_url)
+    lead_image = upgrade_ukrinform_thumbs(body, lead_image)
+
     def _embed_src(tag: Tag) -> str:
-        return force_https(_abs(tag.get("src") or tag.get("data-src") or tag.get("cite") or "", base_url))
+        return resolve_embed_src(tag, base_url)
 
     def _convert_embed(tag: Tag, url: str | None) -> bool:
         if not url:
@@ -363,8 +543,8 @@ def sanitize_feed_html(
         _replace_with_oembed(target, url)
         return True
 
-    # YouTube / Vimeo / TikTok / Twitter → bare oEmbed URL in its own <p>.
-    # Facebook, Instagram, Telegram are not (reliably) core-oEmbed: keep a normal <a>.
+    # YouTube / Vimeo / TikTok / Twitter / Instagram → bare oEmbed URL in its own <p>.
+    # Facebook and non-post Telegram stay ordinary links (not reliable core oEmbed).
     for iframe in list(body.find_all("iframe")):
         raw_src = _embed_src(iframe)
         if _convert_embed(iframe, youtube_watch_url(raw_src)):
@@ -389,10 +569,18 @@ def sanitize_feed_html(
             target = _widget_only_parent(iframe) or iframe
             target.replace_with(wrap)
             continue
+        # Instagram post/reel iframe (or /p/ID/embed) → bare URL, same as YouTube.
+        ig = normalize_social_post_url(raw_src) if raw_src else None
+        if ig and ig[0] == "instagram":
+            _convert_embed(iframe, ig[1])
+            continue
         if raw_src and urlparse(raw_src).scheme == "https":
-            # Facebook / Instagram / anything else: visible link (core oEmbed does not apply).
-            a = BeautifulSoup("", "lxml").new_tag("a", href=raw_src)
-            a.string = raw_src
+            # Facebook / leftover social iframes: visible canonical link
+            # (Facebook is not a reliable core-oEmbed provider).
+            norm = normalize_social_post_url(raw_src)
+            href = norm[1] if norm else raw_src
+            a = BeautifulSoup("", "lxml").new_tag("a", href=href)
+            a.string = href
             wrap = BeautifulSoup("", "lxml").new_tag("p")
             wrap.append(a)
             target = _widget_only_parent(iframe) or iframe
@@ -400,12 +588,27 @@ def sanitize_feed_html(
             continue
         iframe.decompose()
 
-    # twitter-tweet / tiktok-embed blockquotes → bare status/video URL.
+    # twitter-tweet / tiktok-embed / instagram-media blockquotes → bare post URL.
     for bq in list(body.find_all("blockquote")):
+        if bq.parent is None:
+            continue
         classes = " ".join(bq.get("class") or []).lower()
-        cite = bq.get("cite") or ""
+        cite = bq.get("cite") or bq.get("data-instgrm-permalink") or ""
         hrefs = [a.get("href") or "" for a in bq.find_all("a")]
         blob = " ".join([cite] + hrefs)
+        ig = None
+        for cand in [cite, *hrefs, blob]:
+            norm = normalize_social_post_url(cand)
+            if norm and norm[0] == "instagram":
+                ig = norm[1]
+                break
+        if ig and (
+            "instagram-media" in classes
+            or "instagram" in classes
+            or bq.get("data-instgrm-permalink")
+        ):
+            _convert_embed(bq, ig)
+            continue
         url = tweet_status_url(blob) or tiktok_watch_url(blob) or youtube_watch_url(blob) or vimeo_watch_url(blob)
         if url and (re.search(r"twitter-tweet|tiktok-embed|twitter|tiktok|youtube", classes) or url):
             # Only convert known embed blockquotes, not ordinary quoted text that happens to contain a link.
@@ -416,6 +619,54 @@ def sanitize_feed_html(
     # (bare URL paragraph at the video's position). Must run before empty
     # wrappers (extraction markers) are removed.
     replace_unreproducible_videos(body)
+
+    # YouTube / Vimeo / TikTok / Instagram post-or-reel <a href> → bare oEmbed <p>.
+    # The WP plugin only turns a URL *alone in a paragraph* into a widget; an
+    # inline «Дивіться повний випуск» link would otherwise stay a hyperlink.
+    # Instagram profile links stay ordinary <a> (decoded later).
+    def _oembed_url(href: str) -> str | None:
+        url = youtube_watch_url(href) or vimeo_watch_url(href) or tiktok_watch_url(href)
+        if url:
+            return url
+        norm = normalize_social_post_url(href)
+        if norm and norm[0] == "instagram":
+            return norm[1]
+        return None
+
+    existing_oembed: set[str] = set()
+    for p in body.find_all("p"):
+        only = p.get_text(" ", strip=True)
+        url = _oembed_url(only)
+        if url and not p.find(["a", "img", "iframe"]):
+            existing_oembed.add(url)
+
+    for a in list(body.find_all("a")):
+        if a.parent is None:
+            continue
+        href = force_https(_abs(a.get("href") or "", base_url))
+        url = _oembed_url(href)
+        if not url:
+            continue
+        target = _widget_only_parent(a)
+        if target is not None:
+            if url in existing_oembed:
+                target.decompose()
+            else:
+                _replace_with_oembed(target, url)
+                existing_oembed.add(url)
+            continue
+        block: Tag = a
+        for parent in a.parents:
+            if isinstance(parent, Tag) and parent.name in {"p", "li", "div", "blockquote", "figure"}:
+                block = parent
+                break
+        a.unwrap()
+        if url not in existing_oembed:
+            para = _oembed_paragraph(url)
+            block.insert_after(para)
+            para.insert_before("\n\n")
+            para.insert_after("\n\n")
+            existing_oembed.add(url)
 
     # Drop leftover "Watch on YouTube" fallbacks from earlier feed versions.
     for p in list(body.find_all("p")):
@@ -433,11 +684,17 @@ def sanitize_feed_html(
             p.decompose()
 
     # Drop javascript: and empty/broken links; absolutize the rest.
+    # Unwrap l.instagram.com / l.facebook.com and percent-encoding; posts
+    # that somehow remained as links get a canonical href.
     for a in list(body.find_all("a")):
         href = force_https(_abs(a.get("href") or "", base_url))
+        href = unwrap_social_redirect(href)
         if not href or href.lower().startswith("javascript:"):
             a.unwrap()
             continue
+        norm = normalize_social_post_url(href)
+        if norm:
+            href = norm[1]
         a.attrs = {"href": href}
 
     # Remove empty wrappers (often leftover lazy/gallery chrome).
@@ -448,6 +705,19 @@ def sanitize_feed_html(
             if _empty_element(tag):
                 tag.decompose()
                 changed = True
+
+    # Drop logos, default og/share cards, avatars and other site chrome so
+    # they cannot become the enclosure or the first image in the body.
+    for img in list(body.find_all("img")):
+        src = img.get("src") or ""
+        if image_is_usable(src, base_url):
+            continue
+        parent = img.parent
+        img.decompose()
+        if parent and isinstance(parent, Tag) and parent.name in {"p", "figure", "div", "span", "a"} and _empty_element(parent):
+            parent.decompose()
+    if lead_image and not image_is_usable(lead_image, base_url):
+        lead_image = ""
 
     # Collect current image URLs so we can pick a stable lead (prefer unsized).
     images: list[str] = []

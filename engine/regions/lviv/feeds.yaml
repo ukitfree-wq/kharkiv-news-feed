@@ -45,10 +45,11 @@ feeds:
     category: Львівщина
     name: Leopolis.news
 
-  # Еспресо.Захід
+  # Еспресо.Захід: the feed answers HTTP 403 to GitHub runners (probe 01.12.2026);
+  # off, the block is not worked around. The site profile stays in sites.py.
   - id: zahid-espreso
     url: https://zahid.espreso.tv/rss
-    enabled: true
+    enabled: false
     category: Львів
     name: Еспресо.Захід
 
@@ -65,10 +66,11 @@ feeds:
     category: Львівщина
     name: Varta1
 
-  # 032.ua (same platform as 048.ua / 056.ua)
+  # 032.ua (same platform as 048.ua / 056.ua): HTTP 403 to GitHub runners
+  # (probe 01.12.2026); off, no relay is used for it.
   - id: lviv-032
     url: https://032.ua/rss
-    enabled: true
+    enabled: false
     category: Львів
     name: 032.ua
 

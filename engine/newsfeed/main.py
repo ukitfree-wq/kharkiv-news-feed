@@ -37,7 +37,8 @@ from newsfeed.dedup import (
 )
 from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
 from newsfeed.attachments import ATTACHMENT_ONLY_STATUS, attachment_only_reason
-from newsfeed.extract import _session, extract_many, scan_page_ad_markers, scan_page_attachments
+from newsfeed.empty_article import EMPTY_ARTICLE_STATUS, empty_article_reason
+from newsfeed.extract import _session, extract_article, extract_many, scan_page_ad_markers, scan_page_attachments
 from newsfeed.feed_write import render_feed, write_feed
 from newsfeed.keywords import (
     compile_keywords,
@@ -51,6 +52,8 @@ from newsfeed.rss_fetch import fetch_feeds
 from newsfeed.sites import apply_overrides, item_url_allowed, profile_for
 from newsfeed import polite
 from newsfeed.semantic_dedup import extract_dates
+from newsfeed.feed_html import refresh_ukrinform_item_images
+from newsfeed.lead_image import refresh_feed_leads
 from newsfeed.require_image import (
     PENDING_IMAGE_STATUS,
     has_publishable_image,
@@ -65,6 +68,12 @@ from newsfeed.store import (
     now_iso,
     normalize_ts,
     apply_imageless_purge,
+    apply_advertorial_rescan,
+    apply_empty_article_rescan,
+    chrome_body_refresh_pending,
+    EXTRACT_REV_CHROME_BODY,
+    mark_extract_rev,
+    apply_title_badge_cleanup,
     apply_title_keyword_purge,
     expire_pending_images,
     mark_ad_scan,
@@ -281,6 +290,90 @@ def backfill_ad_scan(conn, rows: list[dict], extract_cfg: dict, limit: int = 40)
     return removed
 
 
+
+def backfill_chrome_body_images(conn, rows: list[dict], extract_cfg: dict, limit: int = 40) -> int:
+    """Re-extract stories stored while body theme classes hid in-article photos.
+
+    ``is_in_chrome_container`` used to match WordPress ``wp-custom-logo`` (and
+    similar classes) on ``<body>``, so every in-article photo was dropped and
+    only an og:image card remained. Fetch the page again; on success replace
+    the stored body and bump ``extract_rev`` so this runs once. A fetch error
+    leaves the row for a later run.
+    """
+    pending = chrome_body_refresh_pending(
+        conn, [int(r["id"]) for r in rows if r.get("id") is not None]
+    )[:limit]
+    if not pending:
+        return 0
+    session = _session(extract_cfg["user_agent"], extract_cfg.get("accept_language") or "uk,en;q=0.8")
+    timeout = float(extract_cfg.get("timeout_seconds") or 15)
+    min_text = int(extract_cfg.get("min_text_chars") or 80)
+    updated = 0
+    for row in pending:
+        url = (row["canonical_url"] or row["source_url"] or "").strip()
+        if not url:
+            mark_extract_rev(conn, int(row["id"]), EXTRACT_REV_CHROME_BODY)
+            continue
+        try:
+            item = extract_article(
+                url,
+                session,
+                timeout=timeout,
+                min_text_chars=min_text,
+                fallback_title=row["title"] or "",
+                fallback_publisher=row["publisher"] or "",
+                fallback_date=row["published_at"] or "",
+                fallback_summary=row["summary"] or "",
+            )
+        except Exception as exc:  # never fail the run on a repair extract
+            log.warning("chrome body-class refresh failed for %s: %s", (row["title"] or "")[:60], exc)
+            continue
+        status = item.get("extraction_status") or ""
+        if status in {"failed"} or item.get("skip_reason") in {"timeout", "not_found"} or (
+            isinstance(item.get("skip_reason"), str) and str(item.get("skip_reason")).startswith(("request_error", "blocked:"))
+        ):
+            log.warning(
+                "chrome body-class refresh will retry %s (%s)",
+                (row["title"] or "")[:80],
+                item.get("skip_reason") or status,
+            )
+            continue
+        if status not in {"ok", "partial"}:
+            # Keep the published body; do not retry a terminal re-extract.
+            mark_extract_rev(conn, int(row["id"]), EXTRACT_REV_CHROME_BODY)
+            log.info(
+                "chrome body-class refresh kept stored body for %s (%s)",
+                (row["title"] or "")[:80],
+                item.get("skip_reason") or status,
+            )
+            continue
+        images = list(item.get("images") or [])
+        payload = {
+            "content_html": item.get("content_html") or "",
+            "content_text": item.get("content_text") or "",
+            "content_len": len(item.get("content_text") or ""),
+            "lead_image": item.get("lead_image") or "",
+            "images_json": json.dumps(images, ensure_ascii=False),
+            "embeds_json": json.dumps(item.get("embeds") or [], ensure_ascii=False),
+            "extraction_status": status,
+            "skip_reason": item.get("skip_reason") or "",
+            "extract_rev": EXTRACT_REV_CHROME_BODY,
+        }
+        if item.get("attachments") is not None:
+            payload["attachments_json"] = json.dumps(item.get("attachments"), ensure_ascii=False)
+        update_article(conn, int(row["id"]), payload)
+        updated += 1
+        log.info(
+            "chrome body-class refresh: %d photo(s) for %s",
+            len(images),
+            (row["title"] or "")[:80],
+        )
+    conn.commit()
+    return updated
+
+
+
+
 def scan_feed_duplicates(rows, title_th: int, content_th: float) -> list[dict]:
     """Pairwise near-duplicate scan of items already in the output feed."""
     items = []
@@ -425,6 +518,8 @@ def main(argv: list[str] | None = None) -> int:
         "purged_attachment_only": 0,
         "advertorial": 0,
         "purged_advertorial": 0,
+        "empty_article": 0,
+        "purged_empty_article": 0,
         "purged_imageless": 0,
         "expired_pending_image": 0,
         "capped": 0,
@@ -791,6 +886,19 @@ def main(argv: list[str] | None = None) -> int:
             conn.commit()
             log.info("skip (%s): %s", att_reason, (item.get("title") or "")[:80])
             continue
+        # Empty shell: no real article text and no real article photos
+        # (sidebar/widget chrome does not count). Terminal, like attachment_only.
+        empty_reason = item.get("extraction_status") == EMPTY_ARTICLE_STATUS and (item.get("skip_reason") or "")
+        if not empty_reason:
+            empty_reason = empty_article_reason(item)
+        if empty_reason:
+            item["extraction_status"] = EMPTY_ARTICLE_STATUS
+            item["skip_reason"] = empty_reason
+            stats["empty_article"] += 1
+            insert_article(conn, _persist_fields(item, started))
+            conn.commit()
+            log.info("skip (%s): %s", empty_reason, (item.get("title") or "")[:80])
+            continue
         match, reason = _choose_existing_match(item, recent, title_th, content_th)
         sem_scores = None
         if match is None and semantic is not None:
@@ -836,6 +944,8 @@ def main(argv: list[str] | None = None) -> int:
                 (match.get("title") or "")[:80],
             )
             continue
+
+        refresh_ukrinform_item_images(item)
 
         if mirror is not None:
             try:
@@ -904,6 +1014,17 @@ def main(argv: list[str] | None = None) -> int:
             purge["restored"],
         )
 
+    badge_fix = apply_title_badge_cleanup(conn)
+    conn.commit()
+    stats["titles_unbadge"] = badge_fix["cleaned"]
+    stats["purged_advertorial"] = stats.get("purged_advertorial", 0) + badge_fix["advertorial"]
+    if badge_fix["cleaned"] or badge_fix["advertorial"]:
+        log.info(
+            "title badges: cleaned %d headline(s), dropped %d advertorial(s)",
+            badge_fix["cleaned"],
+            badge_fix["advertorial"],
+        )
+
     purged_imageless = apply_imageless_purge(conn)
     expired_pending = expire_pending_images(conn, max_age_minutes, overrides=intake_by_feed)
     conn.commit()
@@ -940,8 +1061,83 @@ def main(argv: list[str] | None = None) -> int:
         if not purged:
             break
         rows = _candidates()
+    # Already-scanned rows: re-apply text heuristics (they can get stricter).
+    rescanned = apply_advertorial_rescan(conn)
+    if rescanned:
+        stats["purged_advertorial"] += rescanned
+        conn.commit()
+        log.info("advertorial rescan: removed %d already-stored item(s)", rescanned)
+        rows = _candidates()
+    emptied = apply_empty_article_rescan(conn)
+    if emptied:
+        stats["purged_empty_article"] += emptied
+        conn.commit()
+        log.info("empty-article rescan: removed %d already-stored item(s)", emptied)
+        rows = _candidates()
+    refreshed = backfill_chrome_body_images(conn, rows, extract_cfg)
+    if refreshed:
+        stats["refreshed_body_images"] = refreshed
+        log.info("chrome body-class refresh: re-extracted %d stored item(s)", refreshed)
+        rows = _candidates()
+    # Stored rows may still have a site-default og/avatar as the lead: prefer
+    # a real in-article photo, or drop the item if nothing usable remains.
+    lead_fixed = 0
+    for _ in range(2):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if "images" not in row:
+                raw = row.get("images_json") or "[]"
+                try:
+                    row["images"] = json.loads(raw) if isinstance(raw, str) else list(raw or [])
+                except Exception:
+                    row["images"] = []
+        changed = refresh_feed_leads(rows)
+        for row in changed:
+            update_article(
+                conn,
+                row["id"],
+                {
+                    "lead_image": row.get("lead_image") or "",
+                    "images_json": row.get("images_json") or "[]",
+                    "content_html": row.get("content_html") or "",
+                },
+            )
+            lead_fixed += 1
+        if changed:
+            conn.commit()
+        rows = _candidates()
+        if not changed:
+            break
+    stats["lead_image_repaired"] = lead_fixed
     if mirror is not None:
         try:
+            refreshed = 0
+            for row in rows:
+                # sqlite Row has no .get; normalize to a dict of writable keys.
+                if not isinstance(row, dict):
+                    continue
+                # images_json -> images for the sanitizer
+                if "images" not in row:
+                    raw = row.get("images_json") or "[]"
+                    try:
+                        row["images"] = json.loads(raw) if isinstance(raw, str) else list(raw or [])
+                    except Exception:
+                        row["images"] = []
+                if refresh_ukrinform_item_images(row):
+                    row["images_json"] = json.dumps(row.get("images") or [], ensure_ascii=False)
+                    update_article(
+                        conn,
+                        row["id"],
+                        {
+                            "lead_image": row.get("lead_image") or "",
+                            "images_json": row["images_json"],
+                            "content_html": row.get("content_html") or "",
+                        },
+                    )
+                    refreshed += 1
+            if refreshed:
+                conn.commit()
             bf = mirror.backfill(rows)
             updated = 0
             for row in rows:
@@ -1039,6 +1235,7 @@ def main(argv: list[str] | None = None) -> int:
         "dropped_page_too_old=%d no_date=%d fetched=%d fresh=%d ok=%d partial=%d failed=%d "
         "no_image=%d pending_image=%d purged_imageless=%d expired_pending=%d "
         "attachment_only=%d purged_attachment_only=%d advertorial=%d purged_advertorial=%d "
+        "empty_article=%d purged_empty_article=%d "
         "url_dup=%d title_dup=%d content_dup=%d semantic_dup=%d capped=%d feed_items=%d (ok=%d other=%d) near_dups=%d",
         stats["seconds"],
         stats["rss_items"],
@@ -1064,6 +1261,8 @@ def main(argv: list[str] | None = None) -> int:
         stats["purged_attachment_only"],
         stats["advertorial"],
         stats["purged_advertorial"],
+        stats["empty_article"],
+        stats["purged_empty_article"],
         stats["url_duplicates"],
         stats["title_duplicates"],
         stats["content_duplicates"],
