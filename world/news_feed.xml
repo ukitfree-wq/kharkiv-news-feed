@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 04 Dec 2026 22:37:10 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 22:39:10 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -150,6 +150,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LIGA.net" url="https://news.liga.net/ua/politics/news/kushner-pro-zustrich-z-e5-ta-ukrainoiu-prahnut-diyty-obgruntovanoi-ta-chitkoi-pozytsii" published="2026-12-04T22:24:00Z"/>
+<nfs:also name="NV" url="https://nv.ua/ukr/world/geopolitics/kushner-zayaviv-pro-pidgotovku-spilnoji-poziciji-ukrajini-ta-partneriv-do-maybutnih-peregovoriv-z-rf-50665390.html" published="2026-12-04T22:20:00Z"/>
 <nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247544.html" published="2026-12-04T22:30:06Z"/>
 <description><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205000414-8536.jpg?v=1600-900-363301&amp;w=780&amp;fit=cover"/></p>
 <div>
