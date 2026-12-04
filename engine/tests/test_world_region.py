@@ -270,3 +270,16 @@ def test_dup_of_column_migrates(tmp_path):
     cols = {r[1] for r in conn.execute("PRAGMA table_info(articles)")}
     assert "dup_of" in cols
     conn.close()
+
+
+def test_backfill_exclusions(db):
+    from newsfeed.exclusions import backfill_exclusions
+    a = _row(db, url="https://tsn.ua/ukrayina/yake-cerkovne-svyato-1.html", pub="ТСН")
+    db.execute("UPDATE articles SET title='Яке церковне свято в Україні 12 грудня' WHERE id=?", (a,))
+    b = _row(db, url="https://lb.ua/news/2.html", pub="LB.ua")
+    db.execute("UPDATE articles SET title='Україна приєдналася до конвенції ОЕСР' WHERE id=?", (b,))
+    rx = compile_optional_re("яке (?:церковне )?свято")
+    assert backfill_exclusions(db, None, None) == 0
+    assert backfill_exclusions(db, rx, None) == 1
+    st = dict(db.execute("SELECT id, extraction_status FROM articles WHERE id IN (?,?)", (a, b)).fetchall())
+    assert st[a] == "filtered_keyword" and st[b] == "ok"
