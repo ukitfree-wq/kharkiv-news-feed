@@ -47,6 +47,7 @@ def test_world_sources(world):
     ids = {f["id"] for f in world["feeds_enabled"]}
     assert {"ukrinform", "pravda", "liga", "rbc", "interfax", "unian", "nv", "bbc-ukrainian",
             "dw-ukrainian", "svoboda", "zn", "epravda"} <= ids
+    assert not ids & {"censor", "president", "armyinform"}  # refused or unusable from GitHub runners
     urls = " ".join(f["url"] for f in world["feeds"])
     assert "suspilne" not in urls  # no consent
     for f in world["feeds"]:

@@ -97,9 +97,11 @@ feeds:
     name: ZN.UA
     exclude_url_re: "/(?:rus|eng)/|/blogs?/|/columnists?/"
 
+  # Censor.net: article pages return 403 to GitHub runners part of the time
+  # (update run 04.12.2026 22:15 UTC), and a refused page is lost for good. Off.
   - id: censor
     url: https://censor.net/includes/news_uk.xml
-    enabled: true
+    enabled: false
     category: Україна
     name: Цензор.НЕТ
     exclude_url_re: "/ru/|/blogs?/|/resonance/"
@@ -125,17 +127,18 @@ feeds:
     name: ТСН
     exclude_url_re: "/ru/|/lady/|/prikmeti|/goroskop|/horoscope|/tsikavinki/|/glamur/"
 
+  # president.gov.ua: RSS returns 403 to GitHub runners (04.12.2026). Off.
   - id: president
     url: https://www.president.gov.ua/rss/news/all.rss
-    enabled: true
+    enabled: false
     category: Політика
     name: Офіс Президента України
 
-  # ArmyInform: TLS handshake dropped from the box (04.12.2026); enabled to test from
-  # GitHub runners (probe-sources). Turn off if the runners are refused too.
+  # ArmyInform: RSS works from GitHub runners, but only ~300 characters of each article
+  # are extracted (probe 04.12.2026), so every item would be dropped as too_short. Off.
   - id: armyinform
     url: https://armyinform.com.ua/feed/
-    enabled: true
+    enabled: false
     category: Війна
     name: АрміяInform
 
