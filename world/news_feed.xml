@@ -10,10 +10,28 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 06:21:41 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 06:23:05 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Херсонщині через російські обстріли поранені семеро людей</title>
+<link>https://lb.ua/society/2026/12/05/786079_hersonschini_cherez_rosiyski.html</link>
+<guid isPermaLink="true">https://lb.ua/society/2026/12/05/786079_hersonschini_cherez_rosiyski.html</guid>
+<pubDate>Sat, 05 Dec 2026 06:19:00 +0000</pubDate>
+<dc:creator>LB.ua</dc:creator>
+<source url="https://lb.ua/society/2026/12/05/786079_hersonschini_cherez_rosiyski.html">LB.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/05/786079_hersonschini_cherez_rosiyski.html" published="2026-12-05T06:19:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/122/33/6b13acf3af5b6.jpg"/></p>
+<div><p>Упродовж минулої доби російські війська атакували Херсон та 18 населених пунктів області дронами, авіацією й артилерією. Внаслідок російської агресії семеро людей дістали поранення. </p> <p>Про це <a href="https://t.me/olexandrprokudin/16999">повідомив</a> начальник Херсонської ОВА Олександр Прокудін.</p> <p>За його словами, під ворожим вогнем перебували Антонівка, Садове, Берислав, Олександрівка, Станіслав, Софіївка, Нововоскресенське, Зміївка, Золота Балка, Львове, Михайлівка, Одрадокам'янка, Чарівне, Зимівник, Дар'ївка, Микільське, Понятівка, Інгулець та Херсон.</p> <p>Російські військові били по житлових кварталах населених пунктів. Унаслідок атак пошкоджені багатоповерховий і приватний житлові будинки, адміністративна будівля, стільникова вежа та приватні автомобілі.</p> <p>Також, за інформацією ОВА, вчора зі звільнених громад Херсонщини <b>евакуювали п'ятьох людей.</b></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/122/33/6b13acf3af5b6.jpg"/></p>
+<div><p>Упродовж минулої доби російські війська атакували Херсон та 18 населених пунктів області дронами, авіацією й артилерією. Внаслідок російської агресії семеро людей дістали поранення. </p> <p>Про це <a href="https://t.me/olexandrprokudin/16999">повідомив</a> начальник Херсонської ОВА Олександр Прокудін.</p> <p>За його словами, під ворожим вогнем перебували Антонівка, Садове, Берислав, Олександрівка, Станіслав, Софіївка, Нововоскресенське, Зміївка, Золота Балка, Львове, Михайлівка, Одрадокам'янка, Чарівне, Зимівник, Дар'ївка, Микільське, Понятівка, Інгулець та Херсон.</p> <p>Російські військові били по житлових кварталах населених пунктів. Унаслідок атак пошкоджені багатоповерховий і приватний житлові будинки, адміністративна будівля, стільникова вежа та приватні автомобілі.</p> <p>Також, за інформацією ОВА, вчора зі звільнених громад Херсонщини <b>евакуювали п'ятьох людей.</b></p></div>]]></content:encoded>
+<enclosure url="https://i.lb.ua/news/122/33/6b13acf3af5b6.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://i.lb.ua/news/122/33/6b13acf3af5b6.jpg"/>
+<media:content url="https://i.lb.ua/news/122/33/6b13acf3af5b6.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Генштаб: на фронті за добу відбулося 192 боєзіткнення</title>
 <link>https://lb.ua/society/2026/12/05/786077_genshtab_fronti_dobu_vidbulosya.html</link>
@@ -2087,120 +2105,6 @@ magnific
 <enclosure url="https://www.rbc.ua/static/img/_/t/_tanker_rosiyskiy_tinoviy_flot_gettyimages_2267811638_4e06025288f2bc28d49af06b95ca7950_1300x820.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.rbc.ua/static/img/_/t/_tanker_rosiyskiy_tinoviy_flot_gettyimages_2267811638_4e06025288f2bc28d49af06b95ca7950_1300x820.jpg"/>
 <media:content url="https://www.rbc.ua/static/img/_/t/_tanker_rosiyskiy_tinoviy_flot_gettyimages_2267811638_4e06025288f2bc28d49af06b95ca7950_1300x820.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Китаї спалахнула вантажівка у тунелі: загинули 26 людей</title>
-<link>https://pravda.com.ua/news/2026/12/05/8066151</link>
-<guid isPermaLink="true">https://pravda.com.ua/news/2026/12/05/8066151</guid>
-<pubDate>Sat, 05 Dec 2026 04:44:00 +0000</pubDate>
-<dc:creator>Українська правда</dc:creator>
-<source url="https://pravda.com.ua/news/2026/12/05/8066151">Українська правда</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066151" published="2026-12-05T04:44:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/a/0/970996/a085357968a1cfd986bc30d063a46bf6.jpeg?w=900&amp;q=90"/></p>
-<div>
-<div>
-
-<div>
-                                        Ілюcтративне фото. Pexels
-                                    </div>
-</div>
-<div>
-<p>
-<span>На південному сході Китаю в тунелі спалахнуда вантажівка. Внаслідок інциденту десятки водіїв і пасажирів опинилися в пастці. Щонайменше 26 людей загинули</span>
-</p>
-<p>
-<strong>Джерело</strong><span>:</span> <a href="https://www.chinadaily.com.cn/a/202612/05/WS6b136c82e4b03ebf851a06d9.html"><span>ChinaDaily</span></a>
-</p>
-<p>
-<strong>Деталі</strong><span>: Повідомляється, що трагедія трапилась у місті Нінде у провінції Фуцзянь.</span>
-</p>
-<div>Реклама:</div>
-<p>
-<span>На швидкісній трасі у тунелі спалахнув тяжкий напівпричіп, після чого там утворився затор, а всередині почав швидко поширюватися їдкий дим. Десятки водіїв і пасажирів опинилися в пастці, багато хто в результаті не зміг виїхати.</span>
-</p>
-<p>
-<span>Як стверджує місцева влада, 22 людини загинули на місці, ще 14 доправили до лікарні, четверо з яких згодом померли. Більшість жертв загинули від вдихання диму.</span>
-</p>
-</div>
-<div>
-<a href="https://www.pravda.com.ua/tags/kitaj/">
-                Китай
-            </a>
-</div>
-<div>
-<div>Реклама:</div>
-<!--div class="advtext1" style="text-transform: none; line-height: 1.2em;">Шановні читачі, просимо дотримуватись <a href="/comments-rules/" target="_blank" style="color: #900022;">Правил коментування</a></div>
-
-<style>
-.advtext1 {display: block!important; font-family: 'proxima_nova_rgregular',Arial,sans-serif; font-size: 14px; color: #000; text-transform: uppercase; text-align: left!important; margin-top: 5px; margin-bottom: 5px; margin-left: auto; margin-right: auto;}
-.post_article_body .unit_side_banner {position: static !important;}
-</style-->
-</div>
-<div>Шановні читачі, просимо
-                дотримуватись <a href="https://bit.ly/3fTzHw1">Правил
-                    коментування</a></div>
-</div>
-<section>
-<div>
-<div>Щоденна новинна розсилка "Української правди"</div>
-</div>
-<div>Я погоджуюся на створення особистого кабінету для керування розсилкою та отримання листів від "Української правди". Відписатися від розсилки можна будь-коли.</div>
-</section>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/a/0/970996/a085357968a1cfd986bc30d063a46bf6.jpeg?w=900&amp;q=90"/></p>
-<div>
-<div>
-
-<div>
-                                        Ілюcтративне фото. Pexels
-                                    </div>
-</div>
-<div>
-<p>
-<span>На південному сході Китаю в тунелі спалахнуда вантажівка. Внаслідок інциденту десятки водіїв і пасажирів опинилися в пастці. Щонайменше 26 людей загинули</span>
-</p>
-<p>
-<strong>Джерело</strong><span>:</span> <a href="https://www.chinadaily.com.cn/a/202612/05/WS6b136c82e4b03ebf851a06d9.html"><span>ChinaDaily</span></a>
-</p>
-<p>
-<strong>Деталі</strong><span>: Повідомляється, що трагедія трапилась у місті Нінде у провінції Фуцзянь.</span>
-</p>
-<div>Реклама:</div>
-<p>
-<span>На швидкісній трасі у тунелі спалахнув тяжкий напівпричіп, після чого там утворився затор, а всередині почав швидко поширюватися їдкий дим. Десятки водіїв і пасажирів опинилися в пастці, багато хто в результаті не зміг виїхати.</span>
-</p>
-<p>
-<span>Як стверджує місцева влада, 22 людини загинули на місці, ще 14 доправили до лікарні, четверо з яких згодом померли. Більшість жертв загинули від вдихання диму.</span>
-</p>
-</div>
-<div>
-<a href="https://www.pravda.com.ua/tags/kitaj/">
-                Китай
-            </a>
-</div>
-<div>
-<div>Реклама:</div>
-<!--div class="advtext1" style="text-transform: none; line-height: 1.2em;">Шановні читачі, просимо дотримуватись <a href="/comments-rules/" target="_blank" style="color: #900022;">Правил коментування</a></div>
-
-<style>
-.advtext1 {display: block!important; font-family: 'proxima_nova_rgregular',Arial,sans-serif; font-size: 14px; color: #000; text-transform: uppercase; text-align: left!important; margin-top: 5px; margin-bottom: 5px; margin-left: auto; margin-right: auto;}
-.post_article_body .unit_side_banner {position: static !important;}
-</style-->
-</div>
-<div>Шановні читачі, просимо
-                дотримуватись <a href="https://bit.ly/3fTzHw1">Правил
-                    коментування</a></div>
-</div>
-<section>
-<div>
-<div>Щоденна новинна розсилка "Української правди"</div>
-</div>
-<div>Я погоджуюся на створення особистого кабінету для керування розсилкою та отримання листів від "Української правди". Відписатися від розсилки можна будь-коли.</div>
-</section>]]></content:encoded>
-<enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/a/0/970996/a085357968a1cfd986bc30d063a46bf6.jpeg?w=900&amp;q=90" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/a/0/970996/a085357968a1cfd986bc30d063a46bf6.jpeg?w=900&amp;q=90"/>
-<media:content url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/a/0/970996/a085357968a1cfd986bc30d063a46bf6.jpeg?w=900&amp;q=90" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
