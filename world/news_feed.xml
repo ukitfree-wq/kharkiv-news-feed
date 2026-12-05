@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 22:20:03 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 22:21:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1898,6 +1898,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4192121-cerez-vorozi-ataki-na-harkivsini-zaginula-ludina-patero-poraneni.html" published="2026-12-05T19:48:00Z"/>
 <nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/05/786265_harkivschini_vnaslidok_rosiyskih.html" published="2026-12-05T21:10:00Z"/>
+<nfs:also name="Радіо Свобода" url="https://radiosvoboda.org/a/news-prokuratura-kharkivshchyna-zahyblyi-poraneni-rosiiski-ataky/33914023.html" published="2026-12-05T22:06:56Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/0f8d56cb365262a852be.jpg"/></p>
 <div>
 <div>У Харківській області протягом дня внаслідок російських атак загинув чоловік, п’ятеро людей постраждали.</div>
