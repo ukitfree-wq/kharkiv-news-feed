@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 22:43:43 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 22:45:42 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -90,6 +90,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="ТСН.ua" url="https://tsn.ua/ukrayina/desiatky-tysiach-ukrayintsiv-zalyshatsia-bez-broni-vze-z-15-hrudnia-uriad-zapuskaye-masshtabnyy-perehliad-3236027.html" published="2026-12-05T22:26:17Z"/>
+<nfs:also name="УНІАН" url="https://unian.ua/society/desyatki-tisyach-ukrajinciv-vtratyat-bronyu-vid-mobilizaciji-koreckiy-13582134.html" published="2026-12-05T22:41:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/142/tsn-1284f5ef/thumbs/1200x630/87/94/f386eb4dcdd84b005ed353b5c6ed9487.jpg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
              Бронювання             /              © ТСН        </p> </figcaption> </figure> <p>В <a href="https://tsn.ua/ukrayina">Україні</a> готуються до масштабного перегляду бронювання від мобілізації. Під відстрочку більше не підпадатимуть десятки тисяч працівників, а значна кількість підприємств може втратити статус критично важливих.</p> <p>Про це повідомив прем’єр-міністр України Сергій Корецький.</p>
 
