@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 19:02:16 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 19:04:03 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1002,6 +1002,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4192103-unaslidok-udaru-po-izumskij-gromadi-postrazdali-dvoe-ludej.html" published="2026-12-05T18:22:56Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/05/786245_rosiyani_vdarili_lantsetom.html" published="2026-12-05T18:57:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/2c99de652c244ab127dc.jpg"/></p>
 <div>
 <div>Російська армія завдала удару безпілотником по Ізюмській громаді на Харківщині; за попередніми даними, постраждали двоє людей.</div>
