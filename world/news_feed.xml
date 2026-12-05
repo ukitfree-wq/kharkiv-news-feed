@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 10:17:10 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 10:19:23 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1049,6 +1049,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247592.html" published="2026-12-05T09:14:44Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-economy/4191980-bila-zaes-die-rezim-pripinenna-vognu-dla-remontu-zovnisnoi-lep-magate.html" published="2026-12-05T10:17:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2025/07/lface/02IRXTBXWWfC.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>МАГАТЕ: почалось дев'яте локальне перемир'я для відновлення зовнішнього електропостачання ЗАЕС</h1>
