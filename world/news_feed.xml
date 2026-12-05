@@ -10,10 +10,62 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 16:23:14 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 16:25:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Путіна анонсували рішення щодо продовження мирних переговорів</title>
+<link>https://rbc.ua/rus/news/putina-anonsuvali-rishennya-shchodo-prodovzhennya-1796486527.html</link>
+<guid isPermaLink="true">https://rbc.ua/rus/news/putina-anonsuvali-rishennya-shchodo-prodovzhennya-1796486527.html</guid>
+<pubDate>Sat, 05 Dec 2026 16:22:00 +0000</pubDate>
+<dc:creator>РБК-Україна</dc:creator>
+<source url="https://rbc.ua/rus/news/putina-anonsuvali-rishennya-shchodo-prodovzhennya-1796486527.html">РБК-Україна</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/putina-anonsuvali-rishennya-shchodo-prodovzhennya-1796486527.html" published="2026-12-05T16:22:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/p/_putin_2026_gettyimages_2272070391_42144093349f6993b018fc3c9ff84bed_1300x820.jpg"/></p>
+<div>
+<div><p>Російський диктатор Володимир Путін налаштований ухвалити рішення щодо подальшого формату мирних перемовин для завершення війни проти України.</p></div>
+<div>
+<p>Про це заявив речник Кремля Дмитро Пєсков, повідомляє <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на "<a href="https://tass.ru/politika/28387257">ТАСС</a>".</p>
+</div>
+<div>
+<p>Представник Путіна почав стверджувати, що діалог Москви з лідерами Європи в багатосторонньому форматі може бути "абсолютно марним".</p>
+<p>На цьому тлі Пєсков вкотре згадав про фейкову "стенограму" розмови прем'єр-міністра Великої Британії Енді Бернема та президента Франції Емманюеля Макрона.</p>
+<p>Попри те, що Лондон і Париж назвали цей текст фейком і звинуватили владу РФ у брехні - речник Кремля продовжує апелювати до "розмови", яка є лише вигадкою росЗМІ.</p>
+<blockquote>
+<p><span><span>"</span>Ми зараз глибше розуміємо настрій деяких європейських лідерів, ґрунтуючись на витоку телефонної розмови Бернема і Макрона. Тому продовження переговорів (по Україні - ред.) у такому багатосторонньому форматі може бути абсолютно марним,<span>"</span></span><span>, </span><span>- цинічно заявив Пєсков.</span></p>
+</blockquote>
+<p>Він також зауважив, що висловив свою особисту позицію з цього приводу.</p>
+<p>Окрім того, речник Кремля почав вигадувати, що лідери Європи лише створюють "ілюзію переговорів для того, щоб дочекатися свого зміцнення, зокрема в ядерному плані, до 2029 року".</p>
+<p>Також Пєсков додав, що рішення про участь європейців у переговорах щодо українського врегулювання буде ухвалювати винятково Путін.</p>
+<p>"У нас за конституцією саме глава держави формує зовнішню політику. Тому рішення ухвалюватиме він", - заявив речник Кремля.</p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/p/_putin_2026_gettyimages_2272070391_42144093349f6993b018fc3c9ff84bed_1300x820.jpg"/></p>
+<div>
+<div><p>Російський диктатор Володимир Путін налаштований ухвалити рішення щодо подальшого формату мирних перемовин для завершення війни проти України.</p></div>
+<div>
+<p>Про це заявив речник Кремля Дмитро Пєсков, повідомляє <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на "<a href="https://tass.ru/politika/28387257">ТАСС</a>".</p>
+</div>
+<div>
+<p>Представник Путіна почав стверджувати, що діалог Москви з лідерами Європи в багатосторонньому форматі може бути "абсолютно марним".</p>
+<p>На цьому тлі Пєсков вкотре згадав про фейкову "стенограму" розмови прем'єр-міністра Великої Британії Енді Бернема та президента Франції Емманюеля Макрона.</p>
+<p>Попри те, що Лондон і Париж назвали цей текст фейком і звинуватили владу РФ у брехні - речник Кремля продовжує апелювати до "розмови", яка є лише вигадкою росЗМІ.</p>
+<blockquote>
+<p><span><span>"</span>Ми зараз глибше розуміємо настрій деяких європейських лідерів, ґрунтуючись на витоку телефонної розмови Бернема і Макрона. Тому продовження переговорів (по Україні - ред.) у такому багатосторонньому форматі може бути абсолютно марним,<span>"</span></span><span>, </span><span>- цинічно заявив Пєсков.</span></p>
+</blockquote>
+<p>Він також зауважив, що висловив свою особисту позицію з цього приводу.</p>
+<p>Окрім того, речник Кремля почав вигадувати, що лідери Європи лише створюють "ілюзію переговорів для того, щоб дочекатися свого зміцнення, зокрема в ядерному плані, до 2029 року".</p>
+<p>Також Пєсков додав, що рішення про участь європейців у переговорах щодо українського врегулювання буде ухвалювати винятково Путін.</p>
+<p>"У нас за конституцією саме глава держави формує зовнішню політику. Тому рішення ухвалюватиме він", - заявив речник Кремля.</p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://www.rbc.ua/static/img/_/p/_putin_2026_gettyimages_2272070391_42144093349f6993b018fc3c9ff84bed_1300x820.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.rbc.ua/static/img/_/p/_putin_2026_gettyimages_2272070391_42144093349f6993b018fc3c9ff84bed_1300x820.jpg"/>
+<media:content url="https://www.rbc.ua/static/img/_/p/_putin_2026_gettyimages_2272070391_42144093349f6993b018fc3c9ff84bed_1300x820.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Мандрівниця відвідала &quot;корейські Гаваї&quot;, де жителі мають загадковий секрет довголіття</title>
 <link>https://unian.ua/tourism/news/ostriv-iz-divnim-sekretom-dovgolittya-britanska-zhurnalistka-rozpovila-shcho-tam-pobachila-13581900.html</link>
@@ -1518,6 +1570,7 @@
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/war/u-minoboroni-pojasnili-jak-narakhovuvatimut-dodatkovi-viplati-vijskovi-na-fronti-jikh-ne-otrimajut.html" published="2026-12-05T15:39:47Z"/>
 <nfs:also name="ТСН.ua" url="https://tsn.ua/groshi/40-tysiach-hryven-dlia-viyskovykh-plius-do-vyplat-chy-novyy-rozmir-hroshovoho-zabezpechennia-detali-pidvyshchennia-3235879.html" published="2026-12-05T15:42:31Z"/>
 <nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/minoboroni-rozpovili-k-zminyatsya-viplati-1796483867.html" published="2026-12-05T16:00:07Z"/>
+<nfs:also name="LIGA.net" url="https://news.liga.net/ua/society/news/pidvyshchennia-zarplat-viyskovym-do-40-000-minoborony-poiasnylo-shcho-zminytsia" published="2026-12-05T16:03:00Z"/>
 <nfs:also name="LB.ua" url="https://lb.ua/economics/2026/12/05/786207_minoboroni_rozpovili_yak.html" published="2026-12-05T16:17:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/forall/u/518/53/IMG_20261205_164525_096.jpg"/></p><p> У Міністерстві оборони України пояснили, що з 1 січня наступного року військові всіх складових Сил оборони, які не виконують завдання в зоні бойових дій, <a href="https://zn.ua/ukr/finances/zelenskij-poobitsjav-vijskovim-shchonajmenshe-40-tis-hrn-na-ruki-z-novoho-roku.html">отримуватимуть 40 тисяч гривень.</a> У відомстві <a href="https://t.me/ministry_of_defense_ua/16736">вказали,</a> що на ці виплати потрібно виділити понад 100 мільярдів гривень із державного бюджету. </p>
 <p>У Міноборони наголосили, що <strong>збільшиться сума додаткової винагороди, а не основного грошового забезпечення.</strong> Цю винагороду отримають військові, які перебувають на ротації, поза районами виконання завдань, у відрядженні або проходять лікування. Категорію військових, які отримуватимуть ці виплати, хочуть розширити. Йдеться про захисників у відпустці та військовослужбовців змінного складу навчальних центрів. </p>
@@ -2864,142 +2917,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/ff885c011c9fa57cd7db.png" type="image/png" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/ff885c011c9fa57cd7db.png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/ff885c011c9fa57cd7db.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Що думають слухачі про заяви РФ про відсутність загрози після інциденту на ядерному об&apos;єкті — опитування Radio NV</title>
-<link>https://nv.ua/ukr/opytuvannya/vibuh-na-yadernomu-ob-yekti-v-rf-shcho-dumayut-sluhachi-nv-pro-incident-50665488.html</link>
-<guid isPermaLink="true">https://nv.ua/ukr/opytuvannya/vibuh-na-yadernomu-ob-yekti-v-rf-shcho-dumayut-sluhachi-nv-pro-incident-50665488.html</guid>
-<pubDate>Sat, 05 Dec 2026 15:01:00 +0000</pubDate>
-<dc:creator>NV</dc:creator>
-<source url="https://nv.ua/ukr/opytuvannya/vibuh-na-yadernomu-ob-yekti-v-rf-shcho-dumayut-sluhachi-nv-pro-incident-50665488.html">NV</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="NV" url="https://nv.ua/ukr/opytuvannya/vibuh-na-yadernomu-ob-yekti-v-rf-shcho-dumayut-sluhachi-nv-pro-incident-50665488.html" published="2026-12-05T15:01:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/076/original/e817be1ad030bb434e1ea3bdc9a77299.png?q=85&amp;stamp=20261205165658&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Radio NV провело опитування серед аудиторії NV та своїх слухачів, щоб з’ясувати, чи довіряють вони заявам російських фахівців про відсутність приводів для занепокоєння після «важкої нештатної ситуації» із загиблими в російському<a href="https://nv.ua/ukr/ukraine/events/yaderniy-centr-u-sarovi-ofis-prezidenta-zaperechiv-prichetnist-ukrajini-50665358.html"> ядерному центрі.  </a></p>
-</div>
-<div>
-<p>Опитування, у якому 5 грудня, взяли участь 1124 людей, передбачало три варіанти відповіді на запитання: «У російському ядерному центрі сталася „важка нештатна ситуація“ з загиблими. Вірите, коли їхні фахівці кажуть, що немає приводів турбуватися?».</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>Відповіді розділились так:</p><ul><li>Довіра закінчилась ще в 1986 після мовчання про Чорнобиль — <b>800</b> голосів (<b>71.2%</b>),</li><li>Як визнали 5 загиблих, ймовірно щось набагато жахливіше — <b>293</b> голосів (<b>26.0%</b>),</li><li>Так, вірю, їхні ядерні фахівці сказали ж, що все добре — <b>31</b> голосів (<b>2.8%</b>).</li></ul>
-<div data-position="center">
-<div>
-<div>
-
-</div>
-<div>
-<div>
-                                            
-                        
-
-                                                    Фото: NV
-                                                            </div>
-</div>
-</div>
-</div>
-<p><i>Результати опитування не є репрезентативними для населення України загалом.</i></p><p>4 грудня у Росії офіційно повідомили про «нештатну ситуацію» з «тяжкими наслідками» у ядерному центрі в Сарові. Стверджувалося, що інцидент трапився на території одного з виробничих майданчиків центру під час планових робіт ввечері 3 грудня.</p>
-<p>Російське МНС заявляло про<a href="https://nv.ua/ukr/world/countries/u-sarovi-v-yadernomu-centri-vnaslidok-pozashtatnoji-situaciji-zaginuli-p-yatero-lyudey-shcho-vidomo-50665119.html"> п’ятьох загиблих</a> та пожежу, яка нібито не зачепила промислові майданчики з ядерними матеріалами.</p><p>Представники Російського федерального ядерного центру — Всеросійського науково-дослідного інституту експериментальної фізики стверджують, що причиною інциденту став «самопідрив порохового заряду».</p><p>РФЯЦ-ВНДІЕФ входить до складу держкорпорації Росатом і займається, зокрема, розробкою та супроводом ядерної і термоядерної зброї.</p><p>Росія повідомила Міжнародному агентству з атомної енергії (МАГАТЕ), що інцидент у<a href="https://nv.ua/ukr/world/countries/u-yadernomu-centri-v-rosiyskomu-sarovi-pozashtatna-situaciya-povidomlyayetsya-pro-tyazhki-naslidki-50665090.html"> ядерному центрі</a> в Сарові, внаслідок якого загинули п’ятеро людей, стався під час «експерименту з вибуховими речовинами».</p>
-<p>Водночас газета <a href="https://www.wsj.com/world/russia/explosion-at-russian-nuclear-research-facility-kills-five-7898a746?st=rLQFcS">The Wall Street Journal</a> писала, що російська влада й раніше приховувала інформацію про інциденти на підприємствах атомної промисловості. Зокрема, у серпні 2019 року після невдалого випробування двигуна з ядерною енергетичною установкою влада кілька днів не повідомляла про небезпеку, перш ніж закликати місцевих жителів залишити район. Тоді вибух спричинив короткочасне підвищення рівня радіації, а п’ятеро людей загинули.</p><div><div>Реклама:</div></div><p>Ще один випадок стався у 2017 році, коли в кількох європейських країнах виявили підвищену концентрацію радіоактивного рутенію-106. Науковці пов’язали його появу з імовірною аварією на російському підприємстві Маяк у Челябінській області. Спочатку Москва заперечувала підвищення радіаційного фону на Уралі, однак згодом визнала його, зазначала WSJ.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/roksolana-ostapchuk.html">
-                    Роксолана Остапчук
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?6OKP"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/076/original/e817be1ad030bb434e1ea3bdc9a77299.png?q=85&amp;stamp=20261205165658&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Radio NV провело опитування серед аудиторії NV та своїх слухачів, щоб з’ясувати, чи довіряють вони заявам російських фахівців про відсутність приводів для занепокоєння після «важкої нештатної ситуації» із загиблими в російському<a href="https://nv.ua/ukr/ukraine/events/yaderniy-centr-u-sarovi-ofis-prezidenta-zaperechiv-prichetnist-ukrajini-50665358.html"> ядерному центрі.  </a></p>
-</div>
-<div>
-<p>Опитування, у якому 5 грудня, взяли участь 1124 людей, передбачало три варіанти відповіді на запитання: «У російському ядерному центрі сталася „важка нештатна ситуація“ з загиблими. Вірите, коли їхні фахівці кажуть, що немає приводів турбуватися?».</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>Відповіді розділились так:</p><ul><li>Довіра закінчилась ще в 1986 після мовчання про Чорнобиль — <b>800</b> голосів (<b>71.2%</b>),</li><li>Як визнали 5 загиблих, ймовірно щось набагато жахливіше — <b>293</b> голосів (<b>26.0%</b>),</li><li>Так, вірю, їхні ядерні фахівці сказали ж, що все добре — <b>31</b> голосів (<b>2.8%</b>).</li></ul>
-<div data-position="center">
-<div>
-<div>
-
-</div>
-<div>
-<div>
-                                            
-                        
-
-                                                    Фото: NV
-                                                            </div>
-</div>
-</div>
-</div>
-<p><i>Результати опитування не є репрезентативними для населення України загалом.</i></p><p>4 грудня у Росії офіційно повідомили про «нештатну ситуацію» з «тяжкими наслідками» у ядерному центрі в Сарові. Стверджувалося, що інцидент трапився на території одного з виробничих майданчиків центру під час планових робіт ввечері 3 грудня.</p>
-<p>Російське МНС заявляло про<a href="https://nv.ua/ukr/world/countries/u-sarovi-v-yadernomu-centri-vnaslidok-pozashtatnoji-situaciji-zaginuli-p-yatero-lyudey-shcho-vidomo-50665119.html"> п’ятьох загиблих</a> та пожежу, яка нібито не зачепила промислові майданчики з ядерними матеріалами.</p><p>Представники Російського федерального ядерного центру — Всеросійського науково-дослідного інституту експериментальної фізики стверджують, що причиною інциденту став «самопідрив порохового заряду».</p><p>РФЯЦ-ВНДІЕФ входить до складу держкорпорації Росатом і займається, зокрема, розробкою та супроводом ядерної і термоядерної зброї.</p><p>Росія повідомила Міжнародному агентству з атомної енергії (МАГАТЕ), що інцидент у<a href="https://nv.ua/ukr/world/countries/u-yadernomu-centri-v-rosiyskomu-sarovi-pozashtatna-situaciya-povidomlyayetsya-pro-tyazhki-naslidki-50665090.html"> ядерному центрі</a> в Сарові, внаслідок якого загинули п’ятеро людей, стався під час «експерименту з вибуховими речовинами».</p>
-<p>Водночас газета <a href="https://www.wsj.com/world/russia/explosion-at-russian-nuclear-research-facility-kills-five-7898a746?st=rLQFcS">The Wall Street Journal</a> писала, що російська влада й раніше приховувала інформацію про інциденти на підприємствах атомної промисловості. Зокрема, у серпні 2019 року після невдалого випробування двигуна з ядерною енергетичною установкою влада кілька днів не повідомляла про небезпеку, перш ніж закликати місцевих жителів залишити район. Тоді вибух спричинив короткочасне підвищення рівня радіації, а п’ятеро людей загинули.</p><div><div>Реклама:</div></div><p>Ще один випадок стався у 2017 році, коли в кількох європейських країнах виявили підвищену концентрацію радіоактивного рутенію-106. Науковці пов’язали його появу з імовірною аварією на російському підприємстві Маяк у Челябінській області. Спочатку Москва заперечувала підвищення радіаційного фону на Уралі, однак згодом визнала його, зазначала WSJ.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/roksolana-ostapchuk.html">
-                    Роксолана Остапчук
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?6OKP"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/076/original/e817be1ad030bb434e1ea3bdc9a77299.png?q=85&amp;stamp=20261205165658&amp;f=webp" type="image/png" length="0"/>
-<media:thumbnail url="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/076/original/e817be1ad030bb434e1ea3bdc9a77299.png?q=85&amp;stamp=20261205165658&amp;f=webp"/>
-<media:content url="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/076/original/e817be1ad030bb434e1ea3bdc9a77299.png?q=85&amp;stamp=20261205165658&amp;f=webp" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
