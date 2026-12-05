@@ -10,10 +10,34 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:52:24 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:54:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>ФБР попередило, що хакери використовують штучний інтелект для автоматизації атак у США</title>
+<link>https://lb.ua/world/2026/12/05/786239_fbr_poperedilo_scho_hakeri.html</link>
+<guid isPermaLink="true">https://lb.ua/world/2026/12/05/786239_fbr_poperedilo_scho_hakeri.html</guid>
+<pubDate>Sat, 05 Dec 2026 18:47:00 +0000</pubDate>
+<dc:creator>LB.ua</dc:creator>
+<source url="https://lb.ua/world/2026/12/05/786239_fbr_poperedilo_scho_hakeri.html">LB.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LB.ua" url="https://lb.ua/world/2026/12/05/786239_fbr_poperedilo_scho_hakeri.html" published="2026-12-05T18:47:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/112/17/6b145c87210ad.jpg"/></p>
+<div><p>Федеральне бюро розслідувань США заявило, що хакери дедалі частіше застосовують штучний інтелект для кібератак на американські державні установи та приватні компанії. </p> <p>Це дає зловмисникам змогу перевіряти комп'ютерні системи та викрадати дані зі швидкістю, недосяжною для людини, передає <a href="https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets">Bloomberg</a>.</p> <p>ФБР зазначило, що зловмисники використовують інструменти на базі ШІ, щоб проводити кілька етапів кібервторгнень із мінімальною участю людини. Фахівці фіксують такі кампанії проти організацій критичної інфраструктури, уряду і правоохоронних органів щонайменше з жовтня.</p>
+<div>
+<div>Реклама</div>
+</div><p>Це попередження з'явилося на тлі серії недавніх атак на державні системи США. Посадовці дедалі більше підозрюють, що ці атаки здійснили пов'язані з Китаєм хакери за допомогою ШІ-інструменту Artex.</p> <p>Інциденти торкнулися несекретної системи Центрального розвідувального управління для аналізу відкритих розвідданих, Національного центру кримінальної інформації ФБР — бази даних правоохоронців для обміну інформацією про ордери та перевірки біографій — а також систем Міністерства сільського господарства.</p> <p>Повні масштаби вторгнень поки невідомі, а американські відомства офіційно не підтвердили ймовірну причетність Китаю. Раніше повідомляли, що система ЦРУ не містила секретної інформації. </p> <p>Бюро також наголосило, що організаціям варто звернути особливу увагу на відкриті онлайн-сервіси, портали для працівників і постачальників, а також хмарні системи, адже вони можуть стати точками входу до корпоративних і державних мереж.</p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/112/17/6b145c87210ad.jpg"/></p>
+<div><p>Федеральне бюро розслідувань США заявило, що хакери дедалі частіше застосовують штучний інтелект для кібератак на американські державні установи та приватні компанії. </p> <p>Це дає зловмисникам змогу перевіряти комп'ютерні системи та викрадати дані зі швидкістю, недосяжною для людини, передає <a href="https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets">Bloomberg</a>.</p> <p>ФБР зазначило, що зловмисники використовують інструменти на базі ШІ, щоб проводити кілька етапів кібервторгнень із мінімальною участю людини. Фахівці фіксують такі кампанії проти організацій критичної інфраструктури, уряду і правоохоронних органів щонайменше з жовтня.</p>
+<div>
+<div>Реклама</div>
+</div><p>Це попередження з'явилося на тлі серії недавніх атак на державні системи США. Посадовці дедалі більше підозрюють, що ці атаки здійснили пов'язані з Китаєм хакери за допомогою ШІ-інструменту Artex.</p> <p>Інциденти торкнулися несекретної системи Центрального розвідувального управління для аналізу відкритих розвідданих, Національного центру кримінальної інформації ФБР — бази даних правоохоронців для обміну інформацією про ордери та перевірки біографій — а також систем Міністерства сільського господарства.</p> <p>Повні масштаби вторгнень поки невідомі, а американські відомства офіційно не підтвердили ймовірну причетність Китаю. Раніше повідомляли, що система ЦРУ не містила секретної інформації. </p> <p>Бюро також наголосило, що організаціям варто звернути особливу увагу на відкриті онлайн-сервіси, портали для працівників і постачальників, а також хмарні системи, адже вони можуть стати точками входу до корпоративних і державних мереж.</p></div>]]></content:encoded>
+<enclosure url="https://i.lb.ua/news/112/17/6b145c87210ad.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://i.lb.ua/news/112/17/6b145c87210ad.jpg"/>
+<media:content url="https://i.lb.ua/news/112/17/6b145c87210ad.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Собака стала пастухом для качок і каченят: кумедне відео підкорило мережу</title>
 <link>https://unian.ua/curiosities/border-koli-znayshla-nezvichnu-robotu-sobaka-vzyalasya-pasti-kachok-i-kachenyat-13582038.html</link>
@@ -979,6 +1003,7 @@
 <category>extraction:ok</category>
 <nfs:source name="ТСН.ua" url="https://tsn.ua/ukrayina/tsilodobovi-hrafiky-vidkliuchen-skilky-ne-bude-svitla-6-hrudnia-3235935.html" published="2026-12-05T18:10:06Z"/>
 <nfs:also name="LB.ua" url="https://lb.ua/economics/2026/12/05/786235_nedilyu_bilshosti_oblastey.html" published="2026-12-05T18:19:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-economy/4192107-grafiki-vidklucenna-svitla-u-nedilu-cilodobovo-diatimut-u-bilsosti-oblastej.html" published="2026-12-05T18:52:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/097/tsn-51cb131e/thumbs/1200x630/96/10/b10e9caca0e6c1a68671d7521f991096.png"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
              Відключення світла в Україні 6 грудня             /              © ТСН        </p> </figcaption> </figure> <p>У неділю, 6 грудня, в усіх регіонах <a href="https://tsn.ua/ukrayina">України</a> протягом доби застосовуватимуть графіки погодинних відключень електроенергії. Для побутових споживачів обсяг обмежень становитиме від 1 до 3 черг, а для промисловості діятимуть графіки обмеження потужності.</p> <p>Про це <a href="https://t.me/Ukrenergo/4382">повідомили</a> в НЕК «Укренерго».</p> <h2>
         Чому в Україні вимикають світло
@@ -2019,50 +2044,6 @@
 <media:thumbnail url="https://images.unian.net/photos/2026_12/1796468207-7302.jpg?r=602146"/>
 <media:content url="https://images.unian.net/photos/2026_12/1796468207-7302.jpg?r=602146" medium="image" type="image/jpeg"/>
 <media:content url="https://images.unian.net/photos/2026_12/1796468204-5232.jpg?r=107544" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Львові засвітили головну ялинку</title>
-<link>https://ukrinform.ua/rubric-regions/4192089-u-lvovi-zasvitili-golovnu-alinku.html</link>
-<guid isPermaLink="true">https://ukrinform.ua/rubric-regions/4192089-u-lvovi-zasvitili-golovnu-alinku.html</guid>
-<pubDate>Sat, 05 Dec 2026 17:37:00 +0000</pubDate>
-<dc:creator>Укрінформ</dc:creator>
-<source url="https://ukrinform.ua/rubric-regions/4192089-u-lvovi-zasvitili-golovnu-alinku.html">Укрінформ</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4192089-u-lvovi-zasvitili-golovnu-alinku.html" published="2026-12-05T17:37:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/9104922eadc491fa778f.jpg"/></p>
-<div>
-<div>У Львові вогні на головній ялинці засвітили гравці ФК «Карпати», які задонатили 350 тисяч гривень на збір для ЗСУ.</div>
-<div>
-<p>Про це у <a href="https://t.me/andriysadovyi/3995">Телеграмі </a>повідомив міський голова Львова Андрій Садовий, передає Укрінформ.</p>
-<p>"Головну <a href="https://www.ukrinform.ua/tag-alinka">ялинку </a>Львова засвітили «Карпати». Футбольний клуб задонатив 350 тисяч гривень на збір для наших захисників ", - зазначив Садовий.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/20dfe23268a13f4f2d5d.jpg"/></figure>
-<p>У своєму <a href="https://www.facebook.com/share/v/1DmmiwLEUr/">виступі </a>під час церемонії він зазначив, що цьогоріч у Львові вирішили відійти від світової традиції, коли головну ялинку міста засвічує міський голова разом із дружиною, і надали цю можливість тим, хто зробить найбільший донат на збір для ЗСУ.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/04d7642afc752ffb8b44.jpg"/></figure>
-<p>"Львову цього року виповнюється 770 років. Львівська молодь організувала збір 7,7 млн грн на НРК для нашої 80-ї окремої десантно-штурмової Галицької бригади. Станом на вчорашній вечір для закриття збору бракувало 1 млн грн... Хто найбільше задонатить, той буде мати право сьогодні засвітити нашу ялинку", - розповів Садовий.</p>
-<p>Як повідомляв Укрінформ, на центральній вулиці Миколаєва - Соборній - вперше з початку повномасштабної війни<a href="https://www.ukrinform.ua/rubric-regions/4191032-u-centri-mikolaeva-vperse-z-pocatku-povnomasstabnoi-vijni-vstanovili-novoricnu-alinku.html"> встановили новорічну ялинку.</a></p>
-<p><em>Фото: Андрій Садовий/Телеграм</em></p>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/9104922eadc491fa778f.jpg"/></p>
-<div>
-<div>У Львові вогні на головній ялинці засвітили гравці ФК «Карпати», які задонатили 350 тисяч гривень на збір для ЗСУ.</div>
-<div>
-<p>Про це у <a href="https://t.me/andriysadovyi/3995">Телеграмі </a>повідомив міський голова Львова Андрій Садовий, передає Укрінформ.</p>
-<p>"Головну <a href="https://www.ukrinform.ua/tag-alinka">ялинку </a>Львова засвітили «Карпати». Футбольний клуб задонатив 350 тисяч гривень на збір для наших захисників ", - зазначив Садовий.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/20dfe23268a13f4f2d5d.jpg"/></figure>
-<p>У своєму <a href="https://www.facebook.com/share/v/1DmmiwLEUr/">виступі </a>під час церемонії він зазначив, що цьогоріч у Львові вирішили відійти від світової традиції, коли головну ялинку міста засвічує міський голова разом із дружиною, і надали цю можливість тим, хто зробить найбільший донат на збір для ЗСУ.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/04d7642afc752ffb8b44.jpg"/></figure>
-<p>"Львову цього року виповнюється 770 років. Львівська молодь організувала збір 7,7 млн грн на НРК для нашої 80-ї окремої десантно-штурмової Галицької бригади. Станом на вчорашній вечір для закриття збору бракувало 1 млн грн... Хто найбільше задонатить, той буде мати право сьогодні засвітити нашу ялинку", - розповів Садовий.</p>
-<p>Як повідомляв Укрінформ, на центральній вулиці Миколаєва - Соборній - вперше з початку повномасштабної війни<a href="https://www.ukrinform.ua/rubric-regions/4191032-u-centri-mikolaeva-vperse-z-pocatku-povnomasstabnoi-vijni-vstanovili-novoricnu-alinku.html"> встановили новорічну ялинку.</a></p>
-<p><em>Фото: Андрій Садовий/Телеграм</em></p>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/9104922eadc491fa778f.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/9104922eadc491fa778f.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/9104922eadc491fa778f.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/20dfe23268a13f4f2d5d.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/04d7642afc752ffb8b44.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
