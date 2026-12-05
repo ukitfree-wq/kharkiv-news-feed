@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 19:29:29 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 19:32:44 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1748,6 +1748,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/prilukah-cherez-udar-rf-zniklo-svitlo-misti-1796493166.html" published="2026-12-05T18:30:06Z"/>
+<nfs:also name="ТСН.ua" url="https://tsn.ua/ukrayina/tsile-misto-porynulo-v-temriavu-pislia-udaru-rf-u-shche-odnomu-povnistiu-zupynyly-lifty-detali-3235975.html" published="2026-12-05T19:15:31Z"/>
 <description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/r/_remont_blekaut_odesa_gettyimages_1245439101_f43d3d8f71c6fc093df723f330caf903_1300x820.jpg"/></p>
 <div>
 <div><p>Російські війська завдали удару по об’єкту енергетичної інфраструктури в Прилуках Чернігівської області. Внаслідок атаки місто тимчасово залишилося без електропостачання.</p></div>
