@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:10:13 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:11:57 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -615,6 +615,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-economy/4192090-zaporizka-aes-vidnovila-zivlenna-vid-obednanoi-energosistemi-ukraini.html" published="2026-12-05T17:35:51Z"/>
+<nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247730.html" published="2026-12-05T18:10:35Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/de6d61c62fe9350077c6.jpg"/></p>
 <div>
 <div>Запорізька атомна електростанція відновила живлення власних потреб від об’єднаної енергосистеми України.</div>
