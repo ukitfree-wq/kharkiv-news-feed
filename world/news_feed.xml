@@ -10,10 +10,54 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 13:55:32 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 13:57:29 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Техноблогер назвав найвигідніші та найбільш переоцінені відеокарти 2026 року</title>
+<link>https://unian.ua/techno/hardware/naykrashchi-ta-naygirshi-videokarti-2026-yaki-modeli-shche-mozhna-brati-bez-pereplati-13581813.html</link>
+<guid isPermaLink="true">https://unian.ua/techno/hardware/naykrashchi-ta-naygirshi-videokarti-2026-yaki-modeli-shche-mozhna-brati-bez-pereplati-13581813.html</guid>
+<pubDate>Sat, 05 Dec 2026 13:55:00 +0000</pubDate>
+<dc:creator>УНІАН</dc:creator>
+<source url="https://unian.ua/techno/hardware/naykrashchi-ta-naygirshi-videokarti-2026-yaki-modeli-shche-mozhna-brati-bez-pereplati-13581813.html">УНІАН</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="УНІАН" url="https://unian.ua/techno/hardware/naykrashchi-ta-naygirshi-videokarti-2026-yaki-modeli-shche-mozhna-brati-bez-pereplati-13581813.html" published="2026-12-05T13:55:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://images.unian.net/photos/2026_12/1796476098-9060.jpg?r=64668"/></p><div><figure><figcaption>Цінова криза на ринку відеокарт: які моделі ще вигідно купувати у 2026 році / фото Nvidia</figcaption></figure><p>Ринок відеокарт у 2026 році<a href="https://www.unian.ua/techno/hardware/videokarti-nvidia-2026-nvidia-pidvishchila-cini-na-20-30-na-vsyu-liniyku-geforce-13456854.html"> переживає кризу:</a> практично всі актуальні прискорювачі NVIDIA, AMD та Intel продаються значно дорожче за рекомендовану роздрібну ціну (РРЦ). До таких висновків дійшов автор YouTube-каналу Tech YES City, який проаналізував ринкову вартість GPU станом на грудень 2026 року.</p>
+
+<p>https://www.youtube.com/watch?v=mMe2Qgko_b8</p>
+
+<p>Головною причиною цінової кризи став бум штучного інтелекту, через який великі компанії масово скуповують будь-які доступні чіпи пам'яті GDDR6 і GDDR7 для дата-центрів. Покращення ситуації найближчим часом не передбачається, тому якщо плануєте оновити відеокарту, краще звернути увагу на моделі з мінімальною націнкою.</p><h2>Найвигідніші відеокарти 2026 року</h2><div><div><div>Відео дня</div></div></div><figure><img alt="Техноблогер назвав найвигідніші та найбільш переоцінені відеокарти 2026 року" src="https://images.unian.net/photos/2026_12/1796476113-8588.jpg?r=207764"/><figcaption></figcaption></figure><p>Найбільш розумною покупкою в лінійці Nvidia виявилася RTX 5060 Ti на 8 ГБ, яка продається за 470 доларів при рекомендованій ціні $379. Націнка у 24% стала найнижчою на всьому ринку, що робить цю відеокарту оптимальним варіантом для ігор у роздільній здатності 1080p та 1440p за умови обмеженого бюджету.</p><p>У середньому сегменті від AMD виділяється RX 9070 GRE (12 ГБ), яку можна знайти за 700 доларів замість рекомендованих $550 – переплата становить помірні 33%.</p><p>Серед флагманських моделей із 16 ГБ відеопам’яті найкращим вибором стала RX 9070 XT за $960 (+64% до базової вартості). Що стосується відеокарт Intel Arc B570 та Intel Arc B580, вони практично зникли з вільного продажу через спекулянтів, тому експерт радить купувати їх лише у вигляді знижених у ціні повернених екземплярів (Open Box), де ціна близька до рекомендованої.</p><h2>Найгірші відеокарти та найбільші переплати</h2><figure><img alt="Техноблогер назвав найвигідніші та найбільш переоцінені відеокарти 2026 року" src="https://images.unian.net/photos/2026_12/1796476107-8708.jpeg?r=107583"/><figcaption></figcaption></figure><p>Абсолютним антилідером рейтингу стала GeForce RTX 5090, роздрібна ціна якої злетіла з $2000 до $6899, що ускладнюється високим тепловиділенням та енергоспоживанням карти. Вкрай невигідною також визнано RTX 5060 Ti на 16 ГБ: вона коштує дорожче за $750, змушуючи покупців переплачувати майже $300 лише за додаткові 8 ГБ пам’яті.</p><p>До списку невдалих покупок потрапили молодші моделі RTX 5050 (+80,3 % до ціни $249) та RTX 5060 ($460 при стартовій ціні $299), а також досить переоцінені RTX 5070 Ti за $1469 (+96%) та RTX 5080 із націнкою 112%, придбання якої виправдане лише для професійного відеомонтажу завдяки двом декодерам.</p><p>У AMD провальними за вартістю виявилися обидві версії RX 9060 XT (націнка 67% за 8 ГБ і понад 110% за 16 ГБ) та звичайна RX 9070 за $950, яка коштує лише на $10 дешевше за більш продуктивну версію XT.</p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://images.unian.net/photos/2026_12/1796476098-9060.jpg?r=64668"/></p><div><figure><figcaption>Цінова криза на ринку відеокарт: які моделі ще вигідно купувати у 2026 році / фото Nvidia</figcaption></figure><p>Ринок відеокарт у 2026 році<a href="https://www.unian.ua/techno/hardware/videokarti-nvidia-2026-nvidia-pidvishchila-cini-na-20-30-na-vsyu-liniyku-geforce-13456854.html"> переживає кризу:</a> практично всі актуальні прискорювачі NVIDIA, AMD та Intel продаються значно дорожче за рекомендовану роздрібну ціну (РРЦ). До таких висновків дійшов автор YouTube-каналу Tech YES City, який проаналізував ринкову вартість GPU станом на грудень 2026 року.</p>
+
+<p>https://www.youtube.com/watch?v=mMe2Qgko_b8</p>
+
+<p>Головною причиною цінової кризи став бум штучного інтелекту, через який великі компанії масово скуповують будь-які доступні чіпи пам'яті GDDR6 і GDDR7 для дата-центрів. Покращення ситуації найближчим часом не передбачається, тому якщо плануєте оновити відеокарту, краще звернути увагу на моделі з мінімальною націнкою.</p><h2>Найвигідніші відеокарти 2026 року</h2><div><div><div>Відео дня</div></div></div><figure><img alt="Техноблогер назвав найвигідніші та найбільш переоцінені відеокарти 2026 року" src="https://images.unian.net/photos/2026_12/1796476113-8588.jpg?r=207764"/><figcaption></figcaption></figure><p>Найбільш розумною покупкою в лінійці Nvidia виявилася RTX 5060 Ti на 8 ГБ, яка продається за 470 доларів при рекомендованій ціні $379. Націнка у 24% стала найнижчою на всьому ринку, що робить цю відеокарту оптимальним варіантом для ігор у роздільній здатності 1080p та 1440p за умови обмеженого бюджету.</p><p>У середньому сегменті від AMD виділяється RX 9070 GRE (12 ГБ), яку можна знайти за 700 доларів замість рекомендованих $550 – переплата становить помірні 33%.</p><p>Серед флагманських моделей із 16 ГБ відеопам’яті найкращим вибором стала RX 9070 XT за $960 (+64% до базової вартості). Що стосується відеокарт Intel Arc B570 та Intel Arc B580, вони практично зникли з вільного продажу через спекулянтів, тому експерт радить купувати їх лише у вигляді знижених у ціні повернених екземплярів (Open Box), де ціна близька до рекомендованої.</p><h2>Найгірші відеокарти та найбільші переплати</h2><figure><img alt="Техноблогер назвав найвигідніші та найбільш переоцінені відеокарти 2026 року" src="https://images.unian.net/photos/2026_12/1796476107-8708.jpeg?r=107583"/><figcaption></figcaption></figure><p>Абсолютним антилідером рейтингу стала GeForce RTX 5090, роздрібна ціна якої злетіла з $2000 до $6899, що ускладнюється високим тепловиділенням та енергоспоживанням карти. Вкрай невигідною також визнано RTX 5060 Ti на 16 ГБ: вона коштує дорожче за $750, змушуючи покупців переплачувати майже $300 лише за додаткові 8 ГБ пам’яті.</p><p>До списку невдалих покупок потрапили молодші моделі RTX 5050 (+80,3 % до ціни $249) та RTX 5060 ($460 при стартовій ціні $299), а також досить переоцінені RTX 5070 Ti за $1469 (+96%) та RTX 5080 із націнкою 112%, придбання якої виправдане лише для професійного відеомонтажу завдяки двом декодерам.</p><p>У AMD провальними за вартістю виявилися обидві версії RX 9060 XT (націнка 67% за 8 ГБ і понад 110% за 16 ГБ) та звичайна RX 9070 за $950, яка коштує лише на $10 дешевше за більш продуктивну версію XT.</p></div>]]></content:encoded>
+<enclosure url="https://images.unian.net/photos/2026_12/1796476098-9060.jpg?r=64668" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://images.unian.net/photos/2026_12/1796476098-9060.jpg?r=64668"/>
+<media:content url="https://images.unian.net/photos/2026_12/1796476098-9060.jpg?r=64668" medium="image" type="image/jpeg"/>
+<media:content url="https://images.unian.net/photos/2026_12/1796476113-8588.jpg?r=207764" medium="image" type="image/jpeg"/>
+<media:content url="https://images.unian.net/photos/2026_12/1796476107-8708.jpeg?r=107583" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Росіяни вдарили ФАБ-3000 по протирадіаційному укриттю в Запорізькій області, є загиблі</title>
+<link>https://lb.ua/society/2026/12/05/786187_rosiyani_vdarili_fab-3000.html</link>
+<guid isPermaLink="true">https://lb.ua/society/2026/12/05/786187_rosiyani_vdarili_fab-3000.html</guid>
+<pubDate>Sat, 05 Dec 2026 13:53:00 +0000</pubDate>
+<dc:creator>LB.ua</dc:creator>
+<source url="https://lb.ua/society/2026/12/05/786187_rosiyani_vdarili_fab-3000.html">LB.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/05/786187_rosiyani_vdarili_fab-3000.html" published="2026-12-05T13:53:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/085/07/6b141777dbaa7.jpg"/></p>
+<div><p>5 грудня росіяни завдали прицільного авіаудару тритонною бомбою ФАБ-3000 по протирадіаційному укриттю в селищі Балабине Запорізької області.</p> <p>Про це повідомив <a href="https://t.me/zoda_gov_ua/69618">керівник Запорізької ОВА Михайло Семікін</a>.</p> <p>«Раніше тут працювала «підземна» школа, згодом - гуманітарний хаб. Через зростання інтенсивності ворожих атак у листопаді цього року ухвалили рішення призупинити його роботу. Тож на момент удару людей в укритті не було. Дітей у селищі немає. У середині листопада оголосили обов’язкову евакуацію - вивезли всі 80 родин із дітьми», - розповів Семікін.</p> <p>В результаті обстрілу загинули двоє людей – вони перебували неподалік укриття. </p> <ul> <li>Упродовж минулої доби <a href="https://lb.ua/society/2026/12/05/786073_rosiyani_zavdali_700_udariv.html">російські війська</a> завдали 700 ударів по 58 населених пунктах Запорізької області. Внаслідок ворожих атак на Запорізький район одна людина дістала поранення.</li> </ul></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/085/07/6b141777dbaa7.jpg"/></p>
+<div><p>5 грудня росіяни завдали прицільного авіаудару тритонною бомбою ФАБ-3000 по протирадіаційному укриттю в селищі Балабине Запорізької області.</p> <p>Про це повідомив <a href="https://t.me/zoda_gov_ua/69618">керівник Запорізької ОВА Михайло Семікін</a>.</p> <p>«Раніше тут працювала «підземна» школа, згодом - гуманітарний хаб. Через зростання інтенсивності ворожих атак у листопаді цього року ухвалили рішення призупинити його роботу. Тож на момент удару людей в укритті не було. Дітей у селищі немає. У середині листопада оголосили обов’язкову евакуацію - вивезли всі 80 родин із дітьми», - розповів Семікін.</p> <p>В результаті обстрілу загинули двоє людей – вони перебували неподалік укриття. </p> <ul> <li>Упродовж минулої доби <a href="https://lb.ua/society/2026/12/05/786073_rosiyani_zavdali_700_udariv.html">російські війська</a> завдали 700 ударів по 58 населених пунктах Запорізької області. Внаслідок ворожих атак на Запорізький район одна людина дістала поранення.</li> </ul></div>]]></content:encoded>
+<enclosure url="https://i.lb.ua/news/085/07/6b141777dbaa7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://i.lb.ua/news/085/07/6b141777dbaa7.jpg"/>
+<media:content url="https://i.lb.ua/news/085/07/6b141777dbaa7.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Росіяни вдарили по Рівному. Не минулося без жертв</title>
 <link>https://zn.ua/ukr/war/rosijani-vdarili-po-rivnomu-ne-minulosja-bez-zhertv.html</link>
@@ -579,6 +623,26 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/92ae5aaf6b2280b1a6b6.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/92ae5aaf6b2280b1a6b6.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/92ae5aaf6b2280b1a6b6.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Глава МЗС Естонії назвав жахливим удар РФ по людях біля ялинки в Запоріжжі</title>
+<link>https://eurointegration.com.ua/news/2026/12/5/7251476</link>
+<guid isPermaLink="true">https://eurointegration.com.ua/news/2026/12/5/7251476</guid>
+<pubDate>Sat, 05 Dec 2026 13:38:31 +0000</pubDate>
+<dc:creator>Європейська правда</dc:creator>
+<source url="https://eurointegration.com.ua/news/2026/12/5/7251476">Європейська правда</source>
+<category>Політика</category>
+<category>extraction:ok</category>
+<nfs:source name="Європейська правда" url="https://eurointegration.com.ua/news/2026/12/5/7251476" published="2026-12-05T13:38:31Z"/>
+<description><![CDATA[<p><img alt="" src="https://img.eurointegration.com.ua/images/doc/0/6/06cfee6-lfejbwje.jpg"/></p>
+<div><div data-io-article-url="https://www.eurointegration.com.ua/news/2026/12/5/7251476/"><p>Міністр закордонних справ Естонії Маргус Тсахкна засудив російський удар по людях, які зібрались біля різдвяної ялинки у Запоріжжі, назвавши його жахливим.</p><p>Про це естонський міністр<a href="https://twitter.com/Tsahkna/status/2129200239160496234"> написав</a> у себе в Х, повідомляє "Європейська правда".</p><p>У суботу РФ атакувала дроном майдан Митців у Запоріжжі. Удар прийшовся по людях, які стояли біля ялинки.</p><p>"Просто жахливо. Росія обстріляла людей, які зібралися навколо різдвяної ялинки в Запоріжжі й просто хотіли насолодитися святами та сфотографуватися. Ось що робить Росія. Вона без докорів сумління завдає ударів по мирних жителях і дітях", – написав Тсахкна.</p><p>Він наголосив, що єдиною відповіддю на подібні атаки має бути посилення тиску на Москву та надання ще більшої підтримки Україні.</p><p>Як раніше повідомив президент Володимир Зеленський, наразі відомо про <strong><a href="https://www.pravda.com.ua/news/2026/12/05/8066195/">п'ятьох постраждалих</a></strong> внаслідок удару, серед них дві дитини.</p><p>Також варто зазначити, що Тсахкна пригрозив <strong><a href="https://www.eurointegration.com.ua/news/2026/12/4/7251383/">серйозними наслідками</a></strong> у разі російського нападу на державу-члена ЄС або НАТО.</p></div><div><div>Підписуйся на "Європейську правду"!</div></div><div>Якщо ви помітили помилку, виділіть необхідний текст і натисніть Ctrl + Enter, щоб повідомити про це редакцію.</div><div><span><a href="https://www.eurointegration.com.ua/tags/russian-crisis/">Війна з РФ</a></span>
+<span><a href="https://www.eurointegration.com.ua/tags/estonia/">Естонія</a></span></div><div>Реклама:</div></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.eurointegration.com.ua/images/doc/0/6/06cfee6-lfejbwje.jpg"/></p>
+<div><div data-io-article-url="https://www.eurointegration.com.ua/news/2026/12/5/7251476/"><p>Міністр закордонних справ Естонії Маргус Тсахкна засудив російський удар по людях, які зібрались біля різдвяної ялинки у Запоріжжі, назвавши його жахливим.</p><p>Про це естонський міністр<a href="https://twitter.com/Tsahkna/status/2129200239160496234"> написав</a> у себе в Х, повідомляє "Європейська правда".</p><p>У суботу РФ атакувала дроном майдан Митців у Запоріжжі. Удар прийшовся по людях, які стояли біля ялинки.</p><p>"Просто жахливо. Росія обстріляла людей, які зібралися навколо різдвяної ялинки в Запоріжжі й просто хотіли насолодитися святами та сфотографуватися. Ось що робить Росія. Вона без докорів сумління завдає ударів по мирних жителях і дітях", – написав Тсахкна.</p><p>Він наголосив, що єдиною відповіддю на подібні атаки має бути посилення тиску на Москву та надання ще більшої підтримки Україні.</p><p>Як раніше повідомив президент Володимир Зеленський, наразі відомо про <strong><a href="https://www.pravda.com.ua/news/2026/12/05/8066195/">п'ятьох постраждалих</a></strong> внаслідок удару, серед них дві дитини.</p><p>Також варто зазначити, що Тсахкна пригрозив <strong><a href="https://www.eurointegration.com.ua/news/2026/12/4/7251383/">серйозними наслідками</a></strong> у разі російського нападу на державу-члена ЄС або НАТО.</p></div><div><div>Підписуйся на "Європейську правду"!</div></div><div>Якщо ви помітили помилку, виділіть необхідний текст і натисніть Ctrl + Enter, щоб повідомити про це редакцію.</div><div><span><a href="https://www.eurointegration.com.ua/tags/russian-crisis/">Війна з РФ</a></span>
+<span><a href="https://www.eurointegration.com.ua/tags/estonia/">Естонія</a></span></div><div>Реклама:</div></div>]]></content:encoded>
+<enclosure url="https://img.eurointegration.com.ua/images/doc/0/6/06cfee6-lfejbwje.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.eurointegration.com.ua/images/doc/0/6/06cfee6-lfejbwje.jpg"/>
+<media:content url="https://img.eurointegration.com.ua/images/doc/0/6/06cfee6-lfejbwje.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>На Донеччині з лютого 2022 року росіяни зруйнували та пошкодили майже 130 тисяч об’єктів інфраструктури</title>
@@ -1550,307 +1614,6 @@
 <enclosure url="https://img.epravda.com.ua/epravda/images/doc/3/6/203626/36b8ee5185cbe13ad4b332ffc2557264.jpeg?w=770&amp;q=90" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://img.epravda.com.ua/epravda/images/doc/3/6/203626/36b8ee5185cbe13ad4b332ffc2557264.jpeg?w=770&amp;q=90"/>
 <media:content url="https://img.epravda.com.ua/epravda/images/doc/3/6/203626/36b8ee5185cbe13ad4b332ffc2557264.jpeg?w=770&amp;q=90" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Від серпня у Римі зафіксували мінімум 44 вибухи саморобних бомб</title>
-<link>https://lb.ua/world/2026/12/05/786167_vid_serpnya_rimi_zafiksuvali.html</link>
-<guid isPermaLink="true">https://lb.ua/world/2026/12/05/786167_vid_serpnya_rimi_zafiksuvali.html</guid>
-<pubDate>Sat, 05 Dec 2026 12:53:00 +0000</pubDate>
-<dc:creator>LB.ua</dc:creator>
-<source url="https://lb.ua/world/2026/12/05/786167_vid_serpnya_rimi_zafiksuvali.html">LB.ua</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="LB.ua" url="https://lb.ua/world/2026/12/05/786167_vid_serpnya_rimi_zafiksuvali.html" published="2026-12-05T12:53:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/064/36/6b14097ea688a.jpg"/></p>
-<div><p>Із серпня Рим сколихнула хвиля вибухів саморобних бомб, спрямованих переважно проти магазинів, барів, кав’ярень і житлових будинків у східних районах міста. За підрахунками, сталося щонайменше 44 вибухи, зокрема в районах Ченточелле, Квартіччоло та Тор Белла Монака, а також у сусідніх містах Остія та Чампino. </p> <p><a href="https://edition.cnn.com/2026/12/05/europe/rome-bomb-blasts-homemade-intl">Як повідомляє CNN,</a> слідчі з боротьби з мафією підозрюють, що вибухи можуть бути наслідком боротьби за території між конкуруючими злочинними угрупованнями. Правоохоронці поки не встановили, чи всі напади організовані однією групою, чи частина з них є наслідуванням. </p> <p>Слідство також перевіряє можливу причетність загадкового вуличного художника MS’76, який розміщував плакати із зображенням різдвяної ялинки, прикрашеної бомбами.</p> <p>Окрему увагу правоохоронці приділяють діяльності Мікеле Сенезе на прізвисько «О’Пацц», якого звинувачують в організації злочинів із в’язниці, зокрема відмивання грошей і вимагання. Його також підозрюють в організації вбивства Фабріціо Піскітеллі, відомого як «Діаболік», одного з ключових діячів римського наркобізнесу та колишнього лідера ультрас-угруповання клубу «Лаціо». </p> <p>Слідчі припускають, що наближення вироку Сенезе може спричинити вакуум влади та загострити конфлікти між угрупованнями, які раніше діяли під впливом його клану. У четвер карабінери вилучили схованку саморобних бомб у будинку підозрюваного наркоторговця Мауріціо Валері.</p> <p>Міська влада посилила безпеку в передмістях, а мер Рима відвідав жінку, чиє помешкання стало ціллю останнього вибуху 30 листопада. Представник антимaфіозної організації Libera вважає, що йдеться радше про конфлікти невеликих злочинних угруповань, а не про повномасштабну війну великих мафіозних організацій. Наразі внаслідок вибухів постраждала лише одна людина, однак серія нападів спричинила значну тривогу серед мешканців міста.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/064/36/6b14097ea688a.jpg"/></p>
-<div><p>Із серпня Рим сколихнула хвиля вибухів саморобних бомб, спрямованих переважно проти магазинів, барів, кав’ярень і житлових будинків у східних районах міста. За підрахунками, сталося щонайменше 44 вибухи, зокрема в районах Ченточелле, Квартіччоло та Тор Белла Монака, а також у сусідніх містах Остія та Чампino. </p> <p><a href="https://edition.cnn.com/2026/12/05/europe/rome-bomb-blasts-homemade-intl">Як повідомляє CNN,</a> слідчі з боротьби з мафією підозрюють, що вибухи можуть бути наслідком боротьби за території між конкуруючими злочинними угрупованнями. Правоохоронці поки не встановили, чи всі напади організовані однією групою, чи частина з них є наслідуванням. </p> <p>Слідство також перевіряє можливу причетність загадкового вуличного художника MS’76, який розміщував плакати із зображенням різдвяної ялинки, прикрашеної бомбами.</p> <p>Окрему увагу правоохоронці приділяють діяльності Мікеле Сенезе на прізвисько «О’Пацц», якого звинувачують в організації злочинів із в’язниці, зокрема відмивання грошей і вимагання. Його також підозрюють в організації вбивства Фабріціо Піскітеллі, відомого як «Діаболік», одного з ключових діячів римського наркобізнесу та колишнього лідера ультрас-угруповання клубу «Лаціо». </p> <p>Слідчі припускають, що наближення вироку Сенезе може спричинити вакуум влади та загострити конфлікти між угрупованнями, які раніше діяли під впливом його клану. У четвер карабінери вилучили схованку саморобних бомб у будинку підозрюваного наркоторговця Мауріціо Валері.</p> <p>Міська влада посилила безпеку в передмістях, а мер Рима відвідав жінку, чиє помешкання стало ціллю останнього вибуху 30 листопада. Представник антимaфіозної організації Libera вважає, що йдеться радше про конфлікти невеликих злочинних угруповань, а не про повномасштабну війну великих мафіозних організацій. Наразі внаслідок вибухів постраждала лише одна людина, однак серія нападів спричинила значну тривогу серед мешканців міста.</p></div>]]></content:encoded>
-<enclosure url="https://i.lb.ua/news/064/36/6b14097ea688a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://i.lb.ua/news/064/36/6b14097ea688a.jpg"/>
-<media:content url="https://i.lb.ua/news/064/36/6b14097ea688a.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Сили оборони уразили цехи, де Росія виготовляє вибухівку і збирає авіабомби — Генштаб</title>
-<link>https://nv.ua/ukr/ukraine/events/zavod-sverdlova-v-dzerzhinsku-genshtab-pidtverdiv-urazhennya-cehiv-vibuhivki-i-arsenalu-grau-50665465.html</link>
-<guid isPermaLink="true">https://nv.ua/ukr/ukraine/events/zavod-sverdlova-v-dzerzhinsku-genshtab-pidtverdiv-urazhennya-cehiv-vibuhivki-i-arsenalu-grau-50665465.html</guid>
-<pubDate>Sat, 05 Dec 2026 12:52:00 +0000</pubDate>
-<dc:creator>NV</dc:creator>
-<source url="https://nv.ua/ukr/ukraine/events/zavod-sverdlova-v-dzerzhinsku-genshtab-pidtverdiv-urazhennya-cehiv-vibuhivki-i-arsenalu-grau-50665465.html">NV</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="NV" url="https://nv.ua/ukr/ukraine/events/zavod-sverdlova-v-dzerzhinsku-genshtab-pidtverdiv-urazhennya-cehiv-vibuhivki-i-arsenalu-grau-50665465.html" published="2026-12-05T12:52:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/476/original/d8075ac898b687370d9bc4ee39ef5a47.png?q=85&amp;stamp=20261205145256&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Генштаб ЗСУ уточнив <a href="https://nv.ua/ukr/ukraine/events/npz-taneko-genshtab-zayaviv-pro-urazhennya-odnogo-z-naybilshih-naftopererobnih-zavodiv-u-rf-50664879.html">результати ударів по двох підприємствах</a> російського ВПК у Нижньогородській області. На заводі імені Свердлова в Дзержинську пошкоджено цехи з виробництва компонентів вибухівки, на 53-му арсеналі ГРАУ — цехи збирання боєприпасів.</p>
-</div>
-<div>
-<p>У суботу 5 грудня в Генштабі <a href="https://t.me/GeneralStaffZSU/43086">пояснили</a>, що завод імені Свердлова — один із найбільших у Росії виробників вибухових речовин для бойових частин.</p><p>Він споряджає практично всі види боєприпасів: артилерійські снаряди, авіабомби, зокрема керовані, бойові частини протитанкових ракет і боєголовки ракет ППО.</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>За даними Генштабу, на заводі пошкоджено цехи, де виготовляли компоненти октогену і гексогену, після удару там виникла пожежа. Це одні з найпотужніших вибухових речовин, якими армія РФ начиняє снаряди, бомби і ракети.</p><p>53-й арсенал ГРАУ в районі Юганця виробляє боєприпаси, зокрема фугасні авіабомби. Там пошкоджено цехи проміжного і кінцевого збирання, де з окремих компонентів роблять готові до застосування боєприпаси.</p>
-<p>У Генштабі наголосили, що обидва підприємства працюють в одному ланцюжку: вибухівка — збирання — фронт. Тож удар по них зменшує кількість боєприпасів, які Росія може застосувати проти України.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/vladislava-kovalenko.html">
-                    Владислава Коваленко
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?HIRg"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/476/original/d8075ac898b687370d9bc4ee39ef5a47.png?q=85&amp;stamp=20261205145256&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Генштаб ЗСУ уточнив <a href="https://nv.ua/ukr/ukraine/events/npz-taneko-genshtab-zayaviv-pro-urazhennya-odnogo-z-naybilshih-naftopererobnih-zavodiv-u-rf-50664879.html">результати ударів по двох підприємствах</a> російського ВПК у Нижньогородській області. На заводі імені Свердлова в Дзержинську пошкоджено цехи з виробництва компонентів вибухівки, на 53-му арсеналі ГРАУ — цехи збирання боєприпасів.</p>
-</div>
-<div>
-<p>У суботу 5 грудня в Генштабі <a href="https://t.me/GeneralStaffZSU/43086">пояснили</a>, що завод імені Свердлова — один із найбільших у Росії виробників вибухових речовин для бойових частин.</p><p>Він споряджає практично всі види боєприпасів: артилерійські снаряди, авіабомби, зокрема керовані, бойові частини протитанкових ракет і боєголовки ракет ППО.</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>За даними Генштабу, на заводі пошкоджено цехи, де виготовляли компоненти октогену і гексогену, після удару там виникла пожежа. Це одні з найпотужніших вибухових речовин, якими армія РФ начиняє снаряди, бомби і ракети.</p><p>53-й арсенал ГРАУ в районі Юганця виробляє боєприпаси, зокрема фугасні авіабомби. Там пошкоджено цехи проміжного і кінцевого збирання, де з окремих компонентів роблять готові до застосування боєприпаси.</p>
-<p>У Генштабі наголосили, що обидва підприємства працюють в одному ланцюжку: вибухівка — збирання — фронт. Тож удар по них зменшує кількість боєприпасів, які Росія може застосувати проти України.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/vladislava-kovalenko.html">
-                    Владислава Коваленко
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?HIRg"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://static.nv.ua/shared/system/Article/posters/003/415/476/original/d8075ac898b687370d9bc4ee39ef5a47.png?q=85&amp;stamp=20261205145256&amp;f=webp" type="image/png" length="0"/>
-<media:thumbnail url="https://static.nv.ua/shared/system/Article/posters/003/415/476/original/d8075ac898b687370d9bc4ee39ef5a47.png?q=85&amp;stamp=20261205145256&amp;f=webp"/>
-<media:content url="https://static.nv.ua/shared/system/Article/posters/003/415/476/original/d8075ac898b687370d9bc4ee39ef5a47.png?q=85&amp;stamp=20261205145256&amp;f=webp" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Зеленський поздоровив з Міжнародним днем волонтера</title>
-<link>https://interfax.com.ua/news/general/1247681.html</link>
-<guid isPermaLink="true">https://interfax.com.ua/news/general/1247681.html</guid>
-<pubDate>Sat, 05 Dec 2026 12:43:26 +0000</pubDate>
-<dc:creator>Інтерфакс-Україна</dc:creator>
-<source url="https://interfax.com.ua/news/general/1247681.html">Інтерфакс-Україна</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247681.html" published="2026-12-05T12:43:26Z"/>
-<description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/11/vkzgz/u3IT19f4Ftas.jpg"/></p><div>
-<a href="https://interfax.com.ua/news/general.html">Події</a>
-<h1>Зеленський поздоровив з Міжнародним днем волонтера</h1>
-<div>
-
-                
-                  14:43, 05.12.2026
-                
-              
-</div>
-<div>
-<span>1 хв читати</span>
-<div>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://twitter.com/share?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://telegram.me/share/url?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://api.whatsapp.com/send?text=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://reddit.com/submit?url=https://interfax.com.ua/news/general/1247681.html&amp;title=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://www.threads.com/intent/post?text=Зеленський поздоровив з Міжнародним днем волонтера https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.google.com/preferences/source?q=interfax.com.ua">
-<span>Додати як джерело</span>
-</a>
-</div>
-</div>
-</div>
-<div>
-<figure>
-
-<figcaption>
-                    
-                    
-                    Фото: https://www.president.gov.ua/
-                  </figcaption>
-</figure>
-<div>
-<p>Президент України Володимир Зеленський <a href="https://t.me/V_Zelenskiy_official/22096">поздоровив</a> з Міжнародним днем волонтера всіх, хто допомагає.</p>
-<p>"Сьогодні, у Міжнародний день волонтера, дякуємо всім, хто допомагає. Всім українкам та українцям – і дорослим, і дітям – і всім нашим міжнародним друзям. Усім, хто не втомлюється шукати можливості допомогти та щодня робить трохи більше, ніж може. Дякую за вашу небайдужість", – написав президент у Телеграмі у суботу.</p>
-<p>За його словами, українці неодноразово доводили, що "ми маємо одну особливу рису – наш народ не залишається осторонь, коли комусь потрібна допомога. Не чекаємо слушного моменту, не сумніваючись, просто об'єднуємось і робимо те, що можемо".</p>
-<p>Він також зазначив, що українці своїми вчинками продовжують доводити це щодня. "Підтримуючи армію, допомагаючи нашим людям на прифронтових і прикордонних територіях, тим, хто опинився в біді через російські атаки. Волонтерський рух України – це тисячі людей, які є справжньою опорою для країни", – наголосив він.</p>
-</div>
-<div>
-<p>Над матеріалом працювали:</p>
-<div>
-<img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/10/yfsol/rmBrEmRvAjpW.jpg"/>
-<div>
-<a href="https://interfax.com.ua/author/47/velimovska_tetiana.html">Велімовська Тетяна</a>
-<span>Редактор <span>·</span> Політичні новини</span>
-</div>
-</div>
-</div>
-<div>
-<a href="https://interfax.com.ua/news/tag/вітання.html">#вітання</a>
-<a href="https://interfax.com.ua/news/tag/волонтери.html">#волонтери</a>
-<a href="https://interfax.com.ua/news/tag/зеленський.html">#зеленський</a>
-</div>
-<div>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://twitter.com/share?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://telegram.me/share/url?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://api.whatsapp.com/send?text=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://reddit.com/submit?url=https://interfax.com.ua/news/general/1247681.html&amp;title=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://www.threads.com/intent/post?text=Зеленський поздоровив з Міжнародним днем волонтера https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.google.com/preferences/source?q=interfax.com.ua">
-<span>Додати як джерело</span>
-</a>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/11/vkzgz/u3IT19f4Ftas.jpg"/></p><div>
-<a href="https://interfax.com.ua/news/general.html">Події</a>
-<h1>Зеленський поздоровив з Міжнародним днем волонтера</h1>
-<div>
-
-                
-                  14:43, 05.12.2026
-                
-              
-</div>
-<div>
-<span>1 хв читати</span>
-<div>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://twitter.com/share?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://telegram.me/share/url?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://api.whatsapp.com/send?text=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://reddit.com/submit?url=https://interfax.com.ua/news/general/1247681.html&amp;title=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://www.threads.com/intent/post?text=Зеленський поздоровив з Міжнародним днем волонтера https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.google.com/preferences/source?q=interfax.com.ua">
-<span>Додати як джерело</span>
-</a>
-</div>
-</div>
-</div>
-<div>
-<figure>
-
-<figcaption>
-                    
-                    
-                    Фото: https://www.president.gov.ua/
-                  </figcaption>
-</figure>
-<div>
-<p>Президент України Володимир Зеленський <a href="https://t.me/V_Zelenskiy_official/22096">поздоровив</a> з Міжнародним днем волонтера всіх, хто допомагає.</p>
-<p>"Сьогодні, у Міжнародний день волонтера, дякуємо всім, хто допомагає. Всім українкам та українцям – і дорослим, і дітям – і всім нашим міжнародним друзям. Усім, хто не втомлюється шукати можливості допомогти та щодня робить трохи більше, ніж може. Дякую за вашу небайдужість", – написав президент у Телеграмі у суботу.</p>
-<p>За його словами, українці неодноразово доводили, що "ми маємо одну особливу рису – наш народ не залишається осторонь, коли комусь потрібна допомога. Не чекаємо слушного моменту, не сумніваючись, просто об'єднуємось і робимо те, що можемо".</p>
-<p>Він також зазначив, що українці своїми вчинками продовжують доводити це щодня. "Підтримуючи армію, допомагаючи нашим людям на прифронтових і прикордонних територіях, тим, хто опинився в біді через російські атаки. Волонтерський рух України – це тисячі людей, які є справжньою опорою для країни", – наголосив він.</p>
-</div>
-<div>
-<p>Над матеріалом працювали:</p>
-<div>
-<img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/10/yfsol/rmBrEmRvAjpW.jpg"/>
-<div>
-<a href="https://interfax.com.ua/author/47/velimovska_tetiana.html">Велімовська Тетяна</a>
-<span>Редактор <span>·</span> Політичні новини</span>
-</div>
-</div>
-</div>
-<div>
-<a href="https://interfax.com.ua/news/tag/вітання.html">#вітання</a>
-<a href="https://interfax.com.ua/news/tag/волонтери.html">#волонтери</a>
-<a href="https://interfax.com.ua/news/tag/зеленський.html">#зеленський</a>
-</div>
-<div>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://twitter.com/share?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://telegram.me/share/url?url=https://interfax.com.ua/news/general/1247681.html&amp;text=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://api.whatsapp.com/send?text=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://reddit.com/submit?url=https://interfax.com.ua/news/general/1247681.html&amp;title=Зеленський поздоровив з Міжнародним днем волонтера">
-</a>
-<a href="https://www.threads.com/intent/post?text=Зеленський поздоровив з Міжнародним днем волонтера https://interfax.com.ua/news/general/1247681.html">
-</a>
-<a href="https://www.google.com/preferences/source?q=interfax.com.ua">
-<span>Додати як джерело</span>
-</a>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://media.interfax.com.ua/media/thumbs/images/2026/11/vkzgz/u3IT19f4Ftas.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://media.interfax.com.ua/media/thumbs/images/2026/11/vkzgz/u3IT19f4Ftas.jpg"/>
-<media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/11/vkzgz/u3IT19f4Ftas.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/10/yfsol/rmBrEmRvAjpW.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
