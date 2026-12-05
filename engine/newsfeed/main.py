@@ -38,7 +38,13 @@ from newsfeed.dedup import (
 from newsfeed.advertorial import ADVERTORIAL_STATUS, advertorial_reason
 from newsfeed.attachments import ATTACHMENT_ONLY_STATUS, attachment_only_reason
 from newsfeed.empty_article import EMPTY_ARTICLE_STATUS, empty_article_reason
-from newsfeed.exclusions import TOO_SHORT_STATUS, compile_optional_re, excluded_by_rules, too_short_reason
+from newsfeed.exclusions import (
+    TOO_SHORT_STATUS,
+    backfill_exclusions,
+    compile_optional_re,
+    excluded_by_rules,
+    too_short_reason,
+)
 from newsfeed.extract import _session, extract_article, extract_many, scan_page_ad_markers, scan_page_attachments
 from newsfeed.feed_write import render_feed, write_feed
 from newsfeed.keywords import (
@@ -1088,6 +1094,11 @@ def main(argv: list[str] | None = None) -> int:
         )]
         return [r for r in found if has_publishable_image(r)]
 
+    # Stories stored before a title/URL exclusion rule was added: drop them too.
+    unlisted = backfill_exclusions(conn, title_exclude, url_exclude)
+    if unlisted:
+        stats["filtered_exclude"] = stats.get("filtered_exclude", 0) + unlisted
+        log.info("exclusion rules: removed %d stored item(s) from output", unlisted)
     rows = _candidates()
     # Stories stored before attachment scanning: scan the ones in the feed once.
     for _ in range(3):
