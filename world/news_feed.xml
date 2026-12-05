@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 13:03:58 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 13:05:39 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1362,6 +1362,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/war/rf-vdarila-dronom-po-ljudjakh-u-zaporizhzhi-bilja-holovnoji-jalinki-mista-sered-poranenikh-je-malenki-diti.html" published="2026-12-05T12:26:32Z"/>
 <nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247679.html" published="2026-12-05T12:33:57Z"/>
+<nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066199" published="2026-12-05T13:02:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7081/87_main-v1796473592.webp"/></p>
 <p>Удень, 5 грудня, росіяни вдарили дронами «Молнія» по Запоріжжю. Один з безпілотників влучив прямісінько біля людей, які прийшли до щойно встановленої ялинки на майдані Митців, <a href="https://t.me/UA_National_Police/83832">повідомили</a> у Нацполіції. </p>
 
