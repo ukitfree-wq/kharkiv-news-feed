@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 07:02:19 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 07:03:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1256,6 +1256,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="NV" url="https://nv.ua/ukr/world/countries/yaderniy-centr-sarov-chomu-rosiya-prihovuye-detali-vibuhu-analiz-isw-50665402.html" published="2026-12-05T06:22:00Z"/>
+<nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/kreml-zamovchue-vibuh-dernomu-tsentri-sarovi-1796454037.html" published="2026-12-05T07:00:37Z"/>
 <description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/333/original/c16c77ae74f13664c819bdcc01211074.png?q=85&amp;stamp=20261205081756&amp;f=webp"/></p>
 <div>
 <!-- Article content goes here -->
