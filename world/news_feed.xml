@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 23:15:05 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 23:17:46 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1345,6 +1345,7 @@
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247738.html" published="2026-12-05T20:15:03Z"/>
 <nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066247" published="2026-12-05T20:52:00Z"/>
 <nfs:also name="NV" url="https://nv.ua/ukr/ukraine/events/ataka-na-zaporizhzhya-kabami-buv-prilit-po-bagatopoverhivci-sered-postrazhdalih-ditina-50665536.html" published="2026-12-05T21:23:00Z"/>
+<nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/ataka-tsentr-zaporizhzhya-kilkist-poranenih-1796512398.html" published="2026-12-05T23:13:18Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/10/ntsfp/8Iy4Zn16uB_X.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>Семеро людей, серед яких шестирічна дитина, поранені внаслідок масованої авіаатаки РФ на Запоріжжя – ОВА</h1>
