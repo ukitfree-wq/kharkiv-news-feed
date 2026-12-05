@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 11:17:09 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 11:19:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1789,6 +1789,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066181" published="2026-12-05T10:17:00Z"/>
 <nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/dshv-upershe-zastosuvali-taktiku-pidvodnih-1796466673.html" published="2026-12-05T10:37:00Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/05/786145_dshv_upershe_zastosuvali_taktiku.html" published="2026-12-05T11:15:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/c/971097/3caa33bbe7e06154709247ef638cf2e7.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
