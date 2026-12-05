@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 06:05:28 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 06:07:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -465,6 +465,7 @@ magnific
 <category>extraction:ok</category>
 <nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/tramp-obrav-novogo-pressekretarya-bilogo-1796449462.html" published="2026-12-05T05:52:50Z"/>
 <nfs:also name="LIGA.net" url="https://news.liga.net/ua/world/news/tramp-pryznachyv-novoho-pressekretaria-biloho-domu" published="2026-12-05T05:51:00Z"/>
+<nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247564.html" published="2026-12-05T06:06:17Z"/>
 <description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/v/_volts_michael_waltz_gettyimages_2200032978_08f5094e1a4d27f58b305daec3f2edc8_1300x820.jpg"/></p>
 <div>
 <div><p>Новим прессекретарем Білого дому стане посол США в ООН Майк Волц. До роботи він приступить 1 січня 2027 року - посада пустує з середини жовтня.</p></div>
@@ -531,6 +532,7 @@ magnific
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247562.html" published="2026-12-05T05:42:55Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4191907-vorog-iz-vecora-obstrilav-cotiri-rajoni-dnipropetrovsini-poskodzenij-energoobekt.html" published="2026-12-05T06:00:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/04/makhx/1R9mzl40iR84.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>Росіяни атакували дронами чотири райони Дніпропетровщини</h1>
