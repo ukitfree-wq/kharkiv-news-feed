@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 22:23:46 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 22:26:08 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -527,6 +527,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-sports/4192128-zinoca-zbirna-ukraini-z-gandbolu-postupilasa-fareram-na-starti-ce2026.html" published="2026-12-05T21:13:22Z"/>
+<nfs:also name="Дзеркало тижня" url="https://zn.ua/ukr/SPORT/zhinocha-zbirna-ukrajini-z-handbolu-rozpochala-vistup-na-jevro-2026-z-nespodivanoji-porazki.html" published="2026-12-05T22:23:42Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/58049b61da9c22a3b377.jpg"/></p>
 <div>
 <div>У Чехії, Польщі, Словаччині, Румунії та Туреччині продовжується фінальна частина XVII чемпіонату Європи з гандболу серед жінок.</div>
