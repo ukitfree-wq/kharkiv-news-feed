@@ -9,10 +9,49 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 09:11:54 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 09:14:02 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Кам’янському через аварію без опалення залишилися 14 житлових будинків</title>
+<link>https://sobitie.com.ua/kommunalka/u-kamyanskomu-cherez-avariyu-bez-opalennya-zalyshylysya-14-zhytlovyh-budynkiv-446940</link>
+<guid isPermaLink="true">https://sobitie.com.ua/kommunalka/u-kamyanskomu-cherez-avariyu-bez-opalennya-zalyshylysya-14-zhytlovyh-budynkiv-446940</guid>
+<pubDate>Sat, 05 Dec 2026 09:12:04 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/kommunalka/u-kamyanskomu-cherez-avariyu-bez-opalennya-zalyshylysya-14-zhytlovyh-budynkiv-446940">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2022/09/батарея.jpg"/></p>
+<div>
+<p>У суботу, 5 грудня, в Кам’янському тимчасово припинили подачу теплоносія до 14 житлових будинків. Причиною обмежень стали аварійно-відновлювальні роботи, які проводить АТ «Дніпровська ТЕЦ». Про це <a href="https://t.me/KP_KMR_IS/17397">повідомили</a> в КП «Інформаційні системи».</p>
+<p>Наразі опалення відсутнє за такими адресами:</p>
+<ul>
+<li>проспект Гімназичний: будинки № 22, 53;</li>
+<li>вулиця Вокзальна: будинки № 6, 8, 12А, 14;</li>
+<li>вулиця Головна Селищна: будинки № 9, 11А;</li>
+<li>вулиця Білоцерківська: будинки № 4, 5 (приватний сектор), 6;</li>
+<li>вулиця Обухівська: будинки № 1А, 3А, 5.</li>
+</ul>
+<p>Терміни завершення ремонтних робіт наразі не повідомляють — про відновлення теплопостачання мешканцям обіцяють сповістити додатково.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2022/09/батарея.jpg"/></p>
+<div>
+<p>У суботу, 5 грудня, в Кам’янському тимчасово припинили подачу теплоносія до 14 житлових будинків. Причиною обмежень стали аварійно-відновлювальні роботи, які проводить АТ «Дніпровська ТЕЦ». Про це <a href="https://t.me/KP_KMR_IS/17397">повідомили</a> в КП «Інформаційні системи».</p>
+<p>Наразі опалення відсутнє за такими адресами:</p>
+<ul>
+<li>проспект Гімназичний: будинки № 22, 53;</li>
+<li>вулиця Вокзальна: будинки № 6, 8, 12А, 14;</li>
+<li>вулиця Головна Селищна: будинки № 9, 11А;</li>
+<li>вулиця Білоцерківська: будинки № 4, 5 (приватний сектор), 6;</li>
+<li>вулиця Обухівська: будинки № 1А, 3А, 5.</li>
+</ul>
+<p>Терміни завершення ремонтних робіт наразі не повідомляють — про відновлення теплопостачання мешканцям обіцяють сповістити додатково.</p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2022/09/батарея.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2022/09/батарея.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2022/09/батарея.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Три хвилини на збори та виїзд під повторні удари: як працюють волонтери ВШР у Дніпрі</title>
 <link>https://dnepr.express/ua/post/tri-hvilini-na-zbori-ta-viyizd-pid-povtorni-udari-yak-pracyuyut-volonteri-vshr-u-dnipri</link>
@@ -2156,45 +2195,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bf96874685794ef9d22f.png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bf96874685794ef9d22f.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f4f0853be100a9e75d84.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>&quot;Tesla на бензині&quot;: у Дніпрі електромобіль заряджали від генератора (відео)</title>
-<link>https://dnepr.info/uk/news/tesla-na-benzini-u-dnipri-elektromobil-zaryadzhali-vid-generatora-video</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/tesla-na-benzini-u-dnipri-elektromobil-zaryadzhali-vid-generatora-video</guid>
-<pubDate>Fri, 04 Dec 2026 18:43:12 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/tesla-na-benzini-u-dnipri-elektromobil-zaryadzhali-vid-generatora-video">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/04/95665daa-911a-4d6c-9dd0-072598a4ad38.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/tesla-na-benzini-u-dnipri-elektromobil-zaryadzhali-vid-generatora-video">
-<figure>
-
-<figcaption>Електромобіль заряджали просто від генератора. Фото з соцмереж </figcaption>
-</figure>
-<p>У Дніпрі помітили незвичний спосіб заряджання електромобіля Tesla. На оприлюдненому в соцмережах відео видно, як до автівки просто на вулиці під'єднали генератор.</p>
-<p>Кадри викликали жваве обговорення серед містян: одні оцінили винахідливість власника, інші не зрозуміли, навіщо купувати електрокар, якщо для його заряджання потрібне пальне.</p>
-<p>Відео з підписом "Ситуація в Дніпрі: Tesla + генератор" поширили в соцмережах. На кадрах автомобіль стоїть на узбіччі, а поруч працює генератор, від якого, судячи з усього, заряджають батарею.</p>
-<p>У коментарях користувачі припускали, що водій міг просто не розрахувати запас ходу. Дехто жартував, що до електромобіля тепер потрібен ще й генератор, а інші звернули увагу на те, що для його роботи також необхідний бензин або дизель.</p>
-<p>Водночас знайшлися й ті, хто підтримав водія. Мовляв, людина просто знайшла вихід із ситуації.</p>
-<p>Дискусія торкнулася й практичності електрокарів під час відключень світла. Частина користувачів поділилася власним досвідом і зазначила, що стежить за рівнем заряду, аби не опинятися в подібній ситуації.</p>
-<p><a href="https://www.facebook.com/loboda.darina.123078/videos/2129914070860057">https://www.facebook.com/loboda.darina.123078/videos/2129914070860057</a></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/04/95665daa-911a-4d6c-9dd0-072598a4ad38.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/tesla-na-benzini-u-dnipri-elektromobil-zaryadzhali-vid-generatora-video">
-<figure>
-
-<figcaption>Електромобіль заряджали просто від генератора. Фото з соцмереж </figcaption>
-</figure>
-<p>У Дніпрі помітили незвичний спосіб заряджання електромобіля Tesla. На оприлюдненому в соцмережах відео видно, як до автівки просто на вулиці під'єднали генератор.</p>
-<p>Кадри викликали жваве обговорення серед містян: одні оцінили винахідливість власника, інші не зрозуміли, навіщо купувати електрокар, якщо для його заряджання потрібне пальне.</p>
-<p>Відео з підписом "Ситуація в Дніпрі: Tesla + генератор" поширили в соцмережах. На кадрах автомобіль стоїть на узбіччі, а поруч працює генератор, від якого, судячи з усього, заряджають батарею.</p>
-<p>У коментарях користувачі припускали, що водій міг просто не розрахувати запас ходу. Дехто жартував, що до електромобіля тепер потрібен ще й генератор, а інші звернули увагу на те, що для його роботи також необхідний бензин або дизель.</p>
-<p>Водночас знайшлися й ті, хто підтримав водія. Мовляв, людина просто знайшла вихід із ситуації.</p>
-<p>Дискусія торкнулася й практичності електрокарів під час відключень світла. Частина користувачів поділилася власним досвідом і зазначила, що стежить за рівнем заряду, аби не опинятися в подібній ситуації.</p>
-<p><a href="https://www.facebook.com/loboda.darina.123078/videos/2129914070860057">https://www.facebook.com/loboda.darina.123078/videos/2129914070860057</a></p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/04/95665daa-911a-4d6c-9dd0-072598a4ad38.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/04/95665daa-911a-4d6c-9dd0-072598a4ad38.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/04/95665daa-911a-4d6c-9dd0-072598a4ad38.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
