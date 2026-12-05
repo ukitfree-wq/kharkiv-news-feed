@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 22:59:06 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 23:02:23 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -705,6 +705,7 @@
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066246" published="2026-12-05T20:37:00Z"/>
 <nfs:also name="Дзеркало тижня" url="https://zn.ua/ukr/WORLD/pid-vidnem-ukrajinski-opozitsioneri-v-ekzili-napali-na-zhurnalistok-slidstvainfo.html" published="2026-12-05T21:05:26Z"/>
 <nfs:also name="Радіо Свобода" url="https://radiosvoboda.org/a/news-slidstvo-info-napad-na-zhurnalistok-avstria/33914021.html" published="2026-12-05T21:13:39Z"/>
+<nfs:also name="NV" url="https://nv.ua/ukr/world/countries/v-avstriji-napali-na-zhurnalistok-slidstvo-info-redakciya-zvernulasya-do-policiji-ta-posolstva-ukrajini-50665540.html" published="2026-12-05T22:41:00Z"/>
 <nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247744.html" published="2026-12-05T22:42:25Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/0/971349/30b8db3eec3dbecba70b9c2a2b8865bb.jpeg?w=900&amp;q=90"/></p>
 <div>
