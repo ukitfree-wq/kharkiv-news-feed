@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:19:08 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:22:14 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -134,6 +134,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="ТСН.ua" url="https://tsn.ua/ukrayina/tsilodobovi-hrafiky-vidkliuchen-skilky-ne-bude-svitla-6-hrudnia-3235935.html" published="2026-12-05T18:10:06Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/economics/2026/12/05/786235_nedilyu_bilshosti_oblastey.html" published="2026-12-05T18:19:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/097/tsn-51cb131e/thumbs/1200x630/96/10/b10e9caca0e6c1a68671d7521f991096.png"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
              Відключення світла в Україні 6 грудня             /              © ТСН        </p> </figcaption> </figure> <p>У неділю, 6 грудня, в усіх регіонах <a href="https://tsn.ua/ukrayina">України</a> протягом доби застосовуватимуть графіки погодинних відключень електроенергії. Для побутових споживачів обсяг обмежень становитиме від 1 до 3 черг, а для промисловості діятимуть графіки обмеження потужності.</p> <p>Про це <a href="https://t.me/Ukrenergo/4382">повідомили</a> в НЕК «Укренерго».</p> <h2>
         Чому в Україні вимикають світло
