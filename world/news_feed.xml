@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 09:15:28 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 09:17:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1511,6 +1511,7 @@
 <nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247588.html" published="2026-12-05T08:47:28Z"/>
 <nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/rf-atakuvala-ukrayinu-balistikoyu-krilatimi-1796460742.html" published="2026-12-05T08:52:22Z"/>
 <nfs:also name="УНІАН" url="https://unian.ua/war/ataka-na-ukrajinu-povitryani-sili-rozkrili-detali-rankovogo-udaru-13581492.html" published="2026-12-05T09:02:39Z"/>
+<nfs:also name="Радіо Свобода" url="https://radiosvoboda.org/a/news-povitryani-syly-zsu-rosiya/33913834.html" published="2026-12-05T09:03:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/a/8/971061/a8e56d85e447941cdb81d5feacdb8aa4.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
