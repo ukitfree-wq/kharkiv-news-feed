@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 17:09:54 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 17:11:52 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -557,6 +557,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/dnipri-vodiy-vaz-obstrilyav-patrulnih-zlovmisnika-1796487190.html" published="2026-12-05T16:50:10Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/05/786221_dnipri_vodiya_zatrimali_pislya.html" published="2026-12-05T17:11:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/1/_18_kvitnya_2026_r_politsiya_strilyanina_golosiyivskiy_rayon__velmart_gettyimages_2272015102_e15da51e0d9fdeb8f835fd3754e03f92_1300x820.jpg"/></p>
 <div>
 <div><p>У Дніпрі правоохоронці повідомили про підозру 47-річному водію автомобіля ВАЗ, який відкрив вогонь у бік патрульних поліцейських.</p></div>
@@ -2551,6 +2552,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247715.html" published="2026-12-05T15:52:00Z"/>
+<nfs:also name="Дзеркало тижня" url="https://zn.ua/ukr/war/nato-mozhe-ne-zastosuvati-stattju-5-pivnichnoatlantichnoho-dohovoru-pislja-napadu-na-estoniju-ekskomanduvach-armiji-shvejtsariji.html" published="2026-12-05T17:09:25Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/12/dswvj/3RhvKOP-PoHY.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>Екскомандувач армії Швейцарії: Побоююся, що ми почнемо реагувати й діяти лише тоді, коли щось трапиться</h1>
