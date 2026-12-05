@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:04:31 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:06:26 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -638,6 +638,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247726.html" published="2026-12-05T17:26:54Z"/>
 <nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/05/786225_z_okupovanoyi_chastini.html" published="2026-12-05T17:39:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-society/4192099-na-pidkontrolnu-ukraini-teritoriu-z-tot-hersonsini-povernuli-cotiroh-ditej.html" published="2026-12-05T18:04:56Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2024/05/34tixgFUhA8o.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>Ще чотирьох дітей повернули на підконтрольну Україні територію з тимчасово окупованої частини Херсонщини – ОВА</h1>
