@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 10:29:46 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 10:32:12 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1261,33 +1261,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/6cb3ec62c70e90c35045.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/6cb3ec62c70e90c35045.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/6cb3ec62c70e90c35045.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Помер відомий харківський науковець</title>
-<link>https://sq.com.ua/ukr/osobistist/04.12.2026/pomer-vidomii-xarkivskii-naukovec</link>
-<guid isPermaLink="true">https://sq.com.ua/ukr/osobistist/04.12.2026/pomer-vidomii-xarkivskii-naukovec</guid>
-<pubDate>Fri, 04 Dec 2026 15:39:00 +0000</pubDate>
-<dc:creator>Status Quo</dc:creator>
-<source url="https://sq.com.ua/ukr/osobistist/04.12.2026/pomer-vidomii-xarkivskii-naukovec">Status Quo</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/12/04/1-sq.jpg"/></p>
-<div><p>На 90-му році життя помер відомий науковець, професор, колишній завідувач кафедри бухгалтерського обліку і фінансів, декан факультету заочної освіти Харківського національного аграрного університету ім. Докучаєва Володимир Семенович Білоусько.</p>
-<p>У 1962 році Володимир Білоусько закінчив цей виш, пройшов етапи трудової діяльності від асистента до професора. </p>
-<p>У 1986–1990 роках очолював кафедру цього вишу, працював заступником декана та проректором.</p>
-<p>Його науково-педагогічний доробок налічує понад 100 наукових і навчально-методичних праць та розробок, а також 10 навчальних посібників. </p>
-<p>Був відзначений почесним званням «Відмінник освіти України» та нагородою «Знак Пошани».</p>
-<p><strong>Джерело:</strong> <a href="https://www.facebook.com/vmeshch/posts/pfbid02GesTnLxs1JjKYCGyZrQiYEq9uXUysfyvtKyDbUhFxncVL1zy35u4QLsJ4uAULPykl">Volodymyr Meshcheriakov/Facebook</a></p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/12/04/1-sq.jpg"/></p>
-<div><p>На 90-му році життя помер відомий науковець, професор, колишній завідувач кафедри бухгалтерського обліку і фінансів, декан факультету заочної освіти Харківського національного аграрного університету ім. Докучаєва Володимир Семенович Білоусько.</p>
-<p>У 1962 році Володимир Білоусько закінчив цей виш, пройшов етапи трудової діяльності від асистента до професора. </p>
-<p>У 1986–1990 роках очолював кафедру цього вишу, працював заступником декана та проректором.</p>
-<p>Його науково-педагогічний доробок налічує понад 100 наукових і навчально-методичних праць та розробок, а також 10 навчальних посібників. </p>
-<p>Був відзначений почесним званням «Відмінник освіти України» та нагородою «Знак Пошани».</p>
-<p><strong>Джерело:</strong> <a href="https://www.facebook.com/vmeshch/posts/pfbid02GesTnLxs1JjKYCGyZrQiYEq9uXUysfyvtKyDbUhFxncVL1zy35u4QLsJ4uAULPykl">Volodymyr Meshcheriakov/Facebook</a></p></div>]]></content:encoded>
-<enclosure url="https://www.sq.com.ua/img/news/2026/12/04/1-sq.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://www.sq.com.ua/img/news/2026/12/04/1-sq.jpg"/>
-<media:content url="https://www.sq.com.ua/img/news/2026/12/04/1-sq.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
