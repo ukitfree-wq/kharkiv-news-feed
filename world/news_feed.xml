@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:49:02 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:52:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -56,6 +56,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LB.ua" url="https://lb.ua/culture/2026/12/05/786243_valeriy_puzik_stav_laureatom.html" published="2026-12-05T18:39:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-culture/4192108-lavreatom-novoi-literaturnoi-premii-grigir-stav-valerij-puzik.html" published="2026-12-05T18:50:25Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/004/38/6b145b1d11a9a.jpeg"/></p><div><p>5 грудня 2026 року в Полтаві нагородили першого лауреата премії «Григір» за найкращу українську книжку короткої прози. Ним став письменник, художник та військовослужбовець Валерій Пузік зі збіркою «Ким ми були».</p> <p>Ім’я переможця оголосили під час урочистої церемонії в Полтаві у день 95-річчя письменника Григора Тютюнника, на честь якого названо відзнаку. Автор отримав статуетку, виготовлену скульптором Володимиром Семківим, грошову винагороду в розмірі 4000 доларів та можливості для промоції і перекладу своєї книжки «Ким ми були» за кордоном.</p> <p>Збірка «Ким ми були» (2025) підсумовує та переосмислює ключові теми й художні пошуки автора. Пережите, побачене й почуте на лінії фронту він трансформує в історії про памʼять, втрати, людську гідність, травматичний досвід і здатність залишатися людяними у нелюдських умовах.</p>
 <div>
 <div>Реклама</div>
