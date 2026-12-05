@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 12:21:55 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 12:23:38 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -851,6 +851,7 @@
 <category>extraction:ok</category>
 <nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/05/786157_rosiya_masovano_atakuvala.html" published="2026-12-05T11:50:00Z"/>
 <nfs:also name="Економічна правда" url="https://epravda.com.ua/biznes/rosiyani-atakuvali-ob-yekti-naftogazu-odrazu-v-troh-oblastyah-828385" published="2026-12-05T11:45:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-economy/4192018-rosia-masovano-atakuvala-obekti-naftogazu-u-troh-oblastah.html" published="2026-12-05T12:19:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/047/60/6b13fa8beb413.jpg"/></p>
 <div><p>Уночі та вранці російські війська масовано атакували об’єкти Групи "Нафтогаз" у трьох областях України. Під обстрілами опинилися газовидобувні потужності на Дніпропетровщині й Харківщині, а також нафтогазова інфраструктура на Кіровоградщині. </p> <p>Про це <a href="https://t.me/NaftogazUA/3072">повідомили в компанії.</a></p> <p>На деяких об’єктах російські війська завдали повторних ударів. Унаслідок атак <b>частину обладнання аварійно зупинили, на кількох локаціях виникли пожежі.</b></p> <p>"Один із майданчиків на Дніпропетровщині зазнав ударів уночі й знову сьогодні вранці. На Харківщині ворог атакував об'єкт зранку, а за кілька годин ударив по ньому знову", – зазначив виконувач обов’язків голови правління "Нафтогазу" Сергій Федоренко.</p> <p>Завдяки вжитим заходам безпеки працівники не постраждали.</p> <p>Наразі на місцях влучань працюють профільні служби. Триває оцінка масштабів руйнувань.</p> <ul> <li>Під час <a href="https://lb.ua/society/2026/12/05/786135_koretskiy_odniieyu_z_osnovnih.html">нічної та ранкової атаки 5 грудня російські війська били</a> по енергетичній, нафтогазовій і залізничній інфраструктурі. </li> </ul></div>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/047/60/6b13fa8beb413.jpg"/></p>
