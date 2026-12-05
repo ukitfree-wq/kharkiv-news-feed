@@ -10,10 +10,28 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 01:39:02 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 01:41:26 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Біля Ормузької протоки розбився американський військовий літак</title>
+<link>https://lb.ua/world/2026/12/05/786063_bilya_ormuzkoyi_protoki.html</link>
+<guid isPermaLink="true">https://lb.ua/world/2026/12/05/786063_bilya_ormuzkoyi_protoki.html</guid>
+<pubDate>Sat, 05 Dec 2026 01:38:00 +0000</pubDate>
+<dc:creator>LB.ua</dc:creator>
+<source url="https://lb.ua/world/2026/12/05/786063_bilya_ormuzkoyi_protoki.html">LB.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LB.ua" url="https://lb.ua/world/2026/12/05/786063_bilya_ormuzkoyi_protoki.html" published="2026-12-05T01:38:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/028/57/6b136b19580f0.jpg"/></p>
+<div><p>Американський винищувач F-16 зазнав катастрофи поблизу Ормузької протоки, після чого військовими було організовано операцію з порятунку пілота.</p> <p>Як пише <a href="https://www.bbc.com/news/articles/ck868y92xjy6o">BBC</a>, пілот катапультувався перед падінням, а згодом безпечно залишив небезпечну зону. За словами президента США Дональда Трампа, зараз він перебуває у хорошому стані. </p> <p>Водночас американські військові розслідують обставини падіння літака. За однією з версій, він був збитий ракетою класу "земля - повітря" іранським Корпусом вартових ісламської революції.</p> <p>Перед катастрофою винищувача армія США повідомляла про ліквідацію в Ормузькій протоці безпілотного корабля, який намагався здійснити мінування акваторії. Це був вже другий такий випадок упродовж тижня. </p> <ul> <li>КВІР погрожував <a href="https://lb.ua/world/2026/12/01/784951_iranskiy_kvir_zbiraietsya.html">силовим методом прорвати блокаду</a>, яку США продовжують утримувати проти іранських портів.</li> </ul></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/028/57/6b136b19580f0.jpg"/></p>
+<div><p>Американський винищувач F-16 зазнав катастрофи поблизу Ормузької протоки, після чого військовими було організовано операцію з порятунку пілота.</p> <p>Як пише <a href="https://www.bbc.com/news/articles/ck868y92xjy6o">BBC</a>, пілот катапультувався перед падінням, а згодом безпечно залишив небезпечну зону. За словами президента США Дональда Трампа, зараз він перебуває у хорошому стані. </p> <p>Водночас американські військові розслідують обставини падіння літака. За однією з версій, він був збитий ракетою класу "земля - повітря" іранським Корпусом вартових ісламської революції.</p> <p>Перед катастрофою винищувача армія США повідомляла про ліквідацію в Ормузькій протоці безпілотного корабля, який намагався здійснити мінування акваторії. Це був вже другий такий випадок упродовж тижня. </p> <ul> <li>КВІР погрожував <a href="https://lb.ua/world/2026/12/01/784951_iranskiy_kvir_zbiraietsya.html">силовим методом прорвати блокаду</a>, яку США продовжують утримувати проти іранських портів.</li> </ul></div>]]></content:encoded>
+<enclosure url="https://i.lb.ua/news/028/57/6b136b19580f0.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://i.lb.ua/news/028/57/6b136b19580f0.jpg"/>
+<media:content url="https://i.lb.ua/news/028/57/6b136b19580f0.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Килимки для ванної відійдуть у минуле у 2027 році: чим їх замінять</title>
 <link>https://unian.ua/curiosities/chem-zamenit-kovrik-dlya-vannoy-luchshie-alternativye-13579329.html</link>
@@ -1438,57 +1456,6 @@
 <enclosure url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205000414-8536.jpg?v=1600-900-363301&amp;w=780&amp;fit=cover" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205000414-8536.jpg?v=1600-900-363301&amp;w=780&amp;fit=cover"/>
 <media:content url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205000414-8536.jpg?v=1600-900-363301&amp;w=780&amp;fit=cover" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Мінус 18% за два дні: біткоїн пережив найрізкіше падіння з 2022 року</title>
-<link>https://zn.ua/ukr/finances/minus-18-za-dva-dni-bitkojin-perezhiv-najrizkishe-padinnja-z-2022-roku.html</link>
-<guid isPermaLink="true">https://zn.ua/ukr/finances/minus-18-za-dva-dni-bitkojin-perezhiv-najrizkishe-padinnja-z-2022-roku.html</guid>
-<pubDate>Fri, 04 Dec 2026 22:18:28 +0000</pubDate>
-<dc:creator>Дзеркало тижня</dc:creator>
-<source url="https://zn.ua/ukr/finances/minus-18-za-dva-dni-bitkojin-perezhiv-najrizkishe-padinnja-z-2022-roku.html">Дзеркало тижня</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/finances/minus-18-za-dva-dni-bitkojin-perezhiv-najrizkishe-padinnja-z-2022-roku.html" published="2026-12-04T22:18:28Z"/>
-<nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066145" published="2026-12-04T23:57:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7081/5_main-v1796422709.webp"/></p>
-<p>У п'ятницю, 4 грудня, біткоїн подешевшав до менш ніж 49 тис. доларів. Від історичного максимуму в 126 тис. доларів він утратив уже понад 60%. Обвал останніх днів почався після того, як Агентство національної безпеки США закликало терміново <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">оновити шифрування</a> через загрозу з боку квантових комп'ютерів. Біткоїн може вдев'яте поспіль завершити тиждень падінням і повторити рекордну серію травня 2022 року, <a href="https://www.coindesk.com/markets/2026/12/04/bitcoin-extends-decline-tests-usd50-000-amid-ai-stock-selloff-quantum-resistant-tokens-rally">повідомляє</a> CoinDesk.</p>
-<p>Біткоїн, як і більшість криптовалют, захищений криптографією з відкритими й приватними ключами. Достатньо потужний квантовий комп'ютер теоретично зміг би обчислити приватний ключ і підписувати транзакції замість власника гаманця. Саме цього ризику злякався ринок, хоча АНБ не заявляло, що біткоїн уже зламано.</p>
-<p>АНБ, Агентство з кібербезпеки та безпеки інфраструктури США (CISA) й Офіс директора з кібербезпеки Білого дому у спільній заяві наголосили, що нові технологічні досягнення не створюють негайної та повсюдної загрози. Атаки, яка зламала б біткоїн, досі ніхто не продемонстрував.</p>
-<p>Тиск на криптовалюту посилює ще й розпродаж на фондовому ринку. Ф'ючерси на індекс технологічних компаній Nasdaq 100 знизилися на 2,2%, після того як Wall Street Journal повідомив, що OpenAI не встигає виконувати внутрішні плани щодо доходів.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/TECHNOLOGIES/tsifrovij-zakhist-pid-zahrozoju-vcheni-pobojujutsja-shcho-shi-vzhe-znajshov-sposib-zlamu-shifruvannja.html">Цифровий захист під загрозою: вчені побоюються, що ШІ вже знайшов спосіб зламу шифрування</a>
-28.11.2026, 11:45
-</div>
-</div>
-</div>
-<p>Індекс страху й жадібності CoinMarketCap за добу опустився із 7 до 4 пунктів. Він вимірює настрої учасників крипторинку за шкалою від 0 до 100: що нижче значення, то сильніше інвестори бояться подальшого падіння. Рівень 4 відповідає «екстремальному страху».</p>
-<p>Історичного максимуму біткоїн досяг у жовтні 2025 року, коли коштував близько 126 тис. доларів. На початку лютого 2026 року крипторинок втратив близько <a href="https://zn.ua/ukr/ECONOMICS/bitkojin-obvalivsja-kriptorinok-vtrativ-blizko-2-triljoniv-dolariv.html">2 трлн доларів</a> від пікових значень. Улітку інвестори почали переводити капітал в <a href="https://zn.ua/ukr/ECONOMICS/kapital-peretikaje-v-shi-ta-kompaniju-maska-chomu-padaje-holovna-kriptovaljuta-reuters.html">акції ШІ-компаній</a>.</p> inserted 
-
-<p>Про те, чому біткоїн утратив статус незалежного активу і як його ціна тепер залежить від політики та монетарних рішень, у статті «<a href="https://zn.ua/ukr/finances/sukupna-kapitalizatsija-rinku-kriptoaktiviv-vtratila-ponad-2-trln-dol-shcho-teper-bude-z-bitcoin.html">Сукупна капіталізація ринку криптоактивів втратила понад 2 трлн дол. Що тепер буде з Bitcoin</a>» пишуть кандидат економічних наук, редактор відділу мікроекономіки та бізнесу ZN.UA <a href="https://zn.ua/ukr/author/sergey__sledz">Сергій Следзь</a> і адвокат <a href="https://zn.ua/ukr/author/vadim-bashta">Вадим Башта</a>.</p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7081/5_main-v1796422709.webp"/></p>
-<p>У п'ятницю, 4 грудня, біткоїн подешевшав до менш ніж 49 тис. доларів. Від історичного максимуму в 126 тис. доларів він утратив уже понад 60%. Обвал останніх днів почався після того, як Агентство національної безпеки США закликало терміново <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">оновити шифрування</a> через загрозу з боку квантових комп'ютерів. Біткоїн може вдев'яте поспіль завершити тиждень падінням і повторити рекордну серію травня 2022 року, <a href="https://www.coindesk.com/markets/2026/12/04/bitcoin-extends-decline-tests-usd50-000-amid-ai-stock-selloff-quantum-resistant-tokens-rally">повідомляє</a> CoinDesk.</p>
-<p>Біткоїн, як і більшість криптовалют, захищений криптографією з відкритими й приватними ключами. Достатньо потужний квантовий комп'ютер теоретично зміг би обчислити приватний ключ і підписувати транзакції замість власника гаманця. Саме цього ризику злякався ринок, хоча АНБ не заявляло, що біткоїн уже зламано.</p>
-<p>АНБ, Агентство з кібербезпеки та безпеки інфраструктури США (CISA) й Офіс директора з кібербезпеки Білого дому у спільній заяві наголосили, що нові технологічні досягнення не створюють негайної та повсюдної загрози. Атаки, яка зламала б біткоїн, досі ніхто не продемонстрував.</p>
-<p>Тиск на криптовалюту посилює ще й розпродаж на фондовому ринку. Ф'ючерси на індекс технологічних компаній Nasdaq 100 знизилися на 2,2%, після того як Wall Street Journal повідомив, що OpenAI не встигає виконувати внутрішні плани щодо доходів.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/TECHNOLOGIES/tsifrovij-zakhist-pid-zahrozoju-vcheni-pobojujutsja-shcho-shi-vzhe-znajshov-sposib-zlamu-shifruvannja.html">Цифровий захист під загрозою: вчені побоюються, що ШІ вже знайшов спосіб зламу шифрування</a>
-28.11.2026, 11:45
-</div>
-</div>
-</div>
-<p>Індекс страху й жадібності CoinMarketCap за добу опустився із 7 до 4 пунктів. Він вимірює настрої учасників крипторинку за шкалою від 0 до 100: що нижче значення, то сильніше інвестори бояться подальшого падіння. Рівень 4 відповідає «екстремальному страху».</p>
-<p>Історичного максимуму біткоїн досяг у жовтні 2025 року, коли коштував близько 126 тис. доларів. На початку лютого 2026 року крипторинок втратив близько <a href="https://zn.ua/ukr/ECONOMICS/bitkojin-obvalivsja-kriptorinok-vtrativ-blizko-2-triljoniv-dolariv.html">2 трлн доларів</a> від пікових значень. Улітку інвестори почали переводити капітал в <a href="https://zn.ua/ukr/ECONOMICS/kapital-peretikaje-v-shi-ta-kompaniju-maska-chomu-padaje-holovna-kriptovaljuta-reuters.html">акції ШІ-компаній</a>.</p> inserted 
-
-<p>Про те, чому біткоїн утратив статус незалежного активу і як його ціна тепер залежить від політики та монетарних рішень, у статті «<a href="https://zn.ua/ukr/finances/sukupna-kapitalizatsija-rinku-kriptoaktiviv-vtratila-ponad-2-trln-dol-shcho-teper-bude-z-bitcoin.html">Сукупна капіталізація ринку криптоактивів втратила понад 2 трлн дол. Що тепер буде з Bitcoin</a>» пишуть кандидат економічних наук, редактор відділу мікроекономіки та бізнесу ZN.UA <a href="https://zn.ua/ukr/author/sergey__sledz">Сергій Следзь</a> і адвокат <a href="https://zn.ua/ukr/author/vadim-bashta">Вадим Башта</a>.</p>]]></content:encoded>
-<enclosure url="https://zn.ua/img/article/7081/5_main-v1796422709.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://zn.ua/img/article/7081/5_main-v1796422709.webp"/>
-<media:content url="https://zn.ua/img/article/7081/5_main-v1796422709.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
