@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:02:17 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:04:31 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -2661,6 +2661,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="ТСН.ua" url="https://tsn.ua/svit/u-rosiyi-povistky-pochaly-nadsylaty-navit-zinkam-studentkam-vysuvaiut-ultymatumy-3235923.html" published="2026-12-05T17:00:43Z"/>
+<nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/moskvi-studentki-i-vipusknitsi-vishiv-otrimuyut-1796491707.html" published="2026-12-05T18:02:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/115/tsn-d1c7980c2793b1401d3d1b4f99d2baf6/thumbs/1200x630/9e/75/859e8f993c294641265829927d74759e.jpeg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
              Мобілізація в Росії             /              © Associated Press        </p> </figcaption> </figure> <p>У Росії електронні повістки до військкоматів почали надходити не лише чоловікам, а й студенткам та випускницям технічних спеціальностей. Дівчат попереджають про можливі обмеження в разі неявки, а самі військкомати не можуть надати їм чітких пояснень щодо отриманих повідомлень. </p> <p>Про це повідомляє Telegram-канал <a href="https://t.me/ostorozhno_novosti/57899">«Осторожно, новости»</a>.</p> <p>За інформацією видання, електронні повістки надійшли випускницям Російського державного університету нафти і газу імені Губкіна, які навчалися за спеціальністю «Інформатика та обчислювальна техніка».</p> <p>Повідомлення прийшли з номера, який належить Міністерству оборони РФ. У них зазначалося, що дівчатам необхідно з’явитися до військкомату. Посилання, прикріплене до повідомлення, веде до реєстру повісток, де також міститься попередження про застосування «тимчасових заходів» у разі неявки у визначений термін.</p> <p>Випускниці звернулися до військкоматів за місцем реєстрації та фактичного проживання, однак отримали різні пояснення. В одному закладі їм заявили, що потрібно прийти для уточнення даних, оскільки там не знають про розсилку. В іншому повідомили, що сталася помилка, і порадили звернутися до Московського військового комісаріату.</p> <figure data-gallery=""> <div> <img alt=" / © із соцмереж" src="https://img.tsn.ua/cached/769/tsn-51cb131e/thumbs/x/20/b5/7f69ebf40e4da931b20ed3ea7b4cb520.jpg"/> </div> <figcaption> <p>
                                      © із соцмереж        </p> </figcaption> </figure> <p>«Інформація у військкоматів різниться, і порядок дій також різний. Що робити — незрозуміло. А повістки вже вручили», — розповіли випускниці.</p> <h2>
