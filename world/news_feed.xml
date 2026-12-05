@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 04 Dec 2026 23:59:06 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 00:02:07 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -817,6 +817,7 @@
 <nfs:also name="Дзеркало тижня" url="https://zn.ua/ukr/POLITICS/slovo-za-moskvoju-ukrajina-ssha-ta-jevropa-vimahajut-vid-rosiji-nazvati-datu-perehovoriv.html" published="2026-12-04T22:47:05Z"/>
 <nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066144" published="2026-12-04T22:58:00Z"/>
 <nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/05/786057_ukrayina_ssha_ievropa_povnistyu.html" published="2026-12-04T23:18:00Z"/>
+<nfs:also name="УНІАН" url="https://unian.ua/world/ukrajina-ssha-yes-ta-nato-zayavili-pro-gotovnist-do-mirnih-peregovoriv-iz-rf-13581372.html" published="2026-12-04T23:58:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205000414-8536.jpg?v=1600-900-363301&amp;w=780&amp;fit=cover"/></p>
 <div>
 <figure>
@@ -921,6 +922,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/finances/minus-18-za-dva-dni-bitkojin-perezhiv-najrizkishe-padinnja-z-2022-roku.html" published="2026-12-04T22:18:28Z"/>
+<nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066145" published="2026-12-04T23:57:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7081/5_main-v1796422709.webp"/></p>
 <p>У п'ятницю, 4 грудня, біткоїн подешевшав до менш ніж 49 тис. доларів. Від історичного максимуму в 126 тис. доларів він утратив уже понад 60%. Обвал останніх днів почався після того, як Агентство національної безпеки США закликало терміново <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">оновити шифрування</a> через загрозу з боку квантових комп'ютерів. Біткоїн може вдев'яте поспіль завершити тиждень падінням і повторити рекордну серію травня 2022 року, <a href="https://www.coindesk.com/markets/2026/12/04/bitcoin-extends-decline-tests-usd50-000-amid-ai-stock-selloff-quantum-resistant-tokens-rally">повідомляє</a> CoinDesk.</p>
 <p>Біткоїн, як і більшість криптовалют, захищений криптографією з відкритими й приватними ключами. Достатньо потужний квантовий комп'ютер теоретично зміг би обчислити приватний ключ і підписувати транзакції замість власника гаманця. Саме цього ризику злякався ринок, хоча АНБ не заявляло, що біткоїн уже зламано.</p>
