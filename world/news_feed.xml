@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 09:25:30 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 09:27:11 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -912,6 +912,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Радіо Свобода" url="https://radiosvoboda.org/a/news-kaniv-hreblya-damba-ataka/33913819.html" published="2026-12-05T08:26:57Z"/>
 <nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247590.html" published="2026-12-05T08:48:19Z"/>
+<nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066175" published="2026-12-05T09:20:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://gdb.rferl.org/e55d3327-430e-4c14-4fad-08df13aec0bb_w250_r1_s.jpg"/></p><div>
 <div>
 <div>
