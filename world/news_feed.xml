@@ -10,10 +10,58 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 00:02:07 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 00:03:28 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Росія відповіла МАГАТЕ щодо вибуху в Сарові і заперечила зовнішній вплив</title>
+<link>https://rbc.ua/rus/news/rosiya-vidpovila-magate-shchodo-vibuhu-sarovi-1796428863.html</link>
+<guid isPermaLink="true">https://rbc.ua/rus/news/rosiya-vidpovila-magate-shchodo-vibuhu-sarovi-1796428863.html</guid>
+<pubDate>Sat, 05 Dec 2026 00:01:03 +0000</pubDate>
+<dc:creator>РБК-Україна</dc:creator>
+<source url="https://rbc.ua/rus/news/rosiya-vidpovila-magate-shchodo-vibuhu-sarovi-1796428863.html">РБК-Україна</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/rosiya-vidpovila-magate-shchodo-vibuhu-sarovi-1796428863.html" published="2026-12-05T00:01:03Z"/>
+<description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/g/_grossi_gettyimages_1239005665_5167d9a04176d1773528b0bb8433329a_1300x820.jpg"/></p>
+<div>
+<div><p>У закритому місті Саров після вибуху в ядерному центрі скасували концерт і дитячий захід. Росія тим часом передала МАГАТЕ дані про інцидент і заперечила будь-який зовнішній вплив.</p></div>
+<div>
+<p>Про це повідомляє <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на <a href="https://www.reuters.com/world/russian-nuclear-research-centre-reports-serious-incident-says-there-is-no-risk-2026-12-04/">Reuters</a> та The <a href="https://www.wsj.com/world/russia/explosion-at-russian-nuclear-research-facility-kills-five-7898a746">Wall Street Journal</a>.</p>
+</div>
+<div>
+<p>За словами місцевих жителів, у п'ятницю та суботу в місті мали відбутися музичний концерт і дитячий захід. Обидва скасували.</p>
+<p>Один із батьків, чия дитина мала піти на захід у Палаці дитячої творчості, розповів, що скасування викликало "певну паніку". Водночас уранці в п'ятницю адміністрація Сарова запевняла, що місто живе звичним життям, і спростовувала чутки про скасування уроків у школах.</p>
+<p>Інший співрозмовник агентства розповів, що наслідки вибуху ліквідовували власні рятувальні служби ядерного центру, міські служби не залучали. За його словами, у багатьох жителів Сарова є дозиметри, і про підвищення радіаційного фону не повідомляли.</p>
+<p>Аварія сталася ще в четвер увечері, приблизно о 21:00, але повідомили про неї лише в п'ятницю вранці.</p>
+<h2>Росія відповіла МАГАТЕ</h2>
+<p>Як писала The Wall Street Journal, спершу МАГАТЕ не вдавалося отримати інформацію від російської сторони. Пізно ввечері Росія все ж відповіла на запит.</p>
+<p>Москва заявила агентству, що інцидент стосується промислової безпеки і не пов'язаний із зовнішнім впливом.</p>
+<p>Глава "Росатому" <strong>Олексій Ліхачов</strong> <a href="https://www.interfax.ru/amp/1133481">повідомив</a>, що загиблі були висококваліфікованими фахівцями зі стажем від 10 до понад 20 років. Зараз оцінюють збитки, після чого держкорпорація планує відновлювати цех.</p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/g/_grossi_gettyimages_1239005665_5167d9a04176d1773528b0bb8433329a_1300x820.jpg"/></p>
+<div>
+<div><p>У закритому місті Саров після вибуху в ядерному центрі скасували концерт і дитячий захід. Росія тим часом передала МАГАТЕ дані про інцидент і заперечила будь-який зовнішній вплив.</p></div>
+<div>
+<p>Про це повідомляє <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на <a href="https://www.reuters.com/world/russian-nuclear-research-centre-reports-serious-incident-says-there-is-no-risk-2026-12-04/">Reuters</a> та The <a href="https://www.wsj.com/world/russia/explosion-at-russian-nuclear-research-facility-kills-five-7898a746">Wall Street Journal</a>.</p>
+</div>
+<div>
+<p>За словами місцевих жителів, у п'ятницю та суботу в місті мали відбутися музичний концерт і дитячий захід. Обидва скасували.</p>
+<p>Один із батьків, чия дитина мала піти на захід у Палаці дитячої творчості, розповів, що скасування викликало "певну паніку". Водночас уранці в п'ятницю адміністрація Сарова запевняла, що місто живе звичним життям, і спростовувала чутки про скасування уроків у школах.</p>
+<p>Інший співрозмовник агентства розповів, що наслідки вибуху ліквідовували власні рятувальні служби ядерного центру, міські служби не залучали. За його словами, у багатьох жителів Сарова є дозиметри, і про підвищення радіаційного фону не повідомляли.</p>
+<p>Аварія сталася ще в четвер увечері, приблизно о 21:00, але повідомили про неї лише в п'ятницю вранці.</p>
+<h2>Росія відповіла МАГАТЕ</h2>
+<p>Як писала The Wall Street Journal, спершу МАГАТЕ не вдавалося отримати інформацію від російської сторони. Пізно ввечері Росія все ж відповіла на запит.</p>
+<p>Москва заявила агентству, що інцидент стосується промислової безпеки і не пов'язаний із зовнішнім впливом.</p>
+<p>Глава "Росатому" <strong>Олексій Ліхачов</strong> <a href="https://www.interfax.ru/amp/1133481">повідомив</a>, що загиблі були висококваліфікованими фахівцями зі стажем від 10 до понад 20 років. Зараз оцінюють збитки, після чого держкорпорація планує відновлювати цех.</p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://www.rbc.ua/static/img/_/g/_grossi_gettyimages_1239005665_5167d9a04176d1773528b0bb8433329a_1300x820.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.rbc.ua/static/img/_/g/_grossi_gettyimages_1239005665_5167d9a04176d1773528b0bb8433329a_1300x820.jpg"/>
+<media:content url="https://www.rbc.ua/static/img/_/g/_grossi_gettyimages_1239005665_5167d9a04176d1773528b0bb8433329a_1300x820.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Сили безпілотних систем уразили рідкісну бронемашину росіян на Запоріжжі</title>
 <link>https://ukrinform.ua/rubric-ato/4191710-sili-bezpilotnih-sistem-urazili-ridkisnu-bronemasinu-rosian-na-zaporizzi.html</link>
@@ -1585,138 +1633,6 @@
 <enclosure url="https://zn.ua/img/article/7081/3_main-v1796421520.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://zn.ua/img/article/7081/3_main-v1796421520.webp"/>
 <media:content url="https://zn.ua/img/article/7081/3_main-v1796421520.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Нічна атака РФ: у низці областей оголосили повітряну тривогу через загрозу БПЛА</title>
-<link>https://nv.ua/ukr/ukraine/events/ataka-rf-na-ukrajinu-4-grudnya-povitryani-sili-povidomili-pro-zagrozu-bpla-mapa-povitryanih-trivog-50665382.html</link>
-<guid isPermaLink="true">https://nv.ua/ukr/ukraine/events/ataka-rf-na-ukrajinu-4-grudnya-povitryani-sili-povidomili-pro-zagrozu-bpla-mapa-povitryanih-trivog-50665382.html</guid>
-<pubDate>Fri, 04 Dec 2026 21:57:00 +0000</pubDate>
-<dc:creator>NV</dc:creator>
-<source url="https://nv.ua/ukr/ukraine/events/ataka-rf-na-ukrajinu-4-grudnya-povitryani-sili-povidomili-pro-zagrozu-bpla-mapa-povitryanih-trivog-50665382.html">NV</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="NV" url="https://nv.ua/ukr/ukraine/events/ataka-rf-na-ukrajinu-4-grudnya-povitryani-sili-povidomili-pro-zagrozu-bpla-mapa-povitryanih-trivog-50665382.html" published="2026-12-04T21:57:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/025/original/af0c70ab09b1ef8edc5dfc914a45c6ec.png?q=85&amp;stamp=20261204233306&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Ввечері п’ятниці, 4 грудня, російські війська <a href="https://nv.ua/ukr/ukraine/events/u-kiyevi-prolunali-vibuhi-stolicya-perebuvaye-pid-atakoyu-balistiki-50665362.html">атакували Україну безпілотниками</a>. У низці областей оголосили повітряну тривогу.</p>
-</div>
-<div>
-<p><b>23:57</b>. Повітряні сили про рух БПЛА:</p><ul><li>БПЛА у напрямку Шевченкового на Харківщині зі сходу;</li><li>реактивний БПЛА на Велику Олександрівку (Херсонщина).</li></ul><p>За <a href="https://t.me/kpszsu/102074">інформацією</a> Повітряних сил, російські БПЛА фіксують:</p>
-<div>
-<div>Реклама</div>
-</div>
-<ul><li>на Кіровоградщині курсом на Олександрівку;</li><li>курсом на Запоріжжя;</li><li>в напрямку Черкас з півдня.</li></ul>
-<div data-position="center">
-<div>
-<div>
-
-</div>
-<div>
-<div>
-                                            Мапа повітряних тривог в Україні станом на 23:23 4 грудня 2026 року
-                         / 
-
-                                                    Фото: alerts.in.ua
-                                                            </div>
-</div>
-</div>
-</div>
-<p>Ввечері 4 грудня росіяни вдарили балістикою по Києву. Внаслідок атаки загинула людина, є постраждалі, серед них двоє 16-річних хлопців. У кількох районах столиці зафіксували пошкодження житлових будинків.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/mikita-dnyeprovskiy.html">
-                    Микита Днєпровський
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?TD2R"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/025/original/af0c70ab09b1ef8edc5dfc914a45c6ec.png?q=85&amp;stamp=20261204233306&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Ввечері п’ятниці, 4 грудня, російські війська <a href="https://nv.ua/ukr/ukraine/events/u-kiyevi-prolunali-vibuhi-stolicya-perebuvaye-pid-atakoyu-balistiki-50665362.html">атакували Україну безпілотниками</a>. У низці областей оголосили повітряну тривогу.</p>
-</div>
-<div>
-<p><b>23:57</b>. Повітряні сили про рух БПЛА:</p><ul><li>БПЛА у напрямку Шевченкового на Харківщині зі сходу;</li><li>реактивний БПЛА на Велику Олександрівку (Херсонщина).</li></ul><p>За <a href="https://t.me/kpszsu/102074">інформацією</a> Повітряних сил, російські БПЛА фіксують:</p>
-<div>
-<div>Реклама</div>
-</div>
-<ul><li>на Кіровоградщині курсом на Олександрівку;</li><li>курсом на Запоріжжя;</li><li>в напрямку Черкас з півдня.</li></ul>
-<div data-position="center">
-<div>
-<div>
-
-</div>
-<div>
-<div>
-                                            Мапа повітряних тривог в Україні станом на 23:23 4 грудня 2026 року
-                         / 
-
-                                                    Фото: alerts.in.ua
-                                                            </div>
-</div>
-</div>
-</div>
-<p>Ввечері 4 грудня росіяни вдарили балістикою по Києву. Внаслідок атаки загинула людина, є постраждалі, серед них двоє 16-річних хлопців. У кількох районах столиці зафіксували пошкодження житлових будинків.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/mikita-dnyeprovskiy.html">
-                    Микита Днєпровський
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?TD2R"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/025/original/af0c70ab09b1ef8edc5dfc914a45c6ec.png?q=85&amp;stamp=20261204233306&amp;f=webp" type="image/png" length="0"/>
-<media:thumbnail url="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/025/original/af0c70ab09b1ef8edc5dfc914a45c6ec.png?q=85&amp;stamp=20261204233306&amp;f=webp"/>
-<media:content url="https://static.nv.ua/shared/system/MediaPhoto/images/000/621/025/original/af0c70ab09b1ef8edc5dfc914a45c6ec.png?q=85&amp;stamp=20261204233306&amp;f=webp" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
