@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 15:49:31 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 15:52:04 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -178,6 +178,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/war/u-minoboroni-pojasnili-jak-narakhovuvatimut-dodatkovi-viplati-vijskovi-na-fronti-jikh-ne-otrimajut.html" published="2026-12-05T15:39:47Z"/>
+<nfs:also name="ТСН.ua" url="https://tsn.ua/groshi/40-tysiach-hryven-dlia-viyskovykh-plius-do-vyplat-chy-novyy-rozmir-hroshovoho-zabezpechennia-detali-pidvyshchennia-3235879.html" published="2026-12-05T15:42:31Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/forall/u/518/53/IMG_20261205_164525_096.jpg"/></p><p> У Міністерстві оборони України пояснили, що з 1 січня наступного року військові всіх складових Сил оборони, які не виконують завдання в зоні бойових дій, <a href="https://zn.ua/ukr/finances/zelenskij-poobitsjav-vijskovim-shchonajmenshe-40-tis-hrn-na-ruki-z-novoho-roku.html">отримуватимуть 40 тисяч гривень.</a> У відомстві <a href="https://t.me/ministry_of_defense_ua/16736">вказали,</a> що на ці виплати потрібно виділити понад 100 мільярдів гривень із державного бюджету. </p>
 <p>У Міноборони наголосили, що <strong>збільшиться сума додаткової винагороди, а не основного грошового забезпечення.</strong> Цю винагороду отримають військові, які перебувають на ротації, поза районами виконання завдань, у відрядженні або проходять лікування. Категорію військових, які отримуватимуть ці виплати, хочуть розширити. Йдеться про захисників у відпустці та військовослужбовців змінного складу навчальних центрів. </p>
 <p><figure><a href="https://zn.ua/ukr/war/u-minoboroni-pojasnili-jak-narakhovuvatimut-dodatkovi-viplati-vijskovi-na-fronti-jikh-ne-otrimajut.html"></a><figcaption><div><span>Міноборони України</span></div></figcaption></figure></p>
