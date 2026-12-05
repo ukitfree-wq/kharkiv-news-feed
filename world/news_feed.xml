@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 11:02:14 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 11:04:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -148,6 +148,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247642.html" published="2026-12-05T10:56:08Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-society/4191997-u-kievi-za-ucastu-prezidenta-vidbuvsa-tretij-vijskovij-molitovnij-snidanok.html" published="2026-12-05T11:03:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/12/fflbk/_mTJtX1Z-AU1.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>Зеленський: росіяни вірять у ракети та "шахеди" замість Бога</h1>
