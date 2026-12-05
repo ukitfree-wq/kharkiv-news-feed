@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 07:53:19 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 07:55:17 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -142,6 +142,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4191926-dvoe-zagiblih-i-17-postrazdalih-naslidki-atak-rf-z-vecora-zafiksovani-u-cotiroh-rajonah-kieva.html" published="2026-12-05T07:31:00Z"/>
+<nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247578.html" published="2026-12-05T07:54:04Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/a70e6ca96f0b1ed5b4d7.jpg"/></p>
 <div>
 <div>Наслідки російської атаки по Києву з вечора 4 грудня зафіксовані у чотирьох районах, дві людини загинули та 17 постраждали.</div>
@@ -338,6 +339,110 @@
 <media:thumbnail url="https://media.interfax.com.ua/media/thumbs/images/2026/10/jpepu/dHi3GMD0m93A.jpg"/>
 <media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/10/jpepu/dHi3GMD0m93A.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/10/yfsol/rmBrEmRvAjpW.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У ЗСУ пояснили, з чим пов&apos;язані 80% проблем із впровадженням військових інновацій</title>
+<link>https://news.liga.net/ua/war/news/u-zsu-poiasnyly-z-chym-poviazani-80-problem-iz-vprovadzhenniam-viyskovykh-innovatsiy</link>
+<guid isPermaLink="true">https://news.liga.net/ua/war/news/u-zsu-poiasnyly-z-chym-poviazani-80-problem-iz-vprovadzhenniam-viyskovykh-innovatsiy</guid>
+<pubDate>Sat, 05 Dec 2026 07:26:00 +0000</pubDate>
+<dc:creator>LIGA.net</dc:creator>
+<source url="https://news.liga.net/ua/war/news/u-zsu-poiasnyly-z-chym-poviazani-80-problem-iz-vprovadzhenniam-viyskovykh-innovatsiy">LIGA.net</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LIGA.net" url="https://news.liga.net/ua/war/news/u-zsu-poiasnyly-z-chym-poviazani-80-problem-iz-vprovadzhenniam-viyskovykh-innovatsiy" published="2026-12-05T07:26:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;w=780&amp;fit=cover"/></p>
+<div>
+<figure>
+<a href="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;fit=cover">
+ </a>
+<figcaption>Панельна дискусія на форумі Defence Pulse 2026 (Фото: Анастасія Дейна / LIGA.net)</figcaption> </figure>
+<p>Українська армія у 2027 році потребуватиме складніших технологічних рішень, однак є системна проблема з їхнім впровадженням, заявив заступник головнокомандувача ЗСУ Артем Мартиненко під час форуму Defence Pulse у Києві.</p><div> <div> <div>Розумійте більше, ніж заголовки.</div> <div>Пояснюємо, що стоїть за новинами і що це означає для вас.</div> </div> <div> <div>            Без зобов'язань. Скасуйте у будь-який момент.        </div> <div>                Вже маєте LIGA PRO?                <span>Авторизуйтесь</span> </div> </div> <div> <div> <div> <span>Бачте наслідки подій — для життя, бізнесу і рішень</span> </div> <div> <span>Орієнтуйтеся швидко, коли немає часу на десятки джерел</span> </div> <div> <span>Аналітика редакції, яка пояснює, а не переказує</span> </div> <div> <span>Незалежна редакція з 1997 року</span> </div> </div> <div> <div>                        Усередині:                    </div> <div>                            AI-помічник                        </div> <div>                            персональна стрічка тем                        </div> <div>                            аудіоверсії статей                        </div> <div>                            архів з 1997 року                        </div> <div>                            без реклами                        </div> </div> </div> </div>
+<div><a href="https://www.liga.net/ua/tag/anatoliy-hrapchinskiy">анатолій храпчинський</a><a href="https://www.liga.net/ua/tag/viiskovi-tekhnolohii">військові технології</a><a href="https://www.liga.net/ua/tag/viiskovi-innovatsii">військові інновації</a><a href="https://www.liga.net/ua/tag/artem-martynenko">Артем Мартиненко</a><a href="https://www.liga.net/ua/tag/defence-pulse">Defence Pulse</a></div>
+<div>
+<div>
+<h4>Актуальне</h4>
+</div>
+<div>
+<a href="https://news.liga.net/ua/war/news/rf-chetvertyy-den-pospil-atakuie-kyiv-znov-byla-balistykoiu-ie-zahybli-poshkodzheno-ofis-suspilnoho">
+<h4 data-vr-headline="">РФ четвертий день поспіль атакує Київ: знов била балістикою, є загиблі, пошкоджено офіс Суспільного</h4>
+</a>
+<div>
+Вчора о 23:12
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/operatsiia-kyt-na-oleksandrivskomu-napriamku-dshv-rozpovily-pro-nayskladnishe-zavdannia">
+<h4 data-vr-headline="">Операція "Кит" на Олександрівському напрямку: ДШВ розповіли про найскладніше завдання</h4>
+</a>
+<div>
+Вчора о 21:57
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/desantnyky-rosiiany-sami-pospryialy-nastupu-na-oleksandrivskomu-napriamku">
+<h4 data-vr-headline="">Десантники: росіяни самі посприяли наступу на Олександрівському напрямку</h4>
+</a>
+<div>
+Вчора о 17:44
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/operatsiia-kyt-u-dshv-ozvuchyly-spivvidnoshennia-vtrat-mizh-ukrainoiu-i-rosiieiu">
+<h4 data-vr-headline="">Операція "Кит". У ДШВ озвучили співвідношення втрат між Україною і Росією</h4>
+</a>
+<div>
+Вчора о 17:36
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/meksyka-zvernetsia-do-rosii-cherez-verbuvannia-svoikh-hromadian-na-viynu-proty-ukrainy">
+<h4 data-vr-headline="">Мексика звернеться до Росії через вербування своїх громадян на війну проти України</h4>
+</a>
+<div>
+Вчора о 14:12
+<a href="https://news.liga.net/ua">Новини</a> </div>
+</div>
+</div> </div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;w=780&amp;fit=cover"/></p>
+<div>
+<figure>
+<a href="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;fit=cover">
+ </a>
+<figcaption>Панельна дискусія на форумі Defence Pulse 2026 (Фото: Анастасія Дейна / LIGA.net)</figcaption> </figure>
+<p>Українська армія у 2027 році потребуватиме складніших технологічних рішень, однак є системна проблема з їхнім впровадженням, заявив заступник головнокомандувача ЗСУ Артем Мартиненко під час форуму Defence Pulse у Києві.</p><div> <div> <div>Розумійте більше, ніж заголовки.</div> <div>Пояснюємо, що стоїть за новинами і що це означає для вас.</div> </div> <div> <div>            Без зобов'язань. Скасуйте у будь-який момент.        </div> <div>                Вже маєте LIGA PRO?                <span>Авторизуйтесь</span> </div> </div> <div> <div> <div> <span>Бачте наслідки подій — для життя, бізнесу і рішень</span> </div> <div> <span>Орієнтуйтеся швидко, коли немає часу на десятки джерел</span> </div> <div> <span>Аналітика редакції, яка пояснює, а не переказує</span> </div> <div> <span>Незалежна редакція з 1997 року</span> </div> </div> <div> <div>                        Усередині:                    </div> <div>                            AI-помічник                        </div> <div>                            персональна стрічка тем                        </div> <div>                            аудіоверсії статей                        </div> <div>                            архів з 1997 року                        </div> <div>                            без реклами                        </div> </div> </div> </div>
+<div><a href="https://www.liga.net/ua/tag/anatoliy-hrapchinskiy">анатолій храпчинський</a><a href="https://www.liga.net/ua/tag/viiskovi-tekhnolohii">військові технології</a><a href="https://www.liga.net/ua/tag/viiskovi-innovatsii">військові інновації</a><a href="https://www.liga.net/ua/tag/artem-martynenko">Артем Мартиненко</a><a href="https://www.liga.net/ua/tag/defence-pulse">Defence Pulse</a></div>
+<div>
+<div>
+<h4>Актуальне</h4>
+</div>
+<div>
+<a href="https://news.liga.net/ua/war/news/rf-chetvertyy-den-pospil-atakuie-kyiv-znov-byla-balistykoiu-ie-zahybli-poshkodzheno-ofis-suspilnoho">
+<h4 data-vr-headline="">РФ четвертий день поспіль атакує Київ: знов била балістикою, є загиблі, пошкоджено офіс Суспільного</h4>
+</a>
+<div>
+Вчора о 23:12
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/operatsiia-kyt-na-oleksandrivskomu-napriamku-dshv-rozpovily-pro-nayskladnishe-zavdannia">
+<h4 data-vr-headline="">Операція "Кит" на Олександрівському напрямку: ДШВ розповіли про найскладніше завдання</h4>
+</a>
+<div>
+Вчора о 21:57
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/desantnyky-rosiiany-sami-pospryialy-nastupu-na-oleksandrivskomu-napriamku">
+<h4 data-vr-headline="">Десантники: росіяни самі посприяли наступу на Олександрівському напрямку</h4>
+</a>
+<div>
+Вчора о 17:44
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/operatsiia-kyt-u-dshv-ozvuchyly-spivvidnoshennia-vtrat-mizh-ukrainoiu-i-rosiieiu">
+<h4 data-vr-headline="">Операція "Кит". У ДШВ озвучили співвідношення втрат між Україною і Росією</h4>
+</a>
+<div>
+Вчора о 17:36
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/war/news/meksyka-zvernetsia-do-rosii-cherez-verbuvannia-svoikh-hromadian-na-viynu-proty-ukrainy">
+<h4 data-vr-headline="">Мексика звернеться до Росії через вербування своїх громадян на війну проти України</h4>
+</a>
+<div>
+Вчора о 14:12
+<a href="https://news.liga.net/ua">Новини</a> </div>
+</div>
+</div> </div>]]></content:encoded>
+<enclosure url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;w=780&amp;fit=cover" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;w=780&amp;fit=cover"/>
+<media:content url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/05/20261205092404-2033.jpg?v=2000-1500-2272987&amp;w=780&amp;fit=cover" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Американський F-16 зазнав аварії поблизу Ормузької протоки: пілота врятували</title>
@@ -2245,22 +2350,6 @@
 <enclosure url="https://static.nv.ua/shared/system/Article/posters/003/415/333/original/c16c77ae74f13664c819bdcc01211074.png?q=85&amp;stamp=20261205081756&amp;f=webp" type="image/png" length="0"/>
 <media:thumbnail url="https://static.nv.ua/shared/system/Article/posters/003/415/333/original/c16c77ae74f13664c819bdcc01211074.png?q=85&amp;stamp=20261205081756&amp;f=webp"/>
 <media:content url="https://static.nv.ua/shared/system/Article/posters/003/415/333/original/c16c77ae74f13664c819bdcc01211074.png?q=85&amp;stamp=20261205081756&amp;f=webp" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Як чорний шоколад впливає на серце, кишківник та настрій: відомі результати дослідження</title>
-<link>https://unian.ua/curiosities/chorniy-shokolad-skilki-mozhna-vzhivati-ta-yak-chasto-13581246.html</link>
-<guid isPermaLink="true">https://unian.ua/curiosities/chorniy-shokolad-skilki-mozhna-vzhivati-ta-yak-chasto-13581246.html</guid>
-<pubDate>Sat, 05 Dec 2026 06:21:00 +0000</pubDate>
-<dc:creator>УНІАН</dc:creator>
-<source url="https://unian.ua/curiosities/chorniy-shokolad-skilki-mozhna-vzhivati-ta-yak-chasto-13581246.html">УНІАН</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="УНІАН" url="https://unian.ua/curiosities/chorniy-shokolad-skilki-mozhna-vzhivati-ta-yak-chasto-13581246.html" published="2026-12-05T06:21:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://images.unian.net/photos/2026_12/1796408098-7677.jpg?r=590026"/></p><div><figure><figcaption>Перелічено чотири переваги від вживання чорного шоколаду / фото: pixabay.com</figcaption></figure><p>Дослідження показують, що шматочок чорного <a href="https://www.unian.ua/health/chomu-hochetsya-solodkogo-shcho-zmushuye-nas-tyagnutisya-do-shokoladu-ta-cukerok-13571343.html">шоколаду</a>, багатий на флавоноїди, може сприяти здоров’ю серця, кишківника і навіть піднімати настрій, за умови, що його вживати в невеликих кількостях і дотримуватися загалом збалансованого способу життя, пише <a href="https://www.doctissimo.fr/nutrition/news-nutrition/chocolat-noir-manger-seulement-1-a-2-carres-pourrait-avoir-des-effets-surprenants-sur-le-coeur-lintestin-et-le-moral-833379.htm">Doctissimo.</a></p><p>Видання зауважило, що перелічено чотири переваги від вживання чорного шоколаду:</p><ul><li>Зменшення запальних процесів;</li><li>Поліпшення стану серцево-судинної системи;</li><li>Концентроване надходження мінералів, таких як магній;</li><li>Можлива підтримка кишкової мікрофлори.</li></ul><p><span>Користь чорного шоколаду для серця та боротьба з запаленнями</span></p><div><div><div>Відео дня</div></div></div><p>Чорний шоколад особливо багатий на флавоноїди – антиоксидантні поліфеноли. Оскільки він містить більше какао-сухих речовин, у ньому приблизно вп’ятеро більше флавоноїдів, ніж у молочному шоколаді.</p><p>"Ці сполуки допомагають організму зменшити окислювальний стрес та хронічне запалення – два механізми, що беруть участь у розвитку деяких видів раку та атеросклерозу, коли стінки артерій поступово закупорюються жировими бляшками", - йдеться в статті.</p><p>Окрім цього, флавоноїди покращують роботу кровоносних судин та кровообіг. Регулярне вживання чорного шоколаду пов'язують із меншим ризиком розвитку ішемічної хвороби серця, інфаркту та інсульту, а також із можливим зниженням рівня так званого "поганого" холестерину та тригліцеридів.</p><p>Видання поділилося, що 10 г шоколаду містять приблизно 50 мг флаванолів – це корисна для здоров'я серця кількість.</p><p><span>Кишкова мікрофлора та настрій</span></p><p>В статті вказується, що окрім поліфенолів, 28 г чорного шоколаду з вмістом какао 70–85 % містять:</p><ul><li>170 калорій;</li><li>12,1 г жирів;</li><li>13 г вуглеводів;</li><li>3,09 г клітковини;</li><li> 6,8 г цукру.</li></ul><p>Ця ж порція покриває 56 % добової потреби в міді, 19 % – у залізі, 15 % – у магнії та 8 % – у цинку – мінералах, що відіграють ключову роль у забезпеченні енергією та зміцненні імунітету.</p><p>Чорний шоколад також містить пребіотики – клітковину, яка живить певні бактерії кишкового мікробіому.</p><p>Дослідники помітили, що люди, які вживали цей продукт, відзначали поліпшення настрою, що супроводжувалося збагаченням мікробіоти бактерією Blautia.</p><p><span>Скільки чорного шоколаду можна їсти</span></p><p>Видання поділилося, що на практиці бажано обмежуватися 10–20 г, тобто 1–2 квадратики кілька разів на тиждень, віддаючи перевагу чорному шоколаду з вмістом какао 70 % або більше.</p><p>Він має бути не надто солодким, та без начинок на кшталт карамелі чи ірису, які часто містять велику кількість доданого цукру.</p><p>В статті наголошується, що надмірне вживання чорного шоколаду під час вагітності може негативно вплинути на плід.</p><h2>Інші поради щодо харчування</h2><p>Також ми писали, що <a href="https://www.unian.ua/health/shcho-jisti-dlya-zdorov-ya-nirok-nazvano-5-korisnih-fruktiv-13579143.html">перелічено 5 фруктів</a>, які варто вживати для здоров'я нирок.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://images.unian.net/photos/2026_12/1796408098-7677.jpg?r=590026"/></p><div><figure><figcaption>Перелічено чотири переваги від вживання чорного шоколаду / фото: pixabay.com</figcaption></figure><p>Дослідження показують, що шматочок чорного <a href="https://www.unian.ua/health/chomu-hochetsya-solodkogo-shcho-zmushuye-nas-tyagnutisya-do-shokoladu-ta-cukerok-13571343.html">шоколаду</a>, багатий на флавоноїди, може сприяти здоров’ю серця, кишківника і навіть піднімати настрій, за умови, що його вживати в невеликих кількостях і дотримуватися загалом збалансованого способу життя, пише <a href="https://www.doctissimo.fr/nutrition/news-nutrition/chocolat-noir-manger-seulement-1-a-2-carres-pourrait-avoir-des-effets-surprenants-sur-le-coeur-lintestin-et-le-moral-833379.htm">Doctissimo.</a></p><p>Видання зауважило, що перелічено чотири переваги від вживання чорного шоколаду:</p><ul><li>Зменшення запальних процесів;</li><li>Поліпшення стану серцево-судинної системи;</li><li>Концентроване надходження мінералів, таких як магній;</li><li>Можлива підтримка кишкової мікрофлори.</li></ul><p><span>Користь чорного шоколаду для серця та боротьба з запаленнями</span></p><div><div><div>Відео дня</div></div></div><p>Чорний шоколад особливо багатий на флавоноїди – антиоксидантні поліфеноли. Оскільки він містить більше какао-сухих речовин, у ньому приблизно вп’ятеро більше флавоноїдів, ніж у молочному шоколаді.</p><p>"Ці сполуки допомагають організму зменшити окислювальний стрес та хронічне запалення – два механізми, що беруть участь у розвитку деяких видів раку та атеросклерозу, коли стінки артерій поступово закупорюються жировими бляшками", - йдеться в статті.</p><p>Окрім цього, флавоноїди покращують роботу кровоносних судин та кровообіг. Регулярне вживання чорного шоколаду пов'язують із меншим ризиком розвитку ішемічної хвороби серця, інфаркту та інсульту, а також із можливим зниженням рівня так званого "поганого" холестерину та тригліцеридів.</p><p>Видання поділилося, що 10 г шоколаду містять приблизно 50 мг флаванолів – це корисна для здоров'я серця кількість.</p><p><span>Кишкова мікрофлора та настрій</span></p><p>В статті вказується, що окрім поліфенолів, 28 г чорного шоколаду з вмістом какао 70–85 % містять:</p><ul><li>170 калорій;</li><li>12,1 г жирів;</li><li>13 г вуглеводів;</li><li>3,09 г клітковини;</li><li> 6,8 г цукру.</li></ul><p>Ця ж порція покриває 56 % добової потреби в міді, 19 % – у залізі, 15 % – у магнії та 8 % – у цинку – мінералах, що відіграють ключову роль у забезпеченні енергією та зміцненні імунітету.</p><p>Чорний шоколад також містить пребіотики – клітковину, яка живить певні бактерії кишкового мікробіому.</p><p>Дослідники помітили, що люди, які вживали цей продукт, відзначали поліпшення настрою, що супроводжувалося збагаченням мікробіоти бактерією Blautia.</p><p><span>Скільки чорного шоколаду можна їсти</span></p><p>Видання поділилося, що на практиці бажано обмежуватися 10–20 г, тобто 1–2 квадратики кілька разів на тиждень, віддаючи перевагу чорному шоколаду з вмістом какао 70 % або більше.</p><p>Він має бути не надто солодким, та без начинок на кшталт карамелі чи ірису, які часто містять велику кількість доданого цукру.</p><p>В статті наголошується, що надмірне вживання чорного шоколаду під час вагітності може негативно вплинути на плід.</p><h2>Інші поради щодо харчування</h2><p>Також ми писали, що <a href="https://www.unian.ua/health/shcho-jisti-dlya-zdorov-ya-nirok-nazvano-5-korisnih-fruktiv-13579143.html">перелічено 5 фруктів</a>, які варто вживати для здоров'я нирок.</p></div>]]></content:encoded>
-<enclosure url="https://images.unian.net/photos/2026_12/1796408098-7677.jpg?r=590026" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://images.unian.net/photos/2026_12/1796408098-7677.jpg?r=590026"/>
-<media:content url="https://images.unian.net/photos/2026_12/1796408098-7677.jpg?r=590026" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
