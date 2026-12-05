@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 18:03:17 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 18:04:36 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -51,6 +51,37 @@
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/greko-rym3st.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/greko-rym1.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/greko-rym2.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Чоловік дістав поранення: наслідки ворожої атаки по Криворіжжю 5 грудня</title>
+<link>https://kr.informator.ua/2026/12/05/cholovik-distav-poranennya-naslidky-vorozhoyi-ataky-po-kryvorizhzhyu-5-grudnya</link>
+<guid isPermaLink="true">https://kr.informator.ua/2026/12/05/cholovik-distav-poranennya-naslidky-vorozhoyi-ataky-po-kryvorizhzhyu-5-grudnya</guid>
+<pubDate>Sat, 05 Dec 2026 18:00:04 +0000</pubDate>
+<dc:creator>Інформатор Кривий Ріг</dc:creator>
+<source url="https://kr.informator.ua/2026/12/05/cholovik-distav-poranennya-naslidky-vorozhoyi-ataky-po-kryvorizhzhyu-5-grudnya">Інформатор Кривий Ріг</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_0485.jpeg"/></p>
+<div>
+<p><strong>Вдень 5 грудня ворог атакував Криворізький район. Влучив по Зеленодольській громаді. 59-річний чоловік дістав поранення.</strong></p>
+<p>Про це повідомляє <a href="https://kr.informator.ua/2026/12/05/vorog-atakuvav-odnu-z-gromad-kryvorizkogo-rajonu/">Інформатор</a> з посиланням на <a href="https://t.me/KryvorizkaRDA/2518">Криворізьку РВА.</a></p>
+<p>Ворог атакував інфраструктуру однієї з громад Криворізького району.</p>
+<p>У Зеленодольській громаді внаслідок обстрілу поранення дістав 59-річний чоловік. Його стан оцінюють як середньої тяжкості.</p>
+<p>У решті громад району ворожих обстрілів не зафіксовано. Усі служби працюють у штатному режимі.</p>
+<p><em><span>Підписуйтеся на у <span><a href="https://t.me/kr_informator_ua">Telegram</a>,</span> <a href="https://invite.viber.com/?g2=AQAXzP6yZj6pAUwfX8WPNInzZ/vWkkShaK0zOuNnSfMWkT10fKYejMFvPXRyHoTJ"><span>Viber </span></a>, <span><a href="https://www.facebook.com/kr.informator.ua">Facebook</a></span></span></em></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_0485.jpeg"/></p>
+<div>
+<p><strong>Вдень 5 грудня ворог атакував Криворізький район. Влучив по Зеленодольській громаді. 59-річний чоловік дістав поранення.</strong></p>
+<p>Про це повідомляє <a href="https://kr.informator.ua/2026/12/05/vorog-atakuvav-odnu-z-gromad-kryvorizkogo-rajonu/">Інформатор</a> з посиланням на <a href="https://t.me/KryvorizkaRDA/2518">Криворізьку РВА.</a></p>
+<p>Ворог атакував інфраструктуру однієї з громад Криворізького району.</p>
+<p>У Зеленодольській громаді внаслідок обстрілу поранення дістав 59-річний чоловік. Його стан оцінюють як середньої тяжкості.</p>
+<p>У решті громад району ворожих обстрілів не зафіксовано. Усі служби працюють у штатному режимі.</p>
+<p><em><span>Підписуйтеся на у <span><a href="https://t.me/kr_informator_ua">Telegram</a>,</span> <a href="https://invite.viber.com/?g2=AQAXzP6yZj6pAUwfX8WPNInzZ/vWkkShaK0zOuNnSfMWkT10fKYejMFvPXRyHoTJ"><span>Viber </span></a>, <span><a href="https://www.facebook.com/kr.informator.ua">Facebook</a></span></span></em></p>
+</div>]]></content:encoded>
+<enclosure url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_0485.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_0485.jpeg"/>
+<media:content url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_0485.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Геннадій Литовченко: шлях від капітана «Дніпра» до найкращого футболіста СРСР</title>
@@ -1744,36 +1775,6 @@
 <enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-vidznachili-volonteriv-ta-veteraniv-na-svjata-81b72d9.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-vidznachili-volonteriv-ta-veteraniv-na-svjata-81b72d9.jpg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-vidznachili-volonteriv-ta-veteraniv-na-svjata-81b72d9.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Кам’янському пройшов чемпіонат із художньої гімнастики «Зірочки Святого Миколая»</title>
-<link>https://sobitie.com.ua/novini/u-kamyanskomu-projshov-chempionat-iz-hudozhnoyi-gimnastyky-zirochky-svyatogo-mykolaya-446965</link>
-<guid isPermaLink="true">https://sobitie.com.ua/novini/u-kamyanskomu-projshov-chempionat-iz-hudozhnoyi-gimnastyky-zirochky-svyatogo-mykolaya-446965</guid>
-<pubDate>Sat, 05 Dec 2026 11:17:30 +0000</pubDate>
-<dc:creator>Sobitie</dc:creator>
-<source url="https://sobitie.com.ua/novini/u-kamyanskomu-projshov-chempionat-iz-hudozhnoyi-gimnastyky-zirochky-svyatogo-mykolaya-446965">Sobitie</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky2.jpg"/></p>
-<div>
-<p>У п’ятницю, 4 грудня, у Кам’янському відбувся відкритий чемпіонат ДЮСШ №4 з художньої гімнастики «Зірочки Святого Миколая». Участь у змаганнях взяли близько 100 юних спортсменок 2007 року народження та молодших.</p>
-<p>Кам’янську ДЮСШ №4 на турнірі представили 74 гімнастки, яких підготували тренери Лариса Заєць та Ірина Козбанова. Також на килим вийшли спортсменки СДЮСШОР із Дніпра.</p>
-<p>На парад відкриття змагань завітали начальник управління молоді та спорту Кам’янської міської ради Анатолій Івашина та директор ДЮСШ №4 Олександр Кірпа.</p>
-<p>Під час змагань юні гімнастки продемонстрували гарний рівень підготовки та майстерність. За підсумками виступів усі учасниці отримали грамоти, медалі та святкові подарунки до Дня Святого Миколая.</p>
-<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky1.jpg"/></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky2.jpg"/></p>
-<div>
-<p>У п’ятницю, 4 грудня, у Кам’янському відбувся відкритий чемпіонат ДЮСШ №4 з художньої гімнастики «Зірочки Святого Миколая». Участь у змаганнях взяли близько 100 юних спортсменок 2007 року народження та молодших.</p>
-<p>Кам’янську ДЮСШ №4 на турнірі представили 74 гімнастки, яких підготували тренери Лариса Заєць та Ірина Козбанова. Також на килим вийшли спортсменки СДЮСШОР із Дніпра.</p>
-<p>На парад відкриття змагань завітали начальник управління молоді та спорту Кам’янської міської ради Анатолій Івашина та директор ДЮСШ №4 Олександр Кірпа.</p>
-<p>Під час змагань юні гімнастки продемонстрували гарний рівень підготовки та майстерність. За підсумками виступів усі учасниці отримали грамоти, медалі та святкові подарунки до Дня Святого Миколая.</p>
-<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky1.jpg"/></p>
-</div>]]></content:encoded>
-<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky2.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky2.jpg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky2.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/zirochky1.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
