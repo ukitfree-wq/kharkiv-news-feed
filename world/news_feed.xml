@@ -10,10 +10,68 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 06:11:41 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 06:13:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Сонці знайшли приховані запаси срібла: чому вчені помилялися роками</title>
+<link>https://rbc.ua/rus/news/sontsi-znayshli-prihovani-zapasi-sribla-chomu-1796040183.html</link>
+<guid isPermaLink="true">https://rbc.ua/rus/news/sontsi-znayshli-prihovani-zapasi-sribla-chomu-1796040183.html</guid>
+<pubDate>Sat, 05 Dec 2026 06:11:00 +0000</pubDate>
+<dc:creator>РБК-Україна</dc:creator>
+<source url="https://rbc.ua/rus/news/sontsi-znayshli-prihovani-zapasi-sribla-chomu-1796040183.html">РБК-Україна</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/sontsi-znayshli-prihovani-zapasi-sribla-chomu-1796040183.html" published="2026-12-05T06:11:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/r/b/rbc_hard_news_1300x820__1__b27f6052cebd00d2b6284f9e62b7cd19_1300x820.jpg"/></p>
+<div>
+<div><p>Дослідники з Уппсальського університету перерахували хімічний склад Сонця і з'ясували, що срібла у ньому на 55 відсотків більше, ніж показували попередні оцінки.</p></div>
+<div><p>Про це пише <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на дослідження, опубліковане у науковому віснику <a href="https://www.aanda.org/articles/aa/full_html/2026/07/aa59578-26/aa59578-26.html">Astronomy &amp; Astrophysics</a>.</p></div>
+<div>
+<h2>Як вчені знайшли приховане срібло?</h2>
+<p>Раніше оцінки вмісту срібла на Сонці не збігалися з даними, отриманими під час вивчення примітивних метеоритів. Оскільки і Сонце, і космічні камені сформувалися з однієї хмари газу та пилу 4,6 мільярда років тому, їхній склад мав бути схожим.</p>
+<p>Вчені пояснили: атоми срібла в атмосфері Сонця поглинають світло на певних довжинах хвиль, залишаючи темні лінії у спектрі.</p>
+<p>Щоб точно визначити кількість металу за цими лініями, команда створила нову модель, яка враховує:</p>
+<ul>
+<li>рух зовнішніх шарів Сонця;</li>
+<li>детальну взаємодію атомів срібла зі світлом та іншими частинками;</li>
+<li>те, як випромінювання змінює енергетичні стани атомів.</li>
+</ul>
+<p>За словами авторки дослідження Семи Чаліскан, нова модель дозволила значно точніше інтерпретувати спектральні лінії, за якими астрономи визначають вміст срібла. При цьому дві найсильніші лінії срібла лежать в ультрафіолетовій області спектра, невидимій для людського ока.</p>
+<p><strong>Не пропустіть: </strong><a href="https://www.rbc.ua/rus/news/astronomi-znayshli-60-zagadkovih-dzherel-1795435064.html">Астрономи знайшли 60 загадкових джерел випромінювання у космосі: їхнє походження не встановили</a></p>
+<h2>Навіщо астрономам знати точний склад Сонця?</h2>
+<p>Сонце майже повністю складається з водню та гелію. На всі важчі елементи - зокрема вуглець, залізо та срібло - припадає лише 1,5 відсотка його маси. Багато з них утворюються всередині зірок або під час зоряних вибухів, а згодом стають матеріалом для нових поколінь зірок і планет.</p>
+<p>Оскільки Сонце є одним із головних орієнтирів в астрономії, уточнення його складу допомагає краще розуміти інші зірки та планети.</p>
+<p>Надалі команда планує застосувати цей метод для вивчення світла зірок різного типу та віку, щоб з'ясувати, де саме у Всесвіті утворюється срібло і як воно поширювалося Чумацьким Шляхом.</p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/r/b/rbc_hard_news_1300x820__1__b27f6052cebd00d2b6284f9e62b7cd19_1300x820.jpg"/></p>
+<div>
+<div><p>Дослідники з Уппсальського університету перерахували хімічний склад Сонця і з'ясували, що срібла у ньому на 55 відсотків більше, ніж показували попередні оцінки.</p></div>
+<div><p>Про це пише <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на дослідження, опубліковане у науковому віснику <a href="https://www.aanda.org/articles/aa/full_html/2026/07/aa59578-26/aa59578-26.html">Astronomy &amp; Astrophysics</a>.</p></div>
+<div>
+<h2>Як вчені знайшли приховане срібло?</h2>
+<p>Раніше оцінки вмісту срібла на Сонці не збігалися з даними, отриманими під час вивчення примітивних метеоритів. Оскільки і Сонце, і космічні камені сформувалися з однієї хмари газу та пилу 4,6 мільярда років тому, їхній склад мав бути схожим.</p>
+<p>Вчені пояснили: атоми срібла в атмосфері Сонця поглинають світло на певних довжинах хвиль, залишаючи темні лінії у спектрі.</p>
+<p>Щоб точно визначити кількість металу за цими лініями, команда створила нову модель, яка враховує:</p>
+<ul>
+<li>рух зовнішніх шарів Сонця;</li>
+<li>детальну взаємодію атомів срібла зі світлом та іншими частинками;</li>
+<li>те, як випромінювання змінює енергетичні стани атомів.</li>
+</ul>
+<p>За словами авторки дослідження Семи Чаліскан, нова модель дозволила значно точніше інтерпретувати спектральні лінії, за якими астрономи визначають вміст срібла. При цьому дві найсильніші лінії срібла лежать в ультрафіолетовій області спектра, невидимій для людського ока.</p>
+<p><strong>Не пропустіть: </strong><a href="https://www.rbc.ua/rus/news/astronomi-znayshli-60-zagadkovih-dzherel-1795435064.html">Астрономи знайшли 60 загадкових джерел випромінювання у космосі: їхнє походження не встановили</a></p>
+<h2>Навіщо астрономам знати точний склад Сонця?</h2>
+<p>Сонце майже повністю складається з водню та гелію. На всі важчі елементи - зокрема вуглець, залізо та срібло - припадає лише 1,5 відсотка його маси. Багато з них утворюються всередині зірок або під час зоряних вибухів, а згодом стають матеріалом для нових поколінь зірок і планет.</p>
+<p>Оскільки Сонце є одним із головних орієнтирів в астрономії, уточнення його складу допомагає краще розуміти інші зірки та планети.</p>
+<p>Надалі команда планує застосувати цей метод для вивчення світла зірок різного типу та віку, щоб з'ясувати, де саме у Всесвіті утворюється срібло і як воно поширювалося Чумацьким Шляхом.</p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://www.rbc.ua/static/img/r/b/rbc_hard_news_1300x820__1__b27f6052cebd00d2b6284f9e62b7cd19_1300x820.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.rbc.ua/static/img/r/b/rbc_hard_news_1300x820__1__b27f6052cebd00d2b6284f9e62b7cd19_1300x820.jpg"/>
+<media:content url="https://www.rbc.ua/static/img/r/b/rbc_hard_news_1300x820__1__b27f6052cebd00d2b6284f9e62b7cd19_1300x820.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Ветерани можуть отримати компенсацію за автоцивілку через &quot;Дію&quot;: хто має право</title>
 <link>https://rbc.ua/rus/news/veterani-mozhut-otrimati-kompensatsiyu-avtotsivilku-1796224661.html</link>
@@ -2169,35 +2227,6 @@ magnific
 <enclosure url="https://www.rbc.ua/static/img/r/b/rbc_collage_1300x820__1__7221d0e3787797445641718a57eee281_1300x820.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.rbc.ua/static/img/r/b/rbc_collage_1300x820__1__7221d0e3787797445641718a57eee281_1300x820.jpg"/>
 <media:content url="https://www.rbc.ua/static/img/r/b/rbc_collage_1300x820__1__7221d0e3787797445641718a57eee281_1300x820.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Магнітна буря 5 грудня: скільки балів буде</title>
-<link>https://tsn.ua/other/mahnitna-buria-5-hrudnia-skilky-baliv-bude-3235195.html</link>
-<guid isPermaLink="true">https://tsn.ua/other/mahnitna-buria-5-hrudnia-skilky-baliv-bude-3235195.html</guid>
-<pubDate>Sat, 05 Dec 2026 04:25:12 +0000</pubDate>
-<dc:creator>ТСН.ua</dc:creator>
-<source url="https://tsn.ua/other/mahnitna-buria-5-hrudnia-skilky-baliv-bude-3235195.html">ТСН.ua</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="ТСН.ua" url="https://tsn.ua/other/mahnitna-buria-5-hrudnia-skilky-baliv-bude-3235195.html" published="2026-12-05T04:25:12Z"/>
-<description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/621/tsn-0b4bc102/thumbs/1200x630/42/d1/7a8a84b73149f9fe6db2f6a9f471d142.jpg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
-             Магнітна буря             /              © Associated Press        </p> </figcaption> </figure> <p>Сьогодні, 5 грудня, очікуються дещо підвищені геомагнітні умови. <b><a href="https://tsn.ua/tags/магнітна буря">Магнітна буря</a></b> буде середнього рівня з К-індексом 4,7 — це жовтий рівень.</p> <p>Про це повідомили ресурси <b><a href="https://meteoagent.com/solar-activity">Мeteoagent </a></b>і <b><a href="https://geomag.bgs.ac.uk/data_service/space_weather/3dforecast.html">Британської геологічної служби.</a></b></p> <p>Очікуваний потік сонячного вітру з великої повторюваної південної корональної діри досяг Землі вчора вранці. Активність, пов’язана з корональною дірою, також досягла піку. Сьогодні очікується незначна підвищена геомагнітна активність, не виключена слабка магнітна буря рівня G1.</p> <figure data-gallery=""> <div> <img alt="Магнітна буря 5 грудня. ФОТО: Мeteoagent." src="https://img.tsn.ua/cached/277/tsn-51cb131e/thumbs/608xX/de/46/5183505968a9101c5009cb26058f46de.png"/> </div> <figcaption> <p>
-             Магнітна буря 5 грудня. ФОТО: Мeteoagent.                                 </p> </figcaption> </figure> <p><b>Магнітна буря жовтого рівня</b> — це період підвищеної геомагнітної активності, коли магнітне поле Землі зазнає помірних збурень через вплив сонячного вітру.</p> <p>Жовтий рівень означає, що:</p> <ul> <li><p>геомагнітна обстановка стала неспокійною;</p> </li> <li><p>можливі незначні коливання магнітного поля Землі;</p> </li> <li><p>це ще не сильна магнітна буря, а помірне збурення.</p> </li> </ul> <div> <div>
-            Пов’язані теми
-        </div> </div> <div data-article-uuid="a361c415-db7a-460c-a4e1-210cc7bd7ee3" data-comments-container="" data-comments-count="0" data-comments-section-anchor="#comments-section-3235195"> <div> <div>
-            Коментарі
-                    </div> <div> <div>Сортувати:</div> </div> </div> </div> </div> <hr/> </div> </div> </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/621/tsn-0b4bc102/thumbs/1200x630/42/d1/7a8a84b73149f9fe6db2f6a9f471d142.jpg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
-             Магнітна буря             /              © Associated Press        </p> </figcaption> </figure> <p>Сьогодні, 5 грудня, очікуються дещо підвищені геомагнітні умови. <b><a href="https://tsn.ua/tags/магнітна буря">Магнітна буря</a></b> буде середнього рівня з К-індексом 4,7 — це жовтий рівень.</p> <p>Про це повідомили ресурси <b><a href="https://meteoagent.com/solar-activity">Мeteoagent </a></b>і <b><a href="https://geomag.bgs.ac.uk/data_service/space_weather/3dforecast.html">Британської геологічної служби.</a></b></p> <p>Очікуваний потік сонячного вітру з великої повторюваної південної корональної діри досяг Землі вчора вранці. Активність, пов’язана з корональною дірою, також досягла піку. Сьогодні очікується незначна підвищена геомагнітна активність, не виключена слабка магнітна буря рівня G1.</p> <figure data-gallery=""> <div> <img alt="Магнітна буря 5 грудня. ФОТО: Мeteoagent." src="https://img.tsn.ua/cached/277/tsn-51cb131e/thumbs/608xX/de/46/5183505968a9101c5009cb26058f46de.png"/> </div> <figcaption> <p>
-             Магнітна буря 5 грудня. ФОТО: Мeteoagent.                                 </p> </figcaption> </figure> <p><b>Магнітна буря жовтого рівня</b> — це період підвищеної геомагнітної активності, коли магнітне поле Землі зазнає помірних збурень через вплив сонячного вітру.</p> <p>Жовтий рівень означає, що:</p> <ul> <li><p>геомагнітна обстановка стала неспокійною;</p> </li> <li><p>можливі незначні коливання магнітного поля Землі;</p> </li> <li><p>це ще не сильна магнітна буря, а помірне збурення.</p> </li> </ul> <div> <div>
-            Пов’язані теми
-        </div> </div> <div data-article-uuid="a361c415-db7a-460c-a4e1-210cc7bd7ee3" data-comments-container="" data-comments-count="0" data-comments-section-anchor="#comments-section-3235195"> <div> <div>
-            Коментарі
-                    </div> <div> <div>Сортувати:</div> </div> </div> </div> </div> <hr/> </div> </div> </div>]]></content:encoded>
-<enclosure url="https://img.tsn.ua/cached/621/tsn-0b4bc102/thumbs/1200x630/42/d1/7a8a84b73149f9fe6db2f6a9f471d142.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.tsn.ua/cached/621/tsn-0b4bc102/thumbs/1200x630/42/d1/7a8a84b73149f9fe6db2f6a9f471d142.jpg"/>
-<media:content url="https://img.tsn.ua/cached/621/tsn-0b4bc102/thumbs/1200x630/42/d1/7a8a84b73149f9fe6db2f6a9f471d142.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://img.tsn.ua/cached/277/tsn-51cb131e/thumbs/608xX/de/46/5183505968a9101c5009cb26058f46de.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
