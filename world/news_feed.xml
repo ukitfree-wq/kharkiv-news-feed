@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 10:29:29 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 10:32:00 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1246,6 +1246,7 @@
 <nfs:also name="Економічна правда" url="https://epravda.com.ua/biznes/cherez-ataki-rf-v-ukrajini-novi-znestrumlennya-828381" published="2026-12-05T09:42:00Z"/>
 <nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/e-znestrumlennya-shesti-oblastyah-ka-situatsiya-1796464613.html" published="2026-12-05T10:04:00Z"/>
 <nfs:also name="УНІАН" url="https://unian.ua/economics/energetics/de-nemaye-svitla-6-oblastey-zalishilisya-bez-svitla-cherez-rosiyski-udari-13581564.html" published="2026-12-05T10:21:56Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4191983-u-sesti-oblastah-ukraini-e-znestrumlenna-cerez-rosijski-udari.html" published="2026-12-05T10:29:18Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/019/21/6b13dd2a66a6c.jpg"/></p>
 <div><p>Унаслідок російських обстрілів частина споживачів залишилася без електроенергії у Дніпропетровській, Житомирській, Кіровоградській, Одеській, Полтавській та Харківській областях. </p> <p>Про це <a href="https://t.me/energyofukraine/8421">повідомили в Міненергетики України.</a></p> <p>Енергетики цілодобово працюють над відновленням електропостачання. Водночас повторні атаки та повітряні тривоги ускладнюють роботу ремонтних бригад і збільшують час, необхідний для повернення світла.</p> <p>Також внаслідок обстрілів постраждали працівники енергетичної галузі. На <b>Вінниччині поранення дістали двоє фахівців енергокомпанії.</b> Їм надали необхідну допомогу.</p> <p>На <b>Донеччині під обстріл потрапила виїзна бригада енергетиків.</b> Постраждалих доправили до лікарні.</p> <p>Протягом 5 грудня в більшості регіонів України діють графіки погодинних відключень електроенергії. Для промислових споживачів застосовують графіки обмеження потужності.</p> <ul> <li>Уночі російські війська атакували Миколаївську область безпілотниками. Під ударом опинилися <a href="https://lb.ua/society/2026/12/05/786089_okupanti_atakuvali_energetichnu.html">об’єкти енергетичної</a> та транспортної інфраструктури. </li> </ul></div>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://i.lb.ua/news/019/21/6b13dd2a66a6c.jpg"/></p>
