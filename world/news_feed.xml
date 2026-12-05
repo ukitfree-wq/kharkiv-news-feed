@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 05 Dec 2026 03:57:03 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 03:59:05 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1659,6 +1659,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/05/8066146" published="2026-12-05T00:42:00Z"/>
+<nfs:also name="NV" url="https://nv.ua/ukr/world/countries/vinishchuvach-f-16-rozbivsya-bilya-ormuzkoji-protoki-detali-incidentu-ta-versiji-50665399.html" published="2026-12-05T03:46:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/4/9/970990/495c3b41c2b1c09e2baca64e0490e3d5.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
