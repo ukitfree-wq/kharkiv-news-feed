@@ -10,10 +10,84 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 00:11:51 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 00:13:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Anthropic і OpenAI прискорять перехід на постквантове шифрування до середини 2027-го</title>
+<link>https://zn.ua/ukr/TECHNOLOGIES/anthropic-i-openai-priskorjat-perekhid-na-postkvantove-shifruvannja-do-seredini-2027-ho.html</link>
+<guid isPermaLink="true">https://zn.ua/ukr/TECHNOLOGIES/anthropic-i-openai-priskorjat-perekhid-na-postkvantove-shifruvannja-do-seredini-2027-ho.html</guid>
+<pubDate>Sun, 06 Dec 2026 00:12:00 +0000</pubDate>
+<dc:creator>Дзеркало тижня</dc:creator>
+<source url="https://zn.ua/ukr/TECHNOLOGIES/anthropic-i-openai-priskorjat-perekhid-na-postkvantove-shifruvannja-do-seredini-2027-ho.html">Дзеркало тижня</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/TECHNOLOGIES/anthropic-i-openai-priskorjat-perekhid-na-postkvantove-shifruvannja-do-seredini-2027-ho.html" published="2026-12-06T00:12:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7082/81_main-v1796515843.webp"/></p>
+<p>Anthropic та OpenAI оголосили, що прискорять <a href="https://zn.ua/ukr/TECHNOLOGIES/ne-ihnorujte-tse-tekhnohihanti-zaklikali-terminovo-onoviti-shifruvannja.html">перехід своїх систем</a> на стандарти постквантової криптографії у спільній заяві в суботу, 5 грудня. Компанії планують перевести свої системи на постквантовий захист до кінця червня 2027 року. Про це <a href="https://www.bloomberg.com/news/articles/2026-12-05/anthropic-openai-to-finish-post-quantum-migration-by-june-2027">повідомило</a> агентство Bloomberg.</p>
+<p>За останні кілька місяців дослідники двох компаній виявили слабкі місця у криптографічних засобах, які захищають інтернет. За оцінкою Anthropic та OpenAI, ці вразливості наразі не становлять безпосередньої загрози для громадськості. Результати дослідження передали уряду США. Подробиці компанії вирішили залишити конфіденційними.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/TECHNOLOGIES/anthropic-vijavila-teoretichni-slabkosti-postkvantovoho-shifruvannja-chi-je-zahroza-suchasnim-sistemam.html">Anthropic виявила теоретичні слабкості постквантового шифрування: чи є загроза сучасним системам</a>
+01.12.2026, 15:17
+</div>
+</div>
+</div>
+<p>«Обидві компанії також посилюють заходи захисту для наших комерційних і внутрішніх моделей, щоб вони не допомагали розробляти нові атаки на широко використовувані засоби криптографії», — йдеться у спільній заяві.</p>
+<p>Заява пролунала після того, як Amazon, Cloudflare, Google, Microsoft та Oracle підтримали заклик уряду США переглянути підходи до шифрування. Причиною стали загрози, пов’язані з розвитком штучного інтелекту.</p>
+<p>Квантові комп’ютери — це спеціалізовані системи, здатні швидко розв’язувати певні складні математичні задачі. Експерти вважають, що з часом такі машини зможуть зламувати деякі з методів шифрування, які сьогодні широко застосовують.</p>
+<p>У відповідь на цю загрозу криптографи та Національний інститут стандартів і технологій США (NIST) розробляють алгоритми постквантового шифрування. В їхній основі — математичні задачі, які має бути складно розв’язати як звичайним, так і квантовим комп’ютерам.</p>
+<p>Директор національної розвідки США Джей Клейтон, який очолює робочу групу президента Дональда Трампа з питань ШІ, закликав компанії, що розробляють штучний інтелект, діяти відповідально.</p>
+<p>«Співпраця цих компаній між собою та з федеральним урядом має вирішальне значення для комерційного лідерства Америки й нашої національної безпеки», — зазначив Клейтон.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/TECHNOLOGIES/u-google-deepmind-pojasnili-stribok-mozhlivostej-gemini-samovdoskonalennjam-shi-ft.html">У Google DeepMind пояснили стрибок можливостей Gemini самовдосконаленням ШІ — FT</a>
+30.11.2026, 02:28
+</div>
+</div>
+</div>
+<p>Нагадаємо, що 2 грудня Агентство національної безпеки США закликало державні установи й бізнес перейти на <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">надійніші стандарти шифрування</a>. Попередження оприлюднили після того, як розробники ШІ конфіденційно повідомили уряд про раніше невідомі вразливості. В АНБ застерегли, що розвиток штучного інтелекту та квантових обчислень може поставити під загрозу конфіденційні файли й листування. Операторів військових і розвідувальних мереж закликали невідкладно прискорити оновлення захисту.</p> inserted 
+
+<p>Окрім того, за неповні три дні з понад 1200 гаманців, якими не користувалися щонайменше сім років, переказали майже 28 тисяч біткоїнів. На момент публікації ці монети коштували близько 1,2 млрд доларів. Близько 9 тисяч із них залишалися без руху з перших років існування біткоїна. Перекази посилили занепокоєння щодо стійкості старих гаманців до <a href="https://zn.ua/ukr/ECONOMICS/kvantovi-zahrozi-za-tri-dni-28-tisjach-bitkojiniv-na-1-2-mlrd-perekazali-zi-starikh-hamantsiv-bloomberg.html">потенційних квантових атак</a>. На цьому тлі в суботу курс біткоїна падав на 15%, а його ринкова капіталізація опустилася нижче 1 трлн доларів.</p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7082/81_main-v1796515843.webp"/></p>
+<p>Anthropic та OpenAI оголосили, що прискорять <a href="https://zn.ua/ukr/TECHNOLOGIES/ne-ihnorujte-tse-tekhnohihanti-zaklikali-terminovo-onoviti-shifruvannja.html">перехід своїх систем</a> на стандарти постквантової криптографії у спільній заяві в суботу, 5 грудня. Компанії планують перевести свої системи на постквантовий захист до кінця червня 2027 року. Про це <a href="https://www.bloomberg.com/news/articles/2026-12-05/anthropic-openai-to-finish-post-quantum-migration-by-june-2027">повідомило</a> агентство Bloomberg.</p>
+<p>За останні кілька місяців дослідники двох компаній виявили слабкі місця у криптографічних засобах, які захищають інтернет. За оцінкою Anthropic та OpenAI, ці вразливості наразі не становлять безпосередньої загрози для громадськості. Результати дослідження передали уряду США. Подробиці компанії вирішили залишити конфіденційними.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/TECHNOLOGIES/anthropic-vijavila-teoretichni-slabkosti-postkvantovoho-shifruvannja-chi-je-zahroza-suchasnim-sistemam.html">Anthropic виявила теоретичні слабкості постквантового шифрування: чи є загроза сучасним системам</a>
+01.12.2026, 15:17
+</div>
+</div>
+</div>
+<p>«Обидві компанії також посилюють заходи захисту для наших комерційних і внутрішніх моделей, щоб вони не допомагали розробляти нові атаки на широко використовувані засоби криптографії», — йдеться у спільній заяві.</p>
+<p>Заява пролунала після того, як Amazon, Cloudflare, Google, Microsoft та Oracle підтримали заклик уряду США переглянути підходи до шифрування. Причиною стали загрози, пов’язані з розвитком штучного інтелекту.</p>
+<p>Квантові комп’ютери — це спеціалізовані системи, здатні швидко розв’язувати певні складні математичні задачі. Експерти вважають, що з часом такі машини зможуть зламувати деякі з методів шифрування, які сьогодні широко застосовують.</p>
+<p>У відповідь на цю загрозу криптографи та Національний інститут стандартів і технологій США (NIST) розробляють алгоритми постквантового шифрування. В їхній основі — математичні задачі, які має бути складно розв’язати як звичайним, так і квантовим комп’ютерам.</p>
+<p>Директор національної розвідки США Джей Клейтон, який очолює робочу групу президента Дональда Трампа з питань ШІ, закликав компанії, що розробляють штучний інтелект, діяти відповідально.</p>
+<p>«Співпраця цих компаній між собою та з федеральним урядом має вирішальне значення для комерційного лідерства Америки й нашої національної безпеки», — зазначив Клейтон.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/TECHNOLOGIES/u-google-deepmind-pojasnili-stribok-mozhlivostej-gemini-samovdoskonalennjam-shi-ft.html">У Google DeepMind пояснили стрибок можливостей Gemini самовдосконаленням ШІ — FT</a>
+30.11.2026, 02:28
+</div>
+</div>
+</div>
+<p>Нагадаємо, що 2 грудня Агентство національної безпеки США закликало державні установи й бізнес перейти на <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">надійніші стандарти шифрування</a>. Попередження оприлюднили після того, як розробники ШІ конфіденційно повідомили уряд про раніше невідомі вразливості. В АНБ застерегли, що розвиток штучного інтелекту та квантових обчислень може поставити під загрозу конфіденційні файли й листування. Операторів військових і розвідувальних мереж закликали невідкладно прискорити оновлення захисту.</p> inserted 
+
+<p>Окрім того, за неповні три дні з понад 1200 гаманців, якими не користувалися щонайменше сім років, переказали майже 28 тисяч біткоїнів. На момент публікації ці монети коштували близько 1,2 млрд доларів. Близько 9 тисяч із них залишалися без руху з перших років існування біткоїна. Перекази посилили занепокоєння щодо стійкості старих гаманців до <a href="https://zn.ua/ukr/ECONOMICS/kvantovi-zahrozi-za-tri-dni-28-tisjach-bitkojiniv-na-1-2-mlrd-perekazali-zi-starikh-hamantsiv-bloomberg.html">потенційних квантових атак</a>. На цьому тлі в суботу курс біткоїна падав на 15%, а його ринкова капіталізація опустилася нижче 1 трлн доларів.</p>]]></content:encoded>
+<enclosure url="https://zn.ua/img/article/7082/81_main-v1796515843.webp" type="image/webp" length="0"/>
+<media:thumbnail url="https://zn.ua/img/article/7082/81_main-v1796515843.webp"/>
+<media:content url="https://zn.ua/img/article/7082/81_main-v1796515843.webp" medium="image" type="image/webp"/>
+</item>
 <item>
 <title>Спалює жир, зміцнює серце та захищає мозок: у чому секрет ходьби за правилом «6-6-6»</title>
 <link>https://zn.ua/ukr/TECHNOLOGIES/spaljuje-zhir-zmitsnjuje-sertse-ta-zakhishchaje-mozok-u-chomu-sekret-khodbi-za-pravilom-6-6-6.html</link>
@@ -2088,64 +2162,6 @@
 <enclosure url="https://zn.ua/img/article/7082/47_main-v1796501023.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://zn.ua/img/article/7082/47_main-v1796501023.webp"/>
 <media:content url="https://zn.ua/img/article/7082/47_main-v1796501023.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>День Миколая 2026: вірші для дітей</title>
-<link>https://zn.ua/ukr/UKRAINE/den-mikolaja-2026-virshi-dlja-ditej.html</link>
-<guid isPermaLink="true">https://zn.ua/ukr/UKRAINE/den-mikolaja-2026-virshi-dlja-ditej.html</guid>
-<pubDate>Sat, 05 Dec 2026 20:00:00 +0000</pubDate>
-<dc:creator>Дзеркало тижня</dc:creator>
-<source url="https://zn.ua/ukr/UKRAINE/den-mikolaja-2026-virshi-dlja-ditej.html">Дзеркало тижня</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/UKRAINE/den-mikolaja-2026-virshi-dlja-ditej.html" published="2026-12-05T20:00:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7080/99_main-v1796421876.webp"/></p>
-<p>6 грудня в Україні традиційно відзначають День святого Миколая. Цей день з нетерпінням чекають як діти, так і дорослі. Діти традиційно заглядають під подушку в надії, що святий приніс їм подарунки, а дорослі – надсилають привітання рідним та друзям. Видання "Всеосвіта" <a href="https://vseosvita.ua/blogs/top-virshi-do-mykolaia-dlia-ditei-korotenki-i-lehko-vchatsia-78083.html">зібрало</a> вірші для дітей до святого Миколая.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/UKRAINE/den-vchitelja-privitannja-ta-listivki.html">День вчителя: привітання та листівки</a>
-02.10.2026, 22:00
-</div>
-</div>
-</div>
-<h2>Вірші до Миколая</h2>
-<p>Святий отче, Миколай!<br/>Мою хату не минай!<br/>Подаруй мені потіху<br/>І торбину, повну сміху,<br/>І здоров’я для родини,<br/>Красну долю для Вкраїни!</p>
-<p>***<br/>Через поле, через гай<br/>Йде до діток Миколай.<br/>У білесенькій торбинці<br/>Він для всіх несе гостинці.</p>
-<p>***<br/>Мій Святенький Миколаю,<br/>Приходи скоріш, благаю.<br/>Я до тебе помолюся<br/>І тихенько пригорнуся.<br/>Щастя дай моїй родині<br/>І коханій Україні!</p>
-<p>***<br/>Червоніють снігурі<br/>На снігу під липою.<br/>Йде в кожусі Миколай,<br/>Аж сніжок порипує.<br/>Зупинився у дворі,<br/>Розв’язав торбинку,<br/>Нашій бабі сніговій<br/>Пов’язав хустинку.</p>
-<p>***<br/>Миколаю, Святий Миколаю!<br/>Де ти ходиш, де бродиш в світах?<br/>Чом так рідко до нас прибуваєш?<br/>Ти – чаклун і добродій у снах.</p>
-<p>***<br/>Я сьогодні сам молився<br/>і ні разу не забувся,<br/>аж Миколайко з образочка<br/>до мене всміхнувся.</p>
-<p>***<br/>Від Святого Миколая<br/>Я даруночка чекаю,<br/>Не стулю всю нічку очі,<br/>Бо який він знати хочу.</p>
-<p>***<br/>Тільки раз у році<br/>Нічка ця буває,<br/>Коли Миколайко<br/>Дари посилає.</p> inserted 
-
-<p>***<br/>Знаю тебе, добре знаю,<br/>Щедрий Святий Миколаю.<br/>Чекає тебе зимова пора,<br/>Жде з нетерпінням уся дітвора.</p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7080/99_main-v1796421876.webp"/></p>
-<p>6 грудня в Україні традиційно відзначають День святого Миколая. Цей день з нетерпінням чекають як діти, так і дорослі. Діти традиційно заглядають під подушку в надії, що святий приніс їм подарунки, а дорослі – надсилають привітання рідним та друзям. Видання "Всеосвіта" <a href="https://vseosvita.ua/blogs/top-virshi-do-mykolaia-dlia-ditei-korotenki-i-lehko-vchatsia-78083.html">зібрало</a> вірші для дітей до святого Миколая.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/UKRAINE/den-vchitelja-privitannja-ta-listivki.html">День вчителя: привітання та листівки</a>
-02.10.2026, 22:00
-</div>
-</div>
-</div>
-<h2>Вірші до Миколая</h2>
-<p>Святий отче, Миколай!<br/>Мою хату не минай!<br/>Подаруй мені потіху<br/>І торбину, повну сміху,<br/>І здоров’я для родини,<br/>Красну долю для Вкраїни!</p>
-<p>***<br/>Через поле, через гай<br/>Йде до діток Миколай.<br/>У білесенькій торбинці<br/>Він для всіх несе гостинці.</p>
-<p>***<br/>Мій Святенький Миколаю,<br/>Приходи скоріш, благаю.<br/>Я до тебе помолюся<br/>І тихенько пригорнуся.<br/>Щастя дай моїй родині<br/>І коханій Україні!</p>
-<p>***<br/>Червоніють снігурі<br/>На снігу під липою.<br/>Йде в кожусі Миколай,<br/>Аж сніжок порипує.<br/>Зупинився у дворі,<br/>Розв’язав торбинку,<br/>Нашій бабі сніговій<br/>Пов’язав хустинку.</p>
-<p>***<br/>Миколаю, Святий Миколаю!<br/>Де ти ходиш, де бродиш в світах?<br/>Чом так рідко до нас прибуваєш?<br/>Ти – чаклун і добродій у снах.</p>
-<p>***<br/>Я сьогодні сам молився<br/>і ні разу не забувся,<br/>аж Миколайко з образочка<br/>до мене всміхнувся.</p>
-<p>***<br/>Від Святого Миколая<br/>Я даруночка чекаю,<br/>Не стулю всю нічку очі,<br/>Бо який він знати хочу.</p>
-<p>***<br/>Тільки раз у році<br/>Нічка ця буває,<br/>Коли Миколайко<br/>Дари посилає.</p> inserted 
-
-<p>***<br/>Знаю тебе, добре знаю,<br/>Щедрий Святий Миколаю.<br/>Чекає тебе зимова пора,<br/>Жде з нетерпінням уся дітвора.</p>]]></content:encoded>
-<enclosure url="https://zn.ua/img/article/7080/99_main-v1796421876.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://zn.ua/img/article/7080/99_main-v1796421876.webp"/>
-<media:content url="https://zn.ua/img/article/7080/99_main-v1796421876.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
