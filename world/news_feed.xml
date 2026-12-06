@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 09:15:48 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 09:18:45 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1565,6 +1565,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="NV" url="https://nv.ua/ukr/kyiv/ataka-na-kijiv-poshkodzheno-kritichnu-infrastrukturu-znikli-svitlo-i-teplo-50665568.html" published="2026-12-06T08:11:00Z"/>
+<nfs:also name="УНІАН" url="https://unian.ua/war/rf-atakuvala-kijiv-u-stolici-pochalisya-pereboji-zi-svitlom-i-teplom-novini-kiyeva-13582272.html" published="2026-12-06T09:14:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/707/original/25526392986d61a95cccb7e49f64d855.png?q=85&amp;stamp=20261206100329&amp;f=webp"/></p>
 <div>
 <!-- Article content goes here -->
