@@ -9,10 +9,45 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 09:40:37 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 09:42:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Харківській області водій, позбавлений прав за водіння в стані наркотичного сп’яніння, знову сів за кермо і потрапив під підозру</title>
+<link>https://sq.com.ua/ukr/novini/06.12.2026/u-xarkivskii-oblasti-vodii-pozbavlenii-prav-za-vodinnya-v-stani-narkoticnogo-spyaninnya-znovu-siv-za-kermo-i-potrapiv-pid-pidozru</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/06.12.2026/u-xarkivskii-oblasti-vodii-pozbavlenii-prav-za-vodinnya-v-stani-narkoticnogo-spyaninnya-znovu-siv-za-kermo-i-potrapiv-pid-pidozru</guid>
+<pubDate>Sun, 06 Dec 2026 09:34:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/06.12.2026/u-xarkivskii-oblasti-vodii-pozbavlenii-prav-za-vodinnya-v-stani-narkoticnogo-spyaninnya-znovu-siv-za-kermo-i-potrapiv-pid-pidozru">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/01/20260701143652-156387f7.jpg"/></p>
+<div><p><strong>У Берестинському районі Харківської області 41-річному місцевому жителю повідомили про підозру за керування автомобілем всупереч чинній забороні суду — йому загрожує до трьох років позбавлення волі.</strong></p>
+<h2>Як виявили порушення</h2>
+<ul>
+<li>у жовтні патрульні поліцейські зупинили на території Берестинського району автомобіль Ford Scorpio;</li>
+<li>під час перевірки документів з’ясувалося, що у грудні 2025 року суд оштрафував водія та на один рік позбавив його права керування транспортом за водіння у стані наркотичного сп’яніння;</li>
+<li>попри рішення суду, яке набрало законної сили, чоловік проігнорував заборону та знову сів за кермо.</li>
+</ul>
+<h2>Що далі</h2>
+<p>Слідчі Берестинського районного відділу поліції повідомили 41-річному чоловіку про підозру за ч. 1 ст. 382 Кримінального кодексу України (невиконання судового рішення). Санкція статті передбачає покарання до трьох років позбавлення волі.</p>
+<p><strong>Джерело</strong>: <a href="https://t.me/police_kh_region">Поліція Харківської області</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/01/20260701143652-156387f7.jpg"/></p>
+<div><p><strong>У Берестинському районі Харківської області 41-річному місцевому жителю повідомили про підозру за керування автомобілем всупереч чинній забороні суду — йому загрожує до трьох років позбавлення волі.</strong></p>
+<h2>Як виявили порушення</h2>
+<ul>
+<li>у жовтні патрульні поліцейські зупинили на території Берестинського району автомобіль Ford Scorpio;</li>
+<li>під час перевірки документів з’ясувалося, що у грудні 2025 року суд оштрафував водія та на один рік позбавив його права керування транспортом за водіння у стані наркотичного сп’яніння;</li>
+<li>попри рішення суду, яке набрало законної сили, чоловік проігнорував заборону та знову сів за кермо.</li>
+</ul>
+<h2>Що далі</h2>
+<p>Слідчі Берестинського районного відділу поліції повідомили 41-річному чоловіку про підозру за ч. 1 ст. 382 Кримінального кодексу України (невиконання судового рішення). Санкція статті передбачає покарання до трьох років позбавлення волі.</p>
+<p><strong>Джерело</strong>: <a href="https://t.me/police_kh_region">Поліція Харківської області</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/07/01/20260701143652-156387f7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/01/20260701143652-156387f7.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/07/01/20260701143652-156387f7.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Залишили прив’язаним біля магазину: замерзлого собаку врятували в Харкові</title>
 <link>https://objectiv.tv/uk/objectively/2026/12/06/zalishili-priv-yazanim-bilya-magazinu-zamerzlogo-sobaku-vryatuvali-v-harkovi</link>
@@ -1127,31 +1162,6 @@
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/image-101.png" medium="image" type="image/png"/>
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/image-102.png" medium="image" type="image/png"/>
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/image-103.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Вибухи в Харкові: Терехов повідомив про «приліт» в Індустріальному районі</title>
-<link>https://objectiv.tv/uk/objectively/2026/12/05/vibuhi-v-harkovi-terehov-povidomiv-pro-prilit-v-industrialnomu-rajoni</link>
-<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/05/vibuhi-v-harkovi-terehov-povidomiv-pro-prilit-v-industrialnomu-rajoni</guid>
-<pubDate>Sat, 05 Dec 2026 09:40:16 +0000</pubDate>
-<dc:creator>МГ «Обʼєктив»</dc:creator>
-<source url="https://objectiv.tv/uk/objectively/2026/12/05/vibuhi-v-harkovi-terehov-povidomiv-pro-prilit-v-industrialnomu-rajoni">МГ «Обʼєктив»</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bdd0100b571374a05005.jpg"/></p>
-<div><p><em>Близько 11:35 у Харкові було чутно кілька вибухів. У місті зафіксували ворожий удар. Моніторингові канали не попереджали про небезпеку.</em></p><p>«Ворог завдав удару по Індустріальному району – наслідки уточнюємо”, – <a href="https://t.me/ihor_terekhov/5168">написав</a> мер Харкова Ігор Терехов.</p>
-
-<p>https://t.me/ihor_terekhov/5168</p>
-
-<p>Нагадаємо, <a href="https://www.objectiv.tv/uk/objectively/2026/12/05/dvi-lyudini-zaginuli-reaktivnij-bpla-vdariv-po-budinku-v-merefi-foto/">увечері 4 грудня армія РФ атакувала місто Мерефа.</a> Реактивний БпЛА вдарив по приватному будинку. Він зазнав значних руйнувань, виникла пожежа площею 150 кв. м, під завалами опинилися люди, розповіли у ГУ ДСНС в Харківській області. Унаслідок влучання виникла пожежа. Загинули дві жінки віком 49 та 74 років. Ще двоє чоловіків віком 25 та 72 років зазнали гострої реакції на стрес, повідомили в Харківській обласній прокуратурі.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bdd0100b571374a05005.jpg"/></p>
-<div><p><em>Близько 11:35 у Харкові було чутно кілька вибухів. У місті зафіксували ворожий удар. Моніторингові канали не попереджали про небезпеку.</em></p><p>«Ворог завдав удару по Індустріальному району – наслідки уточнюємо”, – <a href="https://t.me/ihor_terekhov/5168">написав</a> мер Харкова Ігор Терехов.</p>
-
-<p>https://t.me/ihor_terekhov/5168</p>
-
-<p>Нагадаємо, <a href="https://www.objectiv.tv/uk/objectively/2026/12/05/dvi-lyudini-zaginuli-reaktivnij-bpla-vdariv-po-budinku-v-merefi-foto/">увечері 4 грудня армія РФ атакувала місто Мерефа.</a> Реактивний БпЛА вдарив по приватному будинку. Він зазнав значних руйнувань, виникла пожежа площею 150 кв. м, під завалами опинилися люди, розповіли у ГУ ДСНС в Харківській області. Унаслідок влучання виникла пожежа. Загинули дві жінки віком 49 та 74 років. Ще двоє чоловіків віком 25 та 72 років зазнали гострої реакції на стрес, повідомили в Харківській обласній прокуратурі.</p></div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bdd0100b571374a05005.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bdd0100b571374a05005.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bdd0100b571374a05005.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
