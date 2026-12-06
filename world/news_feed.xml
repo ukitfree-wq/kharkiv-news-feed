@@ -10,10 +10,42 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 08:01:57 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 08:04:46 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>&quot;Такі змагання загартовують характер&quot;: під Києвом відбувся забіг Spartan Winter 2026</title>
+<link>https://rbc.ua/rus/news/taki-zmagannya-zagartovuyut-harakter-pid-1796485874.html</link>
+<guid isPermaLink="true">https://rbc.ua/rus/news/taki-zmagannya-zagartovuyut-harakter-pid-1796485874.html</guid>
+<pubDate>Sun, 06 Dec 2026 08:00:14 +0000</pubDate>
+<dc:creator>РБК-Україна</dc:creator>
+<source url="https://rbc.ua/rus/news/taki-zmagannya-zagartovuyut-harakter-pid-1796485874.html">РБК-Україна</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/taki-zmagannya-zagartovuyut-harakter-pid-1796485874.html" published="2026-12-06T08:00:14Z"/>
+<description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/i/m/img_1583_e8ad1b55f873e1bcddd05fee8ba7bb1a_1300x820.jpg"/></p>
+<div>
+<div><p>5 грудня у Крюківщині Київської області відбувся зимовий забіг Spartan Race. Учасники долали 5 км із перешкодами або вибирали трейлову дистанцію на 10 км. Захід присвятили всім захисникам і захисницям з нагоди Дня Збройних сил України та підтримці спецпідрозділів ГУР МО України.</p></div>
+<div><p>Про це пише <a href="https://www.rbc.ua/rus/news">РБК-Україна</a>.</p></div>
+<div>
+<h2>Spartan Winter 2026</h2>
+<p>Змагання пройшли на території парку "Характер". Організатори підготували дві основні дистанції: Spartan Sprint завдовжки 5 км із 20 перешкодами та трейловий забіг на 10 км без перешкод.</p>
+<p>Учасники Spartan Sprint могли обрати одну з кількох категорій: ELITE для професійних спортсменів, AGE GROUP із поділом за віком, TEAM для команд із чотирьох людей, DOUBLES для пар або OPEN для аматорів і початківців.</p>
+</div></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/i/m/img_1583_e8ad1b55f873e1bcddd05fee8ba7bb1a_1300x820.jpg"/></p>
+<div>
+<div><p>5 грудня у Крюківщині Київської області відбувся зимовий забіг Spartan Race. Учасники долали 5 км із перешкодами або вибирали трейлову дистанцію на 10 км. Захід присвятили всім захисникам і захисницям з нагоди Дня Збройних сил України та підтримці спецпідрозділів ГУР МО України.</p></div>
+<div><p>Про це пише <a href="https://www.rbc.ua/rus/news">РБК-Україна</a>.</p></div>
+<div>
+<h2>Spartan Winter 2026</h2>
+<p>Змагання пройшли на території парку "Характер". Організатори підготували дві основні дистанції: Spartan Sprint завдовжки 5 км із 20 перешкодами та трейловий забіг на 10 км без перешкод.</p>
+<p>Учасники Spartan Sprint могли обрати одну з кількох категорій: ELITE для професійних спортсменів, AGE GROUP із поділом за віком, TEAM для команд із чотирьох людей, DOUBLES для пар або OPEN для аматорів і початківців.</p>
+</div></div>]]></content:encoded>
+<enclosure url="https://www.rbc.ua/static/img/i/m/img_1583_e8ad1b55f873e1bcddd05fee8ba7bb1a_1300x820.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.rbc.ua/static/img/i/m/img_1583_e8ad1b55f873e1bcddd05fee8ba7bb1a_1300x820.jpg"/>
+<media:content url="https://www.rbc.ua/static/img/i/m/img_1583_e8ad1b55f873e1bcddd05fee8ba7bb1a_1300x820.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Путін не піде на переговори раніше весни 2027 року. Прогнози про війну від голів розвідок Британії і США</title>
 <link>https://bbc.com/ukrainian/articles/cklyezj68g33o?at_campaign=rss&amp;at_medium=RSS</link>
@@ -2898,108 +2930,6 @@
 <enclosure url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206082240-3151.jpg?v=2000-1125-219635&amp;w=780&amp;fit=cover" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206082240-3151.jpg?v=2000-1125-219635&amp;w=780&amp;fit=cover"/>
 <media:content url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206082240-3151.jpg?v=2000-1125-219635&amp;w=780&amp;fit=cover" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>«Справи в Росії йдуть кепсько». Глава ЦРУ Реткліфф розповів деталі свого таємного візиту до Москви та зустрічі з Путіним</title>
-<link>https://nv.ua/ukr/world/geopolitics/direktor-cru-dzhon-retkliff-jizdiv-do-moskvi-poperedzhennya-putinu-pro-vtrati-rf-50665551.html</link>
-<guid isPermaLink="true">https://nv.ua/ukr/world/geopolitics/direktor-cru-dzhon-retkliff-jizdiv-do-moskvi-poperedzhennya-putinu-pro-vtrati-rf-50665551.html</guid>
-<pubDate>Sun, 06 Dec 2026 06:34:00 +0000</pubDate>
-<dc:creator>NV</dc:creator>
-<source url="https://nv.ua/ukr/world/geopolitics/direktor-cru-dzhon-retkliff-jizdiv-do-moskvi-poperedzhennya-putinu-pro-vtrati-rf-50665551.html">NV</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="NV" url="https://nv.ua/ukr/world/geopolitics/direktor-cru-dzhon-retkliff-jizdiv-do-moskvi-poperedzhennya-putinu-pro-vtrati-rf-50665551.html" published="2026-12-06T06:34:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/656/original/08b6b6b1326d50e1949b56bd69edbcc8.png?q=85&amp;stamp=20261206081203&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Директор ЦРУ <a href="https://nv.ua/ukr/world/geopolitics/vizit-direktora-cru-do-moskvi-poperedzhennya-rf-pro-mobilizaciyu-ta-riziki-dlya-nato-50635631.html">Джон Реткліфф заявив, що їздив до Москви</a>, аби особисто донести російському диктатору Володимиру Путіну «чіткіше уявлення» про війну проти України і значні втрати російської армії.</p>
-</div>
-<div>
-<p>«Путін отримував значно оптимістичніші оцінки подій в Україні, ніж ті, що містилися в даних нашої розвідки. Наразі склалася фактично стратегічна патова ситуація… І, відверто кажучи, якщо взяти до уваги співвідношення витрачених ресурсів і отриманих результатів, то справи в Росії йдуть кепсько», — заявив Реткліфф під час виступу в Президентській бібліотеці Рональда Рейгана в Сімі-Веллі, штат Каліфорнія, повідомляє <a href="https://www.reuters.com/world/europe/russia-unlikely-weigh-deal-end-ukraine-war-until-spring-cia-chief-says-2026-12-06/">Reuters.</a></p>
-<div>
-<div>Реклама</div>
-</div>
-<p>Глава ЦРУ додав, що, за даними американської розвідки, українці «зможуть утримати свої позиції» протягом найближчих місяців.</p><p><span>25 серпня стало відомо, що до Москви таємно прибув директор ЦРУ Джон Реткліфф для проведення зустрічей у російській столиці. За даними Reuters з посиланням на Flightradar24, у московському аеропорту Внуково того ж дня приземлився американський військово-транспортний літак Boeing Globemaster з бортовим номером 07−7181 — він прилетів з Риги близько 10:00 за київським часом. До Риги борт прибув 23 серпня з американської авіабази Кемп-Спрінгс поблизу Вашингтона. Через кілька годин </span><a href="https://nv.ua/ukr/world/geopolitics/dzhon-retkliff-direktor-cru-viletiv-iz-moskvi-na-boeing-c-17-globemaster-iii-50635618.html">літак вилетів з Москви</a><span>.</span></p>
-<p><span>Того ж дня стало відомо, що </span><a href="https://nv.ua/ukr/world/geopolitics/dzhon-retkliff-direktor-cru-pribuv-do-moskvi-ssha-prosyat-ne-atakuvati-stolicyu-rf-50635608.html">США попросили Україну утриматися від атак</a><span> на Москву, Петербург та північ Росії через візит своїх чиновників.</span></p><p>Як повідомляла The Wall Street Journal, візит Реткліффа міг бути повʼязаний з попередженням російському диктатору на тлі розвідданих США про те, що Росія готує мобілізацію та планує перевірити рішучість НАТО. «Це могло б бути повідомлення на кшталт: „Ми знаємо, що ви плануєте зробити, і вам краще цього не робити“», — сказала колишня заступниця директора Національної розвідки США з питань інтеграції розвідувальних операцій Бет Саннер.</p><p><span>Американський журналіст і аналітик </span><a href="https://twitter.com/michaeldweiss/status/2092262203852206308">Майкл Вайс також пов’язав візит Реткліффа</a><span> до Москви з попередженням Росії про можливу ескалацію проти Європи та НАТО.</span></p><p>Видання Frankfurter Allgemeine Zeitung писало, що Реткліфф привіз російському керівництву похмуре застереження щодо стану економіки. Як зазначив співрозмовник видання, директор ЦРУ передав Москві висновки американських розвідувальних служб, у яких йшлося про те, що РФ програє війну.</p><div><div>Реклама:</div></div>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/viktoriya-horova.html">
-                    Вікторія Горьова
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?YdTA"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/656/original/08b6b6b1326d50e1949b56bd69edbcc8.png?q=85&amp;stamp=20261206081203&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Директор ЦРУ <a href="https://nv.ua/ukr/world/geopolitics/vizit-direktora-cru-do-moskvi-poperedzhennya-rf-pro-mobilizaciyu-ta-riziki-dlya-nato-50635631.html">Джон Реткліфф заявив, що їздив до Москви</a>, аби особисто донести російському диктатору Володимиру Путіну «чіткіше уявлення» про війну проти України і значні втрати російської армії.</p>
-</div>
-<div>
-<p>«Путін отримував значно оптимістичніші оцінки подій в Україні, ніж ті, що містилися в даних нашої розвідки. Наразі склалася фактично стратегічна патова ситуація… І, відверто кажучи, якщо взяти до уваги співвідношення витрачених ресурсів і отриманих результатів, то справи в Росії йдуть кепсько», — заявив Реткліфф під час виступу в Президентській бібліотеці Рональда Рейгана в Сімі-Веллі, штат Каліфорнія, повідомляє <a href="https://www.reuters.com/world/europe/russia-unlikely-weigh-deal-end-ukraine-war-until-spring-cia-chief-says-2026-12-06/">Reuters.</a></p>
-<div>
-<div>Реклама</div>
-</div>
-<p>Глава ЦРУ додав, що, за даними американської розвідки, українці «зможуть утримати свої позиції» протягом найближчих місяців.</p><p><span>25 серпня стало відомо, що до Москви таємно прибув директор ЦРУ Джон Реткліфф для проведення зустрічей у російській столиці. За даними Reuters з посиланням на Flightradar24, у московському аеропорту Внуково того ж дня приземлився американський військово-транспортний літак Boeing Globemaster з бортовим номером 07−7181 — він прилетів з Риги близько 10:00 за київським часом. До Риги борт прибув 23 серпня з американської авіабази Кемп-Спрінгс поблизу Вашингтона. Через кілька годин </span><a href="https://nv.ua/ukr/world/geopolitics/dzhon-retkliff-direktor-cru-viletiv-iz-moskvi-na-boeing-c-17-globemaster-iii-50635618.html">літак вилетів з Москви</a><span>.</span></p>
-<p><span>Того ж дня стало відомо, що </span><a href="https://nv.ua/ukr/world/geopolitics/dzhon-retkliff-direktor-cru-pribuv-do-moskvi-ssha-prosyat-ne-atakuvati-stolicyu-rf-50635608.html">США попросили Україну утриматися від атак</a><span> на Москву, Петербург та північ Росії через візит своїх чиновників.</span></p><p>Як повідомляла The Wall Street Journal, візит Реткліффа міг бути повʼязаний з попередженням російському диктатору на тлі розвідданих США про те, що Росія готує мобілізацію та планує перевірити рішучість НАТО. «Це могло б бути повідомлення на кшталт: „Ми знаємо, що ви плануєте зробити, і вам краще цього не робити“», — сказала колишня заступниця директора Національної розвідки США з питань інтеграції розвідувальних операцій Бет Саннер.</p><p><span>Американський журналіст і аналітик </span><a href="https://twitter.com/michaeldweiss/status/2092262203852206308">Майкл Вайс також пов’язав візит Реткліффа</a><span> до Москви з попередженням Росії про можливу ескалацію проти Європи та НАТО.</span></p><p>Видання Frankfurter Allgemeine Zeitung писало, що Реткліфф привіз російському керівництву похмуре застереження щодо стану економіки. Як зазначив співрозмовник видання, директор ЦРУ передав Москві висновки американських розвідувальних служб, у яких йшлося про те, що РФ програє війну.</p><div><div>Реклама:</div></div>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/viktoriya-horova.html">
-                    Вікторія Горьова
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?YdTA"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://static.nv.ua/shared/system/Article/posters/003/415/656/original/08b6b6b1326d50e1949b56bd69edbcc8.png?q=85&amp;stamp=20261206081203&amp;f=webp" type="image/png" length="0"/>
-<media:thumbnail url="https://static.nv.ua/shared/system/Article/posters/003/415/656/original/08b6b6b1326d50e1949b56bd69edbcc8.png?q=85&amp;stamp=20261206081203&amp;f=webp"/>
-<media:content url="https://static.nv.ua/shared/system/Article/posters/003/415/656/original/08b6b6b1326d50e1949b56bd69edbcc8.png?q=85&amp;stamp=20261206081203&amp;f=webp" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
