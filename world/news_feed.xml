@@ -10,10 +10,48 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 15:07:43 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 15:10:16 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Молодіжна збірна України переграла хокеїстів Австрії на старті ЧС-2026 в Угорщині</title>
+<link>https://ukrinform.ua/rubric-sports/4192317-molodizna-zbirna-ukraini-peregrala-hokeistiv-avstrii-na-starti-cs2026-v-ugorsini.html</link>
+<guid isPermaLink="true">https://ukrinform.ua/rubric-sports/4192317-molodizna-zbirna-ukraini-peregrala-hokeistiv-avstrii-na-starti-cs2026-v-ugorsini.html</guid>
+<pubDate>Sun, 06 Dec 2026 15:06:40 +0000</pubDate>
+<dc:creator>Укрінформ</dc:creator>
+<source url="https://ukrinform.ua/rubric-sports/4192317-molodizna-zbirna-ukraini-peregrala-hokeistiv-avstrii-na-starti-cs2026-v-ugorsini.html">Укрінформ</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-sports/4192317-molodizna-zbirna-ukraini-peregrala-hokeistiv-avstrii-na-starti-cs2026-v-ugorsini.html" published="2026-12-06T15:06:40Z"/>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/b38c2359aecbffc9c9d6.jpg"/></p>
+<div>
+<div>Молодіжна збірна України з хокею з вольової перемоги розпочала виступ на чемпіонаті світу U20 у Дивізіоні 1A, що проходить в Угорщині.</div>
+<div>
+<p>Протистояння з командою Австрії "синьо-жовті" завершили на свою користь із рахунком 2:1 (0:1, 1:0, 1:0), передає Укрінформ.</p>
+<p>На єдину шайбу суперників дублем відповів форвард Арсеній Воротеляк.</p>
+<p>У найближчих матчах українці зустрінуться з Казахстаном та Угорщиною.</p>
+<p>Як повідомляв Укрінформ, нинішнього сезону чемпіонат світу відбудеться за новою системою. Команди поділили на дві групи. До групи А увійшли Данія, Україна та Словенія, до групи В - Австрія, Казахстан та Угорщина. </p>
+<p>Кожна з команд групи А зіграє проти команд групи В, після чого 11-го та 12 грудня відбудуться півфінали та фінал.</p>
+<p>Фото: ФХУ.</p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/b38c2359aecbffc9c9d6.jpg"/></p>
+<div>
+<div>Молодіжна збірна України з хокею з вольової перемоги розпочала виступ на чемпіонаті світу U20 у Дивізіоні 1A, що проходить в Угорщині.</div>
+<div>
+<p>Протистояння з командою Австрії "синьо-жовті" завершили на свою користь із рахунком 2:1 (0:1, 1:0, 1:0), передає Укрінформ.</p>
+<p>На єдину шайбу суперників дублем відповів форвард Арсеній Воротеляк.</p>
+<p>У найближчих матчах українці зустрінуться з Казахстаном та Угорщиною.</p>
+<p>Як повідомляв Укрінформ, нинішнього сезону чемпіонат світу відбудеться за новою системою. Команди поділили на дві групи. До групи А увійшли Данія, Україна та Словенія, до групи В - Австрія, Казахстан та Угорщина. </p>
+<p>Кожна з команд групи А зіграє проти команд групи В, після чого 11-го та 12 грудня відбудуться півфінали та фінал.</p>
+<p>Фото: ФХУ.</p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/b38c2359aecbffc9c9d6.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/b38c2359aecbffc9c9d6.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/b38c2359aecbffc9c9d6.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Сибіга бачить еволюцію в позиціях союзників щодо збиття російських ракет і дронів над Україною</title>
 <link>https://ukrinform.ua/rubric-polytics/4192288-sibiga-bacit-evoluciu-v-poziciah-souznikiv-sodo-zbitta-rosijskih-raket-i-droniv-nad-ukrainou.html</link>
@@ -468,6 +506,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/06/8066314" published="2026-12-06T14:57:00Z"/>
+<nfs:also name="Радіо Свобода" url="https://radiosvoboda.org/a/news-zelenskyy-vizyt-brytaniya/33914334.html" published="2026-12-06T14:55:48Z"/>
 <nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-polytics/4192315-zelenskij-pribuv-do-velikoi-britanii.html" published="2026-12-06T15:03:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/f/6/971771/f6a3ca805a2dd76aa570b1f4054bad03.jpeg?w=900&amp;q=90"/></p>
 <div>
@@ -1884,112 +1923,6 @@
 <enclosure url="https://img.eurointegration.com.ua/images/doc/6/3/63adac8---.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://img.eurointegration.com.ua/images/doc/6/3/63adac8---.jpg"/>
 <media:content url="https://img.eurointegration.com.ua/images/doc/6/3/63adac8---.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Клебо переписав історію лижних перегонів, побивши рекорд легендарної співвітчизниці</title>
-<link>https://sport.nv.ua/ukr/other-sport/yogannes-klebo-stav-rekordsmenom-kubka-svitu-z-lizhnih-peregoniv-115-peremog-50665617.html</link>
-<guid isPermaLink="true">https://sport.nv.ua/ukr/other-sport/yogannes-klebo-stav-rekordsmenom-kubka-svitu-z-lizhnih-peregoniv-115-peremog-50665617.html</guid>
-<pubDate>Sun, 06 Dec 2026 13:55:00 +0000</pubDate>
-<dc:creator>NV</dc:creator>
-<source url="https://sport.nv.ua/ukr/other-sport/yogannes-klebo-stav-rekordsmenom-kubka-svitu-z-lizhnih-peregoniv-115-peremog-50665617.html">NV</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="NV" url="https://sport.nv.ua/ukr/other-sport/yogannes-klebo-stav-rekordsmenom-kubka-svitu-z-lizhnih-peregoniv-115-peremog-50665617.html" published="2026-12-06T13:55:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/815/original/fe34aeddfd0f5b5a600e86800c7542ca.png?q=85&amp;stamp=20261206155420&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Йоганнес Гесфлот Клебо став одноосібним рекордсменом за кількістю перемог на етапах Кубку світу з лижних перегонів.</p>
-</div>
-<div>
-<p>Норвежець здобув 115-ту перемогу в кар'єрі, вигравши скіатлон на 20 км у Тронгеймі. До цього Клебо ділив рекорд зі своєю співвітчизницею Маріт Бйорген, на рахунку якої було 114 перемог на етапах Кубку світу.</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>Для 30-річного Клебо це друга перемога в сезоні 2026/27. До цього він двічі фінішував третім у гонках на 10 км класичним стилем, а також зазнав двох несподіваних поразок у спринті.</p><p>У скіатлоні в Тронгеймі Клебо довелося витримати боротьбу з двома співвітчизниками — Мартіном Льовстрьомом Нюнгетом та Андреасом Фйорденом Реє. На заключному колі Клебо відповів на спробу Реє відірватися від суперників, а згодом випередив його у фінішному спринті. Нюнгет посів друге місце, а Реє замкнув трійку призерів.</p><p>Нагадаємо, Клебо є найтитулованішим спортсменом в історії зимових Олімпійських ігор. На Іграх-2026 у Мілані та Кортіні він здобув шість золотих медалей із шести можливих, а загалом має 11 олімпійських нагород найвищого ґатунку. Також на його рахунку 15 золотих медалей чемпіонатів світу з лижних перегонів.</p>
-<p><span>Повідомлялось, що </span><a href="https://sport.nv.ua/ukr/other-sport/kubok-svitu-z-biatlonu-2026-27-olena-gorodna-pokazala-krashchiy-rezultat-sered-ukrajinok-50663280.html">Олена Городна стала найкращою серед українок в індивідуальній гонці на першому етапі Кубку світу</a> <span>з біатлону сезону 2026/27 у фінському Контіолахті. Українка фінішувала на 42-й позиції.</span></p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/orest-dida.html">
-                    Орест Дида
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.1622035.js?P9BA">
-<div> Загрузка... </div>
-</div>
-<!-- Composite End -->
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/415/815/original/fe34aeddfd0f5b5a600e86800c7542ca.png?q=85&amp;stamp=20261206155420&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p>Йоганнес Гесфлот Клебо став одноосібним рекордсменом за кількістю перемог на етапах Кубку світу з лижних перегонів.</p>
-</div>
-<div>
-<p>Норвежець здобув 115-ту перемогу в кар'єрі, вигравши скіатлон на 20 км у Тронгеймі. До цього Клебо ділив рекорд зі своєю співвітчизницею Маріт Бйорген, на рахунку якої було 114 перемог на етапах Кубку світу.</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>Для 30-річного Клебо це друга перемога в сезоні 2026/27. До цього він двічі фінішував третім у гонках на 10 км класичним стилем, а також зазнав двох несподіваних поразок у спринті.</p><p>У скіатлоні в Тронгеймі Клебо довелося витримати боротьбу з двома співвітчизниками — Мартіном Льовстрьомом Нюнгетом та Андреасом Фйорденом Реє. На заключному колі Клебо відповів на спробу Реє відірватися від суперників, а згодом випередив його у фінішному спринті. Нюнгет посів друге місце, а Реє замкнув трійку призерів.</p><p>Нагадаємо, Клебо є найтитулованішим спортсменом в історії зимових Олімпійських ігор. На Іграх-2026 у Мілані та Кортіні він здобув шість золотих медалей із шести можливих, а загалом має 11 олімпійських нагород найвищого ґатунку. Також на його рахунку 15 золотих медалей чемпіонатів світу з лижних перегонів.</p>
-<p><span>Повідомлялось, що </span><a href="https://sport.nv.ua/ukr/other-sport/kubok-svitu-z-biatlonu-2026-27-olena-gorodna-pokazala-krashchiy-rezultat-sered-ukrajinok-50663280.html">Олена Городна стала найкращою серед українок в індивідуальній гонці на першому етапі Кубку світу</a> <span>з біатлону сезону 2026/27 у фінському Контіолахті. Українка фінішувала на 42-й позиції.</span></p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/orest-dida.html">
-                    Орест Дида
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.1622035.js?P9BA">
-<div> Загрузка... </div>
-</div>
-<!-- Composite End -->
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://static.nv.ua/shared/system/Article/posters/003/415/815/original/fe34aeddfd0f5b5a600e86800c7542ca.png?q=85&amp;stamp=20261206155420&amp;f=webp" type="image/png" length="0"/>
-<media:thumbnail url="https://static.nv.ua/shared/system/Article/posters/003/415/815/original/fe34aeddfd0f5b5a600e86800c7542ca.png?q=85&amp;stamp=20261206155420&amp;f=webp"/>
-<media:content url="https://static.nv.ua/shared/system/Article/posters/003/415/815/original/fe34aeddfd0f5b5a600e86800c7542ca.png?q=85&amp;stamp=20261206155420&amp;f=webp" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
