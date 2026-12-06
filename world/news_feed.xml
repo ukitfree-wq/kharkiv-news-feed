@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 07:58:27 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 07:59:52 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -286,6 +286,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="ТСН.ua" url="https://tsn.ua/ukrayina/vtraty-armiyi-rf-zelenskyy-ozvuchyv-shokuvalni-dani-rozvidky-3236119.html" published="2026-12-06T07:34:24Z"/>
+<nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/vtrati-rf-viyni-proti-ukrayini-syagnuli-1-1796543680.html" published="2026-12-06T07:54:40Z"/>
 <description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/760/tsn-51cb131e/thumbs/1200x630/d9/05/1ad8a944f9ef1ec19cdf087e342605d9.jpg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
              Володимир Зеленський             /              © Associated Press        </p> </figcaption> </figure> <p>Російська сторона оцінює загальні втрати своєї армії у <a href="https://tsn.ua/ato">війні </a>проти України приблизно у 1,7 млн військових. Такі дані отримала українська розвідка. </p> <p>Про це заявив президент Володимир Зеленський під час звернення до українських військовослужбовців з нагоди Дня Збройних сил України.</p>
 
