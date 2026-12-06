@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 05:00:18 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 05:02:25 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1538,6 +1538,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/ukrayintsi-dotrimali-slova-klinton-nagadav-1796525450.html" published="2026-12-06T02:50:50Z"/>
+<nfs:also name="NV" url="https://nv.ua/ukr/world/geopolitics/budapeshtskiy-memorandum-klinton-zayaviv-pro-vidpovidalnist-pidpisantiv-50665545.html" published="2026-12-06T04:45:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/9/3/934671467_1727148455433744_5355897453764052726_n_33c9d1d7841fd6cac9941e53d6525b1d_1300x820.jpg"/></p>
 <div>
 <div><p>У 32-гу річницю підписання Будапештського меморандуму один із його підписантів нагадав, що Україна виконала свою частину угоди. Тепер, на його думку, свої обіцянки мають виконати інші.</p></div>
