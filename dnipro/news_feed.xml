@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 14:10:13 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 14:12:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -161,6 +161,36 @@
 <enclosure url="https://kamenskoe.city/uploads/news/1200x675/yexzkzcsq7ecr3s4sruyosphutu0wmam.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://kamenskoe.city/uploads/news/1200x675/yexzkzcsq7ecr3s4sruyosphutu0wmam.jpg"/>
 <media:content url="https://kamenskoe.city/uploads/news/1200x675/yexzkzcsq7ecr3s4sruyosphutu0wmam.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Кривому Розі у водоймі застряг Lanos</title>
+<link>https://kr.informator.ua/2026/12/06/u-kryvomu-rozi-u-vodojmi-zastryag-lanos</link>
+<guid isPermaLink="true">https://kr.informator.ua/2026/12/06/u-kryvomu-rozi-u-vodojmi-zastryag-lanos</guid>
+<pubDate>Sun, 06 Dec 2026 14:05:45 +0000</pubDate>
+<dc:creator>Інформатор Кривий Ріг</dc:creator>
+<source url="https://kr.informator.ua/2026/12/06/u-kryvomu-rozi-u-vodojmi-zastryag-lanos">Інформатор Кривий Ріг</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-2to1-GQgUpYJD1Jml2J.jpg"/></p>
+<div>
+<p><strong>Дивне видовище можна було спостерігати 6 грудня на мікрорайоні Зарічний. У воді у водоймі поблизу гранітного кар’єру стояв автомобіль Lanos. Як він туди потрапив, невідомо.</strong></p>
+<p>Про це повідомляє <a href="https://kr.informator.ua/2026/12/03/smertelna-dtp-u-kryvomu-rozi-politsejskyj-na-skoda-vrizavsya-v-derevo-dvygun-vidkynulo-na-50-metriv/">Інформатор</a> з посиланням на <a href="https://t.me/svoiKR/61066">СВОЇ</a>.</p>
+<p>Як автівка опинилася у воді і де її власник, наразі невідомо. З’ясовувати це доведеться поліції.</p>
+<div><img alt="Як автівка опинилася у воді, наразі невідомо" src="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-Frame-blurred-BongTBtiSkIxf.jpg"/><p>Як автівка опинилася у воді, наразі невідомо</p></div>
+<p>Раніше Інформатор пиисав про те, що <a href="https://kr.informator.ua/2026/10/29/p-yanyj-vodij-kia-protaranyv-avtivku-na-perehresti-postrazhdaly-dvoye-lyudej/">п’яний водій Kia протаранив автівку на перехресті і постраждали двоє людей</a>. Також ми повідомляли про те, що у <a href="https://kr.informator.ua/2026/11/28/u-kryvomu-rozi-stalasya-dtp-zhinka-potrapyla-do-likarni/">Кривому Розі через ДТП жінка потрапила до лікарні.</a></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-2to1-GQgUpYJD1Jml2J.jpg"/></p>
+<div>
+<p><strong>Дивне видовище можна було спостерігати 6 грудня на мікрорайоні Зарічний. У воді у водоймі поблизу гранітного кар’єру стояв автомобіль Lanos. Як він туди потрапив, невідомо.</strong></p>
+<p>Про це повідомляє <a href="https://kr.informator.ua/2026/12/03/smertelna-dtp-u-kryvomu-rozi-politsejskyj-na-skoda-vrizavsya-v-derevo-dvygun-vidkynulo-na-50-metriv/">Інформатор</a> з посиланням на <a href="https://t.me/svoiKR/61066">СВОЇ</a>.</p>
+<p>Як автівка опинилася у воді і де її власник, наразі невідомо. З’ясовувати це доведеться поліції.</p>
+<div><img alt="Як автівка опинилася у воді, наразі невідомо" src="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-Frame-blurred-BongTBtiSkIxf.jpg"/><p>Як автівка опинилася у воді, наразі невідомо</p></div>
+<p>Раніше Інформатор пиисав про те, що <a href="https://kr.informator.ua/2026/10/29/p-yanyj-vodij-kia-protaranyv-avtivku-na-perehresti-postrazhdaly-dvoye-lyudej/">п’яний водій Kia протаранив автівку на перехресті і постраждали двоє людей</a>. Також ми повідомляли про те, що у <a href="https://kr.informator.ua/2026/11/28/u-kryvomu-rozi-stalasya-dtp-zhinka-potrapyla-do-likarni/">Кривому Розі через ДТП жінка потрапила до лікарні.</a></p>
+</div>]]></content:encoded>
+<enclosure url="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-2to1-GQgUpYJD1Jml2J.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-2to1-GQgUpYJD1Jml2J.jpg"/>
+<media:content url="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-2to1-GQgUpYJD1Jml2J.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://kr.informator.ua/wp-content/uploads/2026/12/imgonline-com-ua-Frame-blurred-BongTBtiSkIxf.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>У Дніпрі до Дня Святого Миколая для дітей організували масштабне інтерактивне дійство</title>
@@ -1848,35 +1878,6 @@
 <enclosure url="https://img.dnepr.info/@media/uploads/2026/12/06/517b1c3a-daab-431d-8526-329df3e134b0.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/06/517b1c3a-daab-431d-8526-329df3e134b0.webp"/>
 <media:content url="https://img.dnepr.info/@media/uploads/2026/12/06/517b1c3a-daab-431d-8526-329df3e134b0.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>У Кам’янському легковик влетів у припаркований міжміський автобус: водій втік із місця аварії</title>
-<link>https://sobitie.com.ua/novini/u-kamyanskomu-legkovyk-vletiv-u-pryparkovanyj-mizhmiskyj-avtobus-vodij-vtik-iz-misczya-avariyi-447080</link>
-<guid isPermaLink="true">https://sobitie.com.ua/novini/u-kamyanskomu-legkovyk-vletiv-u-pryparkovanyj-mizhmiskyj-avtobus-vodij-vtik-iz-misczya-avariyi-447080</guid>
-<pubDate>Sun, 06 Dec 2026 09:31:53 +0000</pubDate>
-<dc:creator>Sobitie</dc:creator>
-<source url="https://sobitie.com.ua/novini/u-kamyanskomu-legkovyk-vletiv-u-pryparkovanyj-mizhmiskyj-avtobus-vodij-vtik-iz-misczya-avariyi-447080">Sobitie</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg"/></p>
-<div>
-<p>У неділю, 6 грудня, близько 8-ї ранку на лівобережжі Кам’янського сталася дорожньо-транспортна пригода. На проспекті Нескорених (у районі 9-го мікрорайону) легковий автомобіль врізався у пасажирський автобус Mercedes, що що курсує за маршрутом «Кам’янське — Дніпро».</p>
-<p>За попередніми даними, автобус стояв на узбіччі (ймовірно, через технічну несправність), коли в нього на швидкості в’їхав легковик. Унаслідок удару передня частина легкового автомобіля зазнала значних механічних пошкоджень, уламки розкидало по проїжджій частині. На момент аварії в салоні автобуса пасажирів не було.</p>
-<p>За словами очевидців, обійшлося без загиблих і травмованих, проте водій легковика після зіткнення покинув розбиту машину та втік із місця пригоди. Через аварію рух транспорту цією ділянкою дороги був ускладнений.</p>
-<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp1.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3.jpg"/></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg"/></p>
-<div>
-<p>У неділю, 6 грудня, близько 8-ї ранку на лівобережжі Кам’янського сталася дорожньо-транспортна пригода. На проспекті Нескорених (у районі 9-го мікрорайону) легковий автомобіль врізався у пасажирський автобус Mercedes, що що курсує за маршрутом «Кам’янське — Дніпро».</p>
-<p>За попередніми даними, автобус стояв на узбіччі (ймовірно, через технічну несправність), коли в нього на швидкості в’їхав легковик. Унаслідок удару передня частина легкового автомобіля зазнала значних механічних пошкоджень, уламки розкидало по проїжджій частині. На момент аварії в салоні автобуса пасажирів не було.</p>
-<p>За словами очевидців, обійшлося без загиблих і травмованих, проте водій легковика після зіткнення покинув розбиту машину та втік із місця пригоди. Через аварію рух транспорту цією ділянкою дороги був ускладнений.</p>
-<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp1.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3.jpg"/></p>
-</div>]]></content:encoded>
-<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp1.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
