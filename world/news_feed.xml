@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 06:04:34 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 06:07:00 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -820,6 +820,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/war/putin-navrjad-chi-pide-na-uhodu-pro-pripinennja-vijni-proti-ukrajini-do-vesni-direktor-tsru.html" published="2026-12-06T05:17:49Z"/>
+<nfs:also name="УНІАН" url="https://unian.ua/world/retkliff-nazvav-umovu-za-yakoji-putin-mozhe-zadumatisya-pro-zavershennya-viyni-v-ukrajini-13582164.html" published="2026-12-06T06:00:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7082/91_main-v1796534269.webp"/></p>
 <p>Президент РФ Владімір Путін навряд чи розглядатиме можливість дипломатичного врегулювання <a href="https://zn.ua/ukr/WORLD/putin-zrobiv-terminovu-zajavu-pro-provedennja-spetsialnoji-vijskovoji-operatsiji-iz-zakhistu-donbasu.html">війни проти України</a> щонайменше до весни, заявив директор ЦРУ Джон Реткліфф, повідомляє <a href="https://www.reuters.com/world/europe/russia-unlikely-weigh-deal-end-ukraine-war-until-spring-cia-chief-says-2026-12-06/">Reuters</a>.</p>
 <div>
