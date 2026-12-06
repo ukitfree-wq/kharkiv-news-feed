@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 06:17:17 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 06:20:13 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -411,6 +411,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247763.html" published="2026-12-06T05:44:51Z"/>
 <nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/06/8066265" published="2026-12-06T05:58:00Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/06/786281_pyatero_zagiblih_40_poranenih.html" published="2026-12-06T06:12:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/11/nkrrd/1XyrsvQWSwAl.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>П'ятеро людей загинули, 40 поранені внаслідок атак РФ на Запоріжжя та район – Федоров</h1>
@@ -1087,6 +1088,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/war/putin-navrjad-chi-pide-na-uhodu-pro-pripinennja-vijni-proti-ukrajini-do-vesni-direktor-tsru.html" published="2026-12-06T05:17:49Z"/>
 <nfs:also name="УНІАН" url="https://unian.ua/world/retkliff-nazvav-umovu-za-yakoji-putin-mozhe-zadumatisya-pro-zavershennya-viyni-v-ukrajini-13582164.html" published="2026-12-06T06:00:00Z"/>
+<nfs:also name="Європейська правда" url="https://eurointegration.com.ua/news/2026/12/6/7251489" published="2026-12-06T06:08:12Z"/>
 <description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7082/91_main-v1796534269.webp"/></p>
 <p>Президент РФ Владімір Путін навряд чи розглядатиме можливість дипломатичного врегулювання <a href="https://zn.ua/ukr/WORLD/putin-zrobiv-terminovu-zajavu-pro-provedennja-spetsialnoji-vijskovoji-operatsiji-iz-zakhistu-donbasu.html">війни проти України</a> щонайменше до весни, заявив директор ЦРУ Джон Реткліфф, повідомляє <a href="https://www.reuters.com/world/europe/russia-unlikely-weigh-deal-end-ukraine-war-until-spring-cia-chief-says-2026-12-06/">Reuters</a>.</p>
 <div>
