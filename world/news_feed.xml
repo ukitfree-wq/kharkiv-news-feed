@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 14:48:05 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 14:51:40 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -182,6 +182,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/economic/1247818.html" published="2026-12-06T14:34:56Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-economy/4192312-koreckij-ukraina-na-krok-blizca-do-otrimanna-se-16-milarda-vid-mvf.html" published="2026-12-06T14:48:49Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/09/vubci/97h7eIhkjj3H.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/economic.html">Економіка</a>
 <h1>Україна може отримати близько $1,6 млрд від МВФ за підсумками переглядів програми EFF – Корецький</h1>
