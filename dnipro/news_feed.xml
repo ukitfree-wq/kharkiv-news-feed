@@ -9,10 +9,39 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 09:32:16 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 09:34:44 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Кам’янському легковик влетів у припаркований міжміський автобус: водій втік із місця аварії</title>
+<link>https://sobitie.com.ua/novini/u-kamyanskomu-legkovyk-vletiv-u-pryparkovanyj-mizhmiskyj-avtobus-vodij-vtik-iz-misczya-avariyi-447080</link>
+<guid isPermaLink="true">https://sobitie.com.ua/novini/u-kamyanskomu-legkovyk-vletiv-u-pryparkovanyj-mizhmiskyj-avtobus-vodij-vtik-iz-misczya-avariyi-447080</guid>
+<pubDate>Sun, 06 Dec 2026 09:31:53 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/novini/u-kamyanskomu-legkovyk-vletiv-u-pryparkovanyj-mizhmiskyj-avtobus-vodij-vtik-iz-misczya-avariyi-447080">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg"/></p>
+<div>
+<p>У неділю, 6 грудня, близько 8-ї ранку на лівобережжі Кам’янського сталася дорожньо-транспортна пригода. На проспекті Нескорених (у районі 9-го мікрорайону) легковий автомобіль врізався у пасажирський автобус Mercedes, що що курсує за маршрутом «Кам’янське — Дніпро».</p>
+<p>За попередніми даними, автобус стояв на узбіччі (ймовірно, через технічну несправність), коли в нього на швидкості в’їхав легковик. Унаслідок удару передня частина легкового автомобіля зазнала значних механічних пошкоджень, уламки розкидало по проїжджій частині. На момент аварії в салоні автобуса пасажирів не було.</p>
+<p>За словами очевидців, обійшлося без загиблих і травмованих, проте водій легковика після зіткнення покинув розбиту машину та втік із місця пригоди. Через аварію рух транспорту цією ділянкою дороги був ускладнений.</p>
+<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp1.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3.jpg"/></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg"/></p>
+<div>
+<p>У неділю, 6 грудня, близько 8-ї ранку на лівобережжі Кам’янського сталася дорожньо-транспортна пригода. На проспекті Нескорених (у районі 9-го мікрорайону) легковий автомобіль врізався у пасажирський автобус Mercedes, що що курсує за маршрутом «Кам’янське — Дніпро».</p>
+<p>За попередніми даними, автобус стояв на узбіччі (ймовірно, через технічну несправність), коли в нього на швидкості в’їхав легковик. Унаслідок удару передня частина легкового автомобіля зазнала значних механічних пошкоджень, уламки розкидало по проїжджій частині. На момент аварії в салоні автобуса пасажирів не було.</p>
+<p>За словами очевидців, обійшлося без загиблих і травмованих, проте водій легковика після зіткнення покинув розбиту машину та втік із місця пригоди. Через аварію рух транспорту цією ділянкою дороги був ускладнений.</p>
+<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp1.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3.jpg"/></p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp1.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Святий Миколай завітав до парків і скверів Дніпра</title>
 <link>https://dnipro.tv/news-dnipro/sviatyi-mykolai-zavitav-do-parkiv-i-skveriv-dnipra</link>
@@ -1833,35 +1862,6 @@
 <media:thumbnail url="https://kamenskoe.city/uploads/news/1200x675/au3hmrmibd79rkaz0hbwpwlioyhzzjcj.jpg"/>
 <media:content url="https://kamenskoe.city/uploads/news/1200x675/au3hmrmibd79rkaz0hbwpwlioyhzzjcj.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kamenskoe.city/uploads/news/redactor/ucobtsmqcc5m2zwp.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Дніпропетровщині помер заслужений журналіст України Микола Нечипоренко</title>
-<link>https://dnepr.info/uk/news/na-dnipropetrovshchini-pomer-zasluzheniy-zhurnalist-ukrajini-mikola-nechiporenko</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/na-dnipropetrovshchini-pomer-zasluzheniy-zhurnalist-ukrajini-mikola-nechiporenko</guid>
-<pubDate>Sat, 05 Dec 2026 18:23:14 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/na-dnipropetrovshchini-pomer-zasluzheniy-zhurnalist-ukrajini-mikola-nechiporenko">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/05/fd1a1711-346c-43ba-8e21-ae0a4ae2af4d.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-dnipropetrovshchini-pomer-zasluzheniy-zhurnalist-ukrajini-mikola-nechiporenko">
-
-<p>У п'ятницю, 4 грудня 2026 року, на 79-му році життя відійшов заслужений журналіст України, публіцист і багаторічний член Національної спілки журналістів України Микола Нечипоренко.</p>
-<p>Про це <a href="https://www.facebook.com/photo/?fbid=1182746210931505&amp;set=a.177328514806618&amp;locale=ru_RU">повідомили</a> у Дніпропетровській обласній організації НСЖУ.</p>
-<p>Микола Нечипоренко займався журналістикою понад 50 років. Починав свій шлях у районній газеті «Покровський край», потім працював в обласному виданні «Прапор юності», а також у газетах «Молодь України», «Радянська Україна» та «Сільські вісті».</p>
-<p>Довгий час Микола Нечипоренко був власним кореспондентом парламентської газети «Голос України» у Дніпропетровській області, співпрацював із журналом Верховної Ради України «Віче». Він є автором та співавтором близько 40 книг публіцистики та документальної прози, а його доробок налічує тисячі публікацій у газетах і журналах. Також він був серед ініціаторів і засновників газети «Фермер Придніпров'я».</p>
-<p>За свою роботу журналіст не раз здобував перемогу у творчих конкурсах Дніпропетровської обласної організації НСЖУ.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/05/fd1a1711-346c-43ba-8e21-ae0a4ae2af4d.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-dnipropetrovshchini-pomer-zasluzheniy-zhurnalist-ukrajini-mikola-nechiporenko">
-
-<p>У п'ятницю, 4 грудня 2026 року, на 79-му році життя відійшов заслужений журналіст України, публіцист і багаторічний член Національної спілки журналістів України Микола Нечипоренко.</p>
-<p>Про це <a href="https://www.facebook.com/photo/?fbid=1182746210931505&amp;set=a.177328514806618&amp;locale=ru_RU">повідомили</a> у Дніпропетровській обласній організації НСЖУ.</p>
-<p>Микола Нечипоренко займався журналістикою понад 50 років. Починав свій шлях у районній газеті «Покровський край», потім працював в обласному виданні «Прапор юності», а також у газетах «Молодь України», «Радянська Україна» та «Сільські вісті».</p>
-<p>Довгий час Микола Нечипоренко був власним кореспондентом парламентської газети «Голос України» у Дніпропетровській області, співпрацював із журналом Верховної Ради України «Віче». Він є автором та співавтором близько 40 книг публіцистики та документальної прози, а його доробок налічує тисячі публікацій у газетах і журналах. Також він був серед ініціаторів і засновників газети «Фермер Придніпров'я».</p>
-<p>За свою роботу журналіст не раз здобував перемогу у творчих конкурсах Дніпропетровської обласної організації НСЖУ.</p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/05/fd1a1711-346c-43ba-8e21-ae0a4ae2af4d.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/05/fd1a1711-346c-43ba-8e21-ae0a4ae2af4d.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/05/fd1a1711-346c-43ba-8e21-ae0a4ae2af4d.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
