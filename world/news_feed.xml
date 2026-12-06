@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 10:27:14 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 10:29:47 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1714,6 +1714,7 @@
 <category>Політика</category>
 <category>extraction:ok</category>
 <nfs:source name="Європейська правда" url="https://eurointegration.com.ua/news/2026/12/6/7251496" published="2026-12-06T09:02:27Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/06/786337_rumuniya_pidiymala_vinischuvachi.html" published="2026-12-06T10:23:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://img.eurointegration.com.ua/images/doc/3/6/364092a-jmhhc2g9yjzjnzc4odvkzdhmytnjyzexzmu0mgqxyzywode3yzm-.thumb.jpg"/></p>
 <div><div data-io-article-url="https://www.eurointegration.com.ua/news/2026/12/6/7251496/"><p>У неділю вранці румунські винищувачі F-16 підіймалися в повітря для спостереження за повітряною ціллю, яка фіксувалася за кілька десятків кілометрів від портового міста Суліна.</p><p>Про це повідомляє "Європейська правда" з посиланням на <a href="https://www.mapn.ro/cpresa/19512_informație-de-presa">заяву</a> Міністерства оборони Румунії.</p><p>Вранці 6 грудня система радіолокаційного спостереження румунського Міноборони виявила ймовірну повітряну ціль приблизно за 30 кілометрів від населеного пункту Суліна, що на узбережжі Чорного моря.<br/><br/>Два літаки F-16 румунських ВПС, що виконували бойове чергування в складі Повітряної поліції, злетіли з 86-ї авіабази у Фетешті.</p><p>Через фіксацію повітряної цілі для жителів східної частини повіту Тулча о 06:59 було видано повідомлення RO-Alert.</p><p>Згодом сигнал радара зник. Заходи з оповіщення населення зупинили о 07:54. Про порушення повітряного простору Румунії поки не повідомлялося.</p><p>Нагадаємо, після серії атак, які перетворили Чорне море на небезпечний морський коридор, ЄС минулого місяця виділив <a href="https://www.eurointegration.com.ua/news/2026/11/9/7249626/"><strong>50 мільйонів євро на створення</strong></a> Чорноморського центру морської безпеки, центри якого планується розмістити в румунській Констанці та болгарському портовому місті Варна.</p><p>Раніше міністри оборони Болгарії, Румунії і Туреччини засудили нещодавні атаки на торгівельні судна в Чорному морі та домовилися про створення<a href="https://www.eurointegration.com.ua/news/2026/10/28/7248775/"> <strong>механізму координації</strong></a> щодо безпеки судноплавства.</p></div><div><div>Підписуйся на "Європейську правду"!</div></div><div>Якщо ви помітили помилку, виділіть необхідний текст і натисніть Ctrl + Enter, щоб повідомити про це редакцію.</div><div><span><a href="https://www.eurointegration.com.ua/tags/romania/">Румунія</a></span>
 <span><a href="https://www.eurointegration.com.ua/tags/russian-crisis/">Війна з РФ</a></span></div><div>Реклама:</div></div>]]></description>
