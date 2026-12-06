@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 14:12:30 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 14:14:35 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -441,6 +441,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/zelenskiy-putin-boyitsya-ssha-ta-prezidenta-1796563147.html" published="2026-12-06T13:50:07Z"/>
+<nfs:also name="Радіо Свобода" url="https://radiosvoboda.org/a/news-putin-tramp-zelenskyy/33914322.html" published="2026-12-06T13:58:20Z"/>
 <description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/1/1/11111_e6acdca59e9891e5a8482458c42dca51_1300x820.jpg"/></p>
 <div>
 <div><p>Російський диктатор Володимир Путін остерігається США та особисто президента Дональда Трампа. Саме тому критично важливим є посилення американського тиску на Кремль.</p></div>
