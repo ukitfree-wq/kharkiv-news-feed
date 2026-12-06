@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 08:08:01 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 08:09:56 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1536,6 +1536,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/06/8066271" published="2026-12-06T07:21:00Z"/>
 <nfs:also name="NV" url="https://nv.ua/ukr/ukraine/events/zelenskiy-prisvojiv-zvannya-general-leytenanta-drapatomu-ta-novi-zvannya-oficeram-50665561.html" published="2026-12-06T07:44:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-society/4192180-zelenskij-prisvoiv-zvanna-brigadnogo-generala-cotirom-vijskovim.html" published="2026-12-06T08:07:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/1/5/971537/1563593078eb01a1b30de591bed0d7b5.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
