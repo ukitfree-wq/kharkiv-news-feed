@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 06:49:29 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 06:52:01 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -24,6 +24,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/06/786289_sumschini_cherez_rosiyski.html" published="2026-12-06T06:45:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4192157-armia-rf-minuloi-dobi-majze-40-raziv-obstrilala-sumsinu-e-postrazdali.html" published="2026-12-06T06:50:22Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/090/62/6b15049e863d9.jpg"/></p>
 <div><p>Упродовж доби з ранку 5 до ранку 6 грудня на Сумщині внаслідок російських обстрілів постраждали четверо цивільних. Серед них – троє жителів Краснопільської громади та 73-річна жінка з Глухівської громади. </p> <p>Про це <a href="https://t.me/Sumy_news_ODA/45976">повідомили</a> у Сумській ОВА.</p> <p>У <b>Краснопільській громаді</b> внаслідок атаки російського безпілотника поранення і травми отримали 60-річний чоловік та дві жінки віком 36 і 60 років.</p>
 <div>
