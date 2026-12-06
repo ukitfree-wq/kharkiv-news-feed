@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 10:07:09 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 10:09:03 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1384,6 +1384,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LB.ua" url="https://lb.ua/world/2026/12/06/786319_izrayil_zayaviv_pro_likvidatsiyu.html" published="2026-12-06T09:01:00Z"/>
+<nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/06/8066282" published="2026-12-06T10:05:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/111/62/6b1522771d6ae.jpg"/></p>
 <div><p>Армія оборони Ізраїлю заявила про ліквідацію керівника військового крила ХАМАС Нафеза Сбейха внаслідок нічного удару по сектору Гази. </p> <p>Про це повідомили ізраїльські військові, <a href="https://www.reuters.com/world/middle-east/israeli-military-says-chief-hamas-armed-wing-killed-gaza-strike-2026-12-06/">пише Reuters.</a></p> <p>У спільній заяві з міністром оборони прем'єр-міністр Ізраїлю Беньямін Нетаньягу стверджував, що <b>Сбейх був причетний до нападів на ізраїльських цивільних і військових.</b></p>
 <div>
