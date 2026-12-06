@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 13:20:06 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 13:22:21 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1970,6 +1970,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-culture/4192257-svitovi-j-ukrainski-zirki-zapisali-zvernenna-na-pidtrimku-zsu.html" published="2026-12-06T12:22:35Z"/>
+<nfs:also name="NV" url="https://nv.ua/ukr/kultura/robert-de-niro-maykl-duglas-i-p-yer-rishar-pidtrimali-zahisnikiv-ukrajini-u-den-zsu-video-50665607.html" published="2026-12-06T13:16:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/4fd3cd68f48319a17545.png"/></p>
 <div>
 <div>До Дня Збройних сил України світові зірки - актори, музиканти та спортсмени - обʼєдналися та записали спільне відеозвернення «May that Force be with you» («Нехай ця Сила буде з вами») на підтримку українських військових.</div>
