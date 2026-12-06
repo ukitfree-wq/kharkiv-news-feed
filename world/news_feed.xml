@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 09:43:10 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 09:44:55 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1505,6 +1505,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LIGA.net" url="https://news.liga.net/ua/war/news/zelenskyy-v-den-zsu-nazvav-onovleni-dani-vtrat-rosiian" published="2026-12-06T08:27:00Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/society/2026/12/06/786329_vtrati_rosiyi_viyni_proti.html" published="2026-12-06T09:42:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206102128-7866.jpeg?v=1043-587-111750&amp;w=780&amp;fit=cover"/></p>
 <div>
 <figure>
