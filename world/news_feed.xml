@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 11:59:29 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 12:01:12 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -248,6 +248,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/06/8066292" published="2026-12-06T11:52:00Z"/>
+<nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/rosiya-gotuetsya-novih-obstriliv-sered-tsiley-1796558307.html" published="2026-12-06T11:58:27Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/1/7/971661/179ee6a43638b705572c569a8e5e5022.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
@@ -2289,6 +2290,55 @@
 <enclosure url="https://zn.ua/img/article/7083/5_main-v1796549583.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://zn.ua/img/article/7083/5_main-v1796549583.webp"/>
 <media:content url="https://zn.ua/img/article/7083/5_main-v1796549583.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+<title>Нацбанк ввів у обіг пам’ятну монету до 35-річчя ЗСУ</title>
+<link>https://ukrinform.ua/rubric-economy/4192237-nacbank-vviv-u-obig-pamatnu-monetu-do-35ricca-zsu.html</link>
+<guid isPermaLink="true">https://ukrinform.ua/rubric-economy/4192237-nacbank-vviv-u-obig-pamatnu-monetu-do-35ricca-zsu.html</guid>
+<pubDate>Sun, 06 Dec 2026 10:57:36 +0000</pubDate>
+<dc:creator>Укрінформ</dc:creator>
+<source url="https://ukrinform.ua/rubric-economy/4192237-nacbank-vviv-u-obig-pamatnu-monetu-do-35ricca-zsu.html">Укрінформ</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-economy/4192237-nacbank-vviv-u-obig-pamatnu-monetu-do-35ricca-zsu.html" published="2026-12-06T10:57:36Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/economics/2026/12/06/786359_natsbank_vviv_obig_pamyatnu.html" published="2026-12-06T11:42:00Z"/>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/6b3a917519adac3c19e7.png"/></p>
+<div>
+<div>Національний банк ввів у обіг пам’ятну монету до 35-річчя Збройних сил України.</div>
+<div>
+<p>Як передає Укрінформ, про це у <a href="https://t.me/GeneralStaffZSU/43096">Телеграмі </a>повідомляє Генеральний штаб ЗСУ.</p>
+<p>“В пам’ять про події та людей, які творять сучасну історію України Національний банк ввів у обіг пам’ятну монету до 35-річчя Збройних сил України”, - ідеться в повідомленні.</p>
+<p>Нова монета номіналом 5 гривень присвячена самовідданій боротьбі українських воїнів за свободу та незалежність держави.</p>
+<figure>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/69b8c129d70aaf5f16ee.png"/></p>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/7bf69728ff6fbbe9b2aa.jpg"/></figure>
+</figure>
+<p>Презентували її заступник голови Національного банку Олексій Шабан та начальник Головного управління психологічної підтримки персоналу Збройних сил України полковник Олександр Свириденко.</p>
+<p>Як повідомлялося, у неділю, 6 грудня, відзначають <a href="https://www.ukrinform.ua/amp/rubric-society/4191805-v-ukraini-vidznacaut-35ricca-zsu.html">День Збройних сил України</a>. Це свято започатковане постановою Верховної Ради, ухваленою у 1993 році. Ця дата була обрана не випадково: саме 6 грудня 1991 року - 35 років тому - було ухвалено Закон України “Про Збройні сили України”.</p>
+<p><em>Фото: Нацбанк</em></p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/6b3a917519adac3c19e7.png"/></p>
+<div>
+<div>Національний банк ввів у обіг пам’ятну монету до 35-річчя Збройних сил України.</div>
+<div>
+<p>Як передає Укрінформ, про це у <a href="https://t.me/GeneralStaffZSU/43096">Телеграмі </a>повідомляє Генеральний штаб ЗСУ.</p>
+<p>“В пам’ять про події та людей, які творять сучасну історію України Національний банк ввів у обіг пам’ятну монету до 35-річчя Збройних сил України”, - ідеться в повідомленні.</p>
+<p>Нова монета номіналом 5 гривень присвячена самовідданій боротьбі українських воїнів за свободу та незалежність держави.</p>
+<figure>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/69b8c129d70aaf5f16ee.png"/></p>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/7bf69728ff6fbbe9b2aa.jpg"/></figure>
+</figure>
+<p>Презентували її заступник голови Національного банку Олексій Шабан та начальник Головного управління психологічної підтримки персоналу Збройних сил України полковник Олександр Свириденко.</p>
+<p>Як повідомлялося, у неділю, 6 грудня, відзначають <a href="https://www.ukrinform.ua/amp/rubric-society/4191805-v-ukraini-vidznacaut-35ricca-zsu.html">День Збройних сил України</a>. Це свято започатковане постановою Верховної Ради, ухваленою у 1993 році. Ця дата була обрана не випадково: саме 6 грудня 1991 року - 35 років тому - було ухвалено Закон України “Про Збройні сили України”.</p>
+<p><em>Фото: Нацбанк</em></p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/6b3a917519adac3c19e7.png" type="image/png" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/6b3a917519adac3c19e7.png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/6b3a917519adac3c19e7.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/69b8c129d70aaf5f16ee.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/7bf69728ff6fbbe9b2aa.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
