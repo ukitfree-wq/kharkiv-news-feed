@@ -9,10 +9,39 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 12:32:21 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 12:34:16 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Кам’янському районі в палаючому будинку виявили тіло чоловіка</title>
+<link>https://sobitie.com.ua/proisshestviya/u-kamyanskomu-rajoni-v-palayuchomu-budynku-vyyavyly-tilo-cholovika-447100</link>
+<guid isPermaLink="true">https://sobitie.com.ua/proisshestviya/u-kamyanskomu-rajoni-v-palayuchomu-budynku-vyyavyly-tilo-cholovika-447100</guid>
+<pubDate>Sun, 06 Dec 2026 12:32:17 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/proisshestviya/u-kamyanskomu-rajoni-v-palayuchomu-budynku-vyyavyly-tilo-cholovika-447100">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha1.jpg"/></p>
+<div>
+<p>У неділю вранці, 6 грудня, у селі Івашинівка П’ятихатської міської громади Кам’янського району сталася пожежа в приватному житловому будинку. Під час ліквідації займання рятувальники виявили всередині тіло 46-річного чоловіка. Про це <a href="https://dp.dsns.gov.ua/news/nadzvicaini-podiyi/kamianskii-raion-pid-cas-likvidaciyi-pozezi-v-budinku-riatuvalniki-viiavili-tilo-liudini">повідомили</a> у Головному управлінні ДСНС України у Дніпропетровській області.</p>
+<p>Повідомлення про займання на вулиці Шевченка надійшло до Служби порятунку «101» о 07:24. На місці події вогнеборці встановили, що горить житловий будинок на площі 80 кв. м. У приміщенні рятувальники виявили обгоріле тіло чоловіка (1980 року народження).</p>
+<p>Пожежу ліквідували о 12:10. До гасіння залучали 9 рятувальників та 2 одиниці пожежно-рятувальної техніки.</p>
+<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha2.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha3.jpg"/></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha1.jpg"/></p>
+<div>
+<p>У неділю вранці, 6 грудня, у селі Івашинівка П’ятихатської міської громади Кам’янського району сталася пожежа в приватному житловому будинку. Під час ліквідації займання рятувальники виявили всередині тіло 46-річного чоловіка. Про це <a href="https://dp.dsns.gov.ua/news/nadzvicaini-podiyi/kamianskii-raion-pid-cas-likvidaciyi-pozezi-v-budinku-riatuvalniki-viiavili-tilo-liudini">повідомили</a> у Головному управлінні ДСНС України у Дніпропетровській області.</p>
+<p>Повідомлення про займання на вулиці Шевченка надійшло до Служби порятунку «101» о 07:24. На місці події вогнеборці встановили, що горить житловий будинок на площі 80 кв. м. У приміщенні рятувальники виявили обгоріле тіло чоловіка (1980 року народження).</p>
+<p>Пожежу ліквідували о 12:10. До гасіння залучали 9 рятувальників та 2 одиниці пожежно-рятувальної техніки.</p>
+<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha2.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha3.jpg"/></p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha1.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha1.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha1.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha2.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/pozhezha3.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Фігуристка із Дніпра посіла третє місце на міжнародному турнірі в Угорщині</title>
 <link>https://dnipro.tv/news-dnipro/fihurystka-iz-dnipra-posila-tretie-mistse-na-mizhnarodnomu-turniri-v-uhorshchyni</link>
@@ -1840,35 +1869,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/ff3b6c635c832822aa1a.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/ff3b6c635c832822aa1a.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e2cfeea5274b08be2fba.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>У Криворізькому районі гімназію ремонтує Метінвест</title>
-<link>https://kryvyirih.dp.ua/u-krivorizkomu-rajoni-gimnaziju-remontuie-metinvest</link>
-<guid isPermaLink="true">https://kryvyirih.dp.ua/u-krivorizkomu-rajoni-gimnaziju-remontuie-metinvest</guid>
-<pubDate>Sun, 06 Dec 2026 07:21:41 +0000</pubDate>
-<dc:creator>Новости Кривого Рога</dc:creator>
-<source url="https://kryvyirih.dp.ua/u-krivorizkomu-rajoni-gimnaziju-remontuie-metinvest">Новости Кривого Рога</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-gimnaziju-remontuye-metinvest-ac2eb2d.jpg"/></p><div>
-<p>Як повідомляє «Криворізька фундація майбутнього», у межах меморандуму про співпрацю між компанією Метінвест, Глеюватською сільською радою та Криворізька фундація майбутнього продовжується комплексне оновлення однієї з гімназій Глеюватської громади</p>
-<p></p>
-<p>Наразі тривають роботи з утеплення фасаду та нанесення декоративної штукатурки. Уже встановлено нові вікна, що разом з утепленням допоможе зробити будівлю теплішою та енергоефективнішою.</p>
-<p>Попереду — облаштування оновленого ганку, монтаж козирка, встановлення зручного пандуса з металевими поручнями та тактильних покажчиків біля входу.</p>
-<p>Крок за кроком гімназія стає сучаснішою, затишнішою та доступнішою для всіх. Адже важливо, щоб кожна дитина почувалася тут комфортно, мала можливість навчатися, розвиватися та відкривати для себе нові можливості.</p>
-<p>Юлія ЛАПОЧКІНА,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-gimnaziju-remontuye-metinvest-ac2eb2d.jpg"/></p><div>
-<p>Як повідомляє «Криворізька фундація майбутнього», у межах меморандуму про співпрацю між компанією Метінвест, Глеюватською сільською радою та Криворізька фундація майбутнього продовжується комплексне оновлення однієї з гімназій Глеюватської громади</p>
-<p></p>
-<p>Наразі тривають роботи з утеплення фасаду та нанесення декоративної штукатурки. Уже встановлено нові вікна, що разом з утепленням допоможе зробити будівлю теплішою та енергоефективнішою.</p>
-<p>Попереду — облаштування оновленого ганку, монтаж козирка, встановлення зручного пандуса з металевими поручнями та тактильних покажчиків біля входу.</p>
-<p>Крок за кроком гімназія стає сучаснішою, затишнішою та доступнішою для всіх. Адже важливо, щоб кожна дитина почувалася тут комфортно, мала можливість навчатися, розвиватися та відкривати для себе нові можливості.</p>
-<p>Юлія ЛАПОЧКІНА,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
-</div>]]></content:encoded>
-<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-gimnaziju-remontuye-metinvest-ac2eb2d.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-gimnaziju-remontuye-metinvest-ac2eb2d.jpg"/>
-<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivorizkomu-rajoni-gimnaziju-remontuye-metinvest-ac2eb2d.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
