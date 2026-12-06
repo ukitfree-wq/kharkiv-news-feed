@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 13:58:46 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 14:00:26 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -557,6 +557,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/hto-bos-zelenskiy-vkazav-pomilku-ssha-shchodo-1796563507.html" published="2026-12-06T13:26:07Z"/>
+<nfs:also name="LIGA.net" url="https://news.liga.net/ua/politics/news/khto-tut-bos-tramp-chy-putin-zelenskyy-poiasnyv-chomu-yoho-ne-zaprosyly-na-samit-g20" published="2026-12-06T13:47:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/v/_volodimir_gettyimages_2169927836__1__e310dbb99b98054daa6e488e02c917fe_1300x820.jpg"/></p>
 <div>
 <div><p>Запрошення російського диктатора Володимира Путіна на саміт "Групи двадцяти" було помилкою американської влади та всіх членів G20.</p></div>
