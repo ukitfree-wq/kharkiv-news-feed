@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 15:43:15 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 15:44:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1421,6 +1421,7 @@
 <nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-polytics/4192315-zelenskij-pribuv-do-velikoi-britanii.html" published="2026-12-06T15:03:00Z"/>
 <nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247820.html" published="2026-12-06T15:12:36Z"/>
 <nfs:also name="РБК-Україна" url="https://rbc.ua/rus/news/londoni-zavtra-proyde-5-y-samit-krimskoyi-1796570026.html" published="2026-12-06T15:20:46Z"/>
+<nfs:also name="dw.com" url="https://dw.com/uk/zelenskij-pribuv-do-velikobritanii/a-80153248" published="2026-12-06T15:36:53Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/f/6/971771/f6a3ca805a2dd76aa570b1f4054bad03.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
