@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 14:14:35 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 14:17:02 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -244,6 +244,44 @@
 <media:thumbnail url="https://media.interfax.com.ua/media/thumbs/images/2026/08/nhdet/9ipZNmMV3_KB.jpg"/>
 <media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/08/nhdet/9ipZNmMV3_KB.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/10/fuyjd/dvhNtBPZu-lK.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>&quot;Біологічний годинник&quot; більше не вирок?: вчені створили &quot;клей&quot;, який може врятувати яйцеклітини від вікових змін</title>
+<link>https://tsn.ua/nauka_it/biolohichnyy-hodynnyk-bilshe-ne-vyrok-vcheni-stvoryly-kley-iakyy-moze-vriatuvaty-iaytseklityny-vid-vikovykh-zmin-3236351.html</link>
+<guid isPermaLink="true">https://tsn.ua/nauka_it/biolohichnyy-hodynnyk-bilshe-ne-vyrok-vcheni-stvoryly-kley-iakyy-moze-vriatuvaty-iaytseklityny-vid-vikovykh-zmin-3236351.html</guid>
+<pubDate>Sun, 06 Dec 2026 14:09:29 +0000</pubDate>
+<dc:creator>ТСН.ua</dc:creator>
+<source url="https://tsn.ua/nauka_it/biolohichnyy-hodynnyk-bilshe-ne-vyrok-vcheni-stvoryly-kley-iakyy-moze-vriatuvaty-iaytseklityny-vid-vikovykh-zmin-3236351.html">ТСН.ua</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="ТСН.ua" url="https://tsn.ua/nauka_it/biolohichnyy-hodynnyk-bilshe-ne-vyrok-vcheni-stvoryly-kley-iakyy-moze-vriatuvaty-iaytseklityny-vid-vikovykh-zmin-3236351.html" published="2026-12-06T14:09:29Z"/>
+<description><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/209/tsn-1284f5ef/thumbs/1200x630/a0/aa/d4bcc4d6902871073dd60c982cf9aaa0.jpg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
+             Клітина             /              © unsplash.com        </p> </figcaption> </figure> <p>Німецькі вчені створили молекулярний «клей» TALhesin, який допомагає утримувати хромосоми разом у яйцеклітинах із віковими змінами. Дослідники сподіваються, що в майбутньому ця розробка допоможе зменшити ризик генетичних порушень і дасть нові можливості жінкам, які хочуть <a href="https://tsn.ua/tags/вагітність">завагітніти</a> у старшому віці.</p> <p>Результати дослідження опубліковані в науковому журналі Science, а подробиці відкриття розповіло видання <a href="https://www.livescience.com/health/reproductive-health/scientists-invent-a-molecular-glue-to-help-restore-viability-of-aging-eggs">Live Science</a>.</p> <h2>
+        Чому з віком погіршується якість яйцеклітин: що таке когезин
+    </h2> <p>Кожна жінка народжується з певним запасом яйцеклітин. Вони роками перебувають у стані спокою, очікуючи своєї черги до овуляції. Як пояснює Live Science, у цей період парні хромосоми всередині клітини утримуються разом завдяки спеціальному білковому комплексу — когезину, який працює на кшталт крихітного кільця.</p> <p>З віком когезин поступово втрачає свою міцність. Коли яйцеклітина починає дозрівати й ділитися, ослаблений білковий комплекс може не втримати хромосоми належним чином. У результаті виникає анеуплоїдія — порушення нормальної кількості хромосом.</p> <p>Такі помилки стають частішими з віком жінки, особливо після 35 років. Вони можуть мати серйозні наслідки:</p> <ul> <li><p>ембріон із неправильним набором хромосом може не імплантуватися або вагітність може перерватися на ранньому терміні;</p> </li> <li><p>деякі хромосомні порушення сумісні з розвитком вагітності, але можуть спричинити генетичні захворювання, зокрема синдром Дауна або трисомію 18.</p> </li> </ul> <p>«Природна система когезії формується дуже рано в житті яйцеклітини і не може просто бути відновлена в уже повністю вирослих яйцеклітинах. Тому ми почали думати, чи можемо сконструювати зовсім іншу молекулярну систему, яка візьме на себе функцію зв’язування природного когезину, що був втрачений», — пояснила співавторка дослідження Меліна Шу, директорка відділу мейозу в Інституті мультидисциплінарних наук Макса Планка в Німеччині.</p> <h2>
+        TALhesin: як працює штучний молекулярний «клей» для яйцеклітин
+    </h2> <p>Команда науковців створила штучну систему TALhesin, яка має замінити частину функцій утраченого когезину. На відміну від природного білкового комплексу, що утримує хромосоми у формі кільця, нова розробка складається з двох білків. Кожен із них прикріплюється до певної ділянки ДНК на парних хроматидах, після чого білки з’єднуються між собою.</p> <p>У системі також передбачений спеціальний механізм-вимикач, який дає змогу розірвати цей зв’язок у потрібний момент поділу клітини.</p> <p>Під час експериментів дослідники вводили в яйцеклітини генетичні інструкції для створення TALhesin. Лабораторні випробування дали обнадійливі результати:</p> <ul> <li><p>На мишах: штучна система компенсувала нестачу природного когезину та допомогла зменшити кількість хромосомних помилок у старіючих яйцеклітинах.</p> </li> <li><p>На людських яйцеклітинах: попередні досліди з донорським біоматеріалом показали, що TALhesin здатен знаходити відповідні ділянки хромосом і допомагати утримувати їх разом.</p> </li> </ul> <p>«Результати на старих мишачих яйцеклітинах дуже обнадійливі, і ми отримали початкові дані щодо принципу дії на донорських людських яйцеклітинах. Ми дуже сподіваємося, що це дослідження зрештою дозволить нам допомогти жінкам, які страждають від вікової безплідності», — зазначила Меліна Шу.</p> <h2>
+        Коли TALhesin зможуть застосовувати для лікування безпліддя
+    </h2> <p>Попри перспективні результати, до використання технології в репродуктивній медицині ще далеко. Науковцям потрібно з’ясувати, чи допоможе TALhesin не лише стабілізувати хромосоми, а й забезпечити народження здорового потомства без небажаних наслідків. Також технологію необхідно додатково дослідити й адаптувати для застосування в людей.</p> <p>Розробкою вже зацікавилася біотехнологічна компанія Ovo Labs, яка ліцензувала технологію.</p> <p>Однак не всі науковці поділяють оптимізм щодо того, що заміна когезину зможе розв’язати проблему вікового безпліддя. Асистент-професор медичної школи Єльського університету Біньям Могессі зауважує: старіння яйцеклітини — значно складніший процес. З віком змінюється не лише стан когезину, а й інші структури клітини.</p> <p>«Я вважаю малоймовірним, що відновлення чи заміна лише когезину матиме суттєву клінічну значущість для вікової безплідності. Біологія значно складніша, ніж модель із одним дефектом і одним втручанням», — підкреслив експерт у коментарі журналістам.</p> <p>Нагадаємо, раніше <a href="https://tsn.ua/nauka_it/ukrayinski-vcheni-viyavili-noviy-gen-yakiy-vidpovidaye-za-stateviy-rozvitok-ta-bezpliddya-lyudini-2213578.html">українські науковці виявили ген</a>, порушення роботи якого може впливати на статевий розвиток людини та спричиняти безпліддя. Дослідники припускали, що це відкриття допоможе краще діагностувати такі порушення та розробляти нові методи лікування чоловічого й жіночого безпліддя.</p> <div> <div>
+            Пов’язані теми
+        </div> </div> <div data-article-uuid="a3659081-f7a5-49b4-81b6-ed8e56f36ed1" data-comments-container="" data-comments-count="0" data-comments-section-anchor="#comments-section-3236351"> <div> <div>
+            Коментарі
+                    </div> <div> <div>Сортувати:</div> </div> </div> </div> </div> <hr/> </div> </div> </div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.tsn.ua/cached/209/tsn-1284f5ef/thumbs/1200x630/a0/aa/d4bcc4d6902871073dd60c982cf9aaa0.jpg"/></p><div> <div> <div data-content=""> <div> <figure> <div>  </div> <figcaption> <p>
+             Клітина             /              © unsplash.com        </p> </figcaption> </figure> <p>Німецькі вчені створили молекулярний «клей» TALhesin, який допомагає утримувати хромосоми разом у яйцеклітинах із віковими змінами. Дослідники сподіваються, що в майбутньому ця розробка допоможе зменшити ризик генетичних порушень і дасть нові можливості жінкам, які хочуть <a href="https://tsn.ua/tags/вагітність">завагітніти</a> у старшому віці.</p> <p>Результати дослідження опубліковані в науковому журналі Science, а подробиці відкриття розповіло видання <a href="https://www.livescience.com/health/reproductive-health/scientists-invent-a-molecular-glue-to-help-restore-viability-of-aging-eggs">Live Science</a>.</p> <h2>
+        Чому з віком погіршується якість яйцеклітин: що таке когезин
+    </h2> <p>Кожна жінка народжується з певним запасом яйцеклітин. Вони роками перебувають у стані спокою, очікуючи своєї черги до овуляції. Як пояснює Live Science, у цей період парні хромосоми всередині клітини утримуються разом завдяки спеціальному білковому комплексу — когезину, який працює на кшталт крихітного кільця.</p> <p>З віком когезин поступово втрачає свою міцність. Коли яйцеклітина починає дозрівати й ділитися, ослаблений білковий комплекс може не втримати хромосоми належним чином. У результаті виникає анеуплоїдія — порушення нормальної кількості хромосом.</p> <p>Такі помилки стають частішими з віком жінки, особливо після 35 років. Вони можуть мати серйозні наслідки:</p> <ul> <li><p>ембріон із неправильним набором хромосом може не імплантуватися або вагітність може перерватися на ранньому терміні;</p> </li> <li><p>деякі хромосомні порушення сумісні з розвитком вагітності, але можуть спричинити генетичні захворювання, зокрема синдром Дауна або трисомію 18.</p> </li> </ul> <p>«Природна система когезії формується дуже рано в житті яйцеклітини і не може просто бути відновлена в уже повністю вирослих яйцеклітинах. Тому ми почали думати, чи можемо сконструювати зовсім іншу молекулярну систему, яка візьме на себе функцію зв’язування природного когезину, що був втрачений», — пояснила співавторка дослідження Меліна Шу, директорка відділу мейозу в Інституті мультидисциплінарних наук Макса Планка в Німеччині.</p> <h2>
+        TALhesin: як працює штучний молекулярний «клей» для яйцеклітин
+    </h2> <p>Команда науковців створила штучну систему TALhesin, яка має замінити частину функцій утраченого когезину. На відміну від природного білкового комплексу, що утримує хромосоми у формі кільця, нова розробка складається з двох білків. Кожен із них прикріплюється до певної ділянки ДНК на парних хроматидах, після чого білки з’єднуються між собою.</p> <p>У системі також передбачений спеціальний механізм-вимикач, який дає змогу розірвати цей зв’язок у потрібний момент поділу клітини.</p> <p>Під час експериментів дослідники вводили в яйцеклітини генетичні інструкції для створення TALhesin. Лабораторні випробування дали обнадійливі результати:</p> <ul> <li><p>На мишах: штучна система компенсувала нестачу природного когезину та допомогла зменшити кількість хромосомних помилок у старіючих яйцеклітинах.</p> </li> <li><p>На людських яйцеклітинах: попередні досліди з донорським біоматеріалом показали, що TALhesin здатен знаходити відповідні ділянки хромосом і допомагати утримувати їх разом.</p> </li> </ul> <p>«Результати на старих мишачих яйцеклітинах дуже обнадійливі, і ми отримали початкові дані щодо принципу дії на донорських людських яйцеклітинах. Ми дуже сподіваємося, що це дослідження зрештою дозволить нам допомогти жінкам, які страждають від вікової безплідності», — зазначила Меліна Шу.</p> <h2>
+        Коли TALhesin зможуть застосовувати для лікування безпліддя
+    </h2> <p>Попри перспективні результати, до використання технології в репродуктивній медицині ще далеко. Науковцям потрібно з’ясувати, чи допоможе TALhesin не лише стабілізувати хромосоми, а й забезпечити народження здорового потомства без небажаних наслідків. Також технологію необхідно додатково дослідити й адаптувати для застосування в людей.</p> <p>Розробкою вже зацікавилася біотехнологічна компанія Ovo Labs, яка ліцензувала технологію.</p> <p>Однак не всі науковці поділяють оптимізм щодо того, що заміна когезину зможе розв’язати проблему вікового безпліддя. Асистент-професор медичної школи Єльського університету Біньям Могессі зауважує: старіння яйцеклітини — значно складніший процес. З віком змінюється не лише стан когезину, а й інші структури клітини.</p> <p>«Я вважаю малоймовірним, що відновлення чи заміна лише когезину матиме суттєву клінічну значущість для вікової безплідності. Біологія значно складніша, ніж модель із одним дефектом і одним втручанням», — підкреслив експерт у коментарі журналістам.</p> <p>Нагадаємо, раніше <a href="https://tsn.ua/nauka_it/ukrayinski-vcheni-viyavili-noviy-gen-yakiy-vidpovidaye-za-stateviy-rozvitok-ta-bezpliddya-lyudini-2213578.html">українські науковці виявили ген</a>, порушення роботи якого може впливати на статевий розвиток людини та спричиняти безпліддя. Дослідники припускали, що це відкриття допоможе краще діагностувати такі порушення та розробляти нові методи лікування чоловічого й жіночого безпліддя.</p> <div> <div>
+            Пов’язані теми
+        </div> </div> <div data-article-uuid="a3659081-f7a5-49b4-81b6-ed8e56f36ed1" data-comments-container="" data-comments-count="0" data-comments-section-anchor="#comments-section-3236351"> <div> <div>
+            Коментарі
+                    </div> <div> <div>Сортувати:</div> </div> </div> </div> </div> <hr/> </div> </div> </div>]]></content:encoded>
+<enclosure url="https://img.tsn.ua/cached/209/tsn-1284f5ef/thumbs/1200x630/a0/aa/d4bcc4d6902871073dd60c982cf9aaa0.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.tsn.ua/cached/209/tsn-1284f5ef/thumbs/1200x630/a0/aa/d4bcc4d6902871073dd60c982cf9aaa0.jpg"/>
+<media:content url="https://img.tsn.ua/cached/209/tsn-1284f5ef/thumbs/1200x630/a0/aa/d4bcc4d6902871073dd60c982cf9aaa0.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Люди десятиліттями користуються ним, але майже ніхто не знає що означає його назва</title>
@@ -1419,134 +1457,6 @@
 <enclosure url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206145200-3721.jpg?v=1500-843-227332&amp;w=780&amp;fit=cover" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206145200-3721.jpg?v=1500-843-227332&amp;w=780&amp;fit=cover"/>
 <media:content url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2026/12/06/20261206145200-3721.jpg?v=1500-843-227332&amp;w=780&amp;fit=cover" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Тролінг Хуанга у Конгресі та зв&apos;язки друга Трампа-молодшого з Кремлем. Що нового у світі шпигунства</title>
-<link>https://liga.net/ua/world/articles/trolinh-khuanha-u-konhresi-ta-zviazky-druha-trampa-molodshoho-z-kremlem-shcho-novoho-u-sviti-shpyhunstva</link>
-<guid isPermaLink="true">https://liga.net/ua/world/articles/trolinh-khuanha-u-konhresi-ta-zviazky-druha-trampa-molodshoho-z-kremlem-shcho-novoho-u-sviti-shpyhunstva</guid>
-<pubDate>Sun, 06 Dec 2026 13:00:00 +0000</pubDate>
-<dc:creator>LIGA.net</dc:creator>
-<source url="https://liga.net/ua/world/articles/trolinh-khuanha-u-konhresi-ta-zviazky-druha-trampa-molodshoho-z-kremlem-shcho-novoho-u-sviti-shpyhunstva">LIGA.net</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="LIGA.net" url="https://liga.net/ua/world/articles/trolinh-khuanha-u-konhresi-ta-zviazky-druha-trampa-molodshoho-z-kremlem-shcho-novoho-u-sviti-shpyhunstva" published="2026-12-06T13:00:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://storage.liga.net/images/general/social/social-4651756-ua.png?v=1796553290"/></p>
-<div>
-<p>Двоє росіян невдало запускають дрон над стратегічними об'єктами у серці Парижа, керівника Nvidia публічно відчитують у Сенаті США, а російський олігарх, який добрався до родини <a href="https://file.liga.net/ua/persons/tramp-donald">Дональда Трампа</a>, став кошмаром для контррозвідки.</p><p><strong><a href="https://www.liga.net/ua">LIGA.net</a> </strong>зібрала найяскравіші актуальні історії зі світу спецслужб і шпигунства.</p><div> <div> <div>Розумійте більше, ніж заголовки.</div> <div>Пояснюємо, що стоїть за новинами і що це означає для вас.</div> </div> <div> <div>            Без зобов'язань. Скасуйте у будь-який момент.        </div> <div>                Вже маєте LIGA PRO?                <span>Авторизуйтесь</span> </div> </div> <div> <div> <div> <span>Бачте наслідки подій — для життя, бізнесу і рішень</span> </div> <div> <span>Орієнтуйтеся швидко, коли немає часу на десятки джерел</span> </div> <div> <span>Аналітика редакції, яка пояснює, а не переказує</span> </div> <div> <span>Незалежна редакція з 1997 року</span> </div> </div> <div> <div>                        Усередині:                    </div> <div>                            AI-помічник                        </div> <div>                            персональна стрічка тем                        </div> <div>                            аудіоверсії статей                        </div> <div>                            архів з 1997 року                        </div> <div>                            без реклами                        </div> </div> </div> </div>
-<div><a href="https://www.liga.net/ua/tag/kitay">Китай</a><a href="https://www.liga.net/ua/tag/donald-tramp">Дональд Трамп</a><a href="https://www.liga.net/ua/tag/parizh">париж</a><a href="https://www.liga.net/ua/tag/novachok">новачок</a><a href="https://www.liga.net/ua/tag/umar-kremlov">Умар Кремльов</a><a href="https://www.liga.net/ua/tag/dzhensen-khuanh">Дженсен Хуанг</a><a href="https://www.liga.net/ua/tag/istorii-rozvidky">історії розвідки</a></div>
-<div>
-<div>
-<h4>Актуальне</h4>
-</div>
-<div>
-<a href="https://projects.liga.net/the-best-stories-of-the-world-05-12-2026/">
-</a>
-<div>
-<span>Історії</span> <a href="https://projects.liga.net/the-best-stories-of-the-world-05-12-2026/">
-<h4 data-vr-headline="">Страх перед Сі, Хакери Кім Чен Ина, Відпустка за новими правилами. Найкращі історії світу</h4>
-</a>
-Вчора о 15:00
-</div>
-<a href="https://www.liga.net/ua/world/articles/kompanii-naymaiut-prohramistiv-z-kndr-yak-it-soldaty-kim-chen-yna-obmaniuiut-zakhidnykh-robotodavtsiv">
-</a>
-<div>
-<span>Коротко</span> <a href="https://www.liga.net/ua/world/articles/kompanii-naymaiut-prohramistiv-z-kndr-yak-it-soldaty-kim-chen-yna-obmaniuiut-zakhidnykh-robotodavtsiv">
-<h4 data-vr-headline="">Як КНДР заробляє на Заході мільйони для своєї армії. Розслідування CBC</h4>
-</a>
-3 грудня
-</div>
-<a href="https://www.liga.net/ua/world/opinion/serbska-petlia-chomu-vidmova-interpolu-robyt-kozhen-zavod-dlia-ukrainy-zruchnoiu-mishenniu">
-</a>
-<div data-before="Думка">
-<span>Поль-Мішель Манандіз</span>
-<a href="https://www.liga.net/ua/world/opinion/serbska-petlia-chomu-vidmova-interpolu-robyt-kozhen-zavod-dlia-ukrainy-zruchnoiu-mishenniu">
-<h4 data-vr-headline="">Сербська петля: чому відмова Інтерполу робить кожен завод для України зручною мішенню</h4>
-</a>
-<div>
-            Чому справа польського заводу WB Electronics відкриває Росії безпечний тил для диверсій        </div>
-1 грудня
-</div>
-<a href="https://www.liga.net/ua/world/articles/polshcha-hotuietsia-vidbyvaty-rosiyski-udary-kim-shukaie-soiuznykiv-a-shi-zahrozhuie-svitoviy-bezpetsi">
-</a>
-<div>
-<span>Світ за ніч</span> <a href="https://www.liga.net/ua/world/articles/polshcha-hotuietsia-vidbyvaty-rosiyski-udary-kim-shukaie-soiuznykiv-a-shi-zahrozhuie-svitoviy-bezpetsi">
-<h4 data-vr-headline="">Польща готується відбивати російські удари, Кім шукає союзників, а ШІ загрожує світовій безпеці</h4>
-</a>
-1 грудня
-</div>
-<a href="https://www.liga.net/ua/world/opinion/aktsii-v-obmin-na-naftu-shcho-oznachaie-uhoda-pro-zakordonni-aktyvy-lukoylu">
-</a>
-<div data-before="Думка">
-<span>Олег Саркіц</span>
-<a href="https://www.liga.net/ua/world/opinion/aktsii-v-obmin-na-naftu-shcho-oznachaie-uhoda-pro-zakordonni-aktyvy-lukoylu">
-<h4 data-vr-headline="">Акції в обмін на нафту: що означає угода про закордонні активи Лукойлу</h4>
-</a>
-<div>
-            Як Україні домогтися беззастережного блокування коштів до повного завершення війни        </div>
-30 листопада
-</div>
-</div>
-</div> </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://storage.liga.net/images/general/social/social-4651756-ua.png?v=1796553290"/></p>
-<div>
-<p>Двоє росіян невдало запускають дрон над стратегічними об'єктами у серці Парижа, керівника Nvidia публічно відчитують у Сенаті США, а російський олігарх, який добрався до родини <a href="https://file.liga.net/ua/persons/tramp-donald">Дональда Трампа</a>, став кошмаром для контррозвідки.</p><p><strong><a href="https://www.liga.net/ua">LIGA.net</a> </strong>зібрала найяскравіші актуальні історії зі світу спецслужб і шпигунства.</p><div> <div> <div>Розумійте більше, ніж заголовки.</div> <div>Пояснюємо, що стоїть за новинами і що це означає для вас.</div> </div> <div> <div>            Без зобов'язань. Скасуйте у будь-який момент.        </div> <div>                Вже маєте LIGA PRO?                <span>Авторизуйтесь</span> </div> </div> <div> <div> <div> <span>Бачте наслідки подій — для життя, бізнесу і рішень</span> </div> <div> <span>Орієнтуйтеся швидко, коли немає часу на десятки джерел</span> </div> <div> <span>Аналітика редакції, яка пояснює, а не переказує</span> </div> <div> <span>Незалежна редакція з 1997 року</span> </div> </div> <div> <div>                        Усередині:                    </div> <div>                            AI-помічник                        </div> <div>                            персональна стрічка тем                        </div> <div>                            аудіоверсії статей                        </div> <div>                            архів з 1997 року                        </div> <div>                            без реклами                        </div> </div> </div> </div>
-<div><a href="https://www.liga.net/ua/tag/kitay">Китай</a><a href="https://www.liga.net/ua/tag/donald-tramp">Дональд Трамп</a><a href="https://www.liga.net/ua/tag/parizh">париж</a><a href="https://www.liga.net/ua/tag/novachok">новачок</a><a href="https://www.liga.net/ua/tag/umar-kremlov">Умар Кремльов</a><a href="https://www.liga.net/ua/tag/dzhensen-khuanh">Дженсен Хуанг</a><a href="https://www.liga.net/ua/tag/istorii-rozvidky">історії розвідки</a></div>
-<div>
-<div>
-<h4>Актуальне</h4>
-</div>
-<div>
-<a href="https://projects.liga.net/the-best-stories-of-the-world-05-12-2026/">
-</a>
-<div>
-<span>Історії</span> <a href="https://projects.liga.net/the-best-stories-of-the-world-05-12-2026/">
-<h4 data-vr-headline="">Страх перед Сі, Хакери Кім Чен Ина, Відпустка за новими правилами. Найкращі історії світу</h4>
-</a>
-Вчора о 15:00
-</div>
-<a href="https://www.liga.net/ua/world/articles/kompanii-naymaiut-prohramistiv-z-kndr-yak-it-soldaty-kim-chen-yna-obmaniuiut-zakhidnykh-robotodavtsiv">
-</a>
-<div>
-<span>Коротко</span> <a href="https://www.liga.net/ua/world/articles/kompanii-naymaiut-prohramistiv-z-kndr-yak-it-soldaty-kim-chen-yna-obmaniuiut-zakhidnykh-robotodavtsiv">
-<h4 data-vr-headline="">Як КНДР заробляє на Заході мільйони для своєї армії. Розслідування CBC</h4>
-</a>
-3 грудня
-</div>
-<a href="https://www.liga.net/ua/world/opinion/serbska-petlia-chomu-vidmova-interpolu-robyt-kozhen-zavod-dlia-ukrainy-zruchnoiu-mishenniu">
-</a>
-<div data-before="Думка">
-<span>Поль-Мішель Манандіз</span>
-<a href="https://www.liga.net/ua/world/opinion/serbska-petlia-chomu-vidmova-interpolu-robyt-kozhen-zavod-dlia-ukrainy-zruchnoiu-mishenniu">
-<h4 data-vr-headline="">Сербська петля: чому відмова Інтерполу робить кожен завод для України зручною мішенню</h4>
-</a>
-<div>
-            Чому справа польського заводу WB Electronics відкриває Росії безпечний тил для диверсій        </div>
-1 грудня
-</div>
-<a href="https://www.liga.net/ua/world/articles/polshcha-hotuietsia-vidbyvaty-rosiyski-udary-kim-shukaie-soiuznykiv-a-shi-zahrozhuie-svitoviy-bezpetsi">
-</a>
-<div>
-<span>Світ за ніч</span> <a href="https://www.liga.net/ua/world/articles/polshcha-hotuietsia-vidbyvaty-rosiyski-udary-kim-shukaie-soiuznykiv-a-shi-zahrozhuie-svitoviy-bezpetsi">
-<h4 data-vr-headline="">Польща готується відбивати російські удари, Кім шукає союзників, а ШІ загрожує світовій безпеці</h4>
-</a>
-1 грудня
-</div>
-<a href="https://www.liga.net/ua/world/opinion/aktsii-v-obmin-na-naftu-shcho-oznachaie-uhoda-pro-zakordonni-aktyvy-lukoylu">
-</a>
-<div data-before="Думка">
-<span>Олег Саркіц</span>
-<a href="https://www.liga.net/ua/world/opinion/aktsii-v-obmin-na-naftu-shcho-oznachaie-uhoda-pro-zakordonni-aktyvy-lukoylu">
-<h4 data-vr-headline="">Акції в обмін на нафту: що означає угода про закордонні активи Лукойлу</h4>
-</a>
-<div>
-            Як Україні домогтися беззастережного блокування коштів до повного завершення війни        </div>
-30 листопада
-</div>
-</div>
-</div> </div>]]></content:encoded>
-<enclosure url="https://storage.liga.net/images/general/social/social-4651756-ua.png?v=1796553290" type="image/png" length="0"/>
-<media:thumbnail url="https://storage.liga.net/images/general/social/social-4651756-ua.png?v=1796553290"/>
-<media:content url="https://storage.liga.net/images/general/social/social-4651756-ua.png?v=1796553290" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
