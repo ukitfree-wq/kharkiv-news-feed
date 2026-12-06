@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 07:42:37 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 07:44:48 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -2731,6 +2731,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="LB.ua" url="https://lb.ua/society/2026/12/06/786285_unochi_okupanti_atakuvali_tsentr.html" published="2026-12-06T06:34:00Z"/>
+<nfs:also name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1247768.html" published="2026-12-06T07:42:41Z"/>
 <description><![CDATA[<p><img alt="" src="https://i.lb.ua/news/025/19/6b1501e28fd6f.jpg"/></p>
 <div><p>У ніч на 6 грудня російські війська завдали удару по центральній частині Кропивницького. Внаслідок атаки пошкоджено торговельні приміщення, виникла пожежа. </p> <p>Про це <a href="https://t.me/dsns_telegram/82647">повідомили</a> у ДСНС України.</p> <p>"Сьогодні вночі ворог поцілив у центральну частину Кропивницького. Внаслідок удару пошкоджено торгівельні приміщення, спалахнула пожежа", – ідеться у повідомленні.</p>
 <div>
