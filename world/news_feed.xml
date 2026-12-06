@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Sun, 06 Dec 2026 09:30:24 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 09:33:01 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -458,6 +458,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-world/4192207-pentagon-ociniv-vlasnij-deficit-boepripasiv-u-45-milardiv.html" published="2026-12-06T08:51:00Z"/>
+<nfs:also name="LB.ua" url="https://lb.ua/world/2026/12/06/786325_pentagon_prosit_kongresu_ssha.html" published="2026-12-06T09:28:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/5440044a7ada578c8020.jpg"/></p>
 <div>
 <div>Американським військовим потрібно 45 млрд доларів додаткового фінансування для поповнення та нарощування запасів боєприпасів, які стрімко скорочуються.</div>
