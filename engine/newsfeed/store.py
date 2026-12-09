@@ -514,7 +514,7 @@ def unscanned_ad_rows(conn: sqlite3.Connection, ids: list[int]) -> list[sqlite3.
         return []
     marks = ",".join("?" for _ in ids)
     return conn.execute(
-        f"SELECT id, title, canonical_url, content_text, content_html FROM articles WHERE id IN ({marks}) "
+        f"SELECT id, title, canonical_url, source_url, publisher, content_text, content_html FROM articles WHERE id IN ({marks}) "
         "AND ad_json IS NULL",
         [int(i) for i in ids],
     ).fetchall()
@@ -548,7 +548,7 @@ def apply_title_badge_cleanup(conn: sqlite3.Connection) -> dict[str, int]:
 
     rows = conn.execute(
         """
-        SELECT id, title, content_text, content_html, canonical_url, ad_json
+        SELECT id, title, content_text, content_html, canonical_url, source_url, publisher, ad_json
         FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed')
         """
@@ -563,6 +563,8 @@ def apply_title_badge_cleanup(conn: sqlite3.Connection) -> dict[str, int]:
                 "content_text": row["content_text"] or "",
                 "content_html": row["content_html"] or "",
                 "canonical_url": row["canonical_url"] or "",
+                "source_url": row["source_url"] or "",
+                "publisher": row["publisher"] or "",
             })
             if reason:
                 conn.execute(
@@ -593,7 +595,7 @@ def apply_advertorial_rescan(conn: sqlite3.Connection) -> int:
 
     rows = conn.execute(
         """
-        SELECT id, title, content_text, content_html, canonical_url, ad_json
+        SELECT id, title, content_text, content_html, canonical_url, source_url, publisher, ad_json
         FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed')
         """
@@ -605,6 +607,8 @@ def apply_advertorial_rescan(conn: sqlite3.Connection) -> int:
             "content_text": row["content_text"] or "",
             "content_html": row["content_html"] or "",
             "canonical_url": row["canonical_url"] or "",
+            "source_url": row["source_url"] or "",
+            "publisher": row["publisher"] or "",
             "ad_markers": row["ad_json"] or {},
         })
         if not reason:

@@ -53,3 +53,27 @@ def too_short_reason(item: dict, min_chars: int) -> str:
     if len(text) >= min_chars or len(images) >= 3:
         return ""
     return f"too_short:text={len(text)};photos={len(images)}"
+
+
+def backfill_exclusions(conn, title_rx, url_rx) -> int:
+    """Mark already stored feed rows that the current exclusion rules reject.
+
+    A rule added later must also clear stories stored before it. Rows become
+    ``filtered_keyword`` (never in the feed). No-op when no rule is set.
+    """
+    if title_rx is None and url_rx is None:
+        return 0
+    hits = []
+    for r in conn.execute(
+        "SELECT id, title, source_url FROM articles "
+        "WHERE extraction_status IN ('ok','partial','failed')"
+    ):
+        reason = excluded_by_rules(r[1] or "", r[2] or "", title_rx, url_rx)
+        if reason:
+            hits.append((f"filtered_exclude:{reason}", r[0]))
+    if hits:
+        conn.executemany(
+            "UPDATE articles SET extraction_status='filtered_keyword', skip_reason=? WHERE id=?", hits
+        )
+        conn.commit()
+    return len(hits)

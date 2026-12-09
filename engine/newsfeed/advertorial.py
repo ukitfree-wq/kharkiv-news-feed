@@ -495,4 +495,7 @@ def advertorial_reason(item: dict[str, Any]) -> str:
         notes.insert(0, ";".join(markers["weak"][:2]))
     if score >= WEAK_THRESHOLD:
         return f"advertorial:score={score};" + ";".join(notes)
-    return ""
+    # The outlet promoting itself: a quiz about the source + a subscription /
+    # support call or the source's name in the headline (newsfeed/selfpromo.py).
+    from newsfeed.selfpromo import selfpromo_reason
+    return selfpromo_reason(item)

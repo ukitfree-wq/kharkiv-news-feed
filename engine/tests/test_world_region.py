@@ -47,6 +47,7 @@ def test_world_sources(world):
     ids = {f["id"] for f in world["feeds_enabled"]}
     assert {"ukrinform", "pravda", "liga", "rbc", "interfax", "unian", "nv", "bbc-ukrainian",
             "dw-ukrainian", "svoboda", "zn", "epravda"} <= ids
+    assert not ids & {"censor", "president", "armyinform"}  # refused or unusable from GitHub runners
     urls = " ".join(f["url"] for f in world["feeds"])
     assert "suspilne" not in urls  # no consent
     for f in world["feeds"]:
@@ -97,6 +98,13 @@ def test_regular_keywords_unchanged():
     "Війна Росії проти України онлайн",
     "NAVI vs BB Team: де дивитися онлайн-трансляцію матчу",
     "Народні прикмети на 7 грудня",
+    "Міжнародний день волонтера: привітання у прозі, віршах та листівках",
+    "Все про 12 грудня: які церковні та міжнародні події святкуємо цього дня",
+    "З Днем працівників статистики: найщиріші привітання своїми словами",
+    "Яке церковне свято в Україні 12 грудня",
+    "Церковне свято сьогодні: що не можна робити",
+    "День ангела Варвари: як привітати",
+    "Народний календар на 6 грудня",
 ])
 def test_world_title_exclusions(world, title):
     rx = compile_optional_re(world["title_exclude_re"])
@@ -119,6 +127,11 @@ def test_world_title_exclusions(world, title):
     "У США відклали страту військового, яку раніше планували транслювати наживо",
     "Банки назвали прикмети фішингових листів",
     "Live Nation оштрафували у США",
+    "Зеленський привітав юдеїв із початком Хануки",
+    "Трамп надіслав привітання Сі Цзіньпіну після переговорів",
+    "Все про зустріч Зеленського і Трампа в Женеві",
+    "РФ атакувала Київ у церковне свято: є загиблі",
+    "Укрпошта випустила марки і листи до Святого Миколая",
 ])
 def test_world_title_not_excluded(world, title):
     rx = compile_optional_re(world["title_exclude_re"])
@@ -257,3 +270,16 @@ def test_dup_of_column_migrates(tmp_path):
     cols = {r[1] for r in conn.execute("PRAGMA table_info(articles)")}
     assert "dup_of" in cols
     conn.close()
+
+
+def test_backfill_exclusions(db):
+    from newsfeed.exclusions import backfill_exclusions
+    a = _row(db, url="https://tsn.ua/ukrayina/yake-cerkovne-svyato-1.html", pub="ТСН")
+    db.execute("UPDATE articles SET title='Яке церковне свято в Україні 12 грудня' WHERE id=?", (a,))
+    b = _row(db, url="https://lb.ua/news/2.html", pub="LB.ua")
+    db.execute("UPDATE articles SET title='Україна приєдналася до конвенції ОЕСР' WHERE id=?", (b,))
+    rx = compile_optional_re("яке (?:церковне )?свято")
+    assert backfill_exclusions(db, None, None) == 0
+    assert backfill_exclusions(db, rx, None) == 1
+    st = dict(db.execute("SELECT id, extraction_status FROM articles WHERE id IN (?,?)", (a, b)).fetchall())
+    assert st[a] == "filtered_keyword" and st[b] == "ok"
