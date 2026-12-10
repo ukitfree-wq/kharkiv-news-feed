@@ -12,20 +12,27 @@ permissions:
   contents: write
 
 # Never run two updates at once; a new trigger waits (at most one queued run).
-# Each run has five independent jobs that run in parallel: `update` (Kharkiv,
-# news_feed.xml, state branch `state`), `update-odesa` (odesa/news_feed.xml,
-# state branch `state-odesa`), `update-dnipro` (dnipro/news_feed.xml, state
-# branch `state-dnipro`), `update-lviv` (lviv/news_feed.xml, state branch
-# `state-lviv`) and `update-world` (world/news_feed.xml, Ukraine and world
-# news, state branch `state-world`). None waits for another; publish.sh rebuilds every
-# commit on a freshly fetched main, and only the Kharkiv job squashes.
-# One cron-job.org dispatch of this workflow runs all five jobs.
+# Each run has these jobs: `update-kharkiv-primary` (Kharkiv primary sources from
+# official Telegram channels, kharkiv-primary/news_feed.xml, state branch
+# `state-kharkiv-primary`), then `update` (Kharkiv media, news_feed.xml, state
+# branch `state`), which waits for it because of the cross-feed dedup between the
+# two Kharkiv feeds; and in parallel `update-odesa` (odesa/news_feed.xml, state
+# branch `state-odesa`), `update-dnipro` (dnipro/news_feed.xml, `state-dnipro`),
+# `update-lviv` (lviv/news_feed.xml, `state-lviv`) and `update-world`
+# (world/news_feed.xml, `state-world`; PAUSED until the 1bpost.com launch).
+# publish.sh rebuilds every commit on a freshly fetched main, and only the
+# Kharkiv job squashes. One cron-job.org dispatch of this workflow runs them all.
 concurrency:
   group: update-feed
   cancel-in-progress: false
 
 jobs:
+  # Kharkiv media feed. Starts after the primary-sources job (even if that one
+  # failed) so its cross-feed dedup sees the primary feed's fingerprints from this
+  # very run (fp/kharkiv-primary.json on main); see engine/newsfeed/cross_dedup.py.
   update:
+    needs: update-kharkiv-primary
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -94,6 +101,76 @@ jobs:
         run: engine/ci/save_source_cache.sh
 
       - name: Save state and publish feed
+        env:
+          FP_SRC: engine/output/kharkiv-fingerprints.json
+          FP_DEST: fp/kharkiv.json
+        run: engine/ci/publish.sh
+
+  # Kharkiv PRIMARY sources: official public Telegram channels (t.me/s previews),
+  # kharkiv-primary/news_feed.xml, state branch `state-kharkiv-primary`. Runs first;
+  # the Kharkiv media job waits for it (cross-feed dedup, see above).
+  update-kharkiv-primary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      TZ: UTC
+      PYTHONUNBUFFERED: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      NEWSFEED_CONFIG: regions/kharkiv-primary/config.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --disable-pip-version-check -q -r engine/requirements.txt
+
+      # Same model and cache key as the Kharkiv job (shared cache entry).
+      - name: Cache semantic dedup model
+        uses: actions/cache@v6
+        with:
+          path: engine/data/models
+          key: hf-e5-small-q-761b726d
+
+      # Missing branch = first run: start with an empty state.db.
+      - name: Restore state.db from the state-kharkiv-primary branch
+        run: |
+          mkdir -p engine/data/kharkiv-primary
+          if git fetch --no-tags origin +refs/heads/state-kharkiv-primary:refs/remotes/origin/state-kharkiv-primary 2>/dev/null; then
+            git show origin/state-kharkiv-primary:state.db > engine/data/kharkiv-primary/state.db
+            test -s engine/data/kharkiv-primary/state.db
+            ls -l engine/data/kharkiv-primary/state.db
+          else
+            echo "no state-kharkiv-primary branch yet; starting fresh"
+          fi
+
+      - name: Fetch channels, filter, dedup, build feed
+        working-directory: engine
+        run: python -m newsfeed
+
+      - name: Compact state.db (old bodies and run history only)
+        working-directory: engine
+        run: python -m ci.compact data/kharkiv-primary/state.db
+
+      - name: Save state and publish feed
+        env:
+          STATE_BRANCH: state-kharkiv-primary
+          STATE_DB: engine/data/kharkiv-primary/state.db
+          FEED_SRC: engine/output/kharkiv-primary/feed.xml
+          FEED_DEST: kharkiv-primary/news_feed.xml
+          FEED_LABEL: Update Kharkiv primary feed
+          IMG_SRC: engine/output/kharkiv-primary/img
+          IMG_DEST: kharkiv-primary/img
+          FP_SRC: engine/output/kharkiv-primary/fingerprints.json
+          FP_DEST: fp/kharkiv-primary.json
+          SQUASH: '0'
         run: engine/ci/publish.sh
 
   update-odesa:
@@ -304,6 +381,9 @@ jobs:
         run: engine/ci/publish.sh
 
   update-world:
+    # paused until 1bpost launch, re-enable by removing this
+    # (code, state branch `state-world` and world/news_feed.xml are kept as they are)
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

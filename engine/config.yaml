@@ -1,5 +1,6 @@
 # Aggregator configuration. Feed URLs live in feeds.yaml (or feeds.txt).
 
+region_id: kharkiv
 feeds_file: feeds.yaml
 # Editable list of place-name forms; an item is kept only if its title
 # contains at least one of these as a whole word.
@@ -102,6 +103,15 @@ image_mirror:
   hosts: [cdn4.suspilne.media, suspilne.media, od-news.com, 2day.kh.ua, objectiv.tv, www.objectiv.tv]
   public_dir: img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/img/"
+
+# One event is never in both this feed and the Kharkiv primary-sources feed (both go
+# to 1svobodnyi.kh.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
+cross_dedup:
+  hours: 48
+  export_file: output/kharkiv-fingerprints.json
+  peers:
+    - name: kharkiv-primary
+      file: fp/kharkiv-primary.json
 
 paths:
   database: data/state.db

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -62,8 +63,11 @@ from newsfeed import polite
 from newsfeed.semantic_dedup import extract_dates
 from newsfeed.feed_html import refresh_ukrinform_item_images
 from newsfeed.lead_image import refresh_feed_leads
+from newsfeed import cross_dedup, require_image
+from newsfeed.primary_filter import status_for as primary_status_for
 from newsfeed.require_image import (
     PENDING_IMAGE_STATUS,
+    feed_image_ok,
     has_publishable_image,
     lead_mirror_failed,
     missing_image_status,
@@ -156,6 +160,19 @@ def _row_as_item(row) -> dict:
     }
 
 
+_TIME_RE = re.compile(r"\b([01]?\d|2[0-3])[:.]([0-5]\d)\b")
+_DISTRICT_RE = re.compile(r"([\w'’ʼ]{3,})(?:ському|ського|ський|ським|ській|ська|ської|ською)\s+(?:район|громад|рай)", re.I)
+
+
+def _title_markers(title: str) -> tuple[set, set]:
+    """Clock times and district / community names in a title (e.g. «по Ізюмському району
+    станом на 07:00»): two routine reports for different places or hours share a title
+    template but are not the same story."""
+    times = {f"{int(h):02d}:{m}" for h, m in _TIME_RE.findall(title or "")}
+    places = {w.lower().replace("’", "'").replace("ʼ", "'") for w in _DISTRICT_RE.findall(title or "")}
+    return times, places
+
+
 def _choose_existing_match(item: dict, recent: list[dict], title_th: int, content_th: float):
     """Return (existing, reason) if this item is a near-duplicate of one already kept."""
     uh = item.get("url_hash") or ""
@@ -166,12 +183,18 @@ def _choose_existing_match(item: dict, recent: list[dict], title_th: int, conten
     if tnorm:
         item_title = item.get("title") or ""
         item_dates = extract_dates(item_title)
+        item_times, item_places = _title_markers(item_title)
         for other in recent:
             if not titles_similar(tnorm, other.get("title_norm") or "", title_th):
                 continue
             # Objectiv daily wraps / forecasts: same boilerplate, different calendar dates.
             other_dates = extract_dates(other.get("title") or "")
             if item_dates and other_dates and item_dates.isdisjoint(other_dates):
+                continue
+            other_times, other_places = _title_markers(other.get("title") or "")
+            if item_times and other_times and item_times.isdisjoint(other_times):
+                continue
+            if item_places and other_places and item_places.isdisjoint(other_places):
                 continue
             return other, "duplicate_title"
     fp = item.get("minhash") or []
@@ -464,6 +487,7 @@ def main(argv: list[str] | None = None) -> int:
     def window_for(it: dict) -> int:
         return intake_by_feed.get(it.get("feed_id") or "", max_age_minutes)
     apply_overrides(cfg.get("site_overrides"))
+    require_image.configure(bool(cfg.get("allow_imageless")))
     if cfg.get("title_keyword_filter", True) is False:
         # National / world feed: no regional title filter, every story is considered.
         keywords = ["*"]
@@ -570,6 +594,7 @@ def main(argv: list[str] | None = None) -> int:
         timeout=cfg["request"]["rss_timeout_seconds"],
         accept_language=extract_cfg.get("accept_language") or "uk,en;q=0.8",
         shared=shared,
+        telegram_window_minutes=max_age_minutes,
     )
     conn.commit()
     stats.update({k: feed_stats.get(k, 0) for k in ("feeds_ok", "feeds_not_modified", "feeds_failed", "feeds_cached")})
@@ -605,6 +630,14 @@ def main(argv: list[str] | None = None) -> int:
         if it.get("source_url") not in already and (not it.get("guid") or it["guid"] not in already_guids)
     ]
     stats["already_seen"] = len(items) - len(new_items)
+    # Primary sources: a post edited after it was stored gets its text refreshed
+    # while it is still a feed candidate (GUID / link stay the same).
+    edited = [it for it in items if it.get("tg_edited") and it.get("source_url") in already]
+    if edited:
+        from newsfeed.telegram import refresh_edited
+
+        stats["telegram_edited"] = refresh_edited(conn, edited)
+        conn.commit()
     log.info("%d already in state db, %d new", stats["already_seen"], len(new_items))
 
     # Title keyword preview for every item in this pull, then filter NEW items
@@ -796,6 +829,17 @@ def main(argv: list[str] | None = None) -> int:
     lookback_days = int(dedup_cfg.get("lookback_days") or 14)
     # Compare against ALL previously added unique stories (not just the output window).
     recent = [_row_as_item(r) for r in recent_for_dedup(conn, lookback_days)]
+    # Cross-feed dedup (newsfeed/cross_dedup.py): stories the peer feed already
+    # published are references too, so the same event is never in both feeds.
+    peers: list[dict] = []
+    if cfg.get("cross_dedup"):
+        try:
+            peers = cross_dedup.load_peers(cfg, ROOT.parent)
+        except Exception as exc:  # never fail the feed on the peer file
+            log.warning("cross-feed dedup disabled for this run: %s", exc)
+            peers = []
+        recent.extend(peers)
+    stats["cross_dedup_references"] = len(peers)
     failure_counts: dict[str, int] = {}
 
     fresh: list[dict] = []
@@ -893,6 +937,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             semantic = SemanticDeduper(sem_cfg, ROOT)
             semantic.load_reference(ref_rows, idf_rows)
+            for peer in peers:
+                semantic.add(peer)
             log.info(
                 "semantic dedup ready: %d reference stories, model load %.1fs, embed %.1fs",
                 len(semantic.docs), semantic.embedder.load_seconds, semantic.embed_seconds,
@@ -903,6 +949,17 @@ def main(argv: list[str] | None = None) -> int:
         stats["semantic_seconds"] = round(time.monotonic() - t_sem, 2)
 
     for item in fresh:
+        # Primary sources: greetings, alerts, one-liners without facts, forwards
+        # (newsfeed/primary_filter.py). Terminal; never a dedup reference.
+        primary_skip = item.get("primary_skip") or ""
+        if primary_skip:
+            item["extraction_status"] = primary_status_for(primary_skip)
+            item["skip_reason"] = primary_skip
+            stats["primary_skipped"] = stats.get("primary_skipped", 0) + 1
+            insert_article(conn, _persist_fields(item, started))
+            conn.commit()
+            log.info("skip (%s): %s", primary_skip, (item.get("title") or "")[:80])
+            continue
         # Paid / partner material (newsfeed/advertorial.py) is terminal too.
         ad_reason = advertorial_reason(item)
         if ad_reason:
@@ -966,7 +1023,11 @@ def main(argv: list[str] | None = None) -> int:
             # Once-only: never replace a story that was already added.
             item["extraction_status"] = reason
             item["skip_reason"] = reason
-            if match.get("id"):
+            if cross_dedup.is_peer(match):
+                # The peer feed published this event first: never in both feeds.
+                stats["cross_duplicates"] = stats.get("cross_duplicates", 0) + 1
+                item["skip_reason"] = f"{reason}:cross={cross_dedup.peer_name(match)}"
+            elif match.get("id"):
                 try:
                     item["dup_of"] = resolve_dup_root(conn, int(match["id"]))
                 except Exception as exc:  # metadata only; never block dedup
@@ -979,7 +1040,8 @@ def main(argv: list[str] | None = None) -> int:
                 stats["semantic_duplicates"] += 1
                 sc = sem_scores or {}
                 item["skip_reason"] = (
-                    f"duplicate_semantic:of={match.get('id')};rule={sc.get('rule')};emb={sc.get('emb')};"
+                    ("cross:" if cross_dedup.is_peer(match) else "")
+                    + f"duplicate_semantic:of={match.get('id')};rule={sc.get('rule')};emb={sc.get('emb')};"
                     f"kw={sc.get('kw')};ent={sc.get('ent')};anchors={','.join(sc.get('anchors') or [])}"
                 )
             else:
@@ -1021,7 +1083,7 @@ def main(argv: list[str] | None = None) -> int:
                 (item.get("title") or "")[:80],
             )
             continue
-        if not has_publishable_image(item):
+        if not feed_image_ok(item):
             status = missing_image_status(item)
             item["skip_reason"] = item.get("skip_reason") or status
             item["extraction_status"] = status
@@ -1097,7 +1159,7 @@ def main(argv: list[str] | None = None) -> int:
             max_items=int(retention["max_items"]),
             include_failed=bool(extract_cfg["include_failed"]),
         )]
-        return [r for r in found if has_publishable_image(r)]
+        return [r for r in found if feed_image_ok(r)]
 
     # Stories stored before a title/URL exclusion rule was added: drop them too.
     unlisted = backfill_exclusions(conn, title_exclude, url_exclude)
@@ -1290,6 +1352,19 @@ def main(argv: list[str] | None = None) -> int:
         log.error("feedparser validation failed: %s", exc)
         stats["feed_valid"] = False
         stats["feed_error"] = str(exc)
+
+    cd = cfg.get("cross_dedup") or {}
+    if cd.get("export_file"):
+        try:
+            from pathlib import Path as _P
+
+            out = _P(cd["export_file"])
+            cross_dedup.export_fingerprints(
+                conn, out if out.is_absolute() else ROOT / out, float(cd.get("hours") or 48),
+                region=str(cfg.get("region_id") or ""),
+            )
+        except Exception as exc:
+            log.error("cross-feed dedup export failed: %s", exc)
 
     finished = now_iso()
     stats["seconds"] = round(time.monotonic() - t0, 2)

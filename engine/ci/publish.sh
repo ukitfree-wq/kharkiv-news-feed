@@ -20,6 +20,8 @@
 #   SQUASH        1 = this job does the daily squash   (1); exactly one job may.
 #   IMG_SRC       mirrored images staged by the engine (engine/output/img)
 #   IMG_DEST      their directory on main / Pages      (img)
+#   FP_SRC        cross-feed dedup fingerprints written by the engine (optional)
+#   FP_DEST       their path on main / Pages, read by the peer feed's job (optional)
 # IMG_DEST is updated with files from IMG_SRC on every publish, but already
 # published images are kept: importing sites may still hotlink them after an
 # item leaves the output feed. When IMG_SRC does not exist IMG_DEST is left alone.
@@ -35,6 +37,17 @@ FEED_LABEL="${FEED_LABEL:-Update feed}"
 SQUASH="${SQUASH:-1}"
 IMG_SRC="${IMG_SRC:-engine/output/img}"
 IMG_DEST="${IMG_DEST:-img}"
+FP_SRC="${FP_SRC:-}"
+FP_DEST="${FP_DEST:-}"
+# Paths this job owns on main (the fingerprints file only when configured).
+OWN=("$FEED_DEST" "$IMG_DEST")
+
+sync_fingerprints() {
+  [[ -n "$FP_SRC" && -n "$FP_DEST" && -s "$FP_SRC" ]] || return 0
+  mkdir -p "$(dirname "$FP_DEST")"
+  cp -f "$FP_SRC" "$FP_DEST"
+}
+if [[ -n "$FP_SRC" && -n "$FP_DEST" && -s "$FP_SRC" ]]; then OWN+=("$FP_DEST"); fi
 
 sync_images() {
   # Additive copy: new and updated files from this run, existing files stay.
@@ -110,6 +123,7 @@ fi
 mkdir -p "$(dirname "$FEED_DEST")"
 cp -f "$FEED_SRC" "$FEED_DEST"
 sync_images
+sync_fingerprints
 items=$(grep -o '<item[ >]' "$FEED_DEST" | wc -l)
 when="$(kiev_now) Europe/Kiev"
 
@@ -122,7 +136,7 @@ count_after_base=$(git rev-list --count "$base..HEAD")
 
 changed=1
 # Untracked files count too (a new region's feed, new mirrored images).
-[[ -z "$(git status --porcelain --untracked-files=all -- "$FEED_DEST" "$IMG_DEST")" ]] && changed=0
+[[ -z "$(git status --porcelain --untracked-files=all -- "${OWN[@]}")" ]] && changed=0
 need_squash=0
 if [[ "$SQUASH" == "1" && "$count_after_base" -gt 1 && -n "$first_after_base" && "$first_after_base" != "$today" ]]; then
   need_squash=1
@@ -154,6 +168,9 @@ if [[ "$need_squash" -eq 1 ]]; then
     fi
     GIT_INDEX_FILE="$tmp_index" git read-tree "$expected"
     GIT_INDEX_FILE="$tmp_index" git update-index --add --cacheinfo "100644,$new_feed_blob,$FEED_DEST"
+    if [[ "${#OWN[@]}" -gt 2 ]]; then
+      GIT_INDEX_FILE="$tmp_index" git update-index --add --cacheinfo "100644,$(git hash-object -w "$FP_DEST"),$FP_DEST"
+    fi
     if [[ -d "$IMG_SRC" ]]; then
       GIT_INDEX_FILE="$tmp_index" git rm -r -q --cached --ignore-unmatch -- "$IMG_DEST"
       while IFS= read -r -d '' f; do
@@ -193,9 +210,11 @@ rebuild_on_main() {
   mkdir -p "$(dirname "$FEED_DEST")"
   cp -f "$FEED_SRC" "$FEED_DEST"
   sync_images
+  sync_fingerprints
   git add -A -- "$FEED_DEST"
   [[ -d "$IMG_SRC" ]] && git add -A -- "$IMG_DEST"
-  git diff --cached --quiet -- "$FEED_DEST" "$IMG_DEST" && return 2
+  [[ "${#OWN[@]}" -gt 2 ]] && git add -A -- "$FP_DEST"
+  git diff --cached --quiet -- "${OWN[@]}" && return 2
   git commit -q -m "$msg"
   return 0
 }

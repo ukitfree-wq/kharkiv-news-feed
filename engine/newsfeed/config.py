@@ -112,6 +112,12 @@ def _normalize_feed(entry: Any, index: int) -> dict[str, Any] | None:
         # Optional: item links matching this regex are ignored (opinion columns, blogs,
         # Russian-language mirrors of a source, ...). Matched case-insensitively.
         **({"exclude_url_re": str(entry["exclude_url_re"])} if entry.get("exclude_url_re") else {}),
+        # Primary sources (newsfeed/telegram.py): `type: telegram` reads the public web
+        # preview t.me/s/<channel>; `require_text_re` keeps only posts whose text matches
+        # (national channels: Kharkiv stories only).
+        **({"type": str(entry["type"])} if entry.get("type") else {}),
+        **({"channel": str(entry["channel"])} if entry.get("channel") else {}),
+        **({"require_text_re": str(entry["require_text_re"])} if entry.get("require_text_re") else {}),
     }
 
 

@@ -1,0 +1,101 @@
+# "Харків — першоджерела": news straight from official public Telegram channels
+# (oblast and city authorities, ДСНС, police, prosecutors, utilities, district
+# military administrations) for 1svobodnyi.kh.ua, consumed by its own News Feed
+# Rewriter campaign. Same engine as the media feeds; differences:
+#   * sources are `type: telegram` channels (newsfeed/telegram.py), no page scraping;
+#   * non-news posts are filtered by newsfeed/primary_filter.py;
+#   * 3-hour intake window (official posts are rarer than media articles);
+#   * text-only official posts are kept (allow_imageless), marked <category>без фото</category>;
+#   * cross-feed dedup with the Kharkiv media feed (newsfeed/cross_dedup.py).
+# Run from engine/:  NEWSFEED_CONFIG=regions/kharkiv-primary/config.yaml python -m newsfeed
+
+region_id: kharkiv-primary
+feeds_file: regions/kharkiv-primary/feeds.yaml
+title_keyword_filter: false
+title_keywords_file: regions/kharkiv-primary/title_keywords.txt
+allow_imageless: true
+
+region:
+  language: uk
+  feed_title: "Харків — першоджерела"
+  feed_description: "Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело."
+  feed_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml"
+  hl: uk
+  gl: UA
+  ceid: "UA:uk"
+
+max_age_minutes: 180
+future_grace_minutes: 5
+default_timezone: Europe/Kiev
+
+feed_retention:
+  max_age_days: 2
+  max_items: 30
+
+window:
+  max_items: 30
+  max_age_days: 2
+  ttl_minutes: 5
+
+extraction:
+  include_failed: true
+  min_text_chars: 60
+  timeout_seconds: 15
+  concurrency: 5
+  max_new_articles_per_run: 300
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  accept_language: "uk-UA,uk;q=0.9,en;q=0.5"
+
+site_overrides: {}
+
+dedup:
+  title_similarity_threshold: 87
+  content_similarity_threshold: 0.58
+  lookback_days: 14
+  semantic:
+    enabled: true
+    model_cache_dir: data/models
+    lookback_hours: 48
+    max_hours_apart: 20
+    emb_min: 0.86
+    emb_strong: 0.955
+    kw_min_for_strong: 0.33
+    score_threshold: 0.62
+    anchor_emb_min: 0.86
+    anchor_kw_min: 0.20
+    anchor_max_hours: 12
+    anchor_max_df: 3
+    skip_same_source: true
+    incident_enabled: true
+    incident_emb_min: 0.85
+    incident_max_hours: 3
+    incident_time_tolerance_min: 30
+    incident_min_place_jaccard: 0.5
+    incident_max_targets: 3
+
+feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml"
+
+# Telegram CDN links (cdn*.telesco.pe) expire, so every photo is copied next to the
+# feed on GitHub Pages (lead first; at most 4 per post, the rest are dropped).
+image_mirror:
+  hosts: [telesco.pe]
+  public_dir: kharkiv-primary/img
+  base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/"
+  max_per_item: 4
+
+# One event is never in both this feed and the Kharkiv media feed (both go to
+# 1svobodnyi.kh.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
+cross_dedup:
+  hours: 48
+  export_file: output/kharkiv-primary/fingerprints.json
+  peers:
+    - name: kharkiv
+      file: fp/kharkiv.json
+
+paths:
+  database: data/kharkiv-primary/state.db
+  output_feed: output/kharkiv-primary/feed.xml
+  extra_output_feed: null
+
+request:
+  rss_timeout_seconds: 20

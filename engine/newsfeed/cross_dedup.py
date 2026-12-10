@@ -1,0 +1,150 @@
+"""Cross-feed dedup between two region feeds that go to the same site.
+
+The Kharkiv media feed and the Kharkiv primary-sources feed are consumed by two
+News Feed Rewriter campaigns on 1svobodnyi.kh.ua, so one event must not be
+published by both. Each job exports fingerprints of the stories it accepted in
+the last ``hours`` (title, normalized title, URL hash, minhash, the first
+characters of the text) to a JSON file that publish.sh commits to main
+(``fp/<region>.json``). The other job reads that file from its checkout of main
+and adds the peer stories to its dedup references (URL, title, minhash content
+and semantic same-event checks), so whichever feed published the event first
+wins and the later copy gets a ``duplicate_*`` status with ``cross=<peer>`` in
+its skip reason.
+
+Ordering: the workflow runs the primary job first and starts the media job only
+after it (``needs:``), and the concurrency group serializes whole runs, so each
+job always sees the other's fingerprints from the run before (and the media job
+sees the primary job's fingerprints from the same run).
+
+Config (region config, optional):
+  cross_dedup:
+    hours: 48
+    export_file: output/kharkiv-primary/fingerprints.json   # relative to engine/
+    peers:
+      - name: kharkiv
+        file: fp/kharkiv.json                               # relative to the repo root
+"""
+from __future__ import annotations
+
+import json
+import logging
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from newsfeed.dedup import minhash_from_str, normalize_title, title_hash
+from newsfeed.dates import parse_datetime
+
+log = logging.getLogger(__name__)
+
+TEXT_CHARS = 2500
+PEER_PREFIX = "peer:"
+
+
+def export_fingerprints(conn, path: str | Path, hours: float = 48, region: str = "") -> int:
+    rows = conn.execute(
+        """
+        SELECT id, feed_id, title, title_norm, url_hash, canonical_url, publisher,
+               published_at, minhash, content_text, content_len
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+          AND datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)
+        ORDER BY id
+        """,
+        (f"-{int(float(hours) * 60)} minutes",),
+    ).fetchall()
+    items = []
+    for r in rows:
+        items.append({
+            "id": int(r["id"]),
+            "feed_id": r["feed_id"] or "",
+            "title": r["title"] or "",
+            "title_norm": r["title_norm"] or "",
+            "url_hash": r["url_hash"] or "",
+            "url": r["canonical_url"] or "",
+            "publisher": r["publisher"] or "",
+            "published_at": r["published_at"] or "",
+            "minhash": r["minhash"] or "",
+            "text": (r["content_text"] or "")[:TEXT_CHARS],
+            "content_len": int(r["content_len"] or 0),
+        })
+    # No timestamp in the file: it only changes (and is only committed) when the set changes.
+    payload = {"region": region, "hours": hours, "items": items}
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(p)
+    log.info("cross-feed dedup: exported %d fingerprint(s) to %s", len(items), p)
+    return len(items)
+
+
+def peer_items(payload: dict, name: str, hours: float = 48, now: datetime | None = None) -> list[dict]:
+    """Peer fingerprints as dedup reference items (same shape as main._row_as_item)."""
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=float(hours))
+    out = []
+    for e in payload.get("items") or []:
+        if not isinstance(e, dict):
+            continue
+        dt = parse_datetime(e.get("published_at"), default_tz=timezone.utc)
+        if dt is not None and dt < cutoff:
+            continue
+        title = e.get("title") or ""
+        tnorm = e.get("title_norm") or normalize_title(title)
+        text = e.get("text") or ""
+        out.append({
+            "id": f"{PEER_PREFIX}{name}:{e.get('id')}",
+            "peer": name,
+            "title": title,
+            "title_norm": tnorm,
+            "title_hash": title_hash(tnorm),
+            "url_hash": e.get("url_hash") or "",
+            "canonical_url": e.get("url") or "",
+            "source_url": e.get("url") or "",
+            "published_at": e.get("published_at") or "",
+            "extraction_status": "ok",
+            "content_text": text,
+            "content_len": int(e.get("content_len") or len(text)),
+            "content_html": "",
+            "lead_image": "",
+            "images": [],
+            "embeds": [],
+            "minhash": minhash_from_str(e.get("minhash") or ""),
+            "publisher": e.get("publisher") or "",
+            "feed_id": f"{PEER_PREFIX}{name}:{e.get('feed_id') or ''}",
+        })
+    return out
+
+
+def load_peers(cfg: dict, repo_root: Path, now: datetime | None = None) -> list[dict]:
+    cd = cfg.get("cross_dedup") or {}
+    hours = float(cd.get("hours") or 48)
+    out: list[dict] = []
+    for peer in cd.get("peers") or []:
+        name = str(peer.get("name") or "peer")
+        p = Path(peer.get("file") or "")
+        if not p.is_absolute():
+            p = repo_root / p
+        if not p.is_file():
+            log.warning("cross-feed dedup: no fingerprints from %s yet (%s)", name, p)
+            continue
+        try:
+            payload = json.loads(p.read_text(encoding="utf-8"))
+        except Exception as exc:  # a broken file must never stop the feed
+            log.warning("cross-feed dedup: unreadable fingerprints from %s: %s", name, exc)
+            continue
+        items = peer_items(payload, name, hours, now)
+        log.info("cross-feed dedup: %d reference stor(ies) from %s", len(items), name)
+        out.extend(items)
+    return out
+
+
+def is_peer(match: dict | None) -> bool:
+    return bool(match) and str(match.get("id") or "").startswith(PEER_PREFIX)
+
+
+def peer_name(match: dict) -> str:
+    if match.get("peer"):
+        return str(match["peer"])
+    parts = str(match.get("id") or "").split(":")
+    return parts[1] if len(parts) > 2 else ""

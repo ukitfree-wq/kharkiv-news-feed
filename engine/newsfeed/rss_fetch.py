@@ -83,6 +83,7 @@ def fetch_feeds(
     timeout: float,
     accept_language: str,
     shared=None,
+    telegram_window_minutes: int = 180,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Download enabled feeds. Returns (items, stats).
 
@@ -103,7 +104,20 @@ def fetch_feeds(
     seen_links: set[str] = set()
     stats = {"feeds_ok": 0, "feeds_not_modified": 0, "feeds_failed": 0, "items": 0, "feeds_cached": 0}
 
+    # Primary sources: public Telegram channel previews (newsfeed/telegram.py).
+    tg_feeds = [f for f in feeds if (f.get("type") or "") == "telegram"]
+    if tg_feeds:
+        from newsfeed.telegram import fetch_telegram_feeds
+
+        for it in fetch_telegram_feeds(tg_feeds, user_agent, timeout, telegram_window_minutes, stats, all_feeds=feeds):
+            if it["source_url"] in seen_links:
+                continue
+            seen_links.add(it["source_url"])
+            items.append(it)
+
     for feed in feeds:
+        if (feed.get("type") or "") == "telegram":
+            continue
         url = feed["url"]
         feed_id = feed.get("id") or url
         if feed.get("shared_cache"):

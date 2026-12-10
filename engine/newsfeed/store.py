@@ -335,7 +335,7 @@ def feed_candidates(
           AND extraction_status NOT IN (
               'decode_failed', 'too_old', 'no_date', 'filtered_keyword',
               'no_image', 'pending_image', 'attachment_only', 'advertorial',
-              'empty_article', 'too_short'
+              'empty_article', 'too_short', 'not_news'
           )
           AND datetime(published_at) >= datetime('now', ?)
           {status_filter}
@@ -344,7 +344,9 @@ def feed_candidates(
         """,
         (f"-{int(max_age_days)} days", int(max_items)),
     ).fetchall()
-    return [row for row in rows if has_publishable_image(row)]
+    from newsfeed.require_image import feed_image_ok
+
+    return [row for row in rows if feed_image_ok(row)]
 
 
 def apply_title_keyword_purge(conn: sqlite3.Connection, matcher) -> dict[str, int]:
@@ -398,6 +400,10 @@ def apply_imageless_purge(conn: sqlite3.Connection) -> int:
     feed or in dedup reference sets, so a later duplicate with an image can
     take the slot. ``pending_image`` rows are left for ``expire_pending_images``.
     """
+    from newsfeed import require_image
+
+    if require_image.ALLOW_IMAGELESS:
+        return 0
     rows = conn.execute(
         """
         SELECT id, lead_image, images_json, extraction_status

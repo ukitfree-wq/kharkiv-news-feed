@@ -191,6 +191,9 @@ def render_feed(
             lines.append(f"<category>{_text(category)}</category>")
         if status:
             lines.append(f"<category>{_text('extraction:' + status)}</category>")
+        if not lead:
+            # Only feeds with allow_imageless (primary sources) ever get here.
+            lines.append("<category>без фото</category>")
         if with_sources:
             rid = row["id"] if "id" in row.keys() else None
             lines.extend(_source_lines(row, source_meta.get(int(rid), []) if rid else []))

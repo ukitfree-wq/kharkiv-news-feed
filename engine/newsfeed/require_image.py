@@ -50,6 +50,27 @@ def has_publishable_image(item: Any) -> bool:
     return bool(publishable_lead(item))
 
 
+# Region option ``allow_imageless: true`` (primary-sources feed): an official post
+# without any photo is still news; it is published without an enclosure and marked
+# with <category>без фото</category>. Off (strict) for every media feed.
+ALLOW_IMAGELESS = False
+
+
+def configure(allow_imageless: bool) -> None:
+    global ALLOW_IMAGELESS
+    ALLOW_IMAGELESS = bool(allow_imageless)
+
+
+def feed_image_ok(item: Any) -> bool:
+    """May this stored / fresh item appear in the output feed image-wise?"""
+    if has_publishable_image(item):
+        return True
+    if not ALLOW_IMAGELESS:
+        return False
+    text = _get(item, "content_text") or _get(item, "content_html") or ""
+    return bool(str(text).strip())
+
+
 def missing_image_status(item: Any) -> str:
     """Status to store when there is no publishable lead image.
 

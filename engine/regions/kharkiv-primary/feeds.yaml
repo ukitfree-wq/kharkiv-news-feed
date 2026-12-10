@@ -1,0 +1,197 @@
+# Kharkiv PRIMARY sources: official public Telegram channels, read through the
+# public web preview https://t.me/s/<channel> (no login, no account, no API key).
+# `name` is the attribution shown in the feed (<source>, dc:creator and the final
+# «Джерело: …» paragraph). Every channel was checked on 10.12.2026: official
+# description / linked from the official site, and active.
+#
+# Not used (checked 10.12.2026; blocks and bot challenges are never bypassed):
+#   dsns.gov.ua (incl. the Kharkiv region pages)   Cloudflare "Just a moment…" challenge, HTTP 403
+#   oblenergo.kharkov.ua                            HTTP 403
+#   kharkivoda.gov.ua, city.kharkiv.ua, hk.npu.gov.ua, khar.gp.gov.ua
+#                                                   no RSS feed (404 / HTML only); every item is
+#                                                   posted to the Telegram channels below first
+#   Харківський обласний ТЦК та СП                 no official Telegram channel (Facebook only, out of scope)
+#   Департамент охорони здоров'я ХОВА (@dep_of_health_khrsa)   inactive since 04.2025
+#   Харківська РВА                                  no official Telegram channel found
+#   Управління СБУ в Харківській області            no regional channel: the national @SBUkr is
+#                                                   read with a Kharkiv text filter instead
+#   Facebook pages                                  out of scope
+#
+# Forwards are skipped unless the original channel is listed here; pure non-news
+# (greetings, alerts, recruiting, one-liners without facts) is filtered by
+# newsfeed/primary_filter.py.
+
+feeds:
+  # --- Oblast / city authorities ---
+  - id: tg-synegubov
+    type: telegram
+    channel: synegubov
+    url: https://t.me/s/synegubov
+    category: Харківщина
+    name: "Telegram-канал начальника Харківської ОВА Олега Синєгубова"
+
+  - id: tg-kharkivoda
+    type: telegram
+    channel: kharkivoda
+    url: https://t.me/s/kharkivoda
+    category: Харківщина
+    name: "Telegram-канал Харківської обласної військової адміністрації"
+
+  - id: tg-terekhov
+    type: telegram
+    channel: ihor_terekhov
+    url: https://t.me/s/ihor_terekhov
+    category: Харків
+    name: "Telegram-канал міського голови Харкова Ігоря Терехова"
+
+  - id: tg-cityrada
+    type: telegram
+    channel: citykharkivua
+    url: https://t.me/s/citykharkivua
+    category: Харків
+    name: "Telegram-канал Харківської міської ради"
+
+  # --- Emergency services and law enforcement ---
+  - id: tg-dsns
+    type: telegram
+    channel: DSNS_Kharkiv
+    url: https://t.me/s/DSNS_Kharkiv
+    category: Харківщина
+    name: "Telegram-канал ГУ ДСНС у Харківській області"
+
+  - id: tg-police
+    type: telegram
+    channel: police_kh_region
+    url: https://t.me/s/police_kh_region
+    category: Харківщина
+    name: "Telegram-канал ГУНП в Харківській області"
+
+  - id: tg-patrol
+    type: telegram
+    channel: patrolpolice_kharkiv
+    url: https://t.me/s/patrolpolice_kharkiv
+    category: Харківщина
+    name: "Telegram-канал Патрульної поліції Харківської області"
+
+  - id: tg-prokuratura
+    type: telegram
+    channel: prokuratura_kharkiv
+    url: https://t.me/s/prokuratura_kharkiv
+    category: Харківщина
+    name: "Telegram-канал Харківської обласної прокуратури"
+
+  - id: tg-sbu
+    type: telegram
+    channel: SBUkr
+    url: https://t.me/s/SBUkr
+    category: Харківщина
+    name: "Telegram-канал Служби безпеки України"
+    # National channel: only stories about Kharkiv / the oblast.
+    require_text_re: "харків|харков|ізюм|куп['’ʼ]?янськ|чугу|вовчанськ|лозов|балакл|богодух"
+
+  # --- Utilities and transport ---
+  - id: tg-oblenergo
+    type: telegram
+    channel: kharkivenergy
+    url: https://t.me/s/kharkivenergy
+    category: Харківщина
+    name: "Telegram-канал АТ «Харківобленерго»"
+
+  - id: tg-gas-oblast
+    type: telegram
+    channel: khgas_naftogaz
+    url: https://t.me/s/khgas_naftogaz
+    category: Харківщина
+    name: "Telegram-канал Харківської філії «Газмережі»"
+
+  - id: tg-gas-city
+    type: telegram
+    channel: khm_grmu
+    url: https://t.me/s/khm_grmu
+    category: Харків
+    name: "Telegram-канал Харківської міської філії «Газмережі»"
+
+  - id: tg-vodokanal
+    type: telegram
+    channel: vodokanal_kharkiv
+    url: https://t.me/s/vodokanal_kharkiv
+    category: Харків
+    name: "Telegram-канал КП «Харківводоканал»"
+
+  - id: tg-metro
+    type: telegram
+    channel: kh_metro
+    url: https://t.me/s/kh_metro
+    category: Харків
+    name: "Telegram-канал КП «Харківський метрополітен»"
+
+  # --- District and hromada military administrations ---
+  - id: tg-izium-mva
+    type: telegram
+    channel: izyum_official
+    url: https://t.me/s/izyum_official
+    category: Харківщина
+    name: "Telegram-канал Ізюмської міської військової адміністрації"
+
+  - id: tg-izium-rva
+    type: telegram
+    channel: izyumrda
+    url: https://t.me/s/izyumrda
+    category: Харківщина
+    name: "Telegram-канал Ізюмської районної військової адміністрації"
+
+  - id: tg-kupiansk-mva
+    type: telegram
+    channel: kupyansk_military_administration
+    url: https://t.me/s/kupyansk_military_administration
+    category: Харківщина
+    name: "Telegram-канал Куп'янської міської військової адміністрації"
+
+  - id: tg-kupiansk-rva
+    type: telegram
+    channel: kupyansk_rva
+    url: https://t.me/s/kupyansk_rva
+    category: Харківщина
+    name: "Telegram-канал Куп'янської районної військової адміністрації"
+
+  - id: tg-chuhuiv-mva
+    type: telegram
+    channel: GalinaMinaeva
+    url: https://t.me/s/GalinaMinaeva
+    category: Харківщина
+    name: "Telegram-канал начальника Чугуївської МВА Галини Мінаєвої"
+
+  - id: tg-chuhuiv-rva
+    type: telegram
+    channel: chuhuivrda
+    url: https://t.me/s/chuhuivrda
+    category: Харківщина
+    name: "Telegram-канал Чугуївської районної військової адміністрації"
+
+  - id: tg-bohodukhiv-rva
+    type: telegram
+    channel: bogodukhiv_rda
+    url: https://t.me/s/bogodukhiv_rda
+    category: Харківщина
+    name: "Telegram-канал Богодухівської районної військової адміністрації"
+
+  - id: tg-lozova-rva
+    type: telegram
+    channel: Lozivska_RDA
+    url: https://t.me/s/Lozivska_RDA
+    category: Харківщина
+    name: "Telegram-канал Лозівської районної військової адміністрації"
+
+  - id: tg-berestyn-rva
+    type: telegram
+    channel: krasnograd_rda
+    url: https://t.me/s/krasnograd_rda
+    category: Харківщина
+    name: "Telegram-канал пресслужби Берестинської районної військової адміністрації"
+
+  - id: tg-balakliia-mva
+    type: telegram
+    channel: balakleyamer
+    url: https://t.me/s/balakleyamer
+    category: Харківщина
+    name: "Telegram-канал Балаклійської міської військової адміністрації"

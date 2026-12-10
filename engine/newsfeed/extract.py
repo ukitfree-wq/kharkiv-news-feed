@@ -1088,6 +1088,9 @@ def extract_many(
     results: list[dict[str, Any] | None] = [None] * len(items)
 
     def work(idx: int, item: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        if isinstance(item.get("prefetched"), dict):
+            # Primary-source post parsed from its channel page: nothing to scrape.
+            return idx, dict(item["prefetched"])
         extracted = extract_article(
             item["canonical_url"],
             session=session,
