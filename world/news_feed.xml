@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 07:54:19 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 07:57:52 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -3060,6 +3060,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="NV" url="https://nv.ua/ukr/world/geopolitics/pryama-liniya-putina-10-grudnya-pov-yazana-iz-zayavami-gerasimova-pro-zaporizhzhya-naperedodni-ocinka-isw-50666728.html" published="2026-12-10T07:03:00Z"/>
+<nfs:also name="Радіо Свобода" url="https://radiosvoboda.org/a/news-isw-herasymov-zaporizhzhia/33916873.html" published="2026-12-10T07:52:25Z"/>
 <description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/MediaInfographic/images/000/043/982/original/4aa62ce480dd8446d666efa439c9c4c1.png?q=85&amp;stamp=20261210084436&amp;f=webp"/></p>
 <div>
 <!-- Article content goes here -->
