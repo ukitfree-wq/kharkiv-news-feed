@@ -1,0 +1,49 @@
+name: Deploy Pages
+
+# GitHub Pages is deployed from this workflow (Settings -> Pages -> Source: GitHub Actions),
+# not by the automatic "build from branch" build. That build restarts on every push to main
+# and is cancelled by the next one; the feed jobs push every minute or so, so it never
+# finished and every feed went stale. Here the site is published once after each
+# "Update feed" run (and can be started by hand), always from the latest main.
+on:
+  workflow_run:
+    workflows: ["Update feed"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer request replaces the waiting one, so the site
+# always ends up on the newest main without a pile-up.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Assemble the site (feeds and mirrored images only)
+        run: |
+          mkdir _site
+          for p in news_feed.xml index.html README.md img odesa dnipro lviv world kharkiv-primary; do
+            [[ -e "$p" ]] && cp -a "$p" _site/
+          done
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 1
+      - id: deployment
+        uses: actions/deploy-pages@v5
