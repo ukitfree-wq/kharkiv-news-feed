@@ -9,10 +9,41 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 07:05:32 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 07:09:02 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Безпекова ситуація у Кам’янському на ранок 10 грудня</title>
+<link>https://sobitie.com.ua/novini/bezpekova-sytuacziya-u-kamyanskomu-na-ranok-10-grudnya-2-447496</link>
+<guid isPermaLink="true">https://sobitie.com.ua/novini/bezpekova-sytuacziya-u-kamyanskomu-na-ranok-10-grudnya-2-447496</guid>
+<pubDate>Thu, 10 Dec 2026 07:07:22 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/novini/bezpekova-sytuacziya-u-kamyanskomu-na-ranok-10-grudnya-2-447496">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-4.jpg"/></p>
+<div>
+<p>У Кам’янському ніч пройшла тихо та без ворожих атак. Роботи з відновлення пошкодженої інфраструктури у місті тривають, для мешканців в штатному режимі працюють мобільні та стаціонарні пункти обігріву. Про це в ранковому зверненні 10 грудня <a href="https://t.me/belousov_andrei/17157">повідомив</a> міський голова Андрій Білоусов.</p>
+<p><em>«Доброго ранку, Кам’янське!</em></p>
+<p><em>Ніч у місті минула тихо та без ворожих атак.</em></p>
+<p><em>Тривають роботи з відновлення пошкодженої інфраструктури. Для мешканців продовжують працювати мобільні та стаціонарні пункти обігріву.</em></p>
+<p><em>Дякую всім, хто працює для громади, та нашим захисникам, які боронять країну на передовій.</em></p>
+<p><em>Мирного дня!» –</em> написав Андрій Білоусов.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-4.jpg"/></p>
+<div>
+<p>У Кам’янському ніч пройшла тихо та без ворожих атак. Роботи з відновлення пошкодженої інфраструктури у місті тривають, для мешканців в штатному режимі працюють мобільні та стаціонарні пункти обігріву. Про це в ранковому зверненні 10 грудня <a href="https://t.me/belousov_andrei/17157">повідомив</a> міський голова Андрій Білоусов.</p>
+<p><em>«Доброго ранку, Кам’янське!</em></p>
+<p><em>Ніч у місті минула тихо та без ворожих атак.</em></p>
+<p><em>Тривають роботи з відновлення пошкодженої інфраструктури. Для мешканців продовжують працювати мобільні та стаціонарні пункти обігріву.</em></p>
+<p><em>Дякую всім, хто працює для громади, та нашим захисникам, які боронять країну на передовій.</em></p>
+<p><em>Мирного дня!» –</em> написав Андрій Білоусов.</p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-4.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-4.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-4.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Трагічна звістка: на війні загинув військовий з Дніпропетровщини</title>
 <link>https://nashemisto.dp.ua/2026/12/10/trahichna-zvistka-na-viini-zahynuv-viiskovyi-z-dnipropetrovshchyny-2</link>
@@ -1670,91 +1701,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c6a26bc733313c91db5e.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c6a26bc733313c91db5e.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c6a26bc733313c91db5e.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Як дніпряни можуть отримати медичні довідки через застосунок «єДніпро»</title>
-<link>https://nashemisto.dp.ua/2026/12/09/iak-dnipriany-mozhut-otrymaty-medychni-dovidky-cherez-zastosunok-iednipro</link>
-<guid isPermaLink="true">https://nashemisto.dp.ua/2026/12/09/iak-dnipriany-mozhut-otrymaty-medychni-dovidky-cherez-zastosunok-iednipro</guid>
-<pubDate>Wed, 09 Dec 2026 15:30:00 +0000</pubDate>
-<dc:creator>Наше Місто</dc:creator>
-<source url="https://nashemisto.dp.ua/2026/12/09/iak-dnipriany-mozhut-otrymaty-medychni-dovidky-cherez-zastosunok-iednipro">Наше Місто</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/840ae0983423ae462d63.jpg"/></p><div>
-
-<p>Дніпряни можуть замовляти медичні довідки через міський застосунок «єДніпро», не витрачаючи час на зайві звернення до реєстратури. Як саме це працює, дізнавалась журналістка видання «Наше місто».</p>
-<p> Для сімейного лікаря такий цифровий інструмент є способом спростити роботу з документацією. Медична інформація, яка раніше була розосереджена між паперовими документами та різними системами, поступово стає доступною пацієнту в одному місці.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2f7ce74e0cc95e333f3a.jpg"/></figure>
-<p> Ніна Малишко </p>
-<blockquote>
-<p>— «єДніпро» — це сучасний застосунок для містян, у якому зібрано великий обсяг медичної інформації про людину, – впевнена сімейна лікарка Ніна Малишко .  – Для лікаря це також зручний інструмент, тому що пацієнт може самостійно переглядати необхідні дані та документи. У застосунку доступна інформація про візити до лікарів, направлення, щеплення та результати окремих досліджень.  Для нас це хороший помічник, який значно зменшує кількість рутинної роботи та дає пацієнту більше можливостей самостійно користуватися власною медичною інформацією.</p>
-</blockquote>
-<figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6bde3684bed3fa3d71ff.png"/></figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8e1b61741eeeb8e76b6c.png"/></figure>
-</figure>
-<p>Через «Медичний кабінет» дніпряни можуть замовити дев’ять видів медичних документів. Серед них — карта профілактичних щеплень за формою №063/о, виписка з медичної карти за формою №027/о, міжнародне свідоцтво про вакцинацію та довідка про проведені щеплення. Є й документи, для оформлення яких потрібен огляд лікаря. Це, зокрема, лікарський консультативний висновок за формою №086/о, консультаційний висновок спеціаліста №028/о, довідка №070/о для отримання путівки на санаторно-курортне лікування, санаторно-курортна карта №072/о та довідка №095 про тимчасову непрацездатність студента.</p>
-<figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6e0b25c848eb3d4b24f9.png"/></figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8bfe6141652b8ba9663b.png"/></figure>
-</figure>
-<p>Подати заявку можна без відвідування поліклініки. У застосунку потрібно відкрити розділ «Сервіси», перейти до «Медичного кабінету», обрати «Довідки» та натиснути «Оформити довідку». Після цього користувач обирає потрібний документ і надсилає заявку лікарю. Статус звернення можна відстежувати в розділі «Мої довідки». Користувач бачить, чи заявку зареєстровано, чи перебуває вона в обробці, чи документ уже оформлений. Якщо для отримання довідки необхідний особистий огляд, це також зазначається під час замовлення.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/541ea1e166e3f97a0632.jpg"/></figure>
-<p>Артем Трапезніков</p>
-<blockquote>
-<p>— Сьогодні в «єДніпро» можна замовити дев’ять видів медичних довідок, а також переглядати власні направлення, візити до лікарів і заключні діагнози, – пояснює Артем Трапезніков, директор КП «Цифрова трансформація та автоматизація інформаційних процесів міста «єДніпро» ДМР .  – Частину документів можна отримати без візиту до лікаря, а якщо для оформлення потрібен огляд, це одразу зазначається в застосунку. Після подання заявки людина бачить її статус і може стежити за процесом оформлення, не телефонуючи до реєстратури. Коли документ готовий, у застосунку можна побачити інформацію про медичний заклад, де за потреби потрібно отримати оригінал із печаткою. У «Медичному кабінеті» також зберігаються направлення, причому користувач може побачити, на які саме послуги воно поширюється, навіть якщо в одному направленні їх декілька. Крім того, там доступні дані про щеплення, результати окремих досліджень, медичні документи та довідки, які були сформовані раніше. Таким чином, людина отримує власну медичну інформацію в одному цифровому просторі та може за потреби завантажувати доступні документи у форматі PDF.</p>
-</blockquote>
-<p>Окремо в застосунку можна переглядати активні та вже виконані направлення. Це допомагає пацієнту не заплутатися, на яку саме послугу його направили та чи скористався він уже цим направленням. Медичні дані також можна використовувати для підтвердження результатів обстежень. Наприклад, інформація про флюорографію або інші дослідження може бути доступною в електронному вигляді, що особливо зручно, коли документ необхідно пред’явити за місцем роботи чи навчання.</p>
-<p>Завантажити застосунок «<a href="https://ednipro.dniprorada.gov.ua/">єДніпро</a>» можна за посиланнями:</p>
-<ul>
-<li>App Store: <a href="https://shrt.ednipro.dp.ua/zTn22IvLR">https://shrt.ednipro.dp.ua/zTn22IvLR</a></li>
-<li>Google Play: <a href="https://shrt.ednipro.dp.ua/u2toAsbB-">https://shrt.ednipro.dp.ua/u2toAsbB-</a></li>
-</ul>
-<p>Фото Володимира Федорищева.</p>
-<p>Нагадаємо, раніше ми писали про те, що <a href="https://nashemisto.dp.ua/2026/11/29/u-dnipri-onovyly-servis-hrafikiv-vidkliuchennia-svitla-u-zastosunku-iednipro-korystuvacham-potribno-povtorno-nalashtuvaty-adresu/">у Дніпрі оновили сервіс графіків відключення світла у застосунку «єДніпро».</a></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/840ae0983423ae462d63.jpg"/></p><div>
-
-<p>Дніпряни можуть замовляти медичні довідки через міський застосунок «єДніпро», не витрачаючи час на зайві звернення до реєстратури. Як саме це працює, дізнавалась журналістка видання «Наше місто».</p>
-<p> Для сімейного лікаря такий цифровий інструмент є способом спростити роботу з документацією. Медична інформація, яка раніше була розосереджена між паперовими документами та різними системами, поступово стає доступною пацієнту в одному місці.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2f7ce74e0cc95e333f3a.jpg"/></figure>
-<p> Ніна Малишко </p>
-<blockquote>
-<p>— «єДніпро» — це сучасний застосунок для містян, у якому зібрано великий обсяг медичної інформації про людину, – впевнена сімейна лікарка Ніна Малишко .  – Для лікаря це також зручний інструмент, тому що пацієнт може самостійно переглядати необхідні дані та документи. У застосунку доступна інформація про візити до лікарів, направлення, щеплення та результати окремих досліджень.  Для нас це хороший помічник, який значно зменшує кількість рутинної роботи та дає пацієнту більше можливостей самостійно користуватися власною медичною інформацією.</p>
-</blockquote>
-<figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6bde3684bed3fa3d71ff.png"/></figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8e1b61741eeeb8e76b6c.png"/></figure>
-</figure>
-<p>Через «Медичний кабінет» дніпряни можуть замовити дев’ять видів медичних документів. Серед них — карта профілактичних щеплень за формою №063/о, виписка з медичної карти за формою №027/о, міжнародне свідоцтво про вакцинацію та довідка про проведені щеплення. Є й документи, для оформлення яких потрібен огляд лікаря. Це, зокрема, лікарський консультативний висновок за формою №086/о, консультаційний висновок спеціаліста №028/о, довідка №070/о для отримання путівки на санаторно-курортне лікування, санаторно-курортна карта №072/о та довідка №095 про тимчасову непрацездатність студента.</p>
-<figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6e0b25c848eb3d4b24f9.png"/></figure>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8bfe6141652b8ba9663b.png"/></figure>
-</figure>
-<p>Подати заявку можна без відвідування поліклініки. У застосунку потрібно відкрити розділ «Сервіси», перейти до «Медичного кабінету», обрати «Довідки» та натиснути «Оформити довідку». Після цього користувач обирає потрібний документ і надсилає заявку лікарю. Статус звернення можна відстежувати в розділі «Мої довідки». Користувач бачить, чи заявку зареєстровано, чи перебуває вона в обробці, чи документ уже оформлений. Якщо для отримання довідки необхідний особистий огляд, це також зазначається під час замовлення.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/541ea1e166e3f97a0632.jpg"/></figure>
-<p>Артем Трапезніков</p>
-<blockquote>
-<p>— Сьогодні в «єДніпро» можна замовити дев’ять видів медичних довідок, а також переглядати власні направлення, візити до лікарів і заключні діагнози, – пояснює Артем Трапезніков, директор КП «Цифрова трансформація та автоматизація інформаційних процесів міста «єДніпро» ДМР .  – Частину документів можна отримати без візиту до лікаря, а якщо для оформлення потрібен огляд, це одразу зазначається в застосунку. Після подання заявки людина бачить її статус і може стежити за процесом оформлення, не телефонуючи до реєстратури. Коли документ готовий, у застосунку можна побачити інформацію про медичний заклад, де за потреби потрібно отримати оригінал із печаткою. У «Медичному кабінеті» також зберігаються направлення, причому користувач може побачити, на які саме послуги воно поширюється, навіть якщо в одному направленні їх декілька. Крім того, там доступні дані про щеплення, результати окремих досліджень, медичні документи та довідки, які були сформовані раніше. Таким чином, людина отримує власну медичну інформацію в одному цифровому просторі та може за потреби завантажувати доступні документи у форматі PDF.</p>
-</blockquote>
-<p>Окремо в застосунку можна переглядати активні та вже виконані направлення. Це допомагає пацієнту не заплутатися, на яку саме послугу його направили та чи скористався він уже цим направленням. Медичні дані також можна використовувати для підтвердження результатів обстежень. Наприклад, інформація про флюорографію або інші дослідження може бути доступною в електронному вигляді, що особливо зручно, коли документ необхідно пред’явити за місцем роботи чи навчання.</p>
-<p>Завантажити застосунок «<a href="https://ednipro.dniprorada.gov.ua/">єДніпро</a>» можна за посиланнями:</p>
-<ul>
-<li>App Store: <a href="https://shrt.ednipro.dp.ua/zTn22IvLR">https://shrt.ednipro.dp.ua/zTn22IvLR</a></li>
-<li>Google Play: <a href="https://shrt.ednipro.dp.ua/u2toAsbB-">https://shrt.ednipro.dp.ua/u2toAsbB-</a></li>
-</ul>
-<p>Фото Володимира Федорищева.</p>
-<p>Нагадаємо, раніше ми писали про те, що <a href="https://nashemisto.dp.ua/2026/11/29/u-dnipri-onovyly-servis-hrafikiv-vidkliuchennia-svitla-u-zastosunku-iednipro-korystuvacham-potribno-povtorno-nalashtuvaty-adresu/">у Дніпрі оновили сервіс графіків відключення світла у застосунку «єДніпро».</a></p>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/840ae0983423ae462d63.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/840ae0983423ae462d63.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/840ae0983423ae462d63.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2f7ce74e0cc95e333f3a.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6bde3684bed3fa3d71ff.png" medium="image" type="image/png"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8e1b61741eeeb8e76b6c.png" medium="image" type="image/png"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6e0b25c848eb3d4b24f9.png" medium="image" type="image/png"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/8bfe6141652b8ba9663b.png" medium="image" type="image/png"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/541ea1e166e3f97a0632.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
