@@ -389,3 +389,71 @@ ls img
     out = subprocess.run(["bash", "-c", sh], cwd=tmp_path, capture_output=True, text=True, check=True,
                          env={**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null"}).stdout.split()
     assert sorted(out) == ["fresh.jpg", "new1.jpg", "old2.jpg"]
+
+
+# ---------------------------------------------------------------------------
+# News-value check and strict output freshness (follow-up: Kupiansk 25751)
+# ---------------------------------------------------------------------------
+
+from zoneinfo import ZoneInfo
+
+from newsfeed.primary_filter import output_freshness_reason, value_skip_reason
+
+KUP_MENU = (
+    "ІНФОРМАЦІЙНІ РЕСУРСИ ТА ЦИФРОВІ ПОСЛУГИ.\nОфіційний сайт та інформаційні сторінки в соціальних мережах\n"
+    "Електронні звернення\nЦНАП\nєВідновлення\nКУП'ЯНСЬКИЙ ДРОН\nМедичний центр\nЦентр підтримки куп'янчан"
+)
+
+
+def test_kupyansk_25751_resources_menu_is_dropped():
+    assert primary_skip_reason("ІНФОРМАЦІЙНІ РЕСУРСИ ТА ЦИФРОВІ ПОСЛУГИ", KUP_MENU).startswith("not_news:")
+
+
+def test_value_check_drops_service_posts():
+    cases = [
+        ("ДОВІДНИК 2026. (оновлено 16 жовтня 2026)", "ДОВІДНИК 2026.\nКорисні контакти\nГаряча лінія\nСоціальні виплати\nЖитло"),
+        ("Переохолодження організму: як розпізнати небезпеку та правильно допомогти?",
+         "Переохолодження організму: як розпізнати небезпеку та правильно допомогти?\nЩо таке переохолодження? "
+         "Це небезпечний стан.\nОсновні ознаки:\nСильне тремтіння.\nПеремістіть постраждалого в тепле місце."),
+        ("Графік роботи ЦНАП", "Графік роботи ЦНАП:\nпонеділок – п'ятниця 08:00–17:00\nсубота 09:00–13:00\nнеділя – вихідний"),
+    ]
+    for title, text in cases:
+        assert primary_skip_reason(title, text) != "", title
+
+
+def test_value_check_keeps_events_and_ops_summaries():
+    keep = [
+        ("Оперативна інформація по Куп’янському району станом на 10:00 10 грудня 2026 року",
+         "Оперативна інформація по Куп’янському району станом на 10:00 10 грудня 2026 року\n"
+         "Куп'янськ\nВовчанськ\nДворічна\nПротягом доби ворог завдав 12 ударів, пошкоджено 3 будинки."),
+        ("Відсутня напруга у високовольтній мережі по всій території Балаклійської громади!",
+         "Відсутня напруга у високовольтній мережі по всій території Балаклійської громади!\n"
+         "Інформацію щодо будь-яких змін повідомимо окремо!\nБалаклійська міська військова адміністрація\n"
+         "Telegram Facebook Instagram Website"),
+        ("УВАГА! НА ХАРКІВЩИНІ ЗАСТОСОВАНО ГРАФІКИ АВАРІЙНИХ ВІДКЛЮЧЕНЬ ЕЛЕКТРОЕНЕРГІЇ!",
+         "УВАГА! НА ХАРКІВЩИНІ ЗАСТОСОВАНО ГРАФІКИ АВАРІЙНИХ ВІДКЛЮЧЕНЬ ЕЛЕКТРОЕНЕРГІЇ!\n"
+         "Черга 1.1\nЧерга 2.2\nЧерга 3.1\nЧерга 4.2\nЧерга 5.1"),
+    ]
+    for title, text in keep:
+        assert primary_skip_reason(title, text) == "", title
+
+
+def test_output_freshness_rules():
+    tz = ZoneInfo("Europe/Kiev")
+    now = datetime(2026, 12, 10, 11, 15, tzinfo=timezone.utc)  # 13:15 Kyiv
+    f = lambda p: output_freshness_reason(p, now, tz, max_age_minutes=180, same_calendar_day=True)
+    assert f("2026-12-10 10:00:01") == ""
+    assert f("2026-12-10 06:55:05") == "too_old"
+    assert f("") == "no_date"
+    assert f(None) == "no_date"
+    assert f("garbage") == "no_date"
+    # 00:30 Kyiv on Dec 11: a post from 23:30 Kyiv Dec 10 is < 3h old but not today.
+    now2 = datetime(2026, 12, 10, 22, 30, tzinfo=timezone.utc)
+    assert output_freshness_reason("2026-12-10 21:30:00", now2, tz, 180, True) == "not_today"
+    assert output_freshness_reason("2026-12-10 06:55:05", now, tz, None, False) == ""
+
+
+def test_primary_retention_config_has_strict_freshness():
+    cfg = load_config(ROOT / "regions/kharkiv-primary/config.yaml")
+    assert cfg["feed_retention"]["max_age_minutes"] == 180
+    assert cfg["feed_retention"]["same_calendar_day"] is True

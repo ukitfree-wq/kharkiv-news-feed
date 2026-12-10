@@ -64,6 +64,7 @@ from newsfeed.semantic_dedup import extract_dates
 from newsfeed.feed_html import refresh_ukrinform_item_images
 from newsfeed.lead_image import refresh_feed_leads
 from newsfeed import cross_dedup, require_image
+from newsfeed.primary_filter import backfill_primary_value
 from newsfeed.primary_filter import status_for as primary_status_for
 from newsfeed.require_image import (
     PENDING_IMAGE_STATUS,
@@ -1161,6 +1162,13 @@ def main(argv: list[str] | None = None) -> int:
         )]
         return [r for r in found if feed_image_ok(r)]
 
+    # Primary sources: re-apply the news-value rules to rows stored before a rule was
+    # added (menus, directories, how-to posts). They leave the feed as not_news.
+    if any((f.get("type") or "") == "telegram" for f in feeds):
+        revalued = backfill_primary_value(conn, _candidates())
+        if revalued:
+            stats["primary_revalued"] = revalued
+
     # Stories stored before a title/URL exclusion rule was added: drop them too.
     unlisted = backfill_exclusions(conn, title_exclude, url_exclude)
     if unlisted:
@@ -1278,6 +1286,36 @@ def main(argv: list[str] | None = None) -> int:
             stats["image_mirror_backfill_urls"] = bf["urls"]
         except Exception as exc:
             log.error("image mirror backfill failed: %s", exc)
+
+    # Strict output freshness (kharkiv-primary): only posts from the last N minutes and
+    # from the current calendar day (Europe/Kiev), by the original post time. Rows are
+    # only left out of the XML; state.db keeps them for dedup.
+    if retention.get("max_age_minutes") or retention.get("same_calendar_day"):
+        from newsfeed.primary_filter import output_freshness_reason
+
+        kept_rows, dropped = [], {}
+        for r in rows:
+            why = output_freshness_reason(
+                r["published_at"] if "published_at" in r.keys() else None,
+                now,
+                tz,
+                max_age_minutes=retention.get("max_age_minutes"),
+                same_calendar_day=bool(retention.get("same_calendar_day")),
+            )
+            if why:
+                dropped[why] = dropped.get(why, 0) + 1
+                log.info(
+                    "output freshness: left out (%s): %s",
+                    why,
+                    (r["title"] or "")[:80] if "title" in r.keys() else "",
+                )
+            else:
+                kept_rows.append(r)
+        rows = kept_rows
+        stats["output_not_fresh"] = sum(dropped.values())
+        if dropped:
+            log.info("output freshness: %d item(s) left out of the feed: %s", sum(dropped.values()), dropped)
+
     stats["feed_items"] = len(rows)
     stats["feed_ok"] = sum(1 for r in rows if r["extraction_status"] == "ok")
     stats["feed_not_ok"] = stats["feed_items"] - stats["feed_ok"]

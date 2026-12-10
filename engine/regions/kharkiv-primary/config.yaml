@@ -31,6 +31,10 @@ default_timezone: Europe/Kiev
 feed_retention:
   max_age_days: 2
   max_items: 30
+  # Output = only fresh posts: published (original t.me/s post time) within the last
+  # 180 min AND on the current calendar day in Europe/Kiev. Rows without a date are dropped.
+  max_age_minutes: 180
+  same_calendar_day: true
 
 window:
   max_items: 30

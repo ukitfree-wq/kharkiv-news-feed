@@ -270,6 +270,16 @@ def _forward_origin(msg: Tag) -> tuple[bool, str, str]:
     return True, (m.group(1) if m else ""), " ".join((name.get_text(" ", strip=True) if name else "").split())
 
 
+def _link_texts(lines) -> list[str]:
+    """Visible texts of inline links in the post (for the news-value check)."""
+    out: list[str] = []
+    for line in lines:
+        for text, _marks, href in line:
+            if href and text.strip():
+                out.append(_clean_chars(text).strip())
+    return [t for t in out if t]
+
+
 def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) -> dict[str, Any] | None:
     """One t.me/s message -> pipeline item (or None for service / unparsable messages)."""
     data_post = msg.get("data-post") or ""
@@ -344,6 +354,8 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
             text=content_text,
             n_images=len(images),
             require_re=feed.get("require_text_re") or "",
+            link_texts=_link_texts(lines),
+            n_buttons=len(msg.select(".tgme_widget_message_inline_button")),
         )
 
     extracted = {

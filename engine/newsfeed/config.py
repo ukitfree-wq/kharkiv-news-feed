@@ -214,6 +214,10 @@ def load_config(path: Path | None = None) -> dict[str, Any]:
     cfg["feed_retention"] = {
         "max_items": int(retention.get("max_items") or window.get("max_items") or 30),
         "max_age_days": int(retention.get("max_age_days") or window.get("max_age_days") or 3),
+        # Optional stricter output window (minutes) and "only posts of the current
+        # calendar day in default_timezone" (kharkiv-primary: fresh posts from today only).
+        "max_age_minutes": int(retention["max_age_minutes"]) if retention.get("max_age_minutes") else None,
+        "same_calendar_day": bool(retention.get("same_calendar_day", False)),
     }
     cfg["max_age_minutes"] = int(cfg.get("max_age_minutes") or 30)
     kw_path = Path(cfg.get("title_keywords_file") or "title_keywords.txt")
