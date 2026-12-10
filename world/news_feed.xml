@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 05:49:45 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 05:52:03 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -245,6 +245,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/10/8067026" published="2026-12-10T05:43:00Z"/>
+<nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4193614-vijska-rf-atakuvali-dnipropetrovsinu-dronami-e-zagiblij-i-poranena.html" published="2026-12-10T05:49:29Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/2/5/974770/2597eb6be38a6ffafc70298f766d9b98.jpeg?w=900&amp;q=90"/></p>
 <div>
 <div>
@@ -346,6 +347,128 @@
 <enclosure url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/2/5/974770/2597eb6be38a6ffafc70298f766d9b98.jpeg?w=900&amp;q=90" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/2/5/974770/2597eb6be38a6ffafc70298f766d9b98.jpeg?w=900&amp;q=90"/>
 <media:content url="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/2/5/974770/2597eb6be38a6ffafc70298f766d9b98.jpeg?w=900&amp;q=90" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Німеччина замовить 400 ракет для Patriot: частина може піти Україні</title>
+<link>https://news.liga.net/ua/world/news/nimechchyna-zamovyt-400-raket-dlia-patriot-chastyna-mozhe-pity-ukraini</link>
+<guid isPermaLink="true">https://news.liga.net/ua/world/news/nimechchyna-zamovyt-400-raket-dlia-patriot-chastyna-mozhe-pity-ukraini</guid>
+<pubDate>Thu, 10 Dec 2026 05:42:47 +0000</pubDate>
+<dc:creator>LIGA.net</dc:creator>
+<source url="https://news.liga.net/ua/world/news/nimechchyna-zamovyt-400-raket-dlia-patriot-chastyna-mozhe-pity-ukraini">LIGA.net</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="LIGA.net" url="https://news.liga.net/ua/world/news/nimechchyna-zamovyt-400-raket-dlia-patriot-chastyna-mozhe-pity-ukraini" published="2026-12-10T05:42:47Z"/>
+<description><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;w=780&amp;fit=cover"/></p>
+<div>
+<figure>
+<a href="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;fit=cover">
+ </a>
+<figcaption>ЗРК Patriot (Фото: Robert Ghement / EPA)</figcaption> </figure>
+<p>Правляча коаліція Німеччини погодила додаткове замовлення 400 ракет-перехоплювачів для зенітно-ракетних комплексів Patriot. Їх закуплять коштом федерального бюджету, а постачання передбачене, зокрема, й для потреб України, <a href="https://www.spiegel.de/politik/deutschland/erst-will-die-cdu-nicht-zahlen-fuer-neue-patriot-raketen-dann-tut-sie-es-doch-in-letzter-minute-a-7f385c54-ce48-473f-87df-13d4ddb11fd1">повідомило </a>видання Der Spiegel.</p><div><div>Ексклюзив LIGA PRO</div><div><a href="https://www.liga.net/war/articles/reb-kupol-ne-vriatuie-mista-yak-ukraina-maie-perebuduvaty-systemu-ppo">РЕБ-купол не врятує міста. Як Україна має перебудувати систему ППО</a></div><div><div>Більше фактів, контексту та експертних оцінок - щоб розуміти й діяти.</div></div></div><p>Попри попередні розбіжності, домовленості між представниками Християнсько-демократичного союзу (ХДС) та Соціал-демократичної партії Німеччини (СДПН) досягли приблизно за годину до засідання бюджетного комітету Бундестагу.</p><p>До цього депутати від ХДС висловлювали сумніви щодо низки оборонних закупівель, запропонованих міністром оборони Борисом Пісторіусом, який представляє СДПН.</p><p>За даними джерел Der Spiegel, суперечка стосувалася авансового платежу в розмірі 570 млн євро на користь виробників ракет для Patriot – компаній MBDA та Raytheon. ХДС поставила під сумнів доцільність такого авансу, який становить 30% загальної вартості замовлення. Зрештою депутати погодили переказ коштів.</p><p>Дефіцит ракет Patriot у світі безпосередньо впливає на можливості України захищатися від російських балістичних ударів. Збільшення виробництва в Європі й <a href="https://www.liga.net/ua/politics/articles/yak-tramp-pidshtovkhnuv-ukrainu-i-yevropu-do-raketnoho-soiuzu">розвиток українських перехоплювачів</a> можуть допомогти зменшити залежність від обмежених американських запасів.</p><p>Додаткові ракети призначені для поповнення запасів Бундесверу, потреб інших союзників по НАТО та України. Німецька армія зможе відновити частину арсеналу, який суттєво скоротився через військову допомогу Києву.</p><p>Замовлення на ракети для Patriot є одним із 17 контрактів на військову техніку, які Пісторіус планує винести на затвердження Бундестагу на початку 2027 року.</p><ul><li>1 грудня генсек НАТО <a href="https://file.liga.net/ua/persons/ryutte-mark">Марк Рютте</a> сказав, що всі ракети-перехоплювачі для систем Patriot, постачання яких профінансували союзники, <a href="https://news.liga.net/ua/war/news/hensek-nato-usi-rakety-do-patriot-oplacheni-cherez-purl-uzhe-dostavyly-v-ukrainu">вже нібито доправили</a> в Україну.</li><li>У Вашингтоні заявили, що <a href="https://news.liga.net/ua/war/news/pentahon-vidpoviv-na-povidomlennia-pro-zatrymky-raket-patriot-dlia-ukrainy">працюють над нарощенням виробництва</a> систем Patriot і розширенням співпраці у цьому напрямі з Європою та Україною.</li><li>3 грудня держсекретар <a href="https://file.liga.net/ua/persons/rubio-marko">Марко Рубіо</a> сказав, що США <a href="https://news.liga.net/ua/war/news/rubio-ssha-shukaiut-u-yevropi-rakety-patriot-dlia-ukrainy">працюють з європейськими союзниками</a>, які мають ракети Patriot у своїх запасах, щоб вони могли передати їх Україні.</li></ul>
+<div><a href="https://www.liga.net/ua/tag/raketi">Ракети</a><a href="https://www.liga.net/ua/tag/nimechchina">Німеччина</a><a href="https://www.liga.net/ua/tag/patriot">Patriot</a><a href="https://www.liga.net/ua/tag/bundesver">бундесвер</a></div>
+<div>
+<div>
+<h4>Актуальне</h4>
+</div>
+<div>
+<a href="https://news.liga.net/ua/world/news/prezydent-kolumbii-zaiavyv-pro-sprobu-zamakhu-na-noho-za-dopomohoiu-drona">
+<h4 data-vr-headline="">Президент Колумбії заявив про спробу замаху на нього за допомогою дрона</h4>
+</a>
+<div>
+Вчора о 23:48
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/ssha-vyprobuiut-perekhoplennia-raket-iz-kosmosu-pislia-eksperymentu-kytaiu">
+<h4 data-vr-headline="">США випробують перехоплення ракет із космосу після експерименту Китаю</h4>
+</a>
+<div>
+Вчора о 22:16
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/u-chekhii-ne-dozvolyly-skasuvaty-posyleni-vymohy-do-rosiian-iaki-podaiutsia-na-hromadianstvo">
+<h4 data-vr-headline="">У Чехії не дозволили скасувати посилені вимоги до росіян, які подаються на громадянство</h4>
+</a>
+<div>
+Вчора о 15:49
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/riutte-nato-poky-ne-znaie-chy-rosiia-tsilespriamovano-spriamuvala-rakety-na-polshchu">
+<h4 data-vr-headline="">Рютте: НАТО поки не знає, чи Росія цілеспрямовано скерувала ракети на Польщу</h4>
+</a>
+<div>
+Вчора о 14:42
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/ohydno-y-smertonosno-senator-respublikanets-vidpoviv-trampu-na-yoho-pohrozy-shchodo-ukrainy">
+<h4 data-vr-headline="">"Огидно й смертоносно". Сенатор-республіканець відповів Трампу на його погрози щодо України</h4>
+</a>
+<div>
+Вчора о 08:09
+<a href="https://news.liga.net/ua">Новини</a> </div>
+</div>
+</div> </div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;w=780&amp;fit=cover"/></p>
+<div>
+<figure>
+<a href="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;fit=cover">
+ </a>
+<figcaption>ЗРК Patriot (Фото: Robert Ghement / EPA)</figcaption> </figure>
+<p>Правляча коаліція Німеччини погодила додаткове замовлення 400 ракет-перехоплювачів для зенітно-ракетних комплексів Patriot. Їх закуплять коштом федерального бюджету, а постачання передбачене, зокрема, й для потреб України, <a href="https://www.spiegel.de/politik/deutschland/erst-will-die-cdu-nicht-zahlen-fuer-neue-patriot-raketen-dann-tut-sie-es-doch-in-letzter-minute-a-7f385c54-ce48-473f-87df-13d4ddb11fd1">повідомило </a>видання Der Spiegel.</p><div><div>Ексклюзив LIGA PRO</div><div><a href="https://www.liga.net/war/articles/reb-kupol-ne-vriatuie-mista-yak-ukraina-maie-perebuduvaty-systemu-ppo">РЕБ-купол не врятує міста. Як Україна має перебудувати систему ППО</a></div><div><div>Більше фактів, контексту та експертних оцінок - щоб розуміти й діяти.</div></div></div><p>Попри попередні розбіжності, домовленості між представниками Християнсько-демократичного союзу (ХДС) та Соціал-демократичної партії Німеччини (СДПН) досягли приблизно за годину до засідання бюджетного комітету Бундестагу.</p><p>До цього депутати від ХДС висловлювали сумніви щодо низки оборонних закупівель, запропонованих міністром оборони Борисом Пісторіусом, який представляє СДПН.</p><p>За даними джерел Der Spiegel, суперечка стосувалася авансового платежу в розмірі 570 млн євро на користь виробників ракет для Patriot – компаній MBDA та Raytheon. ХДС поставила під сумнів доцільність такого авансу, який становить 30% загальної вартості замовлення. Зрештою депутати погодили переказ коштів.</p><p>Дефіцит ракет Patriot у світі безпосередньо впливає на можливості України захищатися від російських балістичних ударів. Збільшення виробництва в Європі й <a href="https://www.liga.net/ua/politics/articles/yak-tramp-pidshtovkhnuv-ukrainu-i-yevropu-do-raketnoho-soiuzu">розвиток українських перехоплювачів</a> можуть допомогти зменшити залежність від обмежених американських запасів.</p><p>Додаткові ракети призначені для поповнення запасів Бундесверу, потреб інших союзників по НАТО та України. Німецька армія зможе відновити частину арсеналу, який суттєво скоротився через військову допомогу Києву.</p><p>Замовлення на ракети для Patriot є одним із 17 контрактів на військову техніку, які Пісторіус планує винести на затвердження Бундестагу на початку 2027 року.</p><ul><li>1 грудня генсек НАТО <a href="https://file.liga.net/ua/persons/ryutte-mark">Марк Рютте</a> сказав, що всі ракети-перехоплювачі для систем Patriot, постачання яких профінансували союзники, <a href="https://news.liga.net/ua/war/news/hensek-nato-usi-rakety-do-patriot-oplacheni-cherez-purl-uzhe-dostavyly-v-ukrainu">вже нібито доправили</a> в Україну.</li><li>У Вашингтоні заявили, що <a href="https://news.liga.net/ua/war/news/pentahon-vidpoviv-na-povidomlennia-pro-zatrymky-raket-patriot-dlia-ukrainy">працюють над нарощенням виробництва</a> систем Patriot і розширенням співпраці у цьому напрямі з Європою та Україною.</li><li>3 грудня держсекретар <a href="https://file.liga.net/ua/persons/rubio-marko">Марко Рубіо</a> сказав, що США <a href="https://news.liga.net/ua/war/news/rubio-ssha-shukaiut-u-yevropi-rakety-patriot-dlia-ukrainy">працюють з європейськими союзниками</a>, які мають ракети Patriot у своїх запасах, щоб вони могли передати їх Україні.</li></ul>
+<div><a href="https://www.liga.net/ua/tag/raketi">Ракети</a><a href="https://www.liga.net/ua/tag/nimechchina">Німеччина</a><a href="https://www.liga.net/ua/tag/patriot">Patriot</a><a href="https://www.liga.net/ua/tag/bundesver">бундесвер</a></div>
+<div>
+<div>
+<h4>Актуальне</h4>
+</div>
+<div>
+<a href="https://news.liga.net/ua/world/news/prezydent-kolumbii-zaiavyv-pro-sprobu-zamakhu-na-noho-za-dopomohoiu-drona">
+<h4 data-vr-headline="">Президент Колумбії заявив про спробу замаху на нього за допомогою дрона</h4>
+</a>
+<div>
+Вчора о 23:48
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/ssha-vyprobuiut-perekhoplennia-raket-iz-kosmosu-pislia-eksperymentu-kytaiu">
+<h4 data-vr-headline="">США випробують перехоплення ракет із космосу після експерименту Китаю</h4>
+</a>
+<div>
+Вчора о 22:16
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/u-chekhii-ne-dozvolyly-skasuvaty-posyleni-vymohy-do-rosiian-iaki-podaiutsia-na-hromadianstvo">
+<h4 data-vr-headline="">У Чехії не дозволили скасувати посилені вимоги до росіян, які подаються на громадянство</h4>
+</a>
+<div>
+Вчора о 15:49
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/riutte-nato-poky-ne-znaie-chy-rosiia-tsilespriamovano-spriamuvala-rakety-na-polshchu">
+<h4 data-vr-headline="">Рютте: НАТО поки не знає, чи Росія цілеспрямовано скерувала ракети на Польщу</h4>
+</a>
+<div>
+Вчора о 14:42
+<a href="https://news.liga.net/ua">Новини</a> </div>
+<a href="https://news.liga.net/ua/world/news/ohydno-y-smertonosno-senator-respublikanets-vidpoviv-trampu-na-yoho-pohrozy-shchodo-ukrainy">
+<h4 data-vr-headline="">"Огидно й смертоносно". Сенатор-республіканець відповів Трампу на його погрози щодо України</h4>
+</a>
+<div>
+Вчора о 08:09
+<a href="https://news.liga.net/ua">Новини</a> </div>
+</div>
+</div> </div>]]></content:encoded>
+<enclosure url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;w=780&amp;fit=cover" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;w=780&amp;fit=cover"/>
+<media:content url="https://wsrv.nl/?output=webp&amp;url=storage.liga.net/images/general/2025/07/14/20250714140337-8248.jpg?v=2000-1210-1533021&amp;w=780&amp;fit=cover" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Партія Мерца вилучила портрет свого колишнього функціонера, що увійшов в уряд &quot;АдН&quot;</title>
+<link>https://eurointegration.com.ua/news/2026/12/10/7251792</link>
+<guid isPermaLink="true">https://eurointegration.com.ua/news/2026/12/10/7251792</guid>
+<pubDate>Thu, 10 Dec 2026 05:39:05 +0000</pubDate>
+<dc:creator>Європейська правда</dc:creator>
+<source url="https://eurointegration.com.ua/news/2026/12/10/7251792">Європейська правда</source>
+<category>Політика</category>
+<category>extraction:ok</category>
+<nfs:source name="Європейська правда" url="https://eurointegration.com.ua/news/2026/12/10/7251792" published="2026-12-10T05:39:05Z"/>
+<description><![CDATA[<p><img alt="" src="https://img.eurointegration.com.ua/images/doc/c/b/cbe6723---.jpg"/></p>
+<div><div data-io-article-url="https://www.eurointegration.com.ua/news/2026/12/10/7251792/"><p>У німецькій Тюрингії фракція Християнсько-демократичного союзу (ХДС), партії канцлера Фрідріх Мерца, прибрала зі своєї зали засідань у парламенті землі портрет свого колишнього голови Майка Морінга, який долучився до уряду ультраправих у Саксонії-Ангальт.</p><p>Про це, як пише "Європейська правда", повідомляє <a href="https://www.spiegel.de/politik/afd-thueringer-cdu-haengt-bild-von-mike-mohring-ab-a-bda7da99-7091-46a3-a437-763add85f20f">Spiegel</a>.</p><p>У залі імені Бернгарда Фогеля, названому на честь багаторічного прем’єр-міністра Тюрингії від ХДС, християнські демократи проводять засідання своєї фракції. У залі висять портрети відомих політиків ХДС, а на одній зі стін – фотографії колишніх голів фракції.</p><p>"Він більше не може просто висіти там у ряду між Аденауером, Колем і Фогелем", – пояснив рішення щодо зняття портрету Морінга голова фракції Андреас Бюль.</p><p>Морінг був головою фракції ХДС Тюрингії з 2008 по 2020 рік.</p><p>Після обрання представника ультраправої "АдН" Ульріха Зігмунда прем’єр-міністром землі Саксонія-Ангальт стало відомо, що Морінг обійме посаду державного секретаря в Міністерстві фінансів уряду землі, очолюваного "АдН".</p><p>Ця кадрове призначення викликало обурення в ХДС. Керівництво ХДС на федеральному рівні ще у вівторок ввечері <strong><a href="https://www.eurointegration.com.ua/news/2026/12/9/7251700/">розпочало процедуру виключення</a></strong> Морінга з партії.</p><p>Більше на цю тему читайте у статті: <strong><a href="https://www.eurointegration.com.ua/articles/2026/12/9/7251715/">Ультраправі взяли владу: як "Альтернатива" уперше очолила уряд у Німеччині та чим це обернеться</a></strong></p></div><div><div>Підписуйся на "Європейську правду"!</div></div><div>Якщо ви помітили помилку, виділіть необхідний текст і натисніть Ctrl + Enter, щоб повідомити про це редакцію.</div><div><span><a href="https://www.eurointegration.com.ua/tags/deutschland/">Німеччина</a></span></div><div>Реклама:</div></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.eurointegration.com.ua/images/doc/c/b/cbe6723---.jpg"/></p>
+<div><div data-io-article-url="https://www.eurointegration.com.ua/news/2026/12/10/7251792/"><p>У німецькій Тюрингії фракція Християнсько-демократичного союзу (ХДС), партії канцлера Фрідріх Мерца, прибрала зі своєї зали засідань у парламенті землі портрет свого колишнього голови Майка Морінга, який долучився до уряду ультраправих у Саксонії-Ангальт.</p><p>Про це, як пише "Європейська правда", повідомляє <a href="https://www.spiegel.de/politik/afd-thueringer-cdu-haengt-bild-von-mike-mohring-ab-a-bda7da99-7091-46a3-a437-763add85f20f">Spiegel</a>.</p><p>У залі імені Бернгарда Фогеля, названому на честь багаторічного прем’єр-міністра Тюрингії від ХДС, християнські демократи проводять засідання своєї фракції. У залі висять портрети відомих політиків ХДС, а на одній зі стін – фотографії колишніх голів фракції.</p><p>"Він більше не може просто висіти там у ряду між Аденауером, Колем і Фогелем", – пояснив рішення щодо зняття портрету Морінга голова фракції Андреас Бюль.</p><p>Морінг був головою фракції ХДС Тюрингії з 2008 по 2020 рік.</p><p>Після обрання представника ультраправої "АдН" Ульріха Зігмунда прем’єр-міністром землі Саксонія-Ангальт стало відомо, що Морінг обійме посаду державного секретаря в Міністерстві фінансів уряду землі, очолюваного "АдН".</p><p>Ця кадрове призначення викликало обурення в ХДС. Керівництво ХДС на федеральному рівні ще у вівторок ввечері <strong><a href="https://www.eurointegration.com.ua/news/2026/12/9/7251700/">розпочало процедуру виключення</a></strong> Морінга з партії.</p><p>Більше на цю тему читайте у статті: <strong><a href="https://www.eurointegration.com.ua/articles/2026/12/9/7251715/">Ультраправі взяли владу: як "Альтернатива" уперше очолила уряд у Німеччині та чим це обернеться</a></strong></p></div><div><div>Підписуйся на "Європейську правду"!</div></div><div>Якщо ви помітили помилку, виділіть необхідний текст і натисніть Ctrl + Enter, щоб повідомити про це редакцію.</div><div><span><a href="https://www.eurointegration.com.ua/tags/deutschland/">Німеччина</a></span></div><div>Реклама:</div></div>]]></content:encoded>
+<enclosure url="https://img.eurointegration.com.ua/images/doc/c/b/cbe6723---.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.eurointegration.com.ua/images/doc/c/b/cbe6723---.jpg"/>
+<media:content url="https://img.eurointegration.com.ua/images/doc/c/b/cbe6723---.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Баржі, відбивачі й завіси: експерт розповів, як захищати мости від ракет</title>
@@ -3194,187 +3317,6 @@
 <media:thumbnail url="https://img.tsn.ua/cached/502/tsn-135859377404ec64163c97d964721c31/thumbs/1200x630/57/0a/f1920accf184442a6c5e5f8bf2230a57.jpeg"/>
 <media:content url="https://img.tsn.ua/cached/502/tsn-135859377404ec64163c97d964721c31/thumbs/1200x630/57/0a/f1920accf184442a6c5e5f8bf2230a57.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://img.tsn.ua/cached/034/tsn-2814a636/thumbs/608xX/3c/9f/873dd76d3beb3ad34493b1e540209f3c.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Жителя Вінниччини підозрюють у заволодінні автівками зниклого безвісти військового</title>
-<link>https://ukrinform.ua/rubric-regions/4193591-zitela-vinniccini-pidozruut-u-zavolodinni-avtivkami-zniklogo-bezvisti-vijskovogo.html</link>
-<guid isPermaLink="true">https://ukrinform.ua/rubric-regions/4193591-zitela-vinniccini-pidozruut-u-zavolodinni-avtivkami-zniklogo-bezvisti-vijskovogo.html</guid>
-<pubDate>Thu, 10 Dec 2026 04:24:00 +0000</pubDate>
-<dc:creator>Укрінформ</dc:creator>
-<source url="https://ukrinform.ua/rubric-regions/4193591-zitela-vinniccini-pidozruut-u-zavolodinni-avtivkami-zniklogo-bezvisti-vijskovogo.html">Укрінформ</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4193591-zitela-vinniccini-pidozruut-u-zavolodinni-avtivkami-zniklogo-bezvisti-vijskovogo.html" published="2026-12-10T04:24:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/c37b6732b9f4ace051c0.png"/></p>
-<div>
-<div>На Вінниччині повідомили про підозру 44-річному чоловіку, який, за даними слідства, заволодів двома автівками зниклого безвісти військового.</div>
-<div>
-<div>
-<p>Про це повідомляє <a href="https://vn.npu.gov.ua/news/slidchi-povidomyly-pro-pidozru-choloviku-iakyi-zavolodiv-dvoma-avtivkamy-znykloho-bezvisty-viiskovoho">Відділ комунікації поліції Вінницької області</a>, передає Укрінформ.</p>
-<p>«У Могилів-Подільському районі правоохоронці викрили 44-річного зловмисника, який незаконно розпорядився транспортними засобами, переданими йому родиною військовослужбовця на тимчасове зберігання. За вчинене фігуранту загрожує до п’яти років позбавлення волі», – йдеться у повідомленні.</p>
-<p>Як зазначили у поліції, у ході досудового розслідування поліцейські з’ясували, що у 2021 та 2022 році чоловік та дружина придбали два <a href="https://www.ukrinform.ua/tag-avtomobil">автомобілі</a> – Volkswagen й Mitsubishi. На час перебування у зоні бойових дій власник домовився з 44-річним знайомим про зберігання зазначеного майна на території його домоволодіння.</p>
-<p>Однак у квітні 2023 року фігурант вирішив розпорядитися довіреними йому автомобілями без відома власників. Mitsubishi він безоплатно передав іншому військовослужбовцю разом із документами, а Volkswagen продав за 3 300 дол. та розпорядився грошима на власний розсуд, повідомили у поліції.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/d71d20217bb6e143e3c1.jpg"/></figure>
-<p>Там уточнили, що під час передачі та продажу автомобілів чоловік пояснював, що оформити відповідні документи наразі неможливо, оскільки власник перебуває на військовій службі.</p>
-<p>У липні 2025 року власник автомобілів зник безвісти в зоні бойових дій. Його дружина звернулася до знайомого з вимогою повернути автомобілі, які є спільною власністю подружжя, однак фігурант заявив, що не знає, де перебувають транспортні засоби. Після цього жінка звернулася до правоохоронців.</p>
-<p>Оперативними заходами поліцейські знайшли Volkswagen та помістили його на арештмайданчик, а Mitsubishi оголошено у розшук.</p>
-<p>Слідчі слідчого відділення Могилів-Подільського районного відділу поліції за процесуального керівництва окружної прокуратури повідомили чоловіку про підозру за ч. 1 ст. 289 Кримінального кодексу України (незаконне заволодіння транспортним засобом). Санкція статті передбачає до п’яти років позбавлення волі.</p>
-<p>Як повідомляв Укрінформ, правоохоронці викрили мешканця Київщини, який, за даними слідства, <a href="https://www.ukrinform.ua/rubric-regions/4052203-u-kievi-ogolosili-pidozru-sahrau-akij-osukav-vijskovogo-na-4800.html">обманом заволодів коштами військовослужбовця, обіцяючи пригнати позашляховик для військової частини</a>.</p>
-<p><span><em>Фото: Нацполіція</em></span></p>
-</div>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/c37b6732b9f4ace051c0.png"/></p>
-<div>
-<div>На Вінниччині повідомили про підозру 44-річному чоловіку, який, за даними слідства, заволодів двома автівками зниклого безвісти військового.</div>
-<div>
-<div>
-<p>Про це повідомляє <a href="https://vn.npu.gov.ua/news/slidchi-povidomyly-pro-pidozru-choloviku-iakyi-zavolodiv-dvoma-avtivkamy-znykloho-bezvisty-viiskovoho">Відділ комунікації поліції Вінницької області</a>, передає Укрінформ.</p>
-<p>«У Могилів-Подільському районі правоохоронці викрили 44-річного зловмисника, який незаконно розпорядився транспортними засобами, переданими йому родиною військовослужбовця на тимчасове зберігання. За вчинене фігуранту загрожує до п’яти років позбавлення волі», – йдеться у повідомленні.</p>
-<p>Як зазначили у поліції, у ході досудового розслідування поліцейські з’ясували, що у 2021 та 2022 році чоловік та дружина придбали два <a href="https://www.ukrinform.ua/tag-avtomobil">автомобілі</a> – Volkswagen й Mitsubishi. На час перебування у зоні бойових дій власник домовився з 44-річним знайомим про зберігання зазначеного майна на території його домоволодіння.</p>
-<p>Однак у квітні 2023 року фігурант вирішив розпорядитися довіреними йому автомобілями без відома власників. Mitsubishi він безоплатно передав іншому військовослужбовцю разом із документами, а Volkswagen продав за 3 300 дол. та розпорядився грошима на власний розсуд, повідомили у поліції.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/d71d20217bb6e143e3c1.jpg"/></figure>
-<p>Там уточнили, що під час передачі та продажу автомобілів чоловік пояснював, що оформити відповідні документи наразі неможливо, оскільки власник перебуває на військовій службі.</p>
-<p>У липні 2025 року власник автомобілів зник безвісти в зоні бойових дій. Його дружина звернулася до знайомого з вимогою повернути автомобілі, які є спільною власністю подружжя, однак фігурант заявив, що не знає, де перебувають транспортні засоби. Після цього жінка звернулася до правоохоронців.</p>
-<p>Оперативними заходами поліцейські знайшли Volkswagen та помістили його на арештмайданчик, а Mitsubishi оголошено у розшук.</p>
-<p>Слідчі слідчого відділення Могилів-Подільського районного відділу поліції за процесуального керівництва окружної прокуратури повідомили чоловіку про підозру за ч. 1 ст. 289 Кримінального кодексу України (незаконне заволодіння транспортним засобом). Санкція статті передбачає до п’яти років позбавлення волі.</p>
-<p>Як повідомляв Укрінформ, правоохоронці викрили мешканця Київщини, який, за даними слідства, <a href="https://www.ukrinform.ua/rubric-regions/4052203-u-kievi-ogolosili-pidozru-sahrau-akij-osukav-vijskovogo-na-4800.html">обманом заволодів коштами військовослужбовця, обіцяючи пригнати позашляховик для військової частини</a>.</p>
-<p><span><em>Фото: Нацполіція</em></span></p>
-</div>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/c37b6732b9f4ace051c0.png" type="image/png" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/c37b6732b9f4ace051c0.png"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/c37b6732b9f4ace051c0.png" medium="image" type="image/png"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/d71d20217bb6e143e3c1.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Ціни на АЗС 10 грудня: скільки коштує бензин, дизель та газ сьогодні</title>
-<link>https://rbc.ua/rus/news/tsini-azs-10-grudnya-skilki-koshtue-benzin-1796876533.html</link>
-<guid isPermaLink="true">https://rbc.ua/rus/news/tsini-azs-10-grudnya-skilki-koshtue-benzin-1796876533.html</guid>
-<pubDate>Thu, 10 Dec 2026 04:22:13 +0000</pubDate>
-<dc:creator>РБК-Україна</dc:creator>
-<source url="https://rbc.ua/rus/news/tsini-azs-10-grudnya-skilki-koshtue-benzin-1796876533.html">РБК-Україна</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/tsini-azs-10-grudnya-skilki-koshtue-benzin-1796876533.html" published="2026-12-10T04:22:13Z"/>
-<description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/ckef2/img/2026/12/dani-10-hrudnya-2026-fuel-prices-5-gas-infographics.jpg"/></p><div>
-<div><p>У четвер, 10 грудня, на українських АЗС зафіксовано чергове зниження вартості пального. Одразу три великі мережі - UPG, WOG та "Укрнафта" - скоригували цінники в бік зменшення, а вартість звичайного бензину А-95 у бюджетному сегменті вже опустилася нижче 80 гривень за літр.</p></div>
-<div><p>Скільки коштує пальне на АЗС сьогодні - читайте в матеріалі <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> нижче.</p></div>
-<div>
-<h2>Ситуація на ринку</h2>
-<p>Масове зниження в UPG: Мережа знизила вартість одразу п'яти позицій - на 1,00 грн/л подешевшали бензин UPG 100 (до 89,90 грн/л), UPG 95 (до 81,90 грн/л) та дизель upgDIESEL (до 94,90 грн/л). Стандартний А-95 втратив 88 копійок (до 79,85 грн), а EURO DIESEL подешевшав на 87 копійок (до 93,65 грн/л).</p>
-<p>Мінус гривня на дизель та газ у WOG: Оператор на 1,00 грн/л знизив ціну звичайного дизпального ДП Євро-5 (до 96,90 грн/л) та автогазу (до 59,90 грн/л), зрівнявши їх із цінниками OKKO.</p>
-<p>Дешевший дизель в "Укрнафті": Державна мережа скинула по 1,00 грн/л на обидва види дизпального - стандартний дизель тепер коштує 91,90 грн/л, а преміальний ДП Energy — 93,90 грн/л.</p>
-<p>Стабільність в OKKO та SOCAR: Обидві мережі у четвер залишили всі цінники на рівні попереднього дня без змін.</p>
-<figure><figcaption>Фото: ціни на АЗС 10 грудня (інфорафіка РБК-Україна)</figcaption></figure><h2>Деталізація цін на АЗС 10 грудня</h2>
-<p><strong>OKKO</strong></p>
-<ul>
-<li>Бензин Pulls 100: 93,90 грн </li>
-<li>Бензин Pulls 95: 86,90 грн</li>
-<li>Бензин А-95 Євро: 83,90 грн </li>
-<li>ДП Pulls: 101,90 грн </li>
-<li>ДП Євро: 96,90 грн </li>
-<li>Газ: 59,90 грн</li>
-</ul>
-<p><strong>WOG</strong></p>
-<ul>
-<li>Бензин 100: 93,90 грн </li>
-<li>Бензин 95 (Mustang): 86,90 грн </li>
-<li>Бензин 95 Євро: 83,90 грн </li>
-<li>ДП Mustang: 101,90 грн </li>
-<li>ДП Євро-5: 96,90 грн (-1 грн)</li>
-<li>Газ: 59,90 грн (-1 грн)</li>
-</ul>
-<p><strong>SOCAR</strong></p>
-<ul>
-<li>Бензин NANO 100: 94,90 грн </li>
-<li>Бензин NANO 95: 87,90 грн </li>
-<li>Бензин А-95: 84,90 грн </li>
-<li>ДП NANO Extro: 103,00 грн </li>
-<li>ДП NANO: 98,90 грн </li>
-<li>Газ: 60,90 грн </li>
-</ul>
-<p><strong>"Укрнафта"</strong></p>
-<ul>
-<li>Бензин 95 (Energy): 82,90 грн </li>
-<li>Бензин А-95: 79,90 грн </li>
-<li>Бензин А-92: 77,90 грн </li>
-<li>ДП (Energy): 93,90 грн (-1 грн)</li>
-<li>ДП: 91,90 грн (-1 грн)</li>
-<li>Газ: 58,90 грн </li>
-</ul>
-<p><strong>UPG</strong></p>
-<ul>
-<li>Бензин UPG 100: 89,90 грн (-1 грн)</li>
-<li>Бензин UPG 95: 81,90 грн (-1 грн)</li>
-<li>Бензин A-95: 79,85 грн (-88 коп)</li>
-<li>ДП upgDIESEL: 94,90 грн (-1 грн)</li>
-<li>ДП EURO DIESEL: 93,65 грн (-87 коп)</li>
-<li>Газ: 58,90 грн</li>
-</ul>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/ckef2/img/2026/12/dani-10-hrudnya-2026-fuel-prices-5-gas-infographics.jpg"/></p><div>
-<div><p>У четвер, 10 грудня, на українських АЗС зафіксовано чергове зниження вартості пального. Одразу три великі мережі - UPG, WOG та "Укрнафта" - скоригували цінники в бік зменшення, а вартість звичайного бензину А-95 у бюджетному сегменті вже опустилася нижче 80 гривень за літр.</p></div>
-<div><p>Скільки коштує пальне на АЗС сьогодні - читайте в матеріалі <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> нижче.</p></div>
-<div>
-<h2>Ситуація на ринку</h2>
-<p>Масове зниження в UPG: Мережа знизила вартість одразу п'яти позицій - на 1,00 грн/л подешевшали бензин UPG 100 (до 89,90 грн/л), UPG 95 (до 81,90 грн/л) та дизель upgDIESEL (до 94,90 грн/л). Стандартний А-95 втратив 88 копійок (до 79,85 грн), а EURO DIESEL подешевшав на 87 копійок (до 93,65 грн/л).</p>
-<p>Мінус гривня на дизель та газ у WOG: Оператор на 1,00 грн/л знизив ціну звичайного дизпального ДП Євро-5 (до 96,90 грн/л) та автогазу (до 59,90 грн/л), зрівнявши їх із цінниками OKKO.</p>
-<p>Дешевший дизель в "Укрнафті": Державна мережа скинула по 1,00 грн/л на обидва види дизпального - стандартний дизель тепер коштує 91,90 грн/л, а преміальний ДП Energy — 93,90 грн/л.</p>
-<p>Стабільність в OKKO та SOCAR: Обидві мережі у четвер залишили всі цінники на рівні попереднього дня без змін.</p>
-<figure><figcaption>Фото: ціни на АЗС 10 грудня (інфорафіка РБК-Україна)</figcaption></figure><h2>Деталізація цін на АЗС 10 грудня</h2>
-<p><strong>OKKO</strong></p>
-<ul>
-<li>Бензин Pulls 100: 93,90 грн </li>
-<li>Бензин Pulls 95: 86,90 грн</li>
-<li>Бензин А-95 Євро: 83,90 грн </li>
-<li>ДП Pulls: 101,90 грн </li>
-<li>ДП Євро: 96,90 грн </li>
-<li>Газ: 59,90 грн</li>
-</ul>
-<p><strong>WOG</strong></p>
-<ul>
-<li>Бензин 100: 93,90 грн </li>
-<li>Бензин 95 (Mustang): 86,90 грн </li>
-<li>Бензин 95 Євро: 83,90 грн </li>
-<li>ДП Mustang: 101,90 грн </li>
-<li>ДП Євро-5: 96,90 грн (-1 грн)</li>
-<li>Газ: 59,90 грн (-1 грн)</li>
-</ul>
-<p><strong>SOCAR</strong></p>
-<ul>
-<li>Бензин NANO 100: 94,90 грн </li>
-<li>Бензин NANO 95: 87,90 грн </li>
-<li>Бензин А-95: 84,90 грн </li>
-<li>ДП NANO Extro: 103,00 грн </li>
-<li>ДП NANO: 98,90 грн </li>
-<li>Газ: 60,90 грн </li>
-</ul>
-<p><strong>"Укрнафта"</strong></p>
-<ul>
-<li>Бензин 95 (Energy): 82,90 грн </li>
-<li>Бензин А-95: 79,90 грн </li>
-<li>Бензин А-92: 77,90 грн </li>
-<li>ДП (Energy): 93,90 грн (-1 грн)</li>
-<li>ДП: 91,90 грн (-1 грн)</li>
-<li>Газ: 58,90 грн </li>
-</ul>
-<p><strong>UPG</strong></p>
-<ul>
-<li>Бензин UPG 100: 89,90 грн (-1 грн)</li>
-<li>Бензин UPG 95: 81,90 грн (-1 грн)</li>
-<li>Бензин A-95: 79,85 грн (-88 коп)</li>
-<li>ДП upgDIESEL: 94,90 грн (-1 грн)</li>
-<li>ДП EURO DIESEL: 93,65 грн (-87 коп)</li>
-<li>Газ: 58,90 грн</li>
-</ul>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://www.rbc.ua/static/ckef2/img/2026/12/dani-10-hrudnya-2026-fuel-prices-5-gas-infographics.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://www.rbc.ua/static/ckef2/img/2026/12/dani-10-hrudnya-2026-fuel-prices-5-gas-infographics.jpg"/>
-<media:content url="https://www.rbc.ua/static/ckef2/img/2026/12/dani-10-hrudnya-2026-fuel-prices-5-gas-infographics.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
