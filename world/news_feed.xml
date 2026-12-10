@@ -10,10 +10,78 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 07:40:28 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 07:44:07 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Nscale зупинила будівництво дата-центру для Anthropic через відсутність гарантій від Nvidia</title>
+<link>https://zn.ua/ukr/TECHNOLOGIES/nscale-zupinila-budivnitstvo-data-tsentru-dlja-anthropic-cherez-vidsutnist-harantij-vid-nvidia.html</link>
+<guid isPermaLink="true">https://zn.ua/ukr/TECHNOLOGIES/nscale-zupinila-budivnitstvo-data-tsentru-dlja-anthropic-cherez-vidsutnist-harantij-vid-nvidia.html</guid>
+<pubDate>Thu, 10 Dec 2026 07:39:47 +0000</pubDate>
+<dc:creator>Дзеркало тижня</dc:creator>
+<source url="https://zn.ua/ukr/TECHNOLOGIES/nscale-zupinila-budivnitstvo-data-tsentru-dlja-anthropic-cherez-vidsutnist-harantij-vid-nvidia.html">Дзеркало тижня</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/TECHNOLOGIES/nscale-zupinila-budivnitstvo-data-tsentru-dlja-anthropic-cherez-vidsutnist-harantij-vid-nvidia.html" published="2026-12-10T07:39:47Z"/>
+<description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7093/21_main-v1796888388.webp"/></p>
+<p>Після <a href="https://zn.ua/ukr/TECHNOLOGIES/hendirektor-nvidia-dzhensen-khuanh-pishov-u-vidstavku-bloomberg.html">відставки гендиректора</a> Nvidia Дженсена Хуанга видання Axios застерігало, що ринок може поступово знайти альтернативу чипам компанії, проте втрата ключового інвестора та поручителя ШІ-інфраструктури <a href="https://zn.ua/ukr/TECHNOLOGIES/chipi-zaminjat-a-hroshi-ni-axios-pishe-chim-zahrozhuje-shi-industriji-vidstavka-hendirektora-nvidia.html">залишить фінансову прогалину</a>, заповнити яку буде значно важче. Хоч Хуанг і <a href="https://zn.ua/ukr/TECHNOLOGIES/khuanh-znovu-ocholiv-nvidia-aktsiji-kompaniji-shche-do-vidkrittja-torhiv-zletili-na-27.html">повернувся на посаду</a>, це все одно позначається на інфраструктурних проєктах: британська компанія Nscale, яку підтримує Nvidia, тимчасово зупинила будівництво дата-центру в Західній Вірджинії, що мав забезпечити обчислювальні потужності для Anthropic, оскільки досі не залучила необхідну суму, а Nvidia не погодила умови фінансових гарантій для проєкту, <a href="https://www.wsj.com/tech/ai/nvidia-backed-nscale-pauses-anthropic-data-center-work-amid-financing-holdup-a34e049c?mod=ai_lead_story">повідомляє</a> The Wall Street Journal.</p>
+<p>Об’єкт під назвою Monarch Compute Campus є частиною угоди, за якою Anthropic погодилася витратити до 45 мільярдів доларів на доступ до чипів Nvidia через інфраструктуру Nscale. Проте, згідно з документами Anthropic для Комісії з цінних паперів і бірж США (SEC), реалізація контракту залежить від здатності Nscale знайти гроші на закупівлю чипів і зведення дата-центру.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/usa/nvidia-skorotila-richnu-zarplatu-dzhensena-khuanha-do-1-pislja-povernennja-na-posadu.html">Nvidia скоротила річну зарплату Дженсена Хуанга до $1 після повернення на посаду</a>
+10.12.2026, 02:17
+</div>
+</div>
+</div>
+<p>У Nscale пояснили затримку тим, що «поточні ринкові умови вимагають більше часу» для залучення інвестицій. У компанії розраховують отримати гроші, ймовірно, у першому кварталі 2027 року, після чого будівництво «відновиться і прискориться». Як зазначає WSJ, оператори дата-центрів іноді розпочинають роботи ще до отримання кредитів, однак повна зупинка будівництва трапляється рідше.</p>
+<p>Проєкт є критично важливим для самої Nscale: за вересневим проспектом емісії, на Monarch припадає понад третина обчислювальних потужностей, які компанія зобов’язалася надати за контрактами. Він також відіграє ключову роль у її планах виходу на біржу. За інформацією видання, минулого місяця Nscale розглядала кілька дат первинного публічного розміщення акцій (IPO), але через нестабільність ринку перенесла його на 2027 рік.</p>
+<p>Зупинка робіт може свідчити про те, що Nvidia сповільнює або згортає суперечливу стратегію надання великих фінансових гарантій для здешевлення будівництва ШІ-інфраструктури. За даними WSJ, компанія вела переговори про гарантії для проєкту Nscale, але сторони не дійшли згоди. Раніше видання застерігало, що такі циклічні угоди для фінансування неплатоспроможних покупців чипів роблять вразливими будівельних підрядників та <a href="https://zn.ua/ukr/TECHNOLOGIES/finansovi-skhemi-nvidia-zahrozhujut-stabilnosti-vsoho-rinku-shtuchnoho-intelektu-wsj.html">здатні посилити наслідки</a> можливого спаду для всієї екосистеми штучного інтелекту.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/TECHNOLOGIES/ssha-perekrivajut-dostup-kitaju-do-chipiv-nvidia-zupinila-prodazhi-v-chotirokh-krajinakh-aziji.html">США перекривають доступ Китаю до чипів: Nvidia зупинила продажі в чотирьох країнах Азії</a>
+27.11.2026, 09:22
+</div>
+</div>
+</div>
+<p>Фінансова директорка Nvidia Колетт Кресс, яка певний час виконувала обов’язки генерального директора, минулого місяця попередила: окремі гарантії за посередництва компанії «перестануть існувати», якщо будівництво дата-центрів затягнеться або проєкти не отримають додаткових фінансів. Вона наголосила, що корпорація «зважено підходитиме» до розподілу капіталу й оцінюватиме, чи варто інвестувати в проєкти, яким потрібні її гарантії.</p> inserted 
+
+<p>Стратегія компанії почала змінюватися після нещодавнього скандалу навколо <a href="https://zn.ua/ukr/TECHNOLOGIES/u-skandali-navkolo-eksochilnika-nvidia-zjavilasja-shche-odna-zhinka-shcho-pro-neji-vidomo.html">позашлюбних зв’язків</a> Дженсена Хуанга, зокрема <a href="https://zn.ua/ukr/TECHNOLOGIES/sekreti-shi-chipiv-pid-zahrozoju-nvidia-rozsliduje-mozhlivij-vpliv-inozemnoji-rozvidki-na-hendirektora.html">з колишньою керівницею</a> компанії Megaspeed, яку <a href="https://zn.ua/ukr/TECHNOLOGIES/kontrabanda-chipiv-nvidia-v-kitaj-prokurori-ssha-vpershe-nazvali-megaspeed-uchasnikom-skhemi.html">звинуватили в контрабандному постачанні</a> чипів Nvidia до Китаю в обхід експортного контролю США.</p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7093/21_main-v1796888388.webp"/></p>
+<p>Після <a href="https://zn.ua/ukr/TECHNOLOGIES/hendirektor-nvidia-dzhensen-khuanh-pishov-u-vidstavku-bloomberg.html">відставки гендиректора</a> Nvidia Дженсена Хуанга видання Axios застерігало, що ринок може поступово знайти альтернативу чипам компанії, проте втрата ключового інвестора та поручителя ШІ-інфраструктури <a href="https://zn.ua/ukr/TECHNOLOGIES/chipi-zaminjat-a-hroshi-ni-axios-pishe-chim-zahrozhuje-shi-industriji-vidstavka-hendirektora-nvidia.html">залишить фінансову прогалину</a>, заповнити яку буде значно важче. Хоч Хуанг і <a href="https://zn.ua/ukr/TECHNOLOGIES/khuanh-znovu-ocholiv-nvidia-aktsiji-kompaniji-shche-do-vidkrittja-torhiv-zletili-na-27.html">повернувся на посаду</a>, це все одно позначається на інфраструктурних проєктах: британська компанія Nscale, яку підтримує Nvidia, тимчасово зупинила будівництво дата-центру в Західній Вірджинії, що мав забезпечити обчислювальні потужності для Anthropic, оскільки досі не залучила необхідну суму, а Nvidia не погодила умови фінансових гарантій для проєкту, <a href="https://www.wsj.com/tech/ai/nvidia-backed-nscale-pauses-anthropic-data-center-work-amid-financing-holdup-a34e049c?mod=ai_lead_story">повідомляє</a> The Wall Street Journal.</p>
+<p>Об’єкт під назвою Monarch Compute Campus є частиною угоди, за якою Anthropic погодилася витратити до 45 мільярдів доларів на доступ до чипів Nvidia через інфраструктуру Nscale. Проте, згідно з документами Anthropic для Комісії з цінних паперів і бірж США (SEC), реалізація контракту залежить від здатності Nscale знайти гроші на закупівлю чипів і зведення дата-центру.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/usa/nvidia-skorotila-richnu-zarplatu-dzhensena-khuanha-do-1-pislja-povernennja-na-posadu.html">Nvidia скоротила річну зарплату Дженсена Хуанга до $1 після повернення на посаду</a>
+10.12.2026, 02:17
+</div>
+</div>
+</div>
+<p>У Nscale пояснили затримку тим, що «поточні ринкові умови вимагають більше часу» для залучення інвестицій. У компанії розраховують отримати гроші, ймовірно, у першому кварталі 2027 року, після чого будівництво «відновиться і прискориться». Як зазначає WSJ, оператори дата-центрів іноді розпочинають роботи ще до отримання кредитів, однак повна зупинка будівництва трапляється рідше.</p>
+<p>Проєкт є критично важливим для самої Nscale: за вересневим проспектом емісії, на Monarch припадає понад третина обчислювальних потужностей, які компанія зобов’язалася надати за контрактами. Він також відіграє ключову роль у її планах виходу на біржу. За інформацією видання, минулого місяця Nscale розглядала кілька дат первинного публічного розміщення акцій (IPO), але через нестабільність ринку перенесла його на 2027 рік.</p>
+<p>Зупинка робіт може свідчити про те, що Nvidia сповільнює або згортає суперечливу стратегію надання великих фінансових гарантій для здешевлення будівництва ШІ-інфраструктури. За даними WSJ, компанія вела переговори про гарантії для проєкту Nscale, але сторони не дійшли згоди. Раніше видання застерігало, що такі циклічні угоди для фінансування неплатоспроможних покупців чипів роблять вразливими будівельних підрядників та <a href="https://zn.ua/ukr/TECHNOLOGIES/finansovi-skhemi-nvidia-zahrozhujut-stabilnosti-vsoho-rinku-shtuchnoho-intelektu-wsj.html">здатні посилити наслідки</a> можливого спаду для всієї екосистеми штучного інтелекту.</p>
+<div>
+<span>ВАС ЗАЦІКАВИТЬ</span>
+<div>
+<div>
+<a href="https://zn.ua/ukr/TECHNOLOGIES/ssha-perekrivajut-dostup-kitaju-do-chipiv-nvidia-zupinila-prodazhi-v-chotirokh-krajinakh-aziji.html">США перекривають доступ Китаю до чипів: Nvidia зупинила продажі в чотирьох країнах Азії</a>
+27.11.2026, 09:22
+</div>
+</div>
+</div>
+<p>Фінансова директорка Nvidia Колетт Кресс, яка певний час виконувала обов’язки генерального директора, минулого місяця попередила: окремі гарантії за посередництва компанії «перестануть існувати», якщо будівництво дата-центрів затягнеться або проєкти не отримають додаткових фінансів. Вона наголосила, що корпорація «зважено підходитиме» до розподілу капіталу й оцінюватиме, чи варто інвестувати в проєкти, яким потрібні її гарантії.</p> inserted 
+
+<p>Стратегія компанії почала змінюватися після нещодавнього скандалу навколо <a href="https://zn.ua/ukr/TECHNOLOGIES/u-skandali-navkolo-eksochilnika-nvidia-zjavilasja-shche-odna-zhinka-shcho-pro-neji-vidomo.html">позашлюбних зв’язків</a> Дженсена Хуанга, зокрема <a href="https://zn.ua/ukr/TECHNOLOGIES/sekreti-shi-chipiv-pid-zahrozoju-nvidia-rozsliduje-mozhlivij-vpliv-inozemnoji-rozvidki-na-hendirektora.html">з колишньою керівницею</a> компанії Megaspeed, яку <a href="https://zn.ua/ukr/TECHNOLOGIES/kontrabanda-chipiv-nvidia-v-kitaj-prokurori-ssha-vpershe-nazvali-megaspeed-uchasnikom-skhemi.html">звинуватили в контрабандному постачанні</a> чипів Nvidia до Китаю в обхід експортного контролю США.</p>]]></content:encoded>
+<enclosure url="https://zn.ua/img/article/7093/21_main-v1796888388.webp" type="image/webp" length="0"/>
+<media:thumbnail url="https://zn.ua/img/article/7093/21_main-v1796888388.webp"/>
+<media:content url="https://zn.ua/img/article/7093/21_main-v1796888388.webp" medium="image" type="image/webp"/>
+</item>
 <item>
 <title>25 млн тонн не знайдуть покупців. Нібулон може припинити закупівлю зерна — Вадатурський</title>
 <link>https://biz.nv.ua/ukr/markets/agroholding-nibulon-mozhe-pripiniti-zakupivlyu-zerna-u-2027-roci-vadaturskiy-nazvav-prichinu-50666749.html</link>
@@ -2987,78 +3055,6 @@
 <enclosure url="https://images.unian.net/photos/2026_10/1792479349-1373.jpg?r=652751" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://images.unian.net/photos/2026_10/1792479349-1373.jpg?r=652751"/>
 <media:content url="https://images.unian.net/photos/2026_10/1792479349-1373.jpg?r=652751" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Понад половина американців вважає ШІ шкідливим для людства — опитування Reuters/Ipsos</title>
-<link>https://zn.ua/ukr/TECHNOLOGIES/ponad-polovina-amerikantsiv-vvazhaje-shi-shkidlivim-dlja-ljudstva-opituvannja-reutersipsos.html</link>
-<guid isPermaLink="true">https://zn.ua/ukr/TECHNOLOGIES/ponad-polovina-amerikantsiv-vvazhaje-shi-shkidlivim-dlja-ljudstva-opituvannja-reutersipsos.html</guid>
-<pubDate>Thu, 10 Dec 2026 06:54:43 +0000</pubDate>
-<dc:creator>Дзеркало тижня</dc:creator>
-<source url="https://zn.ua/ukr/TECHNOLOGIES/ponad-polovina-amerikantsiv-vvazhaje-shi-shkidlivim-dlja-ljudstva-opituvannja-reutersipsos.html">Дзеркало тижня</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="Дзеркало тижня" url="https://zn.ua/ukr/TECHNOLOGIES/ponad-polovina-amerikantsiv-vvazhaje-shi-shkidlivim-dlja-ljudstva-opituvannja-reutersipsos.html" published="2026-12-10T06:54:43Z"/>
-<description><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7093/3_main-v1796885684.webp"/></p>
-<p>Після серії <a href="https://zn.ua/ukr/TECHNOLOGIES/zboji-v-anb-aviatsiji-ta-bankakh-tramp-zapevnjaje-shcho-vse-harazd-popri-khvilju-tekhnichnikh-problem.html">листопадових збоїв</a> у критично важливих транспортних і банківських системах близько <strong>52%</strong> американців погоджуються з твердженням, що штучний інтелект шкідливий для людства. Не поділяють цієї думки <strong>31%</strong> опитаних, а решта не визначилися або не відповіли. Про це <a href="https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/">свідчать</a> результати опитування Reuters/Ipsos, що проводилося онлайн із 2 до 7 грудня серед 4136 дорослих жителів США.</p>
-<p>Скептицизм щодо технології зріс порівняно з серпнем 2025 року, коли шкідливим ШІ вважали 47% респондентів. Побоювання американців посилилися на тлі попереджень <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">Агентства національної безпеки США</a> (АНБ) та <a href="https://zn.ua/ukr/TECHNOLOGIES/ne-ihnorujte-tse-tekhnohihanti-zaklikali-terminovo-onoviti-shifruvannja.html">провідних технологічних компаній</a> про те, що ШІ може підірвати системи шифрування, життєво важливі для світової економіки.</p>
-<p>Близько <strong>58%</strong> учасників опитування вважають, що ШІ, ймовірно, відіграв певну роль у недавніх технологічних збоях, які <a href="https://zn.ua/ukr/TECHNOLOGIES/zupinka-outlook-teams-i-copilot-microsoft-pojasnila-chomu-vse-zupinilosja.html">паралізували роботу електронної пошти</a> та <a href="https://zn.ua/ukr/usa/u-ssha-zaprovadili-zahalnonatsionalnu-zaboronu-na-viloti-litakiv-cherez-tekhnichnij-zbij.html">авіасполучення в країні</a>. Чимало експертів із кібербезпеки пояснюють ці інциденти тим, що організації терміново встановлювали оновлення програмного забезпечення для закриття вразливостей, виявлених саме за допомогою ШІ, адже це збіглося в часі з виявленням моделлю компанії OpenAI <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-vijaviv-kritichnu-vrazlivist-jaka-zahrozhuje-70-sajtiv-u-sviti.html">критичної помилки PHP2Shell</a> у мові програмування PHP, яка загрожувала 70% світових вебсайтів.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/europe/u-londoni-projshov-marsh-iz-vimohoju-zaprovaditi-pravila-dlja-shtuchnoho-intelektu.html">У Лондоні пройшов марш із вимогою запровадити правила для штучного інтелекту</a>
-06.12.2026, 02:46
-</div>
-</div>
-</div>
-<p>Позитивний вплив технології на економіку США вбачають лише <strong>15%</strong> респондентів, а на суспільство — <strong>13%</strong>. Опитані також непокояться через зміни в повсякденному житті: <strong>36%</strong> демократів і <strong>32%</strong> республіканців висловили серйозну тривогу через те, що люди можуть почати замінювати реальні стосунки спілкуванням із ШІ-компаньйонами. Водночас демократи частіше за республіканців переймаються можливою втратою робочих місць і ризиком того, що машини зі штучним інтелектом колись зможуть знищити людство.</p>
-<p>Серед демократів шкідливим для людства ШІ вважають <strong>60%</strong> опитаних, тоді як серед республіканців — <strong>47%</strong>. У серпні 2025 року частка скептиків в обох групах була однаковою — по 49%.</p>
-<p>Позиції політичних лідерів також розходяться. Президент США Дональд Трамп активно <a href="https://zn.ua/ukr/TECHNOLOGIES/hromadi-robljat-pomilku-tramp-pidtrimav-budivnitstvo-data-tsentriv-dlja-shi.html">підтримує розвиток галузі</a> і навіть <a href="https://zn.ua/ukr/TECHNOLOGIES/tramp-oholosiv-pro-perejmenuvannja-shtuchnoho-intelektu.html">перейменував штучний інтелект</a> на «суперінтелект». Натомість демократи в Конгресі <a href="https://zn.ua/ukr/usa/perevirki-vidpovidalnist-tsini-na-elektroenerhiju-shcho-demokrati-hotujut-dlja-shi.html">пообіцяли посилити контроль</a> за сектором, коли наступного місяця отримають більшість в обох палатах.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/TECHNOLOGIES/shi-skorotiv-chas-kiberatak-iz-misjatsiv-do-mensh-nizh-trokh-hodin-fbr.html">ШІ скоротив час кібератак із місяців до менш ніж трьох годин — ФБР</a>
-09.12.2026, 14:48
-</div>
-</div>
-</div>
-<p>«Це набуло політичного забарвлення, якого раніше не було. І, на мою думку, це прикро», — заявив керівник Фонду інформаційних технологій та інновацій Деніел Кастро. </p>
-<p>Скепсис американців поширюється і на ключових гравців індустрії. За даними опитування, близько <strong>46%</strong> респондентів негативно ставляться до генерального директора виробника чипів Nvidia Дженсена Хуанга, тоді як позитивно його оцінюють лише <strong>16%</strong> — решта про нього не чули або не відповіли. Така оцінка контрастує з позицією Трампа, який <a href="https://zn.ua/ukr/TECHNOLOGIES/tramp-zajaviv-shcho-prjamo-j-oposeredkovano-vplinuv-na-povernennja-dzhensena-khuanha.html">висловив підтримку Хуангу</a> попри повідомлення про <a href="https://zn.ua/ukr/TECHNOLOGIES/sekreti-shi-chipiv-pid-zahrozoju-nvidia-rozsliduje-mozhlivij-vpliv-inozemnoji-rozvidki-na-hendirektora.html">його зв’язки з Еліс Хуанг</a>, яку підозрюють у шпигунстві на користь Китаю. </p> inserted 
-
-<p>За даними Reuters, у четвер, 10 грудня, керівник Nvidia має дати свідчення перед Комітетом Палати представників з питань розвідки — через тиждень після <a href="https://zn.ua/ukr/usa/respublikantsi-ta-demokrati-objednalisja-proti-khuanha-holovni-visnovki-zi-slukhan-u-senati.html">слухань у Сенаті</a>, де законодавці звинуватили його у створенні загрози нацбезпеці та поставили під сумнів пояснення стосунків з китайською шпигункою. Зокрема, після закритих слухань у банківському комітеті Сенату 3 грудня провідна сенаторка-демократка Елізабет Воррен <a href="https://zn.ua/ukr/TECHNOLOGIES/tse-tjazhkij-zlochin-senatorka-zvinuvatila-hendirektora-nvidia-u-brekhni-konhresu-ssha.html">звинуватила Дженсена Хуанга у відвертій брехні</a> Конгресу під присягою та оголосила про намір ініціювати звернення до Міністерства юстиції США для його кримінального переслідування. </p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://zn.ua/img/article/7093/3_main-v1796885684.webp"/></p>
-<p>Після серії <a href="https://zn.ua/ukr/TECHNOLOGIES/zboji-v-anb-aviatsiji-ta-bankakh-tramp-zapevnjaje-shcho-vse-harazd-popri-khvilju-tekhnichnikh-problem.html">листопадових збоїв</a> у критично важливих транспортних і банківських системах близько <strong>52%</strong> американців погоджуються з твердженням, що штучний інтелект шкідливий для людства. Не поділяють цієї думки <strong>31%</strong> опитаних, а решта не визначилися або не відповіли. Про це <a href="https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/">свідчать</a> результати опитування Reuters/Ipsos, що проводилося онлайн із 2 до 7 грудня серед 4136 дорослих жителів США.</p>
-<p>Скептицизм щодо технології зріс порівняно з серпнем 2025 року, коли шкідливим ШІ вважали 47% респондентів. Побоювання американців посилилися на тлі попереджень <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-laboratoriji-poperedili-urjad-ssha-pro-novi-vrazlivosti-shifruvannja-anb-zaklikalo-onoviti-zakhist.html">Агентства національної безпеки США</a> (АНБ) та <a href="https://zn.ua/ukr/TECHNOLOGIES/ne-ihnorujte-tse-tekhnohihanti-zaklikali-terminovo-onoviti-shifruvannja.html">провідних технологічних компаній</a> про те, що ШІ може підірвати системи шифрування, життєво важливі для світової економіки.</p>
-<p>Близько <strong>58%</strong> учасників опитування вважають, що ШІ, ймовірно, відіграв певну роль у недавніх технологічних збоях, які <a href="https://zn.ua/ukr/TECHNOLOGIES/zupinka-outlook-teams-i-copilot-microsoft-pojasnila-chomu-vse-zupinilosja.html">паралізували роботу електронної пошти</a> та <a href="https://zn.ua/ukr/usa/u-ssha-zaprovadili-zahalnonatsionalnu-zaboronu-na-viloti-litakiv-cherez-tekhnichnij-zbij.html">авіасполучення в країні</a>. Чимало експертів із кібербезпеки пояснюють ці інциденти тим, що організації терміново встановлювали оновлення програмного забезпечення для закриття вразливостей, виявлених саме за допомогою ШІ, адже це збіглося в часі з виявленням моделлю компанії OpenAI <a href="https://zn.ua/ukr/TECHNOLOGIES/shi-vijaviv-kritichnu-vrazlivist-jaka-zahrozhuje-70-sajtiv-u-sviti.html">критичної помилки PHP2Shell</a> у мові програмування PHP, яка загрожувала 70% світових вебсайтів.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/europe/u-londoni-projshov-marsh-iz-vimohoju-zaprovaditi-pravila-dlja-shtuchnoho-intelektu.html">У Лондоні пройшов марш із вимогою запровадити правила для штучного інтелекту</a>
-06.12.2026, 02:46
-</div>
-</div>
-</div>
-<p>Позитивний вплив технології на економіку США вбачають лише <strong>15%</strong> респондентів, а на суспільство — <strong>13%</strong>. Опитані також непокояться через зміни в повсякденному житті: <strong>36%</strong> демократів і <strong>32%</strong> республіканців висловили серйозну тривогу через те, що люди можуть почати замінювати реальні стосунки спілкуванням із ШІ-компаньйонами. Водночас демократи частіше за республіканців переймаються можливою втратою робочих місць і ризиком того, що машини зі штучним інтелектом колись зможуть знищити людство.</p>
-<p>Серед демократів шкідливим для людства ШІ вважають <strong>60%</strong> опитаних, тоді як серед республіканців — <strong>47%</strong>. У серпні 2025 року частка скептиків в обох групах була однаковою — по 49%.</p>
-<p>Позиції політичних лідерів також розходяться. Президент США Дональд Трамп активно <a href="https://zn.ua/ukr/TECHNOLOGIES/hromadi-robljat-pomilku-tramp-pidtrimav-budivnitstvo-data-tsentriv-dlja-shi.html">підтримує розвиток галузі</a> і навіть <a href="https://zn.ua/ukr/TECHNOLOGIES/tramp-oholosiv-pro-perejmenuvannja-shtuchnoho-intelektu.html">перейменував штучний інтелект</a> на «суперінтелект». Натомість демократи в Конгресі <a href="https://zn.ua/ukr/usa/perevirki-vidpovidalnist-tsini-na-elektroenerhiju-shcho-demokrati-hotujut-dlja-shi.html">пообіцяли посилити контроль</a> за сектором, коли наступного місяця отримають більшість в обох палатах.</p>
-<div>
-<span>ВАС ЗАЦІКАВИТЬ</span>
-<div>
-<div>
-<a href="https://zn.ua/ukr/TECHNOLOGIES/shi-skorotiv-chas-kiberatak-iz-misjatsiv-do-mensh-nizh-trokh-hodin-fbr.html">ШІ скоротив час кібератак із місяців до менш ніж трьох годин — ФБР</a>
-09.12.2026, 14:48
-</div>
-</div>
-</div>
-<p>«Це набуло політичного забарвлення, якого раніше не було. І, на мою думку, це прикро», — заявив керівник Фонду інформаційних технологій та інновацій Деніел Кастро. </p>
-<p>Скепсис американців поширюється і на ключових гравців індустрії. За даними опитування, близько <strong>46%</strong> респондентів негативно ставляться до генерального директора виробника чипів Nvidia Дженсена Хуанга, тоді як позитивно його оцінюють лише <strong>16%</strong> — решта про нього не чули або не відповіли. Така оцінка контрастує з позицією Трампа, який <a href="https://zn.ua/ukr/TECHNOLOGIES/tramp-zajaviv-shcho-prjamo-j-oposeredkovano-vplinuv-na-povernennja-dzhensena-khuanha.html">висловив підтримку Хуангу</a> попри повідомлення про <a href="https://zn.ua/ukr/TECHNOLOGIES/sekreti-shi-chipiv-pid-zahrozoju-nvidia-rozsliduje-mozhlivij-vpliv-inozemnoji-rozvidki-na-hendirektora.html">його зв’язки з Еліс Хуанг</a>, яку підозрюють у шпигунстві на користь Китаю. </p> inserted 
-
-<p>За даними Reuters, у четвер, 10 грудня, керівник Nvidia має дати свідчення перед Комітетом Палати представників з питань розвідки — через тиждень після <a href="https://zn.ua/ukr/usa/respublikantsi-ta-demokrati-objednalisja-proti-khuanha-holovni-visnovki-zi-slukhan-u-senati.html">слухань у Сенаті</a>, де законодавці звинуватили його у створенні загрози нацбезпеці та поставили під сумнів пояснення стосунків з китайською шпигункою. Зокрема, після закритих слухань у банківському комітеті Сенату 3 грудня провідна сенаторка-демократка Елізабет Воррен <a href="https://zn.ua/ukr/TECHNOLOGIES/tse-tjazhkij-zlochin-senatorka-zvinuvatila-hendirektora-nvidia-u-brekhni-konhresu-ssha.html">звинуватила Дженсена Хуанга у відвертій брехні</a> Конгресу під присягою та оголосила про намір ініціювати звернення до Міністерства юстиції США для його кримінального переслідування. </p>]]></content:encoded>
-<enclosure url="https://zn.ua/img/article/7093/3_main-v1796885684.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://zn.ua/img/article/7093/3_main-v1796885684.webp"/>
-<media:content url="https://zn.ua/img/article/7093/3_main-v1796885684.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
