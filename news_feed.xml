@@ -9,7 +9,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 08:05:17 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 08:09:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -30,6 +30,41 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b93ceed42d77412dca54.png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b93ceed42d77412dca54.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8d0ec4727e3ae7255c73.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+<title>У харківському борошні знайшли оптоволокно</title>
+<link>https://sq.com.ua/ukr/korisno_znati/10.12.2026/u-xarkivskomu-borosni-znaisli-optovolokno</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/korisno_znati/10.12.2026/u-xarkivskomu-borosni-znaisli-optovolokno</guid>
+<pubDate>Thu, 10 Dec 2026 08:02:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/korisno_znati/10.12.2026/u-xarkivskomu-borosni-znaisli-optovolokno">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/31/20260731125641-c5ca4764.jpg"/></p>
+<div><p>У борошні із зерна, зібраного в Малоданілівській громаді Харківської області, виявили частини оптоволокна від російських дронів. Про це розповів голова громади Олександр Гололобов в інтерв'ю виданню «Думка».</p>
+<blockquote>
+<p>«Оцінити екологічні збитки я не можу, але розмовляв із фермерами. Вони розповідали, що після збору пшениці й виготовлення борошна в борошні під час аналізу знайшли волокно, тобто дрібні частинки. Це наше зерно, але його продали до центральних регіонів України. Це вже питання екології й нашого здоров’я», - заявив Гололобов.</p>
+</blockquote>
+<p>Також, за даними посадовця, оптоволокно знаходять в населених пунктах громади. Його прибирають двірники та місцеві мешканці. </p>
+<blockquote>
+<p>«Через східну частину нашої громади проходять оптоволоконні лінії, які йдуть до Харкова. Дрон за собою волокно не прибирає, воно залишається в нас, і цю роботу виконуємо ми», - розказав Гололобов.</p>
+</blockquote>
+<p>Також отптоволокно від російських дронів знаходили у Харкові. Подробиці – <a href="https://www.sq.com.ua/ukr/novini/08.12.2026/u-centri-xarkova-znaxodyat-optovolokno-vid-rosiiskix-droniv">в нашому матеріалі</a>. </p>
+<p><strong>Джерело:</strong> <a href="https://dumka.media/ukr/interview/1796381201-golova-malodanilivskoyi-otg-oleksandr-gololobov-doroga-po-yakiy-iz-harkova-vivozyat-smittya-dosi-ne-vkrita-sitkami">Думка</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/31/20260731125641-c5ca4764.jpg"/></p>
+<div><p>У борошні із зерна, зібраного в Малоданілівській громаді Харківської області, виявили частини оптоволокна від російських дронів. Про це розповів голова громади Олександр Гололобов в інтерв'ю виданню «Думка».</p>
+<blockquote>
+<p>«Оцінити екологічні збитки я не можу, але розмовляв із фермерами. Вони розповідали, що після збору пшениці й виготовлення борошна в борошні під час аналізу знайшли волокно, тобто дрібні частинки. Це наше зерно, але його продали до центральних регіонів України. Це вже питання екології й нашого здоров’я», - заявив Гололобов.</p>
+</blockquote>
+<p>Також, за даними посадовця, оптоволокно знаходять в населених пунктах громади. Його прибирають двірники та місцеві мешканці. </p>
+<blockquote>
+<p>«Через східну частину нашої громади проходять оптоволоконні лінії, які йдуть до Харкова. Дрон за собою волокно не прибирає, воно залишається в нас, і цю роботу виконуємо ми», - розказав Гололобов.</p>
+</blockquote>
+<p>Також отптоволокно від російських дронів знаходили у Харкові. Подробиці – <a href="https://www.sq.com.ua/ukr/novini/08.12.2026/u-centri-xarkova-znaxodyat-optovolokno-vid-rosiiskix-droniv">в нашому матеріалі</a>. </p>
+<p><strong>Джерело:</strong> <a href="https://dumka.media/ukr/interview/1796381201-golova-malodanilivskoyi-otg-oleksandr-gololobov-doroga-po-yakiy-iz-harkova-vivozyat-smittya-dosi-ne-vkrita-sitkami">Думка</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/07/31/20260731125641-c5ca4764.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/31/20260731125641-c5ca4764.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/07/31/20260731125641-c5ca4764.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Сніжний день у центрі Харкова. Фоторепортаж</title>
@@ -1035,35 +1070,6 @@
 <enclosure url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/photo_2026-12-09_18-02-38.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/photo_2026-12-09_18-02-38.jpg"/>
 <media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/photo_2026-12-09_18-02-38.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Зеленський: складна ситуація з електропостачанням залишається у громад Дніпровщини та Харківщини</title>
-<link>https://atn.ua/ukraine/zelenskyj-skladna-sytuatsiia-z-elektropostachanniam-zalyshaietsia-u-hromad-dniprovshchyny-ta-kharkivshchyny-533279</link>
-<guid isPermaLink="true">https://atn.ua/ukraine/zelenskyj-skladna-sytuatsiia-z-elektropostachanniam-zalyshaietsia-u-hromad-dniprovshchyny-ta-kharkivshchyny-533279</guid>
-<pubDate>Wed, 09 Dec 2026 15:57:45 +0000</pubDate>
-<dc:creator>АТН</dc:creator>
-<source url="https://atn.ua/ukraine/zelenskyj-skladna-sytuatsiia-z-elektropostachanniam-zalyshaietsia-u-hromad-dniprovshchyny-ta-kharkivshchyny-533279">АТН</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-09_15-37-52.jpg"/></p>
-<div>
-<p>У Києві станом на ранок середи понад 1300 житлових будинків були без тепла. </p>
-<p>Про це повідомив президент Володимир Зеленський в <a href="https://t.me/V_Zelenskiy_official/22154">Телеграм</a> після селекторної наради 9 грудня.</p>
-<p>«Внаслідок обстрілів та російських ударів є значні проблеми в Чернігівській області, на Дніпровщині, в Харківській області, також в Запоріжжі. Всюди триває відновлення. Важливо, щоб строки відновлювальних робіт були скорочені. Особливо це стосується громад Дніпровщини та Харківщини, де зберігаються суттєві обмеження в енергопостачанні ще із суботи та неділі», – зазначив Зеленський.</p>
-<p>За його словами, вранці в Києві без теплопостачання залишалася значна кількість дитячих садків, шкіл, лікарень, а також понад 1300 житлових будинків. Глава держави зазначив, що, згідно з доповідями профільних служб, відновлювальні роботи мають завершитися ввечері.</p>
-<!-- AI CONTENT END 2 -->
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-09_15-37-52.jpg"/></p>
-<div>
-<p>У Києві станом на ранок середи понад 1300 житлових будинків були без тепла. </p>
-<p>Про це повідомив президент Володимир Зеленський в <a href="https://t.me/V_Zelenskiy_official/22154">Телеграм</a> після селекторної наради 9 грудня.</p>
-<p>«Внаслідок обстрілів та російських ударів є значні проблеми в Чернігівській області, на Дніпровщині, в Харківській області, також в Запоріжжі. Всюди триває відновлення. Важливо, щоб строки відновлювальних робіт були скорочені. Особливо це стосується громад Дніпровщини та Харківщини, де зберігаються суттєві обмеження в енергопостачанні ще із суботи та неділі», – зазначив Зеленський.</p>
-<p>За його словами, вранці в Києві без теплопостачання залишалася значна кількість дитячих садків, шкіл, лікарень, а також понад 1300 житлових будинків. Глава держави зазначив, що, згідно з доповідями профільних служб, відновлювальні роботи мають завершитися ввечері.</p>
-<!-- AI CONTENT END 2 -->
-</div>]]></content:encoded>
-<enclosure url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-09_15-37-52.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-09_15-37-52.jpg"/>
-<media:content url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-09_15-37-52.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
