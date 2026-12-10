@@ -1360,7 +1360,7 @@ def main(argv: list[str] | None = None) -> int:
 
             out = _P(cd["export_file"])
             cross_dedup.export_fingerprints(
-                conn, out if out.is_absolute() else ROOT / out, float(cd.get("hours") or 48),
+                conn, out if out.is_absolute() else ROOT / out, float(cd.get("export_hours") or cd.get("hours") or 48),
                 region=str(cfg.get("region_id") or ""),
             )
         except Exception as exc:

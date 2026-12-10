@@ -108,6 +108,9 @@ image_mirror:
 # to 1svobodnyi.kh.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
 cross_dedup:
   hours: 48
+  # Only the primary feed reads this export, and it takes posts at most 3 h old,
+  # so 24 h of Kharkiv stories is plenty and keeps fp/kharkiv.json small.
+  export_hours: 24
   export_file: output/kharkiv-fingerprints.json
   peers:
     - name: kharkiv-primary

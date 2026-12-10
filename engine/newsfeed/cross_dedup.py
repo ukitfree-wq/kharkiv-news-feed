@@ -36,7 +36,7 @@ from newsfeed.dates import parse_datetime
 
 log = logging.getLogger(__name__)
 
-TEXT_CHARS = 2500
+TEXT_CHARS = 1200  # lead for the semantic check; minhash covers the full text
 PEER_PREFIX = "peer:"
 
 
