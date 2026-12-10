@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 02:54:11 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 02:56:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -259,6 +259,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Українська правда" url="https://pravda.com.ua/news/2026/12/10/8067008" published="2026-12-10T02:28:00Z"/>
 <nfs:also name="Укрінформ" url="https://ukrinform.ua/rubric-regions/4193598-vorog-atakuvav-kriticnu-infrastrukturu-ternopola-castina-mista-bez-elektroenergii-ta-vodi.html" published="2026-12-10T02:34:00Z"/>
+<nfs:also name="ТСН.ua" url="https://tsn.ua/ukrayina/ternopil-chastkovo-zalyshyvsia-bez-svitla-y-vody-pislia-ataky-shcho-shche-ne-pratsiuye-3239851.html" published="2026-12-10T02:35:25Z"/>
 <description><![CDATA[<p><img alt="" src="https://uimg.pravda.com.ua/buckets/upstatic/images/doc/o/g/974719/og_8067008_ukr.png?w=1200&amp;q=85&amp;stamp=1796870098"/></p>
 <div>
 <div>
