@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 03:17:02 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 03:20:19 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -799,6 +799,7 @@
 <category>Україна</category>
 <category>extraction:ok</category>
 <nfs:source name="Інтерфакс-Україна" url="https://interfax.com.ua/news/general/1249882.html" published="2026-12-10T02:17:10Z"/>
+<nfs:also name="ТСН.ua" url="https://tsn.ua/svit/chekhiia-posyliuye-ppo-cherez-viynu-v-ukrayini-iaku-systemu-stavliat-na-ozbroyennia-3239859.html" published="2026-12-10T03:13:08Z"/>
 <description><![CDATA[<p><img alt="" src="https://media.interfax.com.ua/media/thumbs/images/2026/10/otpir/UNK9b2a-_7kz.jpg"/></p><div>
 <a href="https://interfax.com.ua/news/general.html">Події</a>
 <h1>Чехія посилює ППО системами SPYDER з огляду на війну РФ проти України – Павел</h1>
