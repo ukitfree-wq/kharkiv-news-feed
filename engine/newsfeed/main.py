@@ -145,6 +145,8 @@ def _row_as_item(row) -> dict:
         "published_at": row["published_at"],
         "extraction_status": row["extraction_status"],
         "content_text": row["content_text"] or "",
+        # Stored length: still known after ci.compact dropped the body of an old row.
+        "content_len": (row["content_len"] if "content_len" in row.keys() else 0) or 0,
         "content_html": row["content_html"] or "",
         "lead_image": row["lead_image"] or "",
         "images": images,
@@ -177,7 +179,8 @@ def _choose_existing_match(item: dict, recent: list[dict], title_th: int, conten
     if fp and any(fp) and len(text) >= 200:
         for other in recent:
             other_text = other.get("content_text") or ""
-            if len(other_text) < 200:
+            # A row whose body was pruned (ci.compact) keeps content_len + minhash.
+            if max(len(other_text), int(other.get("content_len") or 0)) < 200:
                 continue
             if contents_similar(fp, other.get("minhash") or [], content_th):
                 return other, "duplicate_content"

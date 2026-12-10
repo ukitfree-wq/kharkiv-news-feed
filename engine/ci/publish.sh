@@ -75,6 +75,17 @@ ensure_full_history
 
 # ---- 1. state branch (must succeed before the feed is published) ----
 [[ -s "$DB" ]] || { echo "ERROR: $DB missing or empty"; exit 1; }
+# GitHub rejects files over 100 MB ("GH001: Large files detected"). ci.compact already
+# ran in the job; if the file is still big, prune harder here (target 35 MB) before
+# the push instead of failing it. Never fatal by itself; a final size check follows.
+STATE_MAX_BYTES="${STATE_MAX_BYTES:-90000000}"
+if [[ "$(stat -c %s "$DB")" -gt "$STATE_MAX_BYTES" ]]; then
+  echo "WARNING: $DB is $(stat -c %s "$DB") bytes (> $STATE_MAX_BYTES); pruning harder"
+  (cd engine && python -m ci.compact "$(realpath "$OLDPWD/$DB")" --target-mb 35 --limit-mb 95) || true
+fi
+if [[ "$(stat -c %s "$DB")" -ge 99000000 ]]; then
+  echo "ERROR: $DB is $(stat -c %s "$DB") bytes, too big for GitHub (100 MB limit)"; exit 1
+fi
 new_blob=$(git hash-object -w "$DB")
 old_blob=$(git rev-parse -q --verify "origin/$STATE_BRANCH:state.db" 2>/dev/null || true)
 if [[ "$new_blob" != "$old_blob" ]]; then

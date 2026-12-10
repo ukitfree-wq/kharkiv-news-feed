@@ -43,14 +43,9 @@ CREATE TABLE IF NOT EXISTS articles (
     skip_reason TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_articles_url_hash ON articles(url_hash);
-CREATE INDEX IF NOT EXISTS idx_articles_title_hash ON articles(title_hash);
-CREATE INDEX IF NOT EXISTS idx_articles_canonical ON articles(canonical_url);
 CREATE INDEX IF NOT EXISTS idx_articles_published ON articles(published_at);
 CREATE INDEX IF NOT EXISTS idx_articles_fetched ON articles(fetched_at);
 CREATE INDEX IF NOT EXISTS idx_articles_status ON articles(extraction_status);
-CREATE INDEX IF NOT EXISTS idx_articles_source ON articles(source_url);
-CREATE INDEX IF NOT EXISTS idx_articles_guid ON articles(guid);
-CREATE INDEX IF NOT EXISTS idx_articles_google ON articles(google_url);
 
 CREATE TABLE IF NOT EXISTS feeds (
     url TEXT PRIMARY KEY,
@@ -134,7 +129,20 @@ def connect(path: str | Path) -> sqlite3.Connection:
     return conn
 
 
+# Indexes no query uses (idx_articles_source duplicates the UNIQUE source_url
+# index): together about 10% of state.db, which has a hard 100 MB limit on GitHub.
+_UNUSED_INDEXES = (
+    "idx_articles_title_hash",
+    "idx_articles_canonical",
+    "idx_articles_source",
+    "idx_articles_guid",
+    "idx_articles_google",
+)
+
+
 def _migrate(conn: sqlite3.Connection) -> None:
+    for name in _UNUSED_INDEXES:
+        conn.execute(f"DROP INDEX IF EXISTS {name}")
     cols = {row[1] for row in conn.execute("PRAGMA table_info(articles)")}
     for name, typ in EXTRA_COLUMNS:
         if name not in cols:
@@ -352,6 +360,7 @@ def apply_title_keyword_purge(conn: sqlite3.Connection, matcher) -> dict[str, in
         SELECT id, title, extraction_status, skip_reason, content_html
         FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed', 'filtered_keyword')
+          AND title IS NOT NULL
         """
     ).fetchall()
     removed = 0
@@ -394,6 +403,7 @@ def apply_imageless_purge(conn: sqlite3.Connection) -> int:
         SELECT id, lead_image, images_json, extraction_status
         FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed')
+          AND content_html IS NOT NULL
         """
     ).fetchall()
     removed = 0
@@ -491,7 +501,7 @@ def semantic_reference(
         SELECT id, feed_id, title, content_text, published_at FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed',
                                     'duplicate_title', 'duplicate_content', 'duplicate_semantic')
-          AND content_len >= 200
+          AND content_len >= 200 AND content_text IS NOT NULL
           AND datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)
         ORDER BY datetime(published_at), id
         """,
@@ -587,6 +597,9 @@ def apply_title_badge_cleanup(conn: sqlite3.Connection) -> dict[str, int]:
 def apply_advertorial_rescan(conn: sqlite3.Connection) -> int:
     """Re-apply current advertorial heuristics to already-stored stories.
 
+    Rows whose body was pruned by ``ci.compact`` (``content_html IS NULL``) are
+    final and are skipped here and in the other rescans.
+
     Page markers are stored once in ``ad_json``; text scoring can get stricter
     later, so feed rows that passed an older scan are checked again from the
     stored title and body, without refetching the page.
@@ -598,6 +611,7 @@ def apply_advertorial_rescan(conn: sqlite3.Connection) -> int:
         SELECT id, title, content_text, content_html, canonical_url, source_url, publisher, ad_json
         FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed')
+          AND content_html IS NOT NULL
         """
     ).fetchall()
     removed = 0
@@ -645,6 +659,7 @@ def apply_empty_article_rescan(conn: sqlite3.Connection) -> int:
                canonical_url, source_url
         FROM articles
         WHERE extraction_status IN ('ok', 'partial', 'failed')
+          AND content_html IS NOT NULL
         """
     ).fetchall()
     items = [dict(r) for r in rows]
