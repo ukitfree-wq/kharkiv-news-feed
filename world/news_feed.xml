@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 03:12:22 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 03:15:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -926,6 +926,7 @@
 <category>extraction:ok</category>
 <nfs:source name="Укрінформ" url="https://ukrinform.ua/rubric-world/4193597-tramp-kaze-so-ssa-ne-mozut-vidvesti-vijska-vid-iranu-ak-togo-vimagaut-demokrati.html" published="2026-12-10T02:03:19Z"/>
 <nfs:also name="ТСН.ua" url="https://tsn.ua/svit/tramp-vidmovyvsia-vidvodyty-viyska-vid-iranu-shcho-vin-skazav-pro-viynu-3239855.html" published="2026-12-10T02:54:09Z"/>
+<nfs:also name="Українська правда" url="https://pravda.com.ua/news/2026/12/10/8067009" published="2026-12-10T03:10:00Z"/>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/world/img/52785fb1e0b63c35784b.jpg"/></p>
 <div>
 <div>Президент США Дональд Трамп заявив, що Сполучені Штати наближаються до перемоги у війні з Іраном, тому не можуть вивести свої війська, як цього вимагають демократи.</div>
