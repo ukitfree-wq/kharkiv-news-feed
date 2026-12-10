@@ -534,3 +534,84 @@ def test_lead_rule_keeps_distinct_news_apart():
     assert sd.lead_match(x, y, idf, s, 0.95, 0.9, 0.5) == ""
     # too far apart in time
     assert sd.lead_match(a, b, idf, s, 0.95, 0.9, 30.0) == ""
+
+
+# ---------------------------------------------------------------------------
+# Odesa primary-sources feed (times.od.ua)
+# ---------------------------------------------------------------------------
+
+def test_odesa_primary_config_and_peers(monkeypatch):
+    monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa-primary/config.yaml")
+    cfg = load_config()
+    feeds = cfg["feeds_enabled"]
+    assert len(feeds) >= 20 and all(f["type"] == "telegram" and f["channel"] for f in feeds)
+    assert len({f["channel"].lower() for f in feeds}) == len(feeds)
+    assert len({f["id"] for f in feeds}) == len(feeds)
+    assert cfg["paths"]["database"].endswith("data/odesa-primary/state.db")
+    assert cfg["max_age_minutes"] == 180 and cfg["allow_imageless"] is True
+    assert cfg["feed_retention"]["max_age_minutes"] == 180 and cfg["feed_retention"]["same_calendar_day"] is True
+    assert cfg["feed_retention"]["max_items"] == 30
+    assert cfg["cross_dedup"]["peers"][0]["name"] == "odesa"
+    assert cfg["cross_dedup"]["peers"][0]["file"] == "fp/odesa.json"
+    assert cfg["cross_dedup"]["export_file"].endswith("odesa-primary/fingerprints.json")
+    # every item names its official source
+    assert all(f["name"].startswith("Telegram-канал") for f in feeds)
+
+
+def test_odesa_media_feed_points_back(monkeypatch):
+    monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa/config.yaml")
+    cfg = load_config()
+    assert cfg["cross_dedup"]["peers"][0]["name"] == "odesa-primary"
+    assert cfg["cross_dedup"]["peers"][0]["file"] == "fp/odesa-primary.json"
+    assert cfg["cross_dedup"]["export_file"].endswith("odesa-fingerprints.json")
+
+
+def test_odesa_national_channels_pass_only_odesa_posts(monkeypatch):
+    monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa-primary/config.yaml")
+    cfg = load_config()
+    national = [f for f in cfg["feeds_enabled"] if f["channel"] in ("dsns_telegram", "UA_National_Police", "SBUkr")]
+    assert len(national) == 3 and all(f.get("require_text_re") for f in national)
+    rx = national[0]["require_text_re"]
+    body = "Текст " * 60
+    for place in ("в Одесі", "Одещині", "в Ізмаїлі", "Білгород-Дністровському", "у Чорноморську", "Одеської області"):
+        assert primary_skip_reason("Новина " + place, body, require_re=rx) != "off_region", place
+    for other in ("у Миколаєві", "у Херсоні", "Чорноморського флоту росії", "у Запоріжжі", "у Тренінгу"):
+        assert primary_skip_reason("Новина " + other, body, require_re=rx) == "off_region", other
+
+
+def test_odesa_value_check_keeps_news_with_footer_links():
+    text = ("Одеса продовжує послідовно очищати міський простір від надмірної кількості рекламних конструкцій, "
+            "щоб відкрити для мешканців і гостей міста його архітектуру та позбавити зайвого візуального шуму. "
+            "Про те, як саме скорочують кількість білбордів, розповів заступник міського голови в інтерв’ю.\n"
+            "Офіційні новини Одеси\nYouTube-канал Одеси\nОфіційний сайт Одеси")
+    links = ["Офіційні новини Одеси", "YouTube-канал Одеси", "Офіційний сайт Одеси"]
+    assert primary_skip_reason("Одеса очищає простір від реклами", text, link_texts=links) == ""
+    stats = ("10,7 млн медичних послуг надали заклади охорони здоров’я Одещини за дев’ять місяців 2026 року\n"
+             "За три квартали 2026 року НСЗУ сплатила медичним закладам області понад 8,47 млрд грн.\n"
+             "Серцево-судинна допомога: 5 063 пацієнти отримали допомогу при інсульті, ще 1 901 — при інфаркті.\n"
+             "Реабілітація: 6 388 пацієнтів пройшли стаціонарну реабілітацію, з них 587 дітей.")
+    assert primary_skip_reason("10,7 млн медичних послуг надали заклади Одещини", stats) == ""
+
+
+def test_odesa_events_are_not_dropped():
+    for title, text in [
+        ("Ворог атакував Одесу, пошкоджено житлові будинки",
+         "У ніч на 10 грудня ворог атакував Одесу ударними дронами. Пошкоджено два приватні житлові будинки, "
+         "виникла пожежа, постраждалих немає. Рятувальники ліквідували загоряння."),
+        ("Інфоксводоканал: відсутність водопостачання у Київському районі",
+         "Через знеструмлення об'єктів без водопостачання залишається Київський район Одеси та частина Одеського району. "
+         "Підвіз води організовано за адресами."),
+        ("Поліція Одещини затримала підозрюваного у вбивстві",
+         "Поліцейські Одещини затримали 34-річного чоловіка, якого підозрюють у вбивстві. Йому повідомили про підозру."),
+    ]:
+        assert primary_skip_reason(title, text) == "", title
+
+
+def test_workflow_has_odesa_primary_job_before_odesa():
+    import re as _re
+    wf = (ROOT.parent / ".github/workflows/update-feed.yml").read_text(encoding="utf-8")
+    assert "update-odesa-primary:" in wf and "NEWSFEED_CONFIG: regions/odesa-primary/config.yaml" in wf
+    assert "FEED_DEST: odesa-primary/news_feed.xml" in wf and "FP_DEST: fp/odesa-primary.json" in wf
+    assert "FP_DEST: fp/odesa.json" in wf
+    assert _re.search(r"update-odesa:\n\s+needs: update-odesa-primary\n\s+if: \$\{\{ !cancelled\(\) \}\}", wf)
+    assert "odesa-primary" in (ROOT.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")

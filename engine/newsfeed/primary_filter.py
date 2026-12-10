@@ -69,6 +69,8 @@ ALERT_RE = re.compile(
 INCIDENT_RE = re.compile(
     r"загин|загибл|поранен|постражда|травмован|пошкоджен|зруйнован|пожеж|влучан|приліт|прильот|удар\w* по"
     r"|атакован|знеструмлен|затриман|вибух|евакуйов"
+    # Police / court reports: a short "detained / suspicion / murder" post is news.
+    r"|затрима(?:ли|в|ла|но)|повідомил\w* про підозр|підозрю|вбивств|ДТП|збит\w* пішоход|шахрай|пограбуван"
     # Outages: a short "no power / no water" notice is news (kept from MIN_INCIDENT_CHARS).
     r"|відсутн\w* (?:напруг|електро|світл|водо|газо)|без світла|без електропостачанн|без водопостачанн"
     r"|відключен\w* (?:світл|електро|водо|газо)|аварійн\w* відключенн",
@@ -117,7 +119,8 @@ IMPERATIVE_RE = re.compile(
     r"^(?:не\s+)?[а-яіїєґ'’ʼ]+(?:йте|іть|іте|ите)\b",
     _I,
 )
-STEP_RE = re.compile(r"(?:^|\s)1\s+[^\n]{5,}.*?(?:^|\s)2\s+", _I | re.S)
+# Numbered steps: lines that START with "1 …" and "2 …" (not "1 901 пацієнт" inside a sentence).
+STEP_RE = re.compile(r"^\s*1[.)]?\s+[^\d\s][^\n]{4,}\n[\s\S]*?^\s*2[.)]?\s+[^\d\s]", _I | re.M)
 CONCRETE_EVENT_RE = re.compile(
     r"загин|загибл|поранен|постраждал(?:и|о|их)\b|травмован|пошкоджен|зруйнован|пожеж|займанн|влучан|приліт|прильот"
     r"|удар\w* по|атакован|обстріл|вибух|затриман|евакуйов|евакуюв|ухвали|зруйнув",
@@ -188,10 +191,33 @@ def visible_len(text: str, link_texts: list[str] | None = None) -> int:
     return len(" ".join(t.split()))
 
 
+# Trailing "follow us" footer of a post: «Офіційні новини Одеси / YouTube-канал / Офіційний сайт»,
+# «Telegram Facebook Instagram Website». It says nothing about the post: it is cut off before
+# the structure checks (a one-paragraph story plus three footer links is not a link menu).
+FOOTER_LINE_RE = re.compile(
+    r"^(?:(?:telegram|facebook|instagram|youtube|tiktok|website|viber|twitter|x)\b[\s|•·,/-]*)+$"
+    r"|^(?:офіційн\w*\s+(?:сайт|новини|канал)|youtube[- ]канал|наш\w*\s+(?:сайт|канал|сторінк)|читайте\s+також)\b",
+    _I,
+)
+
+
+def _strip_footer(lines: list[str], link_texts: list[str] | None):
+    """Drop the trailing footer-link lines (only when a real paragraph precedes them)."""
+    cut = len(lines)
+    lt = {" ".join((t or "").split()).lower() for t in (link_texts or [])}
+    while cut > 1 and (FOOTER_LINE_RE.search(lines[cut - 1]) or (lines[cut - 1].lower() in lt and len(lines[cut - 1].split()) <= 4 and cut > 2)):
+        cut -= 1
+    if cut == len(lines) or not any(len(l) >= 60 for l in lines[:cut]):
+        return lines, link_texts
+    kept_links = [t for t in (link_texts or []) if " ".join((t or "").split()) in lines[:cut] or not any(" ".join((t or "").split()).lower() == f.lower() for f in lines[cut:])]
+    return lines[:cut], kept_links
+
+
 def value_skip_reason(title: str, text: str, link_texts: list[str] | None = None,
                       n_buttons: int = 0) -> str:
     """'' to keep, else not_news:<rule>. Only called for posts the base rules keep."""
     lines = _lines(text)
+    lines, link_texts = _strip_footer(lines, link_texts)
     if not lines:
         return ""
     body = " ".join(lines)

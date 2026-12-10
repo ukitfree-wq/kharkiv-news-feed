@@ -20,6 +20,8 @@ permissions:
 # branch `state-odesa`), `update-dnipro` (dnipro/news_feed.xml, `state-dnipro`),
 # `update-lviv` (lviv/news_feed.xml, `state-lviv`) and `update-world`
 # (world/news_feed.xml, `state-world`; PAUSED until the 1bpost.com launch).
+# `update-odesa-primary` (Odesa primary sources, odesa-primary/news_feed.xml, state branch
+# `state-odesa-primary`) runs before `update-odesa` for the same cross-feed dedup reason.
 # publish.sh rebuilds every commit on a freshly fetched main, and only the
 # Kharkiv job squashes. One cron-job.org dispatch of this workflow runs them all.
 concurrency:
@@ -173,7 +175,79 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+  # Odesa PRIMARY sources: official public Telegram channels (t.me/s previews),
+  # odesa-primary/news_feed.xml, state branch `state-odesa-primary`. Runs first;
+  # the Odesa media job waits for it (cross-feed dedup, see above).
+  update-odesa-primary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      TZ: UTC
+      PYTHONUNBUFFERED: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      NEWSFEED_CONFIG: regions/odesa-primary/config.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --disable-pip-version-check -q -r engine/requirements.txt
+
+      # Same model and cache key as the other jobs (shared cache entry).
+      - name: Cache semantic dedup model
+        uses: actions/cache@v6
+        with:
+          path: engine/data/models
+          key: hf-e5-small-q-761b726d
+
+      # Missing branch = first run: start with an empty state.db.
+      - name: Restore state.db from the state-odesa-primary branch
+        run: |
+          mkdir -p engine/data/odesa-primary
+          if git fetch --no-tags origin +refs/heads/state-odesa-primary:refs/remotes/origin/state-odesa-primary 2>/dev/null; then
+            git show origin/state-odesa-primary:state.db > engine/data/odesa-primary/state.db
+            test -s engine/data/odesa-primary/state.db
+            ls -l engine/data/odesa-primary/state.db
+          else
+            echo "no state-odesa-primary branch yet; starting fresh"
+          fi
+
+      - name: Fetch channels, filter, dedup, build feed
+        working-directory: engine
+        run: python -m newsfeed
+
+      - name: Compact state.db (old bodies and run history only)
+        working-directory: engine
+        run: python -m ci.compact data/odesa-primary/state.db
+
+      - name: Save state and publish feed
+        env:
+          STATE_BRANCH: state-odesa-primary
+          STATE_DB: engine/data/odesa-primary/state.db
+          FEED_SRC: engine/output/odesa-primary/feed.xml
+          FEED_DEST: odesa-primary/news_feed.xml
+          FEED_LABEL: Update Odesa primary feed
+          IMG_SRC: engine/output/odesa-primary/img
+          IMG_DEST: odesa-primary/img
+          FP_SRC: engine/output/odesa-primary/fingerprints.json
+          FP_DEST: fp/odesa-primary.json
+          SQUASH: '0'
+        run: engine/ci/publish.sh
+
+  # Odesa media feed. Starts after the Odesa primary-sources job (even if that one
+  # failed) so its cross-feed dedup sees the primary feed's fingerprints from this very
+  # run (fp/odesa-primary.json on main); see engine/newsfeed/cross_dedup.py.
   update-odesa:
+    needs: update-odesa-primary
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -246,6 +320,8 @@ jobs:
           FEED_LABEL: Update Odesa feed
           IMG_SRC: engine/output/odesa/img
           IMG_DEST: odesa/img
+          FP_SRC: engine/output/odesa-fingerprints.json
+          FP_DEST: fp/odesa.json
           SQUASH: '0'
         run: engine/ci/publish.sh
 

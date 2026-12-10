@@ -37,7 +37,7 @@ jobs:
       - name: Assemble the site (feeds and mirrored images only)
         run: |
           mkdir _site
-          for p in news_feed.xml index.html README.md img odesa dnipro lviv world kharkiv-primary; do
+          for p in news_feed.xml index.html README.md img odesa dnipro lviv world kharkiv-primary odesa-primary; do
             [[ -e "$p" ]] && cp -a "$p" _site/
           done
           du -sh _site

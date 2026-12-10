@@ -2,6 +2,7 @@
 # (engine/config.yaml); only the region-specific parts differ.
 # Run from engine/:  NEWSFEED_CONFIG=regions/odesa/config.yaml python -m newsfeed
 
+region_id: odesa
 feeds_file: regions/odesa/feeds.yaml
 # The user's keyword list (exact). An item is kept only if its title contains
 # one of these as a whole word (Unicode-aware; apostrophes and hyphens count as
@@ -142,6 +143,17 @@ image_mirror:
   hosts: [cdn4.suspilne.media, suspilne.media, od-news.com, 2day.kh.ua]
   public_dir: odesa/img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/img/"
+
+# One event is never in both this feed and the Odesa primary-sources feed (both go to
+# times.od.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
+cross_dedup:
+  hours: 48
+  # Only the primary feed reads this export, and it takes posts at most 3 h old.
+  export_hours: 24
+  export_file: output/odesa-fingerprints.json
+  peers:
+    - name: odesa-primary
+      file: fp/odesa-primary.json
 
 paths:
   database: data/odesa/state.db

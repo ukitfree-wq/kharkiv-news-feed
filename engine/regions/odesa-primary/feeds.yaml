@@ -1,0 +1,207 @@
+# Odesa PRIMARY sources: official public Telegram channels, read through the public web
+# preview https://t.me/s/<channel> (no login, no account, no API key). `name` is the
+# attribution shown in the feed (<source>, dc:creator and the final «Джерело: …» paragraph).
+# Every channel was checked on 10.12.2026: the preview loads and the channel is active
+# (posts within the last days); the owner is the body named in `name`.
+#
+# National channels (ДСНС, Нацполіція, Патрульна поліція, Поліція охорони, СБУ, Офіс ГП,
+# ДТЕК, Укренерго, Укрзалізниця, УВ «Південь») carry `require_text_re`: only posts that mention
+# Odesa / the oblast pass, everything else is `off_region`.
+#
+# Handles were also mined from t.me links in the Odesa media feed's last 14 days (only
+# @odesacityofficial, @od_mva, @odesamva, @odeskaoda, @odesa_prokuratura, @infoxvodokanal and
+# @ssu_odesa are official regional bodies; the rest are national or memes).
+#
+# Looked for, no public Telegram channel found (10.12.2026; blocks are never bypassed):
+#   ГУНП в Одеській області, ГУ ДСНС в Одеській області   regional channels not found (the
+#                                  national channels above are filtered by region instead;
+#                                  the @police_odesa channel stopped in 03.2025)
+#   Одеська міська рада (омр.gov.ua), ДТЕК Одеські електромережі, Одесміськелектротранс, ОМТП,
+#   Ізмаїльська / Білгород-Дністровська / Южненська громади   no official Telegram channel found
+#   @chornomorsk_city, @chornomorsk_news, @pivdenne_news, @podilsk_city, @reni_news,
+#   @odesa_dtek, @warning_odesa-type bots   unofficial / analytical / alert-only: not used
+#   od.dsns.gov.ua            HTTP 403; omr.gov.ua HTTP 503
+#
+# Forwards are skipped unless the original channel is listed here; non-news (greetings,
+# alerts, recruiting, menus and directories, how-to posts) is filtered by
+# newsfeed/primary_filter.py.
+
+feeds:
+  - id: tg-oda
+    type: telegram
+    channel: odesaoda
+    url: https://t.me/s/odesaoda
+    category: Одещина
+    name: "Telegram-канал Одеської обласної військової адміністрації"
+
+  - id: tg-kiper
+    type: telegram
+    channel: odeskaoda
+    url: https://t.me/s/odeskaoda
+    category: Одещина
+    name: "Telegram-канал начальника Одеської ОВА Олега Кіпера"
+
+  - id: tg-omva-lysak
+    type: telegram
+    channel: odesaMVA
+    url: https://t.me/s/odesaMVA
+    category: Одеса
+    name: "Telegram-канал начальника Одеської міської військової адміністрації Сергія Лисака"
+
+  - id: tg-omva
+    type: telegram
+    channel: od_mva
+    url: https://t.me/s/od_mva
+    category: Одеса
+    name: "Telegram-канал Одеської міської військової адміністрації"
+
+  - id: tg-cityrada
+    type: telegram
+    channel: odesacityofficial
+    url: https://t.me/s/odesacityofficial
+    category: Одеса
+    name: "Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)"
+
+  - id: tg-koval
+    type: telegram
+    channel: odessakoval
+    url: https://t.me/s/odessakoval
+    category: Одеса
+    name: "Telegram-канал в.о. міського голови Одеси Ігоря Коваля"
+
+  - id: tg-patrol
+    type: telegram
+    channel: od_patrolpolice
+    url: https://t.me/s/od_patrolpolice
+    category: Одещина
+    name: "Telegram-канал патрульної поліції Одеської області"
+
+  - id: tg-police-guard
+    type: telegram
+    channel: upoodesa
+    url: https://t.me/s/upoodesa
+    category: Одещина
+    name: "Telegram-канал поліції охорони Одещини"
+
+  - id: tg-prokuratura
+    type: telegram
+    channel: odesa_prokuratura
+    url: https://t.me/s/odesa_prokuratura
+    category: Одещина
+    name: "Telegram-канал Одеської обласної прокуратури"
+
+  - id: tg-dsns
+    type: telegram
+    channel: dsns_telegram
+    url: https://t.me/s/dsns_telegram
+    category: Одещина
+    name: "Telegram-канал ДСНС України"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-natpolice
+    type: telegram
+    channel: UA_National_Police
+    url: https://t.me/s/UA_National_Police
+    category: Одещина
+    name: "Telegram-канал Національної поліції України"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-patrol-ua
+    type: telegram
+    channel: patrolpolice_ua
+    url: https://t.me/s/patrolpolice_ua
+    category: Одещина
+    name: "Telegram-канал Патрульної поліції України"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-guardpolice
+    type: telegram
+    channel: guardpolice
+    url: https://t.me/s/guardpolice
+    category: Одещина
+    name: "Telegram-канал Поліції охорони України"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-ssu-odesa
+    type: telegram
+    channel: ssu_odesa
+    url: https://t.me/s/ssu_odesa
+    category: Одещина
+    name: "Telegram-канал Управління СБУ в Одеській області"
+
+  - id: tg-sbu
+    type: telegram
+    channel: SBUkr
+    url: https://t.me/s/SBUkr
+    category: Одещина
+    name: "Telegram-канал Служби безпеки України"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-pgo
+    type: telegram
+    channel: pgo_gov_ua
+    url: https://t.me/s/pgo_gov_ua
+    category: Одещина
+    name: "Telegram-канал Офісу Генерального прокурора"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-pivden
+    type: telegram
+    channel: SJTF_Odes
+    url: https://t.me/s/SJTF_Odes
+    category: Одещина
+    name: "Telegram-канал угруповання військ «Південь»"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-vodokanal
+    type: telegram
+    channel: infoxvodokanal
+    url: https://t.me/s/infoxvodokanal
+    category: Одеса
+    name: "Telegram-канал філії «Інфоксводоканал»"
+
+  - id: tg-gas
+    type: telegram
+    channel: odesagas
+    url: https://t.me/s/odesagas
+    category: Одещина
+    name: "Telegram-канал АТ «Одесагаз»"
+
+  - id: tg-dtek
+    type: telegram
+    channel: dtek_ua
+    url: https://t.me/s/dtek_ua
+    category: Одещина
+    name: "Telegram-канал ДТЕК"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-ukrenergo
+    type: telegram
+    channel: ukrenergo
+    url: https://t.me/s/ukrenergo
+    category: Одещина
+    name: "Telegram-канал НЕК «Укренерго»"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-uz
+    type: telegram
+    channel: UkrzalInfo
+    url: https://t.me/s/UkrzalInfo
+    category: Одещина
+    name: "Telegram-канал Укрзалізниці"
+    require_text_re: "одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|лиманськ\\w*\\s+(?:громад|район)"
+
+  - id: tg-tairove
+    type: telegram
+    channel: tairoverada
+    url: https://t.me/s/tairoverada
+    category: Одещина
+    name: "Telegram-канал Таїровської селищної ради"
+
+  - id: tg-mayaky
+    type: telegram
+    channel: mayaky_gromada
+    url: https://t.me/s/mayaky_gromada
+    category: Одещина
+    name: "Telegram-канал Маяківської сільської територіальної громади"
+

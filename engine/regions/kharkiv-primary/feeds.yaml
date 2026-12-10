@@ -16,7 +16,13 @@
 #   Управління СБУ в Харківській області            no regional channel: the national @SBUkr is
 #                                                   read with a Kharkiv text filter instead
 #   Facebook pages                                  out of scope
-#
+##
+# Looked for on 10.12.2026 and not added: Харківські теплові мережі, Харківелектротранс / міський
+# транспорт, Feldman Ecopark, департаменти освіти / охорони здоров'я / культури, районні адміністрації
+# Харкова, міська МВА (no public official Telegram channel found under the handles tried; the city
+# council's @citykharkivua carries their news). Not official: @mykharkov_info, @lozova_news (media),
+# @kharkiv_pfc (football club). @hrcgm (hydromet centre, forecasts only) is not news.
+
 # Forwards are skipped unless the original channel is listed here; pure non-news
 # (greetings, alerts, recruiting, one-liners without facts) is filtered by
 # newsfeed/primary_filter.py.
@@ -195,3 +201,40 @@ feeds:
     url: https://t.me/s/balakleyamer
     category: Харківщина
     name: "Telegram-канал Балаклійської міської військової адміністрації"
+
+  # --- Added 10.12.2026 (the park's own post was the first source of the Сад Шевченка story;
+  #     handles mined from links in the Kharkiv media feed's last 14 days) ---
+  - id: tg-park
+    type: telegram
+    channel: park_ua
+    url: https://t.me/s/park_ua
+    category: Харків
+    name: "Telegram-канал Центрального парку культури та відпочинку Харкова"
+
+  - id: tg-zoo
+    type: telegram
+    channel: kharkiv_zoo
+    url: https://t.me/s/kharkiv_zoo
+    category: Харків
+    name: "Telegram-канал Харківського зоопарку"
+
+  - id: tg-oblrada
+    type: telegram
+    channel: oblrada_kh
+    url: https://t.me/s/oblrada_kh
+    category: Харківщина
+    name: "Telegram-канал Харківської обласної ради"
+
+  - id: tg-derhachi-mva
+    type: telegram
+    channel: zadorenko_v
+    url: https://t.me/s/zadorenko_v
+    category: Харківщина
+    name: "Telegram-канал начальника Дергачівської міської військової адміністрації В'ячеслава Задоренка"
+
+  - id: tg-borova
+    type: telegram
+    channel: borova_gromada
+    url: https://t.me/s/borova_gromada
+    category: Харківщина
+    name: "Telegram-канал Борівської селищної військової адміністрації"
