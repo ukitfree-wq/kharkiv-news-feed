@@ -22,9 +22,10 @@
 #   IMG_DEST      their directory on main / Pages      (img)
 #   FP_SRC        cross-feed dedup fingerprints written by the engine (optional)
 #   FP_DEST       their path on main / Pages, read by the peer feed's job (optional)
-# IMG_DEST is updated with files from IMG_SRC on every publish, but already
-# published images are kept: importing sites may still hotlink them after an
-# item leaves the output feed. When IMG_SRC does not exist IMG_DEST is left alone.
+#   IMG_KEEP_DAYS  mirrored images older than this are pruned (3; 0 = never)
+# IMG_DEST is updated with files from IMG_SRC on every publish; images stay for
+# IMG_KEEP_DAYS days (importing sites may still hotlink them after an item leaves
+# the output feed). When IMG_SRC does not exist IMG_DEST is left alone.
 # Several region jobs run in parallel and all push to main, so every publish
 # commit is (re)built on a freshly fetched main and the squash uses a lease.
 set -euo pipefail
@@ -49,11 +50,35 @@ sync_fingerprints() {
 }
 if [[ -n "$FP_SRC" && -n "$FP_DEST" && -s "$FP_SRC" ]]; then OWN+=("$FP_DEST"); fi
 
+# Mirrored images older than IMG_KEEP_DAYS (default 3, 0 = keep forever) are removed
+# from IMG_DEST, so the Pages site stays far below its 1 GB limit. An image is kept when
+# it was added to main within that window (git history) or is still referenced by the
+# feed. The importing sites download images within minutes, long before that.
+prune_images() {
+  local days="${IMG_KEEP_DAYS:-3}"
+  [[ "$days" -gt 0 && -d "$IMG_DEST" ]] || return 0
+  local recent keep f n=0
+  recent=$(mktemp); keep=$(mktemp)
+  git log --since="$days days ago" --diff-filter=AM --name-only --format= -- "$IMG_DEST" | sort -u > "$recent"
+  grep -oE '[^/"'"'"'<> ]+\.(jpe?g|png|webp|gif)' "$FEED_DEST" 2>/dev/null | sort -u > "$keep" || true
+  # No recent additions at all means the history looks wrong (shallow clone?): do nothing.
+  if [[ -s "$recent" ]]; then
+    while IFS= read -r f; do
+      grep -qxF "$f" "$recent" && continue
+      grep -qxF "$(basename "$f")" "$keep" && continue
+      rm -f -- "$f"; n=$((n + 1))
+    done < <(git ls-files -- "$IMG_DEST")
+  fi
+  rm -f "$recent" "$keep"
+  echo "pruned $n mirrored image(s) older than $days days from $IMG_DEST"
+}
+
 sync_images() {
-  # Additive copy: new and updated files from this run, existing files stay.
+  # Additive copy: new and updated files from this run; older files are pruned.
   [[ -d "$IMG_SRC" ]] || return 0
   mkdir -p "$IMG_DEST"
   cp -a "$IMG_SRC/." "$IMG_DEST/"
+  prune_images
 }
 
 KIEV_TZ="Europe/Kyiv"

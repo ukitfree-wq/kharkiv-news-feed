@@ -361,3 +361,31 @@ def test_district_and_hour_reports_are_not_title_duplicates():
     assert _choose_existing_match(kup, [izium], 87, 0.58) == (None, "")
     assert _choose_existing_match(later, [izium], 87, 0.58) == (None, "")
     assert _choose_existing_match(same, [izium], 87, 0.58)[1] == "duplicate_title"
+
+
+def test_publish_prunes_old_images(tmp_path):
+    """publish.sh keeps recent and still-referenced images and removes the rest."""
+    import os
+    import subprocess
+
+    script = (ROOT / "ci" / "publish.sh").read_text(encoding="utf-8")
+    import re as _re
+    funcs = "\n".join(_re.search(pat, script, _re.S | _re.M).group(0)
+                      for pat in (r"^prune_images\(\) \{.*?^\}", r"^sync_images\(\) \{.*?^\}"))
+    sh = f"""set -e
+git init -q . && git config user.email a@b && git config user.name t
+mkdir -p img engine/output/img
+echo a > img/old1.jpg; echo b > img/old2.jpg; echo c > img/new1.jpg
+git add img/old1.jpg img/old2.jpg
+GIT_COMMITTER_DATE=2026-12-01T00:00:00 git commit -q --date=2026-12-01T00:00:00 -m old
+git add img/new1.jpg; git commit -q -m new
+echo '<item><enclosure url="https://x/img/old2.jpg"/></item>' > news_feed.xml
+echo d > engine/output/img/fresh.jpg
+IMG_SRC=engine/output/img IMG_DEST=img FEED_DEST=news_feed.xml IMG_KEEP_DAYS=3
+{funcs}
+sync_images >/dev/null
+ls img
+"""
+    out = subprocess.run(["bash", "-c", sh], cwd=tmp_path, capture_output=True, text=True, check=True,
+                         env={**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null"}).stdout.split()
+    assert sorted(out) == ["fresh.jpg", "new1.jpg", "old2.jpg"]
