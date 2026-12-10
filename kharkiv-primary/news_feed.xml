@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 11:47:35 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 11:49:59 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -494,31 +494,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/abf477bf67350994def8.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/bd905c2ae2f2b8606a63.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ae39cdb1d0db4d5ea203.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Аварійна ситуація у Валківській громаді локалізована</title>
-<link>https://t.me/khgas_naftogaz/2175</link>
-<guid isPermaLink="true">https://t.me/khgas_naftogaz/2175</guid>
-<pubDate>Thu, 10 Dec 2026 08:49:08 +0000</pubDate>
-<dc:creator>Telegram-канал Харківської філії «Газмережі»</dc:creator>
-<source url="https://t.me/khgas_naftogaz/2175">Telegram-канал Харківської філії «Газмережі»</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b84cd36a5c63635f74d7.jpg"/></p>
-<p>Аварійна ситуація у Валківській громаді локалізована.</p>
-<p>Наразі до газу підключені майже 600 родин – це усі наші клієнти, які під час пусків газу були удома.</p>
-<p>Локалізувати аварію та відновити газопостачання газовикам вдалося протягом кількох годин.</p>
-<p>Тож уночі люди були у своїх будинках із опаленням.</p>
-<p>Джерело: <a href="https://t.me/khgas_naftogaz/2175">Telegram-канал Харківської філії «Газмережі»</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b84cd36a5c63635f74d7.jpg"/></p>
-<p>Аварійна ситуація у Валківській громаді локалізована.</p>
-<p>Наразі до газу підключені майже 600 родин – це усі наші клієнти, які під час пусків газу були удома.</p>
-<p>Локалізувати аварію та відновити газопостачання газовикам вдалося протягом кількох годин.</p>
-<p>Тож уночі люди були у своїх будинках із опаленням.</p>
-<p>Джерело: <a href="https://t.me/khgas_naftogaz/2175">Telegram-канал Харківської філії «Газмережі»</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b84cd36a5c63635f74d7.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b84cd36a5c63635f74d7.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b84cd36a5c63635f74d7.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
