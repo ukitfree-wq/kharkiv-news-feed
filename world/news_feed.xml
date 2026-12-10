@@ -10,10 +10,50 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml</link>
 <description>Повний текст і світлини загальнонаціональних та міжнародних видань, з атрибуцією джерел.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 10 Dec 2026 01:59:09 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 02:01:49 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/world/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Росії дрони атакували промзону міста, де виробляють компоненти для вибухівки</title>
+<link>https://rbc.ua/rus/news/rosiyi-droni-atakuvali-promzonu-mista-de-1796867674.html</link>
+<guid isPermaLink="true">https://rbc.ua/rus/news/rosiyi-droni-atakuvali-promzonu-mista-de-1796867674.html</guid>
+<pubDate>Thu, 10 Dec 2026 01:54:34 +0000</pubDate>
+<dc:creator>РБК-Україна</dc:creator>
+<source url="https://rbc.ua/rus/news/rosiyi-droni-atakuvali-promzonu-mista-de-1796867674.html">РБК-Україна</source>
+<category>Україна</category>
+<category>extraction:ok</category>
+<nfs:source name="РБК-Україна" url="https://rbc.ua/rus/news/rosiyi-droni-atakuvali-promzonu-mista-de-1796867674.html" published="2026-12-10T01:54:34Z"/>
+<description><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/p/_pozhezhniki_mchs_rosiya_pozhezha_gettyimages_640124464_e49540a8cff792dc489e3f0c9d9783b3_1300x820.jpg"/></p>
+<div>
+<div><p>У ніч на 10 грудня безпілотники атакували промислову зону Невинномиська в Ставропольському краї РФ. Тут працює хімзавод "Невинномиський Азот", який виробляє компоненти для вибухових речовин.</p></div>
+<div><p>Про це повідомляє <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на губернатора Ставропольського краю Володимира Володимирова та російське видання <a href="https://t.me/astrapress/133462">ASTRA</a>.</p></div>
+<div>
+<h2>Що відомо про атаку</h2>
+<p>Близько 23:00 Володимиров оголосив безпілотну небезпеку на всій території краю.</p>
+<p>"В околицях Невинномиська сили ППО відбивають наліт ворожих БпЛА, який спрямований на промзону міста. Є збиття", - заявив губернатор.</p>
+<p>Місцеві жителі повідомили, що чують роботу ППО, однак сирени повітряної тривоги не вмикали.</p>
+<p>Інформації про наслідки атаки поки немає.</p>
+<p>Нагадаємо, 26 листопада ASTRA підтвердила атаку на Невинномиську ГРЕС, яка живить "Невинномиський Азот". Наступного ранку губернатор визнав удар по промисловій інфраструктурі міста і повідомив про двох постраждалих.</p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.rbc.ua/static/img/_/p/_pozhezhniki_mchs_rosiya_pozhezha_gettyimages_640124464_e49540a8cff792dc489e3f0c9d9783b3_1300x820.jpg"/></p>
+<div>
+<div><p>У ніч на 10 грудня безпілотники атакували промислову зону Невинномиська в Ставропольському краї РФ. Тут працює хімзавод "Невинномиський Азот", який виробляє компоненти для вибухових речовин.</p></div>
+<div><p>Про це повідомляє <a href="https://www.rbc.ua/rus/news">РБК-Україна</a> з посиланням на губернатора Ставропольського краю Володимира Володимирова та російське видання <a href="https://t.me/astrapress/133462">ASTRA</a>.</p></div>
+<div>
+<h2>Що відомо про атаку</h2>
+<p>Близько 23:00 Володимиров оголосив безпілотну небезпеку на всій території краю.</p>
+<p>"В околицях Невинномиська сили ППО відбивають наліт ворожих БпЛА, який спрямований на промзону міста. Є збиття", - заявив губернатор.</p>
+<p>Місцеві жителі повідомили, що чують роботу ППО, однак сирени повітряної тривоги не вмикали.</p>
+<p>Інформації про наслідки атаки поки немає.</p>
+<p>Нагадаємо, 26 листопада ASTRA підтвердила атаку на Невинномиську ГРЕС, яка живить "Невинномиський Азот". Наступного ранку губернатор визнав удар по промисловій інфраструктурі міста і повідомив про двох постраждалих.</p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://www.rbc.ua/static/img/_/p/_pozhezhniki_mchs_rosiya_pozhezha_gettyimages_640124464_e49540a8cff792dc489e3f0c9d9783b3_1300x820.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.rbc.ua/static/img/_/p/_pozhezhniki_mchs_rosiya_pozhezha_gettyimages_640124464_e49540a8cff792dc489e3f0c9d9783b3_1300x820.jpg"/>
+<media:content url="https://www.rbc.ua/static/img/_/p/_pozhezhniki_mchs_rosiya_pozhezha_gettyimages_640124464_e49540a8cff792dc489e3f0c9d9783b3_1300x820.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Як правильно їсти хурму: багато хто припускається однієї помилки</title>
 <link>https://unian.ua/curiosities/chi-potribno-chistiti-hurmu-poshirena-pomilka-yakoji-pripuskayutsya-pered-vzhivannyam-13586220.html</link>
@@ -2363,110 +2403,6 @@
 <media:thumbnail url="https://media.interfax.com.ua/media/thumbs/images/2018/10/vj9q9u8PMwN7.jpg"/>
 <media:content url="https://media.interfax.com.ua/media/thumbs/images/2018/10/vj9q9u8PMwN7.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://media.interfax.com.ua/media/thumbs/images/2026/10/aijel/I6ec6TsT8Cwd.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Російські окупанти вдарили по торговельному центру в Чернігові, постраждала дитина</title>
-<link>https://nv.ua/ukr/ukraine/events/ataka-na-chernigiv-pozhezha-ta-poranennya-ditini-pislya-vibuhu-v-misti-50666669.html</link>
-<guid isPermaLink="true">https://nv.ua/ukr/ukraine/events/ataka-na-chernigiv-pozhezha-ta-poranennya-ditini-pislya-vibuhu-v-misti-50666669.html</guid>
-<pubDate>Wed, 09 Dec 2026 17:12:00 +0000</pubDate>
-<dc:creator>NV</dc:creator>
-<source url="https://nv.ua/ukr/ukraine/events/ataka-na-chernigiv-pozhezha-ta-poranennya-ditini-pislya-vibuhu-v-misti-50666669.html">NV</source>
-<category>Україна</category>
-<category>extraction:ok</category>
-<nfs:source name="NV" url="https://nv.ua/ukr/ukraine/events/ataka-na-chernigiv-pozhezha-ta-poranennya-ditini-pislya-vibuhu-v-misti-50666669.html" published="2026-12-09T17:12:00Z"/>
-<description><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/418/099/original/b2d32069cff4518cb5b0fc033ce9f4a9.png?q=85&amp;stamp=20261209190726&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p><span>Російські окупанти ввечері 9 грудня завдали
-<a href="https://nv.ua/ukr/ukraine/events/chernigiv-atakuvali-banderoli-ta-droni-ye-zagibli-ta-poraneni-novini-chernigova-50659576.html">удару по торговельному об'єкту в центральній частині Чернігова</a>.</span></p>
-</div>
-<div>
-<p>Про це <a href="https://t.me/chernihivrada/5037">повідоміли </a>у пресслужбі Чернігівської міської ради.</p><p>«На місці влучання пожежа. За попередньою інформацією, є постраждалі», — заявили посадовці.</p><p>Пізніше у Чернігівській міськраді <a href="https://t.me/chernihivrada/5039">заявили</a>, що внаслідок ворожої атаки була травмована дитина.</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>За інформацією кореспондентів <a href="https://suspilne.media/chernihiv/1463427-rosijski-vijska-zavdali-udaru-po-torgovelnomu-obektu-v-centralnij-castini-cernigova/">Суспільного</a>, вибух у Чернігові було чутно близько 18:35 за київським часом.</p>
-<p>Раніше, 2 грудня, Чернігів залишався повністю без світла — <a href="https://nv.ua/ukr/ukraine/events/chernigov-ostalsya-polnostyu-obestochenym-posle-rossiyskoy-ataki-50664451.html">внаслідок атаки РФ на об'єкт електропостачання</a>. Тоді без електрики залишалися близько 200 тисяч абонентів у Корюківському, Новгород-Сіверському та Чернігівському районах.</p><p>8 грудня Чернігів знову <a href="https://nv.ua/ukr/ukraine/events/chernigiv-povnistyu-zalishivsya-bez-svitla-pislya-ataki-rf-misto-perevodyat-na-alternativni-dzherela-zhivlennya-50666158.html">повністю залишився без електропостачання внаслідок атаки РФ</a> на об'єкт енергетики. Знеструмлені виявилися близько 285 тисяч абонентів у Чернігівському, Корюківському та Новгород-Сіверському районах, <a href="https://t.me/Ukrenergo/5724">повідомили</a> в Укренерго.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/dmitro-vidomenko.html">
-                    Дмитро Відоменко
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?C8ef"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://static.nv.ua/shared/system/Article/posters/003/418/099/original/b2d32069cff4518cb5b0fc033ce9f4a9.png?q=85&amp;stamp=20261209190726&amp;f=webp"/></p>
-<div>
-<!-- Article content goes here -->
-<div>
-<div>
-<p><span>Російські окупанти ввечері 9 грудня завдали
-<a href="https://nv.ua/ukr/ukraine/events/chernigiv-atakuvali-banderoli-ta-droni-ye-zagibli-ta-poraneni-novini-chernigova-50659576.html">удару по торговельному об'єкту в центральній частині Чернігова</a>.</span></p>
-</div>
-<div>
-<p>Про це <a href="https://t.me/chernihivrada/5037">повідоміли </a>у пресслужбі Чернігівської міської ради.</p><p>«На місці влучання пожежа. За попередньою інформацією, є постраждалі», — заявили посадовці.</p><p>Пізніше у Чернігівській міськраді <a href="https://t.me/chernihivrada/5039">заявили</a>, що внаслідок ворожої атаки була травмована дитина.</p>
-<div>
-<div>Реклама</div>
-</div>
-<p>За інформацією кореспондентів <a href="https://suspilne.media/chernihiv/1463427-rosijski-vijska-zavdali-udaru-po-torgovelnomu-obektu-v-centralnij-castini-cernigova/">Суспільного</a>, вибух у Чернігові було чутно близько 18:35 за київським часом.</p>
-<p>Раніше, 2 грудня, Чернігів залишався повністю без світла — <a href="https://nv.ua/ukr/ukraine/events/chernigov-ostalsya-polnostyu-obestochenym-posle-rossiyskoy-ataki-50664451.html">внаслідок атаки РФ на об'єкт електропостачання</a>. Тоді без електрики залишалися близько 200 тисяч абонентів у Корюківському, Новгород-Сіверському та Чернігівському районах.</p><p>8 грудня Чернігів знову <a href="https://nv.ua/ukr/ukraine/events/chernigiv-povnistyu-zalishivsya-bez-svitla-pislya-ataki-rf-misto-perevodyat-na-alternativni-dzherela-zhivlennya-50666158.html">повністю залишився без електропостачання внаслідок атаки РФ</a> на об'єкт енергетики. Знеструмлені виявилися близько 285 тисяч абонентів у Чернігівському, Корюківському та Новгород-Сіверському районах, <a href="https://t.me/Ukrenergo/5724">повідомили</a> в Укренерго.</p>
-</div>
-<div>
-<div>
-<span>Редактор: </span>
-<a href="https://nv.ua/ukr/korrespondents/dmitro-vidomenko.html">
-                    Дмитро Відоменко
-                </a>
-</div>
-</div>
-</div>
-<div>
-<div>
-<div>Реклама:</div>
-</div>
-</div>
-<div>
-<div>
-<a href="https://www.google.com/preferences/source?q=nv.ua">
-
-    Читайте NV у Google
-</a>
-</div>
-<div>
-<p>Якщо ви знайшли помилку в тексті, виділіть її мишкою і натисніть <span>Ctrl + Enter</span></p>
-</div>
-<!-- Composite Start -->
-<div data-mgid-load-js="//jsc.idealmedia.io/n/v/nvua.net.790790.js?C8ef"> <div> Загрузка... </div> </div>
-<!-- Composite End -->
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://static.nv.ua/shared/system/Article/posters/003/418/099/original/b2d32069cff4518cb5b0fc033ce9f4a9.png?q=85&amp;stamp=20261209190726&amp;f=webp" type="image/png" length="0"/>
-<media:thumbnail url="https://static.nv.ua/shared/system/Article/posters/003/418/099/original/b2d32069cff4518cb5b0fc033ce9f4a9.png?q=85&amp;stamp=20261209190726&amp;f=webp"/>
-<media:content url="https://static.nv.ua/shared/system/Article/posters/003/418/099/original/b2d32069cff4518cb5b0fc033ce9f4a9.png?q=85&amp;stamp=20261209190726&amp;f=webp" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
