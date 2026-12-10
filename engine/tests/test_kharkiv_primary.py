@@ -457,3 +457,80 @@ def test_primary_retention_config_has_strict_freshness():
     cfg = load_config(ROOT / "regions/kharkiv-primary/config.yaml")
     assert cfg["feed_retention"]["max_age_minutes"] == 180
     assert cfg["feed_retention"]["same_calendar_day"] is True
+
+
+# ---------------------------------------------------------------------------
+# Paraphrased duplicate across the media and the primary feed (Сад Шевченка, 10.12.2026)
+# ---------------------------------------------------------------------------
+
+import numpy as np
+
+from newsfeed import semantic_dedup as sd
+
+SQ_TITLE = "Сад Шевченка у Харкові прикрашають до Нового року (фото)"
+SQ_TEXT = ("В саду Шевченка продовжують монтаж новорічних декорацій. Фахівці Центрального парку прикрашають "
+           "головну ялинку саду, розміщують живі ялинки біля будиночків казкового містечка. Декоратори вже "
+           "прикрасили дерева вздовж озер, нині оздоблюють альтанки. Цього року сад Шевченка буде прикрашений "
+           "в дусі казки «Снігова королева».")
+TG_TITLE = "Комунальники монтують новорічні декорації в саду ім. Шевченка"
+TG_TEXT = ("Комунальники монтують новорічні декорації в саду ім. Шевченка. Зокрема, вони прикрашають головну ялинку "
+           "саду та розміщують живі ялинки біля будинків казкового містечка. Крім того, декоратори вже прикрасили "
+           "дерева вздовж озер і зараз оздоблюють альтанки.")
+FILLER = [
+    (f"Новина {i}", f"Окрема місцева новина номер {i} про дороги, школи, лікарні та транспорт у районі {i}. " * 4)
+    for i in range(40)
+]
+
+
+def _pair(emb_cos: float, a=(TG_TITLE, TG_TEXT), b=(SQ_TITLE, SQ_TEXT), hours: float = 1.7):
+    a_doc = sd.make_doc(1, a[0], a[1], "2026-12-10 11:30:47", "tg-cityrada")
+    b_doc = sd.make_doc(2, b[0], b[1], f"2026-12-10 {int(9 + 49 / 60 + 0.5):02d}:49:00", "status-quo")
+    b_doc.published_at = "2026-12-10 09:49:00" if hours == 1.7 else b_doc.published_at
+    v = np.zeros(8, dtype="float32"); v[0] = 1.0
+    w = np.zeros(8, dtype="float32"); w[0] = emb_cos; w[1] = (1 - emb_cos ** 2) ** 0.5
+    a_doc.emb, b_doc.emb = v, w
+    fill = [sd.make_doc(None, t, x, None) for t, x in FILLER]
+    idf = sd.Idf(fill + [a_doc, b_doc])
+    return a_doc, b_doc, idf
+
+
+def test_abbreviation_does_not_hide_the_name():
+    ents = sd.extract_entities(TG_TITLE, TG_TEXT)
+    assert any(e.startswith("@шевч") for e in ents), ents
+    assert any(e.startswith("@шевч") for e in sd.extract_entities(SQ_TITLE, SQ_TEXT))
+
+
+def test_paraphrased_announcement_is_a_duplicate():
+    a, b, idf = _pair(0.946)
+    out = sd.score_pair(a, b, idf, sd.settings({}))
+    assert out["duplicate"], out
+
+
+def test_lead_rule_catches_close_paraphrase_without_entities():
+    a, b, idf = _pair(0.935)
+    s = sd.settings({})
+    a.ents, b.ents = set(), set()           # even when no shared names are found
+    out = sd.score_pair(a, b, idf, s)
+    assert out["duplicate"] and out["rule"].startswith("lead"), out
+
+
+def test_lead_rule_keeps_distinct_news_apart():
+    s = sd.settings({})
+    a, b, idf = _pair(0.935)
+    a.ents, b.ents = set(), set()
+    # Same embedding closeness but another story about the garden: different lead words
+    other = ("У саду Шевченка відкрили нову дитячу ковзанку",
+             "У саду Шевченка відкрили нову дитячу ковзанку. Вхід безкоштовний для дітей із багатодітних родин, "
+             "працювати вона буде щодня з десятої до двадцятої години, прокат ковзанів коштує сто гривень.")
+    c = sd.make_doc(3, other[0], other[1], "2026-12-10 10:00:00", "other")
+    c.emb = b.emb
+    assert not sd.score_pair(a, c, idf, s)["duplicate"]
+    # Different explicit figures: two reports with different numbers are not merged
+    x = sd.make_doc(4, "Рятувальники ліквідували пожежу в гімназії, постраждали 3 людини",
+                    "Рятувальники ліквідували пожежу в гімназії у Дніпрі. Постраждали 3 людини, залучали 50 рятувальників.", "2026-12-10 10:00:00", "s1")
+    y = sd.make_doc(5, "Рятувальники ліквідували пожежу в гімназії, постраждали 7 людей",
+                    "Рятувальники ліквідували пожежу в гімназії у Дніпрі. Постраждали 7 людей, залучали 80 рятувальників.", "2026-12-10 10:30:00", "s2")
+    x.emb = a.emb; y.emb = b.emb
+    assert sd.lead_match(x, y, idf, s, 0.95, 0.9, 0.5) == ""
+    # too far apart in time
+    assert sd.lead_match(a, b, idf, s, 0.95, 0.9, 30.0) == ""

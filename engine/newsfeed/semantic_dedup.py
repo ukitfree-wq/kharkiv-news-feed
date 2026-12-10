@@ -90,6 +90,7 @@ STOPWORDS = set(
 WORD_RE = re.compile(r"[^\W\d_][\w’'ʼ-]*", re.UNICODE)
 NUM_RE = re.compile(r"(?<![\w.,])(\d{1,3}(?:[ \u00a0]\d{3})+|\d+(?:[.,]\d+)?)(?![\w])")
 DATE_RE = re.compile(r"\b(\d{1,2})(?:-?го)?\s+(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
+ABBR_PREFIX_RE = re.compile(r"(?<![\w’'ʼ])(?:ім|вул|просп|пр|бул|пров|пл|м|с|смт|сел|наб|ш|р-н|обл|ст|о|ак|проф|ген|гр|т|тов)\.\s*$", re.I)
 CAP_RE = re.compile(r"(?<![\w’'ʼ])([A-ZА-ЯІЇЄҐ][a-zа-яіїєґ’'ʼ]{2,}|[A-ZА-ЯІЇЄҐ]{2,6})(?![\w’'ʼ])")
 
 
@@ -558,8 +559,10 @@ def extract_entities(title: str, text: str) -> set[str]:
     for m in CAP_RE.finditer(no_dates):
         start = m.start()
         prefix = no_dates[max(0, start - 3):start]
+        # "ім. Шевченка", "вул. Сумська", "м. Харків": the dot ends an abbreviation, not a sentence.
+        abbr = bool(ABBR_PREFIX_RE.search(no_dates[max(0, start - 8):start]))
         # Skip sentence-initial capitals (ordinary words).
-        if start == 0 or re.search(r"[.!?…:\n«\"“—–-]\s*$", prefix):
+        if not abbr and (start == 0 or re.search(r"[.!?…:\n«\"“—–-]\s*$", prefix)):
             if not m.group(1).isupper():
                 continue
         token = m.group(1)
@@ -584,7 +587,11 @@ class Doc:
     dates: set = field(default_factory=set)  # dates in the title + report (no recaps)
     all_dates: set = field(default_factory=set)  # dates anywhere in the story
     slots: dict = field(default_factory=dict)
+    lead: set = field(default_factory=set)  # content stems of title + first LEAD_CHARS of the text
     emb: object = None
+
+
+LEAD_CHARS = 400
 
 
 def make_doc(key, title: str, text: str, published_at: str | None, source: str = "") -> Doc:
@@ -598,6 +605,7 @@ def make_doc(key, title: str, text: str, published_at: str | None, source: str =
     doc.dates = extract_dates(doc.title + "\n" + report_body(body, published_at))
     doc.all_dates = extract_dates(doc.title + "\n" + body)
     doc.slots = incident_slots(doc.title, body, published_at=published_at)
+    doc.lead = set(content_stems(doc.title)) | set(content_stems(body[:LEAD_CHARS]))
     return doc
 
 
@@ -726,6 +734,17 @@ DEFAULTS = {
     "crime_min_place_jaccard": 0.5,
     "crime_min_facts": 2,
     "crime_max_num_df": 10,
+    # Lead rule (paraphrases of one source post by different outlets): very close
+    # embeddings + the same distinctive title/lead words (place + object + occasion, e.g.
+    # "сад Шевченка" + "ялинка" + "новорічні декорації"), a few hours apart, no conflicting
+    # explicit numbers or dates.
+    "lead_enabled": True,
+    "lead_emb_min": 0.92,
+    "lead_kw_min": 0.55,
+    "lead_max_hours": 12,
+    "lead_min_shared": 3,
+    "lead_min_idf": 2.0,
+    "lead_min_overlap": 0.40,
 }
 
 
@@ -881,6 +900,8 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
             if ok:
                 rule = "crime:" + why
         if not rule:
+            rule = lead_match(a, b, idf, s, emb, kw, hours)
+        if not rule:
             rule = topic_match(a, b, hours, s)
     return {
         "emb": round(emb, 4),
@@ -894,6 +915,29 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
         "duplicate": bool(rule),
         "rule": rule,
     }
+
+
+def lead_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float, hours: float | None) -> str:
+    """Paraphrased copies of one announcement: close embeddings and shared rare lead words."""
+    if not s.get("lead_enabled") or hours is None:
+        return ""
+    if emb < float(s["lead_emb_min"]) or kw < float(s["lead_kw_min"]) or hours > float(s["lead_max_hours"]):
+        return ""
+    shared = {w for w in (a.lead & b.lead) if idf.stem_idf(w) >= float(s["lead_min_idf"])}
+    if len(shared) < int(s["lead_min_shared"]):
+        return ""
+    wa = sum(idf.stem_idf(w) for w in a.lead if idf.stem_idf(w) >= float(s["lead_min_idf"]))
+    wb = sum(idf.stem_idf(w) for w in b.lead if idf.stem_idf(w) >= float(s["lead_min_idf"]))
+    ws = sum(idf.stem_idf(w) for w in shared)
+    denom = min(wa, wb)
+    if not denom or ws / denom < float(s["lead_min_overlap"]):
+        return ""
+    # Different explicit figures (casualties, amounts, addresses with numbers): different stories.
+    na = {e for e in a.ents if e.startswith("#") and len(e[1:].replace(".", "")) >= 2}
+    nb = {e for e in b.ents if e.startswith("#") and len(e[1:].replace(".", "")) >= 2}
+    if na and nb and not (na & nb):
+        return ""
+    return "lead:" + ",".join(sorted(shared)[:5])
 
 
 def topic_match(a: Doc, b: Doc, hours: float | None, s: dict) -> str:
