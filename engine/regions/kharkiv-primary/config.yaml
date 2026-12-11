@@ -28,6 +28,12 @@ max_age_minutes: 180
 future_grace_minutes: 5
 default_timezone: Europe/Kiev
 
+# Minimum source-body length (visible characters after cleanup: without the «Джерело:» line,
+# footers, signatures, image captions and URLs). Items below it leave the feed as
+# not_news:too_short. 0 = rule off. Operational daily summaries are always kept.
+output:
+  min_body_chars: 250
+
 feed_retention:
   max_age_days: 2
   max_items: 30
@@ -103,3 +109,9 @@ paths:
 
 request:
   rss_timeout_seconds: 20
+
+# Forwarded posts: kept only if they mention the region / a place from these lists
+# or carry an incident / local-service signal (newsfeed/primary_filter.py).
+forward_places:
+  keywords_files: [title_keywords.txt]
+  guards_files: [title_guards.txt]

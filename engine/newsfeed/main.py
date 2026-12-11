@@ -1168,6 +1168,47 @@ def main(argv: list[str] | None = None) -> int:
         revalued = backfill_primary_value(conn, _candidates())
         if revalued:
             stats["primary_revalued"] = revalued
+        # Region scope (newsfeed/region_scope.py): national channels must be about the region in
+        # the title / lead; any post about another oblast with no local place is dropped.
+        from newsfeed.region_scope import backfill_region_scope
+
+        scoped = backfill_region_scope(conn, _candidates(), feeds, cfg.get("region_id"))
+        if scoped:
+            stats["primary_off_region"] = scoped
+
+    # Generic, non-local topics (fraud / cyber-fraud warnings, safety reminders, national
+    # how-to programs) with no regional signal in the title or lead (newsfeed/generic_topics.py).
+    # Runs on the output candidates of every regional feed, so stored rows are re-checked too.
+    if (cfg.get("region_id") or "") != "world":
+        from newsfeed.generic_topics import backfill_generic_topics
+
+        generic = backfill_generic_topics(conn, _candidates())
+        if generic:
+            stats["generic_topic"] = generic
+
+    # Minimum source-body length (output.min_body_chars) and follow-up updates of an event that is
+    # already in the feed (newsfeed/min_length.py, newsfeed/update_followup.py). Regional feeds
+    # only (the world feed has no output: section); stored rows are re-checked every run.
+    output_cfg = cfg.get("output") or {}
+    if output_cfg:
+        from newsfeed.min_length import backfill_min_length
+
+        # Per-feed threshold: output.min_body_chars (0 / missing = rule off).
+        min_body_chars = int(output_cfg.get("min_body_chars") or 0)
+        if min_body_chars > 0:
+            short_n = backfill_min_length(conn, _candidates(), min_body_chars)
+            if short_n:
+                stats["too_short_body"] = short_n
+        try:
+            from newsfeed.semantic_dedup import Embedder, settings as semantic_settings
+            from newsfeed.update_followup import backfill_update_followups
+
+            sem_s = semantic_settings((dedup_cfg.get("semantic") or {}))
+            follow = backfill_update_followups(conn, _candidates(), peers, Embedder(sem_s, ROOT), sem_s)
+            if follow:
+                stats["update_followup"] = len(follow)
+        except Exception as exc:  # model unavailable: never stop the feed
+            log.warning("follow-up update check skipped: %s", exc)
 
     # Stories stored before a title/URL exclusion rule was added: drop them too.
     unlisted = backfill_exclusions(conn, title_exclude, url_exclude)

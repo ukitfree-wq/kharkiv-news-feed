@@ -24,6 +24,12 @@ max_age_minutes: 30
 future_grace_minutes: 5
 default_timezone: Europe/Kiev
 
+# Minimum source-body length (visible characters after cleanup: without the «Джерело:» line,
+# footers, signatures, image captions and URLs). Items below it leave the feed as
+# not_news:too_short. 0 = rule off. Operational daily summaries are always kept.
+output:
+  min_body_chars: 250
+
 # Published feed: the newest max_items stories, and none older than
 # max_age_days. Dedup history lives in state.db and is not trimmed by this cap.
 feed_retention:

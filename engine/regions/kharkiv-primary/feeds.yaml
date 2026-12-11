@@ -17,13 +17,16 @@
 #                                                   read with a Kharkiv text filter instead
 #   Facebook pages                                  out of scope
 ##
-# Looked for on 10.12.2026 and not added: Харківські теплові мережі, Харківелектротранс / міський
+# Added 10.12.2026: @teploseti (КП «Харківські теплові мережі», linked from the official site hts.kharkov.ua; posts slowly, the freshness filter handles that).
+# Looked for on 10.12.2026 and not added: Харківелектротранс / міський
 # транспорт, Feldman Ecopark, департаменти освіти / охорони здоров'я / культури, районні адміністрації
 # Харкова, міська МВА (no public official Telegram channel found under the handles tried; the city
 # council's @citykharkivua carries their news). Not official: @mykharkov_info, @lozova_news (media),
 # @kharkiv_pfc (football club). @hrcgm (hydromet centre, forecasts only) is not news.
 
-# Forwards are skipped unless the original channel is listed here; pure non-news
+# Forwarded posts: kept only if they mention the region / a regional place or carry an
+# incident or local-service signal; weather forecasts and national-leadership posts are dropped
+# (newsfeed/primary_filter.forward_skip_reason). Previously: skipped unless the original channel is listed here; pure non-news
 # (greetings, alerts, recruiting, one-liners without facts) is filtered by
 # newsfeed/primary_filter.py.
 
@@ -238,3 +241,94 @@ feeds:
     url: https://t.me/s/borova_gromada
     category: Харківщина
     name: "Telegram-канал Борівської селищної військової адміністрації"
+
+  - id: tg-teploseti
+    type: telegram
+    channel: teploseti
+    url: https://t.me/s/teploseti
+    category: Харків
+    name: "Telegram-канал КП «Харківські теплові мережі»"
+
+  # --- Added 10.12.2026: official channels of hromadas (community councils / military
+  #     administrations / heads of hromadas), each linked from the hromada's official site
+  #     or self-described as official. Sources seen via visti.news citations.
+  #     Not added: @lozova_news (LozovaNews, a media channel; the official Lozova source is
+  #     the hromada head's @Zelenskiy_Sergiy), @hrcgm (hydromet centre, forecasts only),
+  #     @ovidukraine2402 (charity fund), Zmiiv city council RSS (kharkiv-primary is
+  #     Telegram-only: the news-value rules run in the Telegram parser). ---
+  - id: tg-kurylivka
+    type: telegram
+    channel: kurilivka
+    url: https://t.me/s/kurilivka
+    category: Харківщина
+    name: "Telegram-канал Курилівської сільської військової адміністрації"
+
+  - id: tg-lozova-head
+    type: telegram
+    channel: Zelenskiy_Sergiy
+    url: https://t.me/s/Zelenskiy_Sergiy
+    category: Харківщина
+    name: "Telegram-канал голови Лозівської міської територіальної громади Сергія Зеленського"
+
+  - id: tg-liubotyn
+    type: telegram
+    channel: lubotin_miskarada
+    url: https://t.me/s/lubotin_miskarada
+    category: Харківщина
+    name: "Telegram-канал виконкому Люботинської міської ради"
+
+  - id: tg-chuhuiv-rada
+    type: telegram
+    channel: chuhuiv_rada
+    url: https://t.me/s/chuhuiv_rada
+    category: Харківщина
+    name: "Telegram-канал Чугуївської міської ради"
+
+  - id: tg-chuhuiv-mva
+    type: telegram
+    channel: ChugMVA
+    url: https://t.me/s/ChugMVA
+    category: Харківщина
+    name: "Telegram-канал Чугуївської міської військової адміністрації"
+
+  - id: tg-bohodukhiv-rada
+    type: telegram
+    channel: bohodukhivska_miska_rada
+    url: https://t.me/s/bohodukhivska_miska_rada
+    category: Харківщина
+    name: "Telegram-канал Богодухівської міської ради"
+
+  - id: tg-donetska-rada
+    type: telegram
+    channel: DonetsNewsOfficial
+    url: https://t.me/s/DonetsNewsOfficial
+    category: Харківщина
+    name: "Telegram-канал Донецької селищної ради"
+
+  - id: tg-kindrashivka
+    type: telegram
+    channel: kindrashivskagromada
+    url: https://t.me/s/kindrashivskagromada
+    category: Харківщина
+    name: "Telegram-канал Кіндрашівської сільської ради"
+
+  - id: tg-pisochyn
+    type: telegram
+    channel: Pisochingromada
+    url: https://t.me/s/Pisochingromada
+    category: Харківщина
+    name: "Telegram-канал Пісочинської селищної ради"
+
+  - id: tg-oleksiivka
+    type: telegram
+    channel: news_Oleksiyivska_OTG
+    url: https://t.me/s/news_Oleksiyivska_OTG
+    category: Харківщина
+    name: "Telegram-канал Олексіївської сільської ради"
+
+  - id: tg-zlatopil-head
+    type: telegram
+    channel: MykolaBaksheev
+    url: https://t.me/s/MykolaBaksheev
+    category: Харківщина
+    name: "Telegram-канал Златопільського міського голови Миколи Бакшеєва"

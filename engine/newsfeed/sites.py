@@ -377,6 +377,20 @@ SITE_PROFILES: dict[str, dict] = {
         "remove": ['div[style*="background:#eeeeee"]', "p.italic.font-light.text-end", "script", "ins"],
         "drop_text_re": r"^(читати також|читайте також)\s*:",
     },
+    "cpi.org.ua": {
+        # Центр публічних розслідувань (ЦПР, Odesa investigative outlet linked to
+        # Інтент). The article body is div.seo_text inside div.article-block; the
+        # lead photo is the img.img-fluid just above the body. Without this profile
+        # the generic extractor takes the whole page (site menu, the "Додайте ЦПР
+        # до бажаних джерел Google" button, tags and the related-stories sidebar).
+        # Inside the body: grey «Читайте також» boxes and the author link at the end.
+        "strip_comments": True,
+        "name": "Центр публічних розслідувань",
+        "selectors": ["div.seo_text"],
+        "lead_image_selectors": ["div.article-block img.img-fluid"],
+        "remove": ['div[style*="background:#eeeeee"]', 'a[href*="/authors/"]', "script", "ins"],
+        "drop_text_re": r"^(читайте також|читати також)\s*:",
+    },
     "od-news.com": {
         "strip_comments": True,
         "name": "Od-news",
@@ -412,6 +426,22 @@ SITE_PROFILES: dict[str, dict] = {
         "truncate_at_re": r"^читайте також\s*:?\s*$",
         "drop_text_re": r"^(нагадуємо|читайте також|раніше ми писали)\s*:",
         "remove": ["script"],
+    },
+    "od.npu.gov.ua": {
+        # ГУНП в Одеській області (news list read from the public /api/timeline JSON,
+        # newsfeed/json_timeline.py). The article text is div.editor-content; the
+        # prev/next navigation (div.page_nav) and print/share buttons are outside it.
+        # Photos: some body <img> tags carry a bogus data-src (a bare file name ending
+        # in "копия.jpg") that the lazy-load logic prefers over the real src; those are
+        # skipped and the og:image is used as the lead. Other bogus data-src values are
+        # bare file names ("Офіційно.png", "<facebook-id>_n.jpeg"); a data-src without "/"
+        # is dropped so the real src is used (image_url).
+        "strip_comments": True,
+        "name": "Сайт ГУНП в Одеській області",
+        "selectors": ["div.editor-content"],
+        "lead_image_selectors": [],
+        "ignore_bare_lazy_src": True,
+        "remove": ["div.page_nav", "div.btn_action-wrap", "script"],
     },
     "osvita-omr.gov.ua": {
         "strip_comments": True,

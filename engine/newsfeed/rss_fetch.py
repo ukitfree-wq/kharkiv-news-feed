@@ -115,8 +115,19 @@ def fetch_feeds(
             seen_links.add(it["source_url"])
             items.append(it)
 
+    # News-list sources from a public JSON timeline (newsfeed/json_timeline.py).
+    jt_feeds = [f for f in feeds if (f.get("type") or "") == "json_timeline"]
+    if jt_feeds:
+        from newsfeed.json_timeline import fetch_json_timeline_feeds
+
+        for it in fetch_json_timeline_feeds(jt_feeds, session, timeout, telegram_window_minutes, stats):
+            if it["source_url"] in seen_links:
+                continue
+            seen_links.add(it["source_url"])
+            items.append(it)
+
     for feed in feeds:
-        if (feed.get("type") or "") == "telegram":
+        if (feed.get("type") or "") in ("telegram", "json_timeline"):
             continue
         url = feed["url"]
         feed_id = feed.get("id") or url

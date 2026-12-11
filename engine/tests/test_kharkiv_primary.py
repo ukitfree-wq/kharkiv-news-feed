@@ -87,11 +87,12 @@ def test_parse_video_thumb_and_embed_url():
     assert "<p>https://t.me/DSNS_Kharkiv/102</p>" in pre["content_html"]
 
 
-def test_forwards_skipped_unless_listed():
+def test_forwards_are_judged_like_original_posts():
     listed = listed_channels([FEED, {"type": "telegram", "channel": "synegubov", "name": "Telegram-канал Синєгубова"}])
     items = parse_page(_page(_msg(1, NEWS, forwarded=""), _msg(2, NEWS, forwarded="synegubov"),
                              _msg(3, NEWS, forwarded="random_news")), FEED, listed)
-    assert [i["primary_skip"] for i in items] == ["forward:hidden", "", "forward:random_news"]
+    # Forwards are no longer dropped for being forwards: region + value filters decide.
+    assert [i["primary_skip"] for i in items] == ["", "", ""]
 
 
 def test_edited_flag_and_text_only():
@@ -271,7 +272,7 @@ def test_peer_items_drop_old_and_bad_entries():
 
 # ------------------------------------------------------------------ end to end
 def test_end_to_end_with_mocked_channels(tmp_path, monkeypatch):
-    """One run: real news kept (photo + text-only), greeting / forward skipped, an event the
+    """One run: real news kept (photo + text-only + a forwarded post), greeting skipped, an event the
     media feed already has is dropped as a cross-feed duplicate, fingerprints exported."""
     from newsfeed import main as main_mod
     from newsfeed import telegram
@@ -286,7 +287,10 @@ def test_end_to_end_with_mocked_channels(tmp_path, monkeypatch):
                   "з них 12 на ліквідацію пожеж. Піротехніки знешкодили 45 вибухонебезпечних предметів. Постраждалих немає.",
              when=t(20)),
         _msg(203, "Щиро вітаю рятувальників з професійним святом! " + "Дякую за службу. " * 10, when=t(15)),
-        _msg(204, NEWS.replace("Салтівському", "Київському"), when=t(10), forwarded=""),
+        _msg(204, "Харківводоканал відновив водопостачання у двох мікрорайонах Салтівки після аварії на "
+                  "магістральному водогоні. Аварійні бригади замінили пошкоджену ділянку труби, воду подано "
+                  "в житлові будинки. Мешканців просять зливати воду до зникнення каламутності.",
+             when=t(10), forwarded=""),
         _msg(205, media_text, when=t(5), photos=["https://cdn4.telesco.pe/file/b.jpg"]),
     )
     monkeypatch.setattr(telegram.requests.Session, "get",
@@ -320,7 +324,8 @@ def test_end_to_end_with_mocked_channels(tmp_path, monkeypatch):
     parsed = feedparser.parse((tmp_path / "out" / "feed.xml").read_text(encoding="utf-8"))
     assert not parsed.bozo
     links = sorted(e.link for e in parsed.entries)
-    assert links == ["https://t.me/DSNS_Kharkiv/201", "https://t.me/DSNS_Kharkiv/202"]
+    assert links == ["https://t.me/DSNS_Kharkiv/201", "https://t.me/DSNS_Kharkiv/202",
+                     "https://t.me/DSNS_Kharkiv/204"]
     text_only = next(e for e in parsed.entries if e.link.endswith("/202"))
     assert any(tag.term == "без фото" for tag in text_only.tags)
     conn = connect(tmp_path / "state.db")
@@ -328,7 +333,7 @@ def test_end_to_end_with_mocked_channels(tmp_path, monkeypatch):
           for r in conn.execute("SELECT source_url, extraction_status, skip_reason FROM articles")}
     conn.close()
     assert st["203"][0] == NOT_NEWS_STATUS
-    assert st["204"][1] == "forward:hidden"
+    assert not (st["204"][1] or "").startswith("forward")
     assert st["205"][0].startswith("duplicate_") and "cross=kharkiv" in st["205"][1]
     fp = json.loads((tmp_path / "out" / "fp.json").read_text(encoding="utf-8"))
     assert sorted(i["url"] for i in fp["items"]) == links
@@ -544,8 +549,11 @@ def test_odesa_primary_config_and_peers(monkeypatch):
     monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa-primary/config.yaml")
     cfg = load_config()
     feeds = cfg["feeds_enabled"]
-    assert len(feeds) >= 20 and all(f["type"] == "telegram" and f["channel"] for f in feeds)
-    assert len({f["channel"].lower() for f in feeds}) == len(feeds)
+    tg = [f for f in feeds if f["type"] == "telegram"]
+    web = [f for f in feeds if f["type"] == "json_timeline"]
+    assert len(feeds) >= 20 and len(tg) + len(web) == len(feeds)
+    assert all(f["channel"] for f in tg)
+    assert len({f["channel"].lower() for f in tg}) == len(tg)
     assert len({f["id"] for f in feeds}) == len(feeds)
     assert cfg["paths"]["database"].endswith("data/odesa-primary/state.db")
     assert cfg["max_age_minutes"] == 180 and cfg["allow_imageless"] is True
@@ -555,7 +563,10 @@ def test_odesa_primary_config_and_peers(monkeypatch):
     assert cfg["cross_dedup"]["peers"][0]["file"] == "fp/odesa.json"
     assert cfg["cross_dedup"]["export_file"].endswith("odesa-primary/fingerprints.json")
     # every item names its official source
-    assert all(f["name"].startswith("Telegram-канал") for f in feeds)
+    assert all(f["name"].startswith("Telegram-канал") for f in tg)
+    # Website sources of official bodies are attributed «Сайт …».
+    assert all(f["name"].startswith("Сайт ") for f in web)
+    # every item names its official source
 
 
 def test_odesa_media_feed_points_back(monkeypatch):
@@ -569,7 +580,7 @@ def test_odesa_media_feed_points_back(monkeypatch):
 def test_odesa_national_channels_pass_only_odesa_posts(monkeypatch):
     monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa-primary/config.yaml")
     cfg = load_config()
-    national = [f for f in cfg["feeds_enabled"] if f["channel"] in ("dsns_telegram", "UA_National_Police", "SBUkr")]
+    national = [f for f in cfg["feeds_enabled"] if f.get("channel") in ("dsns_telegram", "UA_National_Police", "SBUkr")]
     assert len(national) == 3 and all(f.get("require_text_re") for f in national)
     rx = national[0]["require_text_re"]
     body = "Текст " * 60
@@ -579,7 +590,8 @@ def test_odesa_national_channels_pass_only_odesa_posts(monkeypatch):
         assert primary_skip_reason("Новина " + other, body, require_re=rx) == "off_region", other
 
 
-def test_odesa_value_check_keeps_news_with_footer_links():
+def test_odesa_value_check_keeps_news_with_footer_links(monkeypatch):
+    monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa-primary/config.yaml")
     text = ("Одеса продовжує послідовно очищати міський простір від надмірної кількості рекламних конструкцій, "
             "щоб відкрити для мешканців і гостей міста його архітектуру та позбавити зайвого візуального шуму. "
             "Про те, як саме скорочують кількість білбордів, розповів заступник міського голови в інтерв’ю.\n"
@@ -593,7 +605,8 @@ def test_odesa_value_check_keeps_news_with_footer_links():
     assert primary_skip_reason("10,7 млн медичних послуг надали заклади Одещини", stats) == ""
 
 
-def test_odesa_events_are_not_dropped():
+def test_odesa_events_are_not_dropped(monkeypatch):
+    monkeypatch.setenv("NEWSFEED_CONFIG", "regions/odesa-primary/config.yaml")
     for title, text in [
         ("Ворог атакував Одесу, пошкоджено житлові будинки",
          "У ніч на 10 грудня ворог атакував Одесу ударними дронами. Пошкоджено два приватні житлові будинки, "
@@ -615,3 +628,97 @@ def test_workflow_has_odesa_primary_job_before_odesa():
     assert "FP_DEST: fp/odesa.json" in wf
     assert _re.search(r"update-odesa:\n\s+needs: update-odesa-primary\n\s+if: \$\{\{ !cancelled\(\) \}\}", wf)
     assert "odesa-primary" in (ROOT.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Forwarded posts: middle rule (10.12.2026)
+# ---------------------------------------------------------------------------
+from newsfeed import primary_filter as pf
+from newsfeed.primary_filter import forward_skip_reason
+
+
+def _fwd(monkeypatch, cfg):
+    monkeypatch.setenv("NEWSFEED_CONFIG", cfg)
+    import newsfeed.primary_filter as pf
+    pf._PLACES_CACHE.clear()
+
+
+def test_forward_rule_odesa_keeps_local_lists_and_drops_leadership_and_campaigns(monkeypatch):
+    _fwd(monkeypatch, "regions/odesa-primary/config.yaml")
+    tanker = ("22 листопада на період відсутності водопостачання автоцистерни з водою з 9:00 будуть розміщені "
+              "за такими адресами:\nКиївський район:\nВул. Корольова, 9\nХаджибейський район:\nТираспольське шосе, 25")
+    roads = ("До уваги водіїв!\nСьогодні, 8 грудня, дорожні роботи заплановані на таких вулицях:\n"
+             "вул. Євгена Танцюри № 66, 70\nвул. Жоліо-Кюрі № 20, 22а, 24")
+    assert forward_skip_reason("Автоцистерни з водою", tanker) == ""
+    assert forward_skip_reason("До уваги водіїв!", roads) == ""
+    assert forward_skip_reason("Провів селектор. Перше – це енергетика",
+                               "Провів селектор. Перше – це енергетика. Проблеми в Харківській області.") == "forward:leadership"
+    assert forward_skip_reason("Поспілкувалися з медіа разом із Прем’єр-міністром Фінляндії Петтері Орпо",
+                               "Поспілкувалися з медіа разом із Прем’єр-міністром Фінляндії.") == "forward:leadership"
+    assert forward_skip_reason("Що забереш собі цієї зими?", "Що забереш собі цієї зими? Тож подумай.") == "forward:no_region_signal"
+
+
+def test_forward_rule_kharkiv_keeps_strikes_and_evacuation_drops_weather(monkeypatch):
+    _fwd(monkeypatch, "regions/kharkiv-primary/config.yaml")
+    assert forward_skip_reason(
+        "Ворог завдав двох ударів по території Волохово-Ярського старостинського округу",
+        "Ворог завдав двох ударів по території Волохово-Ярського старостинського округу. Попередньо без постраждалих.") == ""
+    assert forward_skip_reason(
+        "Триває евакуація жителів із населених пунктів Борівської громади",
+        "Триває евакуація жителів із населених пунктів Борівської громади.") == ""
+    for t in ("Прогноз погоди на день по місту Харків 8 грудня",
+              "Прогноз погоди по Харківщині",
+              "Попередження про небезпечні метеорологічні явища по Харківщині 9 грудня"):
+        assert forward_skip_reason(t, t + " Хмарна погода. Сніг.") == "forward:weather", t
+    assert forward_skip_reason("Провів селектор. Перше – це енергетика",
+                               "Провів селектор. Внаслідок обстрілів є проблеми в Харківській області.") == "forward:leadership"
+
+
+def test_forward_rule_applied_only_to_forwarded_posts(monkeypatch):
+    _fwd(monkeypatch, "regions/kharkiv-primary/config.yaml")
+    plain = "Що забереш собі цієї зими? Тож подумай, що тебе може врятувати в темні і холодні часи, та додавай це у своє життя."
+    items = parse_page(_page(_msg(1, plain), _msg(2, plain, forwarded="")), FEED, {})
+    assert items[0]["primary_skip"] != "forward:no_region_signal"
+    assert items[1]["primary_skip"] == "forward:no_region_signal"
+
+
+def test_kharkiv_region_place_list_filter(monkeypatch):
+    # require_region_places (added for @UZprymisky, since removed from the feeds): national
+    # bulletins pass only when they mention a Kharkiv place; "Київська область" is guarded.
+    _fwd(monkeypatch, "regions/kharkiv-primary/config.yaml")
+    body = "Текст " * 60
+    kh = "Затримки приміських поїздів\nХарківська область\n6694 Берестин → Харків-Пас. затримка 1 год"
+    kyiv = "Затримки приміських поїздів\nКиївська область\n7037 Київ-Пас. → Житомир затримка 24 хв"
+    assert primary_skip_reason("Затримки", kh + body, require_region_places=True) != "off_region"
+    assert primary_skip_reason("Затримки", kyiv + body, require_region_places=True) == "off_region"
+    assert primary_skip_reason("Затримки", kyiv + body) != "off_region"
+
+
+# Job-vacancy posts (11.12.2026): «„Газмережі“ шукають слюсарів (частина ІІ)», t.me/khgas_naftogaz/2177.
+GAS_VACANCY_TITLE = "«Газмережі» шукають слюсарів (частина ІІ)"
+GAS_VACANCY_TEXT = GAS_VACANCY_TITLE + "\n" + (
+    "→ Запорізька філія – 067 616 94 09\nСлюсар з експлуатації та ремонту газового устаткування\n"
+    "→ Київська філія\nБіла Церква – 096 967 82 45\nСлюсар з експлуатації та ремонту підземних газопроводів\n"
+    "Бровари та Бориспіль – 067 865 92 92\nСлюсар з експлуатації та ремонту газового устаткування\n"
+    "→ Харківська філія\nБогодухівська дільниця – 067 247 50 06\n"
+    "Слюсар з експлуатації та ремонту газового устаткування 4-го розряду")
+
+
+def test_vacancy_title_dropped():
+    assert pf.vacancy_reason(GAS_VACANCY_TITLE, GAS_VACANCY_TEXT) == "not_news:recruiting"
+    assert pf.value_skip_reason(GAS_VACANCY_TITLE, GAS_VACANCY_TEXT) == "not_news:recruiting"
+
+
+def test_vacancy_list_in_body_dropped():
+    text = ("Робота для вас\nВакансії підприємства:\nДільниця 1 – 067 111 22 33\n"
+            "Дільниця 2 – 067 222 33 44\nДільниця 3 – 067 333 44 55\nНадсилайте резюме.")
+    assert pf.vacancy_reason("Робота для вас", text) == "not_news:recruiting"
+
+
+@pytest.mark.parametrize("title", [
+    "Ми розшукали водія, який збив пішохода та втік з місця ДТП",
+    "Поліцейські розшукують зниклого чоловіка у Куп'янську",
+    "У Харкові шукають родичів літньої жінки, яка загубилася",
+])
+def test_search_for_people_is_not_a_vacancy(title):
+    assert pf.vacancy_reason(title, title + "\nПоліція встановлює обставини.") == ""

@@ -13,9 +13,9 @@ so the pipeline never scrapes t.me itself:
 * attribution: ``publisher`` = «Telegram-канал …» (RSS <source>, dc:creator) and
   a final paragraph «Джерело: <a href=post>Telegram-канал …</a>».
 
-Forwards are skipped unless the original channel is on the source list (its
-name is often hidden in the preview; then the post is skipped: the original,
-if listed, is read directly). Non-news posts are marked by
+Forwarded posts are kept only if they mention the region / a regional place or
+carry an incident / local-service signal (forward_skip_reason); one copied from a
+channel we also read directly is merged by dedup. Non-news posts are marked by
 ``newsfeed.primary_filter`` and stored with a terminal status.
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-from newsfeed.primary_filter import primary_skip_reason
+from newsfeed.primary_filter import forward_skip_reason, primary_skip_reason
 
 log = logging.getLogger(__name__)
 
@@ -259,17 +259,6 @@ def channel_of(feed: dict) -> str:
     return ch
 
 
-def _forward_origin(msg: Tag) -> tuple[bool, str, str]:
-    fw = msg.select_one(".tgme_widget_message_forwarded_from")
-    if fw is None:
-        return False, "", ""
-    a = fw.select_one("a")
-    href = (a.get("href") if a is not None else "") or ""
-    m = re.search(r"t\.me/([A-Za-z0-9_]+)", href)
-    name = fw.select_one(".tgme_widget_message_forwarded_from_name")
-    return True, (m.group(1) if m else ""), " ".join((name.get_text(" ", strip=True) if name else "").split())
-
-
 def _link_texts(lines) -> list[str]:
     """Visible texts of inline links in the post (for the news-value check)."""
     out: list[str] = []
@@ -337,23 +326,21 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
     parts.append(f'<p>{SOURCE_PREFIX} <a href="{post_url}">{htmllib.escape(label, quote=False)}</a></p>')
     content_html = "\n".join(parts)
 
-    forwarded, fw_channel, fw_name = _forward_origin(msg)
     skip = ""
-    if forwarded:
-        listed = listed or {}
-        names = [n.lower() for n in listed.values() if n]
-        low = fw_name.lower()
-        ok = bool(fw_channel and fw_channel.lower() in listed) or bool(
-            low and any(low == n or (len(low) > 8 and (low in n or n in low)) for n in names)
-        )
-        if not ok:
-            skip = "forward:" + (fw_channel or fw_name or "hidden")
+    # Forwarded posts: middle rule. Kept only when they mention the region / a place of the
+    # region or carry an incident / local-service signal, and are not a generic weather
+    # forecast or a national-leadership post (newsfeed/primary_filter.forward_skip_reason).
+    # A forward copied from a channel we also read directly is merged by dedup. Attribution
+    # stays with the forwarding official channel (post URL and «Джерело:» line).
+    if msg.select_one(".tgme_widget_message_forwarded_from") is not None:
+        skip = forward_skip_reason(title, content_text)
     if not skip:
         skip = primary_skip_reason(
             title=title,
             text=content_text,
             n_images=len(images),
             require_re=feed.get("require_text_re") or "",
+            require_region_places=bool(feed.get("require_region_places")),
             link_texts=_link_texts(lines),
             n_buttons=len(msg.select(".tgme_widget_message_inline_button")),
         )

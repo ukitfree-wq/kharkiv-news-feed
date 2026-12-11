@@ -118,6 +118,9 @@ def _normalize_feed(entry: Any, index: int) -> dict[str, Any] | None:
         **({"type": str(entry["type"])} if entry.get("type") else {}),
         **({"channel": str(entry["channel"])} if entry.get("channel") else {}),
         **({"require_text_re": str(entry["require_text_re"])} if entry.get("require_text_re") else {}),
+        # `require_region_places: true`: same idea, but against the region's full place list
+        # (forward_places keywords + guards) instead of a hand-written regex.
+        **({"require_region_places": True} if entry.get("require_region_places") else {}),
     }
 
 

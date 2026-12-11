@@ -22,7 +22,9 @@
 #   @odesa_dtek, @warning_odesa-type bots   unofficial / analytical / alert-only: not used
 #   od.dsns.gov.ua            HTTP 403; omr.gov.ua HTTP 503
 #
-# Forwards are skipped unless the original channel is listed here; non-news (greetings,
+# Forwarded posts: kept only if they mention the region / a regional place or carry an
+# incident or local-service signal; weather forecasts and national-leadership posts are dropped
+# (newsfeed/primary_filter.forward_skip_reason). Previously: skipped unless the original channel is listed here; non-news (greetings,
 # alerts, recruiting, menus and directories, how-to posts) is filtered by
 # newsfeed/primary_filter.py.
 
@@ -205,3 +207,12 @@ feeds:
     category: Одещина
     name: "Telegram-канал Маяківської сільської територіальної громади"
 
+  # ГУНП в Одеській області: the website has no RSS (/rss, /feed = 404); its /timeline
+  # page loads the news list from the public JSON /api/timeline, read by
+  # newsfeed/json_timeline.py (type: json_timeline). Article pages: sites.py profile
+  # "od.npu.gov.ua". Added 10.12.2026.
+  - id: web-gunp-odesa
+    type: json_timeline
+    url: https://od.npu.gov.ua/api/timeline
+    category: Одещина
+    name: "Сайт ГУНП в Одеській області"

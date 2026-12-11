@@ -149,7 +149,7 @@ mkdir -p "$(dirname "$FEED_DEST")"
 cp -f "$FEED_SRC" "$FEED_DEST"
 sync_images
 sync_fingerprints
-items=$(grep -o '<item[ >]' "$FEED_DEST" | wc -l)
+items=$( (grep -o '<item[ >]' "$FEED_DEST" || true) | wc -l)
 when="$(kiev_now) Europe/Kiev"
 
 # Commits after the last one that touched the workflow files are feed updates
