@@ -9,10 +9,40 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 11 Dec 2026 22:40:52 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 22:43:42 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Доставляли ліки дроном: історія порятунку кошеняти на передовій у Харківській області</title>
+<link>https://sq.com.ua/ukr/novini/12.12.2026/dostavlyali-liki-dronom-istoriya-poryatunku-kosenyati-na-peredovii-u-xarkivskii-oblasti</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/12.12.2026/dostavlyali-liki-dronom-istoriya-poryatunku-kosenyati-na-peredovii-u-xarkivskii-oblasti</guid>
+<pubDate>Fri, 11 Dec 2026 22:42:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/12.12.2026/dostavlyali-liki-dronom-istoriya-poryatunku-kosenyati-na-peredovii-u-xarkivskii-oblasti">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/12/11/fdf3ba9fa035e627-sq.jpg"/></p>
+<div><p>Прикордонники бригади «Гарт», які воюють у Харківській області, врятували кошеня. Тварину назвали Піпеткою, вилікували та залишили жити на позиції після того, як його котяча родина загинула внаслідок російського обстрілу.</p>
+<p>Як <a href="https://suspilne.media/kharkiv/1464311-vtrativ-kotacu-rodinu-ta-zive-z-vijskovim-istoria-kosenati-pipetki-ake-vratuvali-prikordonniki-na-harkivsini/?utm_source=copylink&amp;utm_medium=ps">розповів</a> в ефірі «Суспільне Студія» начальник групи взаємодії зі ЗМІ бригади «Гарт» Олександр Даниленко, кошеня самостійно підійшло до прикордонників. У нього було дуже багато бліх, тому бійці вирішили його вилікувати. Ліки на позицію доставляли за допомогою безпілотника-бомбера.</p>
+<p>Військові сподівалися, що Піпетка зможе возз’єднатися зі своєю котячою родиною. Однак позицію обстріляли російські війська. Кішка та інші кошенята загинули.</p>
+<blockquote>
+<p>«Але Піпетка не залишився сам — він тепер із нашими хлопцями», — розповів Даниленко.</p>
+</blockquote>
+<p><img alt="" src="https://www.sq.com.ua/img/news/2026/12/12/e0b5ec4044aac09d(1).jpg"/></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.sq.com.ua/img/news/2026/12/11/fdf3ba9fa035e627-sq.jpg"/></p>
+<div><p>Прикордонники бригади «Гарт», які воюють у Харківській області, врятували кошеня. Тварину назвали Піпеткою, вилікували та залишили жити на позиції після того, як його котяча родина загинула внаслідок російського обстрілу.</p>
+<p>Як <a href="https://suspilne.media/kharkiv/1464311-vtrativ-kotacu-rodinu-ta-zive-z-vijskovim-istoria-kosenati-pipetki-ake-vratuvali-prikordonniki-na-harkivsini/?utm_source=copylink&amp;utm_medium=ps">розповів</a> в ефірі «Суспільне Студія» начальник групи взаємодії зі ЗМІ бригади «Гарт» Олександр Даниленко, кошеня самостійно підійшло до прикордонників. У нього було дуже багато бліх, тому бійці вирішили його вилікувати. Ліки на позицію доставляли за допомогою безпілотника-бомбера.</p>
+<p>Військові сподівалися, що Піпетка зможе возз’єднатися зі своєю котячою родиною. Однак позицію обстріляли російські війська. Кішка та інші кошенята загинули.</p>
+<blockquote>
+<p>«Але Піпетка не залишився сам — він тепер із нашими хлопцями», — розповів Даниленко.</p>
+</blockquote>
+<p><img alt="" src="https://www.sq.com.ua/img/news/2026/12/12/e0b5ec4044aac09d(1).jpg"/></p></div>]]></content:encoded>
+<enclosure url="https://www.sq.com.ua/img/news/2026/12/11/fdf3ba9fa035e627-sq.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://www.sq.com.ua/img/news/2026/12/11/fdf3ba9fa035e627-sq.jpg"/>
+<media:content url="https://www.sq.com.ua/img/news/2026/12/11/fdf3ba9fa035e627-sq.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://www.sq.com.ua/img/news/2026/12/12/e0b5ec4044aac09d(1).jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Трагедія в Запоріжжі, ракети по Харкову та масований удар – підсумки 11 грудня</title>
 <link>https://objectiv.tv/uk/objectively/2026/12/11/tragediya-v-zaporizhzhi-raketi-po-harkovu-ta-masovanij-udar-pidsumki-11-grudnya</link>
@@ -1470,25 +1500,6 @@
 <enclosure url="https://atn.ua/assets/uploads/2024/01/pohoda-tuman-1.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://atn.ua/assets/uploads/2024/01/pohoda-tuman-1.jpg"/>
 <media:content url="https://atn.ua/assets/uploads/2024/01/pohoda-tuman-1.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Стихійне звалище знайшли на Харківщині: територію перевірили фахівці (фото)</title>
-<link>https://objectiv.tv/uk/objectively/2026/12/11/stihijne-zvalishhe-znajshli-na-harkivshhini-teritoriyu-perevirili-fahivtsi-foto</link>
-<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/11/stihijne-zvalishhe-znajshli-na-harkivshhini-teritoriyu-perevirili-fahivtsi-foto</guid>
-<pubDate>Fri, 11 Dec 2026 11:11:12 +0000</pubDate>
-<dc:creator>МГ «Обʼєктив»</dc:creator>
-<source url="https://objectiv.tv/uk/objectively/2026/12/11/stihijne-zvalishhe-znajshli-na-harkivshhini-teritoriyu-perevirili-fahivtsi-foto">МГ «Обʼєктив»</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/fe6b987ec4c0666aa664.webp"/></p>
-<div><p><em>На території селища Кегичівка виявили стихійне звалище побутових відходів. Фахівці вже обстежили територію та надали рекомендації щодо її очищення.</em></p><p>Як <a href="https://kh-consumer.gov.ua/новини/у-кегичівці-обстежили-територію-за-по">повідомили</a> в ГУ Держпродспоживслужби в Харківській області, за результатами обстеження встановлено наявність безхазяйних відходів.</p><p>“Надано рекомендації щодо їх безпечного вивезення та дезінфекції території з метою уникнення спалаху хвороб чи отруєнь”, – йдеться у повідомленні.</p><figure><img alt="свалка на Харьковщине" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/f041052700853212a71c.webp"/><figcaption>Фото: ГУ Держпродспоживслужби в Харківській області</figcaption></figure><figure><img alt="свалка на Харьковщине" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/58b7f5bd12c8acc59cc8.webp"/><figcaption>Фото: ГУ Держпродспоживслужби в Харківській області</figcaption></figure><p>Нагадаємо, <a href="https://www.objectiv.tv/uk/objectively/2026/07/24/masshtabne-zvalishhe-viyavili-u-harkovi-zbitki-86-mln-grn-kogo-pidozryuyut/">двох колишніх посадовців АТ «Укрзалізниця» підозрюють у забрудненні земель в Харкові.</a> За даними Харківської обласної прокуратури, фігуранти відповідали за поводження з відходами, але упродовж лютого 2024 – січня 2026 року вони не організували своєчасне вивезення сміття на спеціалізовані полігони. Збитки оцінили у 86 млн грн.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/fe6b987ec4c0666aa664.webp"/></p>
-<div><p><em>На території селища Кегичівка виявили стихійне звалище побутових відходів. Фахівці вже обстежили територію та надали рекомендації щодо її очищення.</em></p><p>Як <a href="https://kh-consumer.gov.ua/новини/у-кегичівці-обстежили-територію-за-по">повідомили</a> в ГУ Держпродспоживслужби в Харківській області, за результатами обстеження встановлено наявність безхазяйних відходів.</p><p>“Надано рекомендації щодо їх безпечного вивезення та дезінфекції території з метою уникнення спалаху хвороб чи отруєнь”, – йдеться у повідомленні.</p><figure><img alt="свалка на Харьковщине" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/f041052700853212a71c.webp"/><figcaption>Фото: ГУ Держпродспоживслужби в Харківській області</figcaption></figure><figure><img alt="свалка на Харьковщине" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/58b7f5bd12c8acc59cc8.webp"/><figcaption>Фото: ГУ Держпродспоживслужби в Харківській області</figcaption></figure><p>Нагадаємо, <a href="https://www.objectiv.tv/uk/objectively/2026/07/24/masshtabne-zvalishhe-viyavili-u-harkovi-zbitki-86-mln-grn-kogo-pidozryuyut/">двох колишніх посадовців АТ «Укрзалізниця» підозрюють у забрудненні земель в Харкові.</a> За даними Харківської обласної прокуратури, фігуранти відповідали за поводження з відходами, але упродовж лютого 2024 – січня 2026 року вони не організували своєчасне вивезення сміття на спеціалізовані полігони. Збитки оцінили у 86 млн грн.</p></div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/fe6b987ec4c0666aa664.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/fe6b987ec4c0666aa664.webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/fe6b987ec4c0666aa664.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/f041052700853212a71c.webp" medium="image" type="image/webp"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/58b7f5bd12c8acc59cc8.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
