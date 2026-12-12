@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 12 Dec 2026 12:31:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 12:33:53 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -183,43 +183,6 @@
 <enclosure url="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/c0c/cbc/6b1c0ccbc1ce3843576662.jpeg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/c0c/cbc/6b1c0ccbc1ce3843576662.jpeg"/>
 <media:content url="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/c0c/cbc/6b1c0ccbc1ce3843576662.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Власна справа, яка допомагає дітям розвиватися!</title>
-<link>https://t.me/odesaoda/17929</link>
-<guid isPermaLink="true">https://t.me/odesaoda/17929</guid>
-<pubDate>Sat, 12 Dec 2026 09:33:19 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/odesaoda/17929">Telegram-канал Одеської обласної військової адміністрації</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8807eb3ced0e7e6423b7.jpg"/></p>
-<p>Власна справа, яка допомагає дітям розвиватися!</p>
-<p>Практикуюча логопединя-дефектологиня, нейропсихологиня та співзасновниця одеського корекційного центру «Ритм» отримала 500 тисяч гривень за грантовою програмою «Власна справа».</p>
-<p>Головна мета підприємиці - підвищити якість надання послуг та створити ще більше можливостей для розвитку дітей.</p>
-<p>Завдяки грантовій підтримці вона вже придбала дві методики для оцінювання загального розвитку дитини, а також планує поповнити центр сучасними корекційними та розвивальними матеріалами.</p>
-<p>Майбутнім грантоотримувачам підприємиця радить уважно вивчати умови програми, оцінювати власні можливості та завчасно планувати закупівлі.</p>
-<p>Кожна грантова історія - це не лише розвиток бізнесу, а й можливість змінювати життя інших на краще.</p>
-<p>Бажаєте отримати грант? Звертайтесь до Одеського обласного центру зайнятості за посиланням:</p>
-
-<p>https://t.me/odesaoda/17929</p>
-
-<p>Джерело: <a href="https://t.me/odesaoda/17929">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8807eb3ced0e7e6423b7.jpg"/></p>
-<p>Власна справа, яка допомагає дітям розвиватися!</p>
-<p>Практикуюча логопединя-дефектологиня, нейропсихологиня та співзасновниця одеського корекційного центру «Ритм» отримала 500 тисяч гривень за грантовою програмою «Власна справа».</p>
-<p>Головна мета підприємиці - підвищити якість надання послуг та створити ще більше можливостей для розвитку дітей.</p>
-<p>Завдяки грантовій підтримці вона вже придбала дві методики для оцінювання загального розвитку дитини, а також планує поповнити центр сучасними корекційними та розвивальними матеріалами.</p>
-<p>Майбутнім грантоотримувачам підприємиця радить уважно вивчати умови програми, оцінювати власні можливості та завчасно планувати закупівлі.</p>
-<p>Кожна грантова історія - це не лише розвиток бізнесу, а й можливість змінювати життя інших на краще.</p>
-<p>Бажаєте отримати грант? Звертайтесь до Одеського обласного центру зайнятості за посиланням:</p>
-
-<p>https://t.me/odesaoda/17929</p>
-
-<p>Джерело: <a href="https://t.me/odesaoda/17929">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8807eb3ced0e7e6423b7.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8807eb3ced0e7e6423b7.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8807eb3ced0e7e6423b7.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
