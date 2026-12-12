@@ -9,10 +9,31 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 12 Dec 2026 07:28:04 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 07:31:48 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Львівщині вогнеборці боролися з пожежею</title>
+<link>https://varta1.com.ua/news/na-lvivshchyni-vohnebortsi-borolysia-z-masshtabnoiu-pozezeiu_415835.html</link>
+<guid isPermaLink="true">https://varta1.com.ua/news/na-lvivshchyni-vohnebortsi-borolysia-z-masshtabnoiu-pozezeiu_415835.html</guid>
+<pubDate>Sat, 12 Dec 2026 07:30:00 +0000</pubDate>
+<dc:creator>Варта 1</dc:creator>
+<source url="https://varta1.com.ua/news/na-lvivshchyni-vohnebortsi-borolysia-z-masshtabnoiu-pozezeiu_415835.html">Варта 1</source>
+<category>Львівщина</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/c1/53/c1534e2686im4e9e8f6b1675ceebec32jvlcd1gkbu9ikon_image.jpg"/></p>
+<div>
+<p><span>Увечері 11 грудня в селі Сокільники Львівського району спалахнула дровітня. Повідомлення про займання надійшло на лінію «101» о 20:52.</span></p><p><span>Про це </span><a href="https://www.facebook.com/share/p/1AFYcwxCYB/"><span>інформує</span></a><span> Головне управління ДСНС України у Львівськй області.</span></p><p><span>Коли підрозділи ДСНС прибули за викликом, вогонь уже встиг повністю охопити будівлю. Рятувальникам знадобилося трохи більше ніж 40 хвилин, аби повністю приборкати полум'я — о 21:34 займання ліквідували. На щастя, інцидент минув без потерпілих.</span></p><p><span>Нагадаємо, нещодавно ми також </span><a href="https://varta1.com.ua/news/u-lvovi-pozeza-okhopyla-kvartyru-zytlovoho-budynku_415789.html"><span>писали</span></a><span> про те, що у Львові пожежа охопила квартиру житлового будинку.</span></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/c1/53/c1534e2686im4e9e8f6b1675ceebec32jvlcd1gkbu9ikon_image.jpg"/></p>
+<div>
+<p><span>Увечері 11 грудня в селі Сокільники Львівського району спалахнула дровітня. Повідомлення про займання надійшло на лінію «101» о 20:52.</span></p><p><span>Про це </span><a href="https://www.facebook.com/share/p/1AFYcwxCYB/"><span>інформує</span></a><span> Головне управління ДСНС України у Львівськй області.</span></p><p><span>Коли підрозділи ДСНС прибули за викликом, вогонь уже встиг повністю охопити будівлю. Рятувальникам знадобилося трохи більше ніж 40 хвилин, аби повністю приборкати полум'я — о 21:34 займання ліквідували. На щастя, інцидент минув без потерпілих.</span></p><p><span>Нагадаємо, нещодавно ми також </span><a href="https://varta1.com.ua/news/u-lvovi-pozeza-okhopyla-kvartyru-zytlovoho-budynku_415789.html"><span>писали</span></a><span> про те, що у Львові пожежа охопила квартиру житлового будинку.</span></p>
+</div>]]></content:encoded>
+<enclosure url="https://varta1.com.ua/uploads/media/images/image/c1/53/c1534e2686im4e9e8f6b1675ceebec32jvlcd1gkbu9ikon_image.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://varta1.com.ua/uploads/media/images/image/c1/53/c1534e2686im4e9e8f6b1675ceebec32jvlcd1gkbu9ikon_image.jpg"/>
+<media:content url="https://varta1.com.ua/uploads/media/images/image/c1/53/c1534e2686im4e9e8f6b1675ceebec32jvlcd1gkbu9ikon_image.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Три підчерги без вимкнень. Оновлений графік відключення електроенергії на Львівщині 12 грудня</title>
 <link>https://dailylviv.com/news/enerhetyka/hrafik-vidklyuchennya-elektroenerhiyi-na-lvivshchyni-12-hrudnya-201118-7446</link>
@@ -1884,97 +1905,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/f7844a76c495be2bff25.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/f7844a76c495be2bff25.webp"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/f7844a76c495be2bff25.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>У Східницькій громаді пояснили, хто відповідає за розчищення доріг від снігу</title>
-<link>https://leopolis.news/u-shidnyczkij-gromadi-poyasnyly-hto-vidpovidaye-za-rozchyshhennya-dorig-vid-snigu</link>
-<guid isPermaLink="true">https://leopolis.news/u-shidnyczkij-gromadi-poyasnyly-hto-vidpovidaye-za-rozchyshhennya-dorig-vid-snigu</guid>
-<pubDate>Fri, 11 Dec 2026 15:19:00 +0000</pubDate>
-<dc:creator>Leopolis.news</dc:creator>
-<source url="https://leopolis.news/u-shidnyczkij-gromadi-poyasnyly-hto-vidpovidaye-za-rozchyshhennya-dorig-vid-snigu">Leopolis.news</source>
-<category>Львівщина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2026/12/pogoda_snig_doroga_goru.jpg"/></p>
-<div>
-<h2>У Східницькій громаді комунальні служби поступово розчищають дороги від снігу. Насамперед техніка працює на центральних вулицях та основних автошляхах із найбільш інтенсивним рухом, після чого переходить до менших вулиць і провулків. Водночас не всі дороги на території громади перебувають у підпорядкуванні селищної ради.</h2>
-<p>Про це <a href="https://www.facebook.com/skhidnytsiagov/posts/pfbid0PoSLjFEWvXAdQsLi2wGyzkaJA1pVyF4fg5UbhPe31mBZePK8omUMZ4QonRqv8bAql">повідомили</a> у Східницькій селищній раді.</p>
-<p>До зимового прибирання залучені працівники КП «Господарник». Вони відповідають за утримання, поточний ремонт і розчищення від снігу комунальних вулиць у Східниці, Підбужі, Перепростині та інших населених пунктах громади. Водночас транзитні автошляхи належать до інших категорій доріг і мають окремих балансоутримувачів.</p>
-<p>У селищній раді пояснили, що дороги на території громади поділяються на три категорії.</p>
-<ol>
-<li><strong> Комунальні дороги</strong></li>
-</ol>
-<p>Це внутрішні вулиці та дороги населених пунктів громади. За їхнє утримання відповідає КП «Господарник», яке підпорядковується Східницькій селищній раді.</p>
-<ol>
-<li><strong> Автомобільні дороги загального користування місцевого значення</strong></li>
-</ol>
-<p>Ці автошляхи з’єднують населені пункти між собою та перебувають на балансі Департаменту дорожнього господарства Львівської ОВА.</p>
-<p>До них належать напрямки:</p>
-<ul>
-<li>Східниця — Підбуж;</li>
-<li>Новий Кропивник — Ясениця через Коритище та Ластівку;</li>
-<li>Смільна — Залокоть;</li>
-<li>Стрілки — Новий Кропивник через Жданівку, Смільну, Бистрицю-Гірську та Старий Кропивник;</li>
-<li>Рибник — Довге;</li>
-<li>Сторона — Підбуж.</li>
-</ul>
-<p>У селищній раді наголошують, що замовником робіт на таких дорогах виступає область. Тому громада не може самостійно спрямовувати кошти місцевого бюджету на їхній капітальний ремонт без відповідних процедур співфінансування.</p>
-<ol>
-<li><strong> Автомобільні дороги загального користування державного значення</strong></li>
-</ol>
-<p>Ці шляхи перебувають на балансі Служби відновлення та розвитку інфраструктури у Львівській області. Їхнє утримання та ремонт фінансують із державного бюджету.</p>
-<p>Через територію громади проходять такі траси:</p>
-<ul>
-<li>Т-14-02 Східниця — Пісочна, зокрема ділянка Східниця — Борислав через Бухівський перевал;</li>
-<li>Т-14-09 Східниця — Верхнє Синьовидне;</li>
-<li>Т-14-12 Турка — Східниця.</li>
-</ul>
-<p><strong>Куди звертатися у разі проблем із дорогами?</strong></p>
-<p>Якщо йдеться про внутрішні вулиці населених пунктів, мешканцям радять звертатися до Східницької селищної ради, старостату свого округу або безпосередньо до КП «Господарник».</p>
-<p>Щодо міжсільських доріг і державних трас звернення потрібно скеровувати до Львівської ОВА через гарячу лінію області за номерами 112 або 16-84, а також до Служби відновлення та розвитку інфраструктури у Львівській області.</p>
-<p>У селищній раді просять мешканців із розумінням поставитися до почерговості робіт і наголошують, що комунальні служби докладають зусиль, аби поступово забезпечити безпечне пересування територією громади.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2026/12/pogoda_snig_doroga_goru.jpg"/></p>
-<div>
-<h2>У Східницькій громаді комунальні служби поступово розчищають дороги від снігу. Насамперед техніка працює на центральних вулицях та основних автошляхах із найбільш інтенсивним рухом, після чого переходить до менших вулиць і провулків. Водночас не всі дороги на території громади перебувають у підпорядкуванні селищної ради.</h2>
-<p>Про це <a href="https://www.facebook.com/skhidnytsiagov/posts/pfbid0PoSLjFEWvXAdQsLi2wGyzkaJA1pVyF4fg5UbhPe31mBZePK8omUMZ4QonRqv8bAql">повідомили</a> у Східницькій селищній раді.</p>
-<p>До зимового прибирання залучені працівники КП «Господарник». Вони відповідають за утримання, поточний ремонт і розчищення від снігу комунальних вулиць у Східниці, Підбужі, Перепростині та інших населених пунктах громади. Водночас транзитні автошляхи належать до інших категорій доріг і мають окремих балансоутримувачів.</p>
-<p>У селищній раді пояснили, що дороги на території громади поділяються на три категорії.</p>
-<ol>
-<li><strong> Комунальні дороги</strong></li>
-</ol>
-<p>Це внутрішні вулиці та дороги населених пунктів громади. За їхнє утримання відповідає КП «Господарник», яке підпорядковується Східницькій селищній раді.</p>
-<ol>
-<li><strong> Автомобільні дороги загального користування місцевого значення</strong></li>
-</ol>
-<p>Ці автошляхи з’єднують населені пункти між собою та перебувають на балансі Департаменту дорожнього господарства Львівської ОВА.</p>
-<p>До них належать напрямки:</p>
-<ul>
-<li>Східниця — Підбуж;</li>
-<li>Новий Кропивник — Ясениця через Коритище та Ластівку;</li>
-<li>Смільна — Залокоть;</li>
-<li>Стрілки — Новий Кропивник через Жданівку, Смільну, Бистрицю-Гірську та Старий Кропивник;</li>
-<li>Рибник — Довге;</li>
-<li>Сторона — Підбуж.</li>
-</ul>
-<p>У селищній раді наголошують, що замовником робіт на таких дорогах виступає область. Тому громада не може самостійно спрямовувати кошти місцевого бюджету на їхній капітальний ремонт без відповідних процедур співфінансування.</p>
-<ol>
-<li><strong> Автомобільні дороги загального користування державного значення</strong></li>
-</ol>
-<p>Ці шляхи перебувають на балансі Служби відновлення та розвитку інфраструктури у Львівській області. Їхнє утримання та ремонт фінансують із державного бюджету.</p>
-<p>Через територію громади проходять такі траси:</p>
-<ul>
-<li>Т-14-02 Східниця — Пісочна, зокрема ділянка Східниця — Борислав через Бухівський перевал;</li>
-<li>Т-14-09 Східниця — Верхнє Синьовидне;</li>
-<li>Т-14-12 Турка — Східниця.</li>
-</ul>
-<p><strong>Куди звертатися у разі проблем із дорогами?</strong></p>
-<p>Якщо йдеться про внутрішні вулиці населених пунктів, мешканцям радять звертатися до Східницької селищної ради, старостату свого округу або безпосередньо до КП «Господарник».</p>
-<p>Щодо міжсільських доріг і державних трас звернення потрібно скеровувати до Львівської ОВА через гарячу лінію області за номерами 112 або 16-84, а також до Служби відновлення та розвитку інфраструктури у Львівській області.</p>
-<p>У селищній раді просять мешканців із розумінням поставитися до почерговості робіт і наголошують, що комунальні служби докладають зусиль, аби поступово забезпечити безпечне пересування територією громади.</p>
-</div>]]></content:encoded>
-<enclosure url="https://leopolis.news/wp-content/uploads/2026/12/pogoda_snig_doroga_goru.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://leopolis.news/wp-content/uploads/2026/12/pogoda_snig_doroga_goru.jpg"/>
-<media:content url="https://leopolis.news/wp-content/uploads/2026/12/pogoda_snig_doroga_goru.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
