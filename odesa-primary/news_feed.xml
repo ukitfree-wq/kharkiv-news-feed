@@ -9,9 +9,36 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 12 Dec 2026 05:00:16 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 05:02:46 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Доброго ранку! 12 грудня 2026 р., субота</title>
+<link>https://t.me/odesacityofficial/67466</link>
+<guid isPermaLink="true">https://t.me/odesacityofficial/67466</guid>
+<pubDate>Sat, 12 Dec 2026 05:01:01 +0000</pubDate>
+<dc:creator>Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</dc:creator>
+<source url="https://t.me/odesacityofficial/67466">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</source>
+<category>Одеса</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f2c1a73d0efdc949a497.jpg"/></p>
+<p>Доброго ранку!</p>
+<p>12 грудня 2026 р., субота</p>
+<p>В Одесіхмарно. Опади, переважно у вигляді дощу та мокрого снігу.</p>
+<p>Вітер південно-західний, вдень північно-західний, 9-14 м/с.</p>
+<p>Температура 3-5°С тепла.</p>
+<p>Джерело: <a href="https://t.me/odesacityofficial/67466">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f2c1a73d0efdc949a497.jpg"/></p>
+<p>Доброго ранку!</p>
+<p>12 грудня 2026 р., субота</p>
+<p>В Одесіхмарно. Опади, переважно у вигляді дощу та мокрого снігу.</p>
+<p>Вітер південно-західний, вдень північно-західний, 9-14 м/с.</p>
+<p>Температура 3-5°С тепла.</p>
+<p>Джерело: <a href="https://t.me/odesacityofficial/67466">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f2c1a73d0efdc949a497.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f2c1a73d0efdc949a497.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f2c1a73d0efdc949a497.jpg" medium="image" type="image/jpeg"/>
+</item>
 </channel>
 </rss>
