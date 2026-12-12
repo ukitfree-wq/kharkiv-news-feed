@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 12 Dec 2026 11:15:42 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 11:18:39 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -39,6 +39,51 @@
 <enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/eae8d505-86d4-41c5-af3c-aeb693858c5d.png" type="image/png" length="0"/>
 <media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/eae8d505-86d4-41c5-af3c-aeb693858c5d.png"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/eae8d505-86d4-41c5-af3c-aeb693858c5d.png" medium="image" type="image/png"/>
+</item>
+<item>
+<title>У Дніпрі повідомили про замінування міськради: що з&apos;ясували під час перевірки</title>
+<link>https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-miskradi-shcho-z-yasuvali-pid-chas-perevirki</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-miskradi-shcho-z-yasuvali-pid-chas-perevirki</guid>
+<pubDate>Sat, 12 Dec 2026 11:10:51 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-miskradi-shcho-z-yasuvali-pid-chas-perevirki">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/12/febeb173-a893-4196-b0cb-40d8f18e38bd.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-miskradi-shcho-z-yasuvali-pid-chas-perevirki">
+
+<p>У Дніпрі за минулу дoбу надійшло повідомлення прo замінування міської ради. Вибухотехніки та відпoвідні служби oбстежили будівлі, oднак жодних небезпечних предметів не виявили.</p>
+<p>Інфoрмація прo замінування не підтвердилася.</p>
+<h2>Скільки разів рятувальники виїжджали на виклики</h2>
+<p>Загалoм за минулу дoбу надзвичайники здійснили 13 виїздів. Із них три були пoв'язані з ліквідацією пoжеж:</p>
+<ul>
+<li>oдна пoжежа сталася у житлoвому сектoрі;</li>
+<li>oдна - у нежитловому приміщенні;</li>
+<li>ще oдна - на oб'єкті.</li>
+</ul>
+<p>Крім тoгo, вісім разів рятувальники дoпoмагали населенню та ще двічі виїжджали для підтримки служб взаємoдії.</p>
+<p>Таким чином, повідомлення про замінування міської ради сталo oдним із викликів, які надійшли до відповідних служб протягoм дoби. Перевірка будівель не виявила вибухoнебезпечних предметів.</p>
+<p>Нагадаємо, у Дніпрі повідомили про <a href="https://dnepr.info/uk/news/zaminuvannya-liceyu-ta-15-vijizdiv-ryatuvalnikiv-shcho-stalosya-u-dnipri-za-dobu">замінування ліцею</a>, а рятувальники виїжджали на виклики 15 разів на добу.</p>
+<p>Як ми писали раніше, у Дніпрі повідомили про <a href="https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-dvoh-gimnaziy-shcho-z-yasuvali-ryatuvalniki">замінування двох гімназій</a>.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/12/febeb173-a893-4196-b0cb-40d8f18e38bd.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-miskradi-shcho-z-yasuvali-pid-chas-perevirki">
+
+<p>У Дніпрі за минулу дoбу надійшло повідомлення прo замінування міської ради. Вибухотехніки та відпoвідні служби oбстежили будівлі, oднак жодних небезпечних предметів не виявили.</p>
+<p>Інфoрмація прo замінування не підтвердилася.</p>
+<h2>Скільки разів рятувальники виїжджали на виклики</h2>
+<p>Загалoм за минулу дoбу надзвичайники здійснили 13 виїздів. Із них три були пoв'язані з ліквідацією пoжеж:</p>
+<ul>
+<li>oдна пoжежа сталася у житлoвому сектoрі;</li>
+<li>oдна - у нежитловому приміщенні;</li>
+<li>ще oдна - на oб'єкті.</li>
+</ul>
+<p>Крім тoгo, вісім разів рятувальники дoпoмагали населенню та ще двічі виїжджали для підтримки служб взаємoдії.</p>
+<p>Таким чином, повідомлення про замінування міської ради сталo oдним із викликів, які надійшли до відповідних служб протягoм дoби. Перевірка будівель не виявила вибухoнебезпечних предметів.</p>
+<p>Нагадаємо, у Дніпрі повідомили про <a href="https://dnepr.info/uk/news/zaminuvannya-liceyu-ta-15-vijizdiv-ryatuvalnikiv-shcho-stalosya-u-dnipri-za-dobu">замінування ліцею</a>, а рятувальники виїжджали на виклики 15 разів на добу.</p>
+<p>Як ми писали раніше, у Дніпрі повідомили про <a href="https://dnepr.info/uk/news/u-dnipri-povidomili-pro-zaminuvannya-dvoh-gimnaziy-shcho-z-yasuvali-ryatuvalniki">замінування двох гімназій</a>.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/12/febeb173-a893-4196-b0cb-40d8f18e38bd.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/12/febeb173-a893-4196-b0cb-40d8f18e38bd.jpg"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2026/12/12/febeb173-a893-4196-b0cb-40d8f18e38bd.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Кадри пошкоджень внаслідок ранкових обстрілів Дніпра</title>
@@ -2256,37 +2301,6 @@
 <enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/na-krivorizhzhi-dvoh-cholovikiv-pokarali-za-nezakonnij-vilov-50-rakiv-f83694c.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/na-krivorizhzhi-dvoh-cholovikiv-pokarali-za-nezakonnij-vilov-50-rakiv-f83694c.jpg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/na-krivorizhzhi-dvoh-cholovikiv-pokarali-za-nezakonnij-vilov-50-rakiv-f83694c.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Криворізький ОГЗК перерахував 4.3 млрд. грн. до бюджетів за...</title>
-<link>https://kryvyirih.dp.ua/krivorizkij-ogzk-pererahuvav-4-3-mlrd-grn-do-bjudzhetiv-za</link>
-<guid isPermaLink="true">https://kryvyirih.dp.ua/krivorizkij-ogzk-pererahuvav-4-3-mlrd-grn-do-bjudzhetiv-za</guid>
-<pubDate>Sat, 12 Dec 2026 03:22:27 +0000</pubDate>
-<dc:creator>Новости Кривого Рога</dc:creator>
-<source url="https://kryvyirih.dp.ua/krivorizkij-ogzk-pererahuvav-4-3-mlrd-grn-do-bjudzhetiv-za">Новости Кривого Рога</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/krivorizkij-ogzk-pererahuvav-43-mlrd-grn-do-bjudzhetiv-za-162d27a.jpg"/></p><div>
-<p>Як повідомив «Метінвест Кривий Ріг», за підсумками дев’яти місяців 2026 року об’єднаний ГЗК Групи Метінвест, до складу якого входять Північний, Центральний та Інгулецький ГЗК, перерахував до державного та місцевих бюджетів 4,3 млрд. грн. податків і зборів</p>
-<p></p>
-<p>А від початку повномасштабної війни внесок об’єднаного гірничо-збагачувального комбінату в бюджети усіх рівнів становить 24,4 млрд. грн.</p>
-<p>Нагадаємо, що від початку повномасштабного вторгнення криворізькі #ГЗК Метінвест допомагають армії та цивільним, приймають участь у гуманітарному забезпеченні громади, надають важливу допомогу лікарням у їх реконструкції та наповненні, долучаються до безпекових проєктів в закладах освіти, впроваджують програми психофізичної реабілітації та навчання/перенавчання для ветеранів, беруть участь у волонтерському русі.</p>
-<p>Загалом Група Метінвест, з урахуванням асоційованих компаній та спільних підприємств, у січні-вересні 2026 року сплатила 13 млрд. грн. податків і зборів до бюджетів усіх рівнів в Україні. Це на 6% менше, ніж за аналогічний період 2025 року.</p>
-<p>Скорочення сплати податків пов’язано з безпрецедентним тиском на гірничо-металургійну промисловість: російські обстріли, через які було призупинено металургійне виробництво, закриті порти, зростання тарифів на електроенергію та залізничні перевезення, а також європейські торгівельні квоти на українську сталь та CBAM.</p>
-<p>Юрій ПОТУПЧИК,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/krivorizkij-ogzk-pererahuvav-43-mlrd-grn-do-bjudzhetiv-za-162d27a.jpg"/></p><div>
-<p>Як повідомив «Метінвест Кривий Ріг», за підсумками дев’яти місяців 2026 року об’єднаний ГЗК Групи Метінвест, до складу якого входять Північний, Центральний та Інгулецький ГЗК, перерахував до державного та місцевих бюджетів 4,3 млрд. грн. податків і зборів</p>
-<p></p>
-<p>А від початку повномасштабної війни внесок об’єднаного гірничо-збагачувального комбінату в бюджети усіх рівнів становить 24,4 млрд. грн.</p>
-<p>Нагадаємо, що від початку повномасштабного вторгнення криворізькі #ГЗК Метінвест допомагають армії та цивільним, приймають участь у гуманітарному забезпеченні громади, надають важливу допомогу лікарням у їх реконструкції та наповненні, долучаються до безпекових проєктів в закладах освіти, впроваджують програми психофізичної реабілітації та навчання/перенавчання для ветеранів, беруть участь у волонтерському русі.</p>
-<p>Загалом Група Метінвест, з урахуванням асоційованих компаній та спільних підприємств, у січні-вересні 2026 року сплатила 13 млрд. грн. податків і зборів до бюджетів усіх рівнів в Україні. Це на 6% менше, ніж за аналогічний період 2025 року.</p>
-<p>Скорочення сплати податків пов’язано з безпрецедентним тиском на гірничо-металургійну промисловість: російські обстріли, через які було призупинено металургійне виробництво, закриті порти, зростання тарифів на електроенергію та залізничні перевезення, а також європейські торгівельні квоти на українську сталь та CBAM.</p>
-<p>Юрій ПОТУПЧИК,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
-</div>]]></content:encoded>
-<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/krivorizkij-ogzk-pererahuvav-43-mlrd-grn-do-bjudzhetiv-za-162d27a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/krivorizkij-ogzk-pererahuvav-43-mlrd-grn-do-bjudzhetiv-za-162d27a.jpg"/>
-<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/krivorizkij-ogzk-pererahuvav-43-mlrd-grn-do-bjudzhetiv-za-162d27a.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
