@@ -9,7 +9,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 12 Dec 2026 10:58:01 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 11:00:38 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -264,27 +264,6 @@
 <media:content url="https://ods.hsc.gov.ua/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-14.08.43-1-1024x704-1.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://ods.hsc.gov.ua/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-14.08.44-1024x704-1.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_2609ecc4bfa37ab67dc1e4ed2e282938.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>До зимових свят одеські ювенальні поліцейські та представники громадськості організували для малечі відпочинок у розважальному комплексі</title>
-<link>https://od.npu.gov.ua/news/do-zymovykh-sviat-odeski-iuvenalni-politseiski-ta-predstavnyky-hromadskosti-orhanizuvaly-dlia-malechi-vidpochynok-u-rozvazhalnomu-kompleksi</link>
-<guid isPermaLink="true">https://od.npu.gov.ua/news/do-zymovykh-sviat-odeski-iuvenalni-politseiski-ta-predstavnyky-hromadskosti-orhanizuvaly-dlia-malechi-vidpochynok-u-rozvazhalnomu-kompleksi</guid>
-<pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
-<dc:creator>Сайт ГУНП в Одеській області</dc:creator>
-<source url="https://od.npu.gov.ua/news/do-zymovykh-sviat-odeski-iuvenalni-politseiski-ta-predstavnyky-hromadskosti-orhanizuvaly-dlia-malechi-vidpochynok-u-rozvazhalnomu-kompleksi">Сайт ГУНП в Одеській області</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/bb3/413/6b1bb3413113d859319915.jpg"/></p>
-<div>
-<p><span><strong>Захід провели для вихованців одного з дитячих будинків міста.</strong></span></p><p>На маленьких хлопчиків і дівчаток чекали рухливі та настільні ігри, гірки, батути, інші дитячі розваги та смаколики. Яскравим враженням для діток стала зона віртуальної реальності, де за допомогою спеціальних окулярів вони могли повністю зануритися в цифрові світи. Там малята вирушали в захопливі 3D-пригоди, випробовували себе на спритність і реакцію в ролі дослідників фантастичних локацій, учасників перегонів або динамічних ігор.</p><p>Теплі спогади про час, проведений разом, довго зігріватимуть маленькі серця.</p><p><strong>Одеське районне управління поліції № 1</strong></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/bb3/413/6b1bb3413113d859319915.jpg"/></p>
-<div>
-<p><span><strong>Захід провели для вихованців одного з дитячих будинків міста.</strong></span></p><p>На маленьких хлопчиків і дівчаток чекали рухливі та настільні ігри, гірки, батути, інші дитячі розваги та смаколики. Яскравим враженням для діток стала зона віртуальної реальності, де за допомогою спеціальних окулярів вони могли повністю зануритися в цифрові світи. Там малята вирушали в захопливі 3D-пригоди, випробовували себе на спритність і реакцію в ролі дослідників фантастичних локацій, учасників перегонів або динамічних ігор.</p><p>Теплі спогади про час, проведений разом, довго зігріватимуть маленькі серця.</p><p><strong>Одеське районне управління поліції № 1</strong></p>
-</div>]]></content:encoded>
-<enclosure url="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/bb3/413/6b1bb3413113d859319915.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/bb3/413/6b1bb3413113d859319915.jpg"/>
-<media:content url="https://npu.gov.ua/static-objects/npu/uploads/public/6b1/bb3/413/6b1bb3413113d859319915.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
