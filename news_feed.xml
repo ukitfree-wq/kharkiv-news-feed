@@ -9,10 +9,47 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 12 Dec 2026 06:08:50 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 06:11:40 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Південно-Слобожанському та Куп’янському напрямках доба минула без активних дій противника</title>
+<link>https://atn.ua/ukraine/na-pivdenno-slobozhanskomu-ta-kup-ianskomu-napriamkakh-doba-mynula-bez-aktyvnykh-dij-protyvnyka-533474</link>
+<guid isPermaLink="true">https://atn.ua/ukraine/na-pivdenno-slobozhanskomu-ta-kup-ianskomu-napriamkakh-doba-mynula-bez-aktyvnykh-dij-protyvnyka-533474</guid>
+<pubDate>Sat, 12 Dec 2026 06:10:14 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/ukraine/na-pivdenno-slobozhanskomu-ta-kup-ianskomu-napriamkakh-doba-mynula-bez-aktyvnykh-dij-protyvnyka-533474">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/02/henshtab-hotovij-0120.jpg"/></p>
+<div>
+<p>Оперативна інформація станом на 8:00 12.12.2026 щодо відбиття російського вторгнення.</p>
+<p>Протягом минулої доби зафіксовано 131 бойове зіткнення, <a href="https://t.me/GeneralStaffZSU/43149">повідомляє</a> Генштаб ЗСУ.</p>
+<p>На Південно-Слобожанському напрямку минулої доби окупанти штурмових дій не проводили.</p>
+<p>На Куп’янському напрямку активних дій росіян не зафіксовано.</p>
+<p>На Лиманському напрямку ЗСУ відбили сім атак у районі населеного пункту Копанки та в бік населених пунктів Зелена Долина й Діброва.</p>
+<p>На Слов’янському напрямку загарбники здійснили чотири атаки у районі населеного пункту Ямпіль та в бік Пискунівки й Оріхуватки.</p>
+<p>На Покровському напрямку ЗСУ зупинили 13 атак. Окупанти атакували у районах населених пунктів Софіївка, Вільне та в бік населених пунктів Грузьке, Золотий Колодязь, Новий Донбас, Добропілля, Шилівка.</p>
+<p>Більш детальна інформація за <a href="https://t.me/GeneralStaffZSU/43149">посиланням</a>.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/02/henshtab-hotovij-0120.jpg"/></p>
+<div>
+<p>Оперативна інформація станом на 8:00 12.12.2026 щодо відбиття російського вторгнення.</p>
+<p>Протягом минулої доби зафіксовано 131 бойове зіткнення, <a href="https://t.me/GeneralStaffZSU/43149">повідомляє</a> Генштаб ЗСУ.</p>
+<p>На Південно-Слобожанському напрямку минулої доби окупанти штурмових дій не проводили.</p>
+<p>На Куп’янському напрямку активних дій росіян не зафіксовано.</p>
+<p>На Лиманському напрямку ЗСУ відбили сім атак у районі населеного пункту Копанки та в бік населених пунктів Зелена Долина й Діброва.</p>
+<p>На Слов’янському напрямку загарбники здійснили чотири атаки у районі населеного пункту Ямпіль та в бік Пискунівки й Оріхуватки.</p>
+<p>На Покровському напрямку ЗСУ зупинили 13 атак. Окупанти атакували у районах населених пунктів Софіївка, Вільне та в бік населених пунктів Грузьке, Золотий Колодязь, Новий Донбас, Добропілля, Шилівка.</p>
+<p>Більш детальна інформація за <a href="https://t.me/GeneralStaffZSU/43149">посиланням</a>.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2026/02/henshtab-hotovij-0120.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2026/02/henshtab-hotovij-0120.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/02/henshtab-hotovij-0120.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Новини Харкова 12 грудня 2026 року – головне за день</title>
 <link>https://objectiv.tv/uk/objectively/2026/12/12/novini-harkova-12-grudnya-2026-roku-golovne-za-den</link>
@@ -1323,45 +1360,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/82a6e50c819586e07980.png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/82a6e50c819586e07980.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/f0f18f93eff42e73a253.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>На північ від Харкова знову хочуть будувати підземну школу</title>
-<link>https://2day.kh.ua/ua/kharkow/na-kharkivshchyni-za-20-kilometriv-vid-kordonu-z-rf-khochut-buduvaty-pidzemnu-shkolu</link>
-<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/na-kharkivshchyni-za-20-kilometriv-vid-kordonu-z-rf-khochut-buduvaty-pidzemnu-shkolu</guid>
-<pubDate>Fri, 11 Dec 2026 11:53:00 +0000</pubDate>
-<dc:creator>Харків Тудей</dc:creator>
-<source url="https://2day.kh.ua/ua/kharkow/na-kharkivshchyni-za-20-kilometriv-vid-kordonu-z-rf-khochut-buduvaty-pidzemnu-shkolu">Харків Тудей</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/12cd78ebc076643d882e.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>У деокупованих Циркунах на Харківщині оголосили новий тендер на будівництво підземної школи вартістю 137,3 мільйона гривень. </strong></p>
-<p>Будівництво підземної школи в Циркунах розпочали у 2025 році. Роботи мало виконати ТОВ "Форумбуд" до кінця 2026 року. За цей час компанія отримала <strong>31 мільйон гривень</strong> за виконані роботи. Тепер сільська рада шукає нового підрядника.</p>
-<p>Раніше<a href="https://2day.kh.ua/ua/kharkow/za-pidzemnu-shkolu-na-kharkivshchyni-novachkam-mozhut-pereplatyty-13-milyoniv-hryven"> KHARKIV Today</a> писав, що аналітики Dozorro виявили можливі переплати на будівництві цієї школи майже на<strong> 13 мільйонів гривень</strong>. Зокрема, вартість деяких будівельних матеріалів у кошторисі була значно вищою за ринкову. </p>
-<p>"За договором передбачався ремонт всередині приміщень, улаштування мереж електропостачання та водопостачання, каналізації, систем вентиляції, пожежної сигналізації, монтаж ліфтів, а також благоустрій території та озеленення", — <a href="https://anticor-kharkiv.org/our-work/u-tsyrkunakh-provodiat-novyy-tender-na-budivnytstvo-pidzemnoi-shkoly/">повідомив</a> Харківський антикорупційний центр.</p>
-<p>Споруда подвійного призначення (укриття та освіта) розрахована на 450 людей: 400 школярів та 50 працівників закладу освіти.</p>
-<p>При цьому ще у вересні начальник Харківської ОВА Олег Синєгубов заявляв, що питання будівництва підземної школи в Циркунах наразі не розглядають. За його словами, через безпекову ситуацію під сумнівом навіть можливість проживання дітей у селі. Тоді він також говорив, що влада не готова виділяти кошти на дороге будівництво.</p>
-<p>Попри це, через три місяці Циркунівська сільська рада оголосила новий тендер.</p></div>
-</div>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/12cd78ebc076643d882e.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>У деокупованих Циркунах на Харківщині оголосили новий тендер на будівництво підземної школи вартістю 137,3 мільйона гривень. </strong></p>
-<p>Будівництво підземної школи в Циркунах розпочали у 2025 році. Роботи мало виконати ТОВ "Форумбуд" до кінця 2026 року. За цей час компанія отримала <strong>31 мільйон гривень</strong> за виконані роботи. Тепер сільська рада шукає нового підрядника.</p>
-<p>Раніше<a href="https://2day.kh.ua/ua/kharkow/za-pidzemnu-shkolu-na-kharkivshchyni-novachkam-mozhut-pereplatyty-13-milyoniv-hryven"> KHARKIV Today</a> писав, що аналітики Dozorro виявили можливі переплати на будівництві цієї школи майже на<strong> 13 мільйонів гривень</strong>. Зокрема, вартість деяких будівельних матеріалів у кошторисі була значно вищою за ринкову. </p>
-<p>"За договором передбачався ремонт всередині приміщень, улаштування мереж електропостачання та водопостачання, каналізації, систем вентиляції, пожежної сигналізації, монтаж ліфтів, а також благоустрій території та озеленення", — <a href="https://anticor-kharkiv.org/our-work/u-tsyrkunakh-provodiat-novyy-tender-na-budivnytstvo-pidzemnoi-shkoly/">повідомив</a> Харківський антикорупційний центр.</p>
-<p>Споруда подвійного призначення (укриття та освіта) розрахована на 450 людей: 400 школярів та 50 працівників закладу освіти.</p>
-<p>При цьому ще у вересні начальник Харківської ОВА Олег Синєгубов заявляв, що питання будівництва підземної школи в Циркунах наразі не розглядають. За його словами, через безпекову ситуацію під сумнівом навіть можливість проживання дітей у селі. Тоді він також говорив, що влада не готова виділяти кошти на дороге будівництво.</p>
-<p>Попри це, через три місяці Циркунівська сільська рада оголосила новий тендер.</p></div>
-</div>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/12cd78ebc076643d882e.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/12cd78ebc076643d882e.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/12cd78ebc076643d882e.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
