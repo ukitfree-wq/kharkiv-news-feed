@@ -78,3 +78,41 @@ def test_odesa_keyword_files_untouched():
     assert len(raw) == 527
     guards = (ODESA / "title_guards.txt").read_text(encoding="utf-8")
     assert "Exclusion guards for title keywords (Odesa region)" in guards
+
+
+@pytest.mark.parametrize("title", [
+    "Харківобленерго повідомила, чи будуть вимикати світло 14 грудня",
+    "Фонд держмайна продає акції «Харківенергозбуту»",
+    "Не користуватися ліфтом просять у “Харківміськліфт”: вже 2 тис. застрягань",
+    "Російські війська знову просунулися в районі Козачої Лопані — Deep State",
+    "У Козачій Лопані тривають бої",
+    "Новий мікрорайон на Північній Салтівці отримав нагороду",
+    "Адміністратор Telegram-каналу про Північну Салтівку отримав 5 років",
+    "Бізнес по-харківськи",
+])
+def test_kharkiv_wildcard_and_extra_forms_match(kharkiv_kw, title):
+    assert title_match(title, kharkiv_kw)
+
+
+@pytest.mark.parametrize("title", [
+    "Нове шосе до Нахарківська відкрили",  # the stem must start at a word boundary
+    "Новини України за добу",
+    "Високе зростання цін",
+])
+def test_kharkiv_wildcard_needs_word_start(kharkiv_kw, title):
+    assert not title_match(title, kharkiv_kw)
+
+
+def test_wildcard_keyword_semantics(tmp_path):
+    from newsfeed.keywords import near_misses
+
+    base = tmp_path / "title_keywords.txt"
+    base.write_text("Харків\n", encoding="utf-8")
+    (tmp_path / "title_keywords_extra.txt").write_text("# extra\nодесит*\nХарків\n", encoding="utf-8")
+    kws = load_title_keywords(base)
+    assert kws == ["Харків", "одесит*"]  # the extra file is merged, duplicates dropped
+    comp = compile_keywords(kws)
+    assert title_match("Де одеситам зігрітися", comp) == "одесит*"
+    assert title_match("одесит розповів", comp) == "одесит*"
+    assert not title_match("Мультиодеситам", comp)
+    assert near_misses("Де одеситам зігрітися", comp) == []

@@ -38,6 +38,21 @@ def test_odesa_guards_block(odesa_kw, title):
     assert not title_match(title, odesa_kw)
 
 
+@pytest.mark.parametrize("title", [
+    "Де одеситам отримати допомогу після падіння: адреси травмпунктів",
+    "Понад 7,6 тисячі одеситів за добу: пункти незламності продовжують приймати містян",
+    "Одеську вулицю позбавили імені героя-льотчика",
+    "На Болградщині судитимуть водія «ВАЗу»",
+    "Застрелив поліцейського на Ізмаїльщині: суд залишив довічне ув'язнення",
+    "У Бессарабському судитимуть 63-річного водія",
+    "В Аккермані привітали волонтерів",
+    "Після понад року невідомості додому повертається захисник з Білгород-Дністровщини",
+    "Воїна з Татарбунарів визнали загиблим",
+])
+def test_odesa_extra_declined_forms_match(odesa_kw, title):
+    assert title_match(title, odesa_kw)
+
+
 def test_user_keywords_all_kept():
     raw = [l.strip() for l in (ODESA / "title_keywords.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
     assert len(raw) == 527
@@ -71,6 +86,6 @@ def test_topic_and_digest_rules(odesa_region):
     assert sd.topic_match(a, c, 14.0, s) == ""
     d = _doc(4, "Одеса сьогодні, 27 листопада: графіки світла", "2026-11-27 05:00:00", "pushkinska")
     assert sd.score_pair(d, a, sd.Idf([a, d]), s)["veto"] == "digest"
-    # Kharkiv settings have neither option.
+    # Kharkiv settings have no digest option and only the train-delay topic rule (no weather rule).
     k = sd.settings(load_config(ROOT / "config.yaml")["dedup"]["semantic"])
-    assert not k.get("topic_rules") and not k.get("digest_title_re")
+    assert [r["name"] for r in k.get("topic_rules") or []] == ["rail_delays"] and not k.get("digest_title_re")

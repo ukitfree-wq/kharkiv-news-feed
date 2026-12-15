@@ -65,6 +65,20 @@ feeds:
     name: Слобідський край
 
 
+  # «Думка» (dumka.media), Kharkiv regional outlet. No RSS (/rss, /feed, /ukr/rss = 404);
+  # the Ukrainian news list is read from the public Google-News sitemap newsukr.xml
+  # (type: news_sitemap, newsfeed/news_sitemap.py): ~48 items over ~2 days, with
+  # title and publication date (+02:00). Only /ukr/ links are kept, never /rus/.
+  # Blogs and sponsored special projects are not listed there; the Kharkiv title keywords
+  # keep the Kharkiv stories (148 of 160 titles on 09-13.12.2026). Added 13.12.2026.
+  - id: dumka
+    type: news_sitemap
+    url: https://dumka.media/static/sitemap/newsukr.xml
+    enabled: true
+    category: Харків
+    name: Думка
+
+
   # --- Disabled examples (Google News Poland) ---
   # Swap enabled flags (and region in config.yaml) to use these instead.
   - id: gn-pl-top

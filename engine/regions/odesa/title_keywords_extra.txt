@@ -1,0 +1,14 @@
+# Supplement to title_keywords.txt (Odesa); the user's own list stays untouched. "*" at the end =
+# any declined form of the stem. Added 2026-12-14: declined forms were dropped as filtered_keyword
+# (одеситам, одеситів, Болградщини, Ізмаїльщині, Бессарабському, Аккермані, Одеську вулицю ...).
+одесит*
+одеськ*
+одещин*
+болград*
+болградщин*
+ізмаїл*
+ізмаїльщин*
+бессарабськ*
+аккерман*
+білгород-дністров*
+татарбунар*

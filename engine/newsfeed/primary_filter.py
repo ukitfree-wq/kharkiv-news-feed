@@ -36,7 +36,10 @@ GREETING_RE = re.compile(
 )
 COMMEMORATION_RE = re.compile(
     r"хвилин\w* мовчання|вшанува\w* пам['’ʼ]?ят|вшанували пам|день пам['’ʼ]?яті|річниц\w* (?:загибелі|смерті)"
-    r"|світл\w* пам['’ʼ]?ят|вічна пам['’ʼ]?ять|в останню путь|провели в останню|вшануємо|згадаємо (?:всіх|українців|загиблих)",
+    r"|світл\w* пам['’ʼ]?ят|вічна пам['’ʼ]?ять|в останню путь|провели в останню|вшануємо|згадаємо (?:всіх|українців|загиблих)"
+    # Daily 09:00 minute of silence in all its wordings (11.12.2026).
+    r"|(?:щодня|щоранку|щоденно)\s+(?:о|об)\s+0?9[:.]?00[^.\n]{0,120}(?:пам['’ʼ]?ят|вшан|мовчан|загибл|полегл|схиляєм)|схиляєм\w*\s+голови|загальнонаціональн\w*\s+хвилин\w*"
+    r"|(?:в|у)\s+пам['’ʼ]?ять\s+про\s+(?:всіх\s+)?(?:загиблих|полеглих)|^\s*пам['’ʼ]?яті\s+(?:людей|всіх|загиблих|полеглих)\b",
     _I,
 )
 MOTIVATIONAL_RE = re.compile(
@@ -73,7 +76,9 @@ INCIDENT_RE = re.compile(
     r"|затрима(?:ли|в|ла|но)|повідомил\w* про підозр|підозрю|вбивств|ДТП|збит\w* пішоход|шахрай|пограбуван"
     # Outages: a short "no power / no water" notice is news (kept from MIN_INCIDENT_CHARS).
     r"|відсутн\w* (?:напруг|електро|світл|водо|газо)|без світла|без електропостачанн|без водопостачанн"
-    r"|відключен\w* (?:світл|електро|водо|газо)|аварійн\w* відключенн",
+    r"|відключен\w* (?:світл|електро|водо|газо)|аварійн\w* відключенн"
+    # Street lists of road works / water delivery points are short but useful local notices.
+    r"|дорожн\w* робот|ремонт\w* доріг|підвіз\w* води|автоцистерн",
     _I,
 )
 
@@ -126,6 +131,62 @@ CONCRETE_EVENT_RE = re.compile(
     r"|удар\w* по|атакован|обстріл|вибух|затриман|евакуйов|евакуюв|ухвали|зруйнув",
     _I,
 )
+
+
+# Planned-outage notice that carries no schedule (11.12.2026): «будуть знеструмлені населені
+# пункти та вулиці громади (див. графік)» with the real schedule only in a picture / on a site.
+OUTAGE_NOTICE_RE = re.compile(
+    r"знеструмлен\w*|відключен\w*\s+(?:електро|світл)\w*|відключат\w*|без\s+електропостач\w*"
+    r"|(?:відсутн|припин)\w*\s+електропостач\w*|електропостач\w*\s+(?:буде|будуть)|графік\w*\s+(?:погодинн|аварійн|відключен|стабілізаційн)\w*",
+    _I,
+)
+PLANNED_OUTAGE_RE = re.compile(r"планов\w*|ремонтн\w*|див\.?\s*графік|графік\w*\s+(?:за\s+посиланням|у\s+(?:додатку|вкладенні)|на\s+(?:сайті|фото|зображенні))|за\s+посиланням|слідкуйте", _I)
+SCHEDULE_DETAIL_RE = re.compile(r"\b\d{1,2}[:.]\d{2}\b|\b(?:з|до|о|об|між|з\s+\d{1,2}\s+до)\s+\d{1,2}\s*(?:год|:)|\b\d{1,2}\s*(?:год|годин)\b", _I)
+STRIKE_RE = re.compile(r"загин|загибл|поранен|постраждал|пошкоджен|зруйнован|пожеж|влучан|приліт|обстріл|атак", _I)
+
+
+def outage_notice_without_schedule(title: str, text: str) -> bool:
+    """A planned power-outage notice with no hours / addresses in the text itself."""
+    head = f"{title or ''}\n{' '.join((text or '').split())[:400]}"
+    if not OUTAGE_NOTICE_RE.search(head):
+        return False
+    body = f"{title or ''}\n{text or ''}"
+    if not PLANNED_OUTAGE_RE.search(body) or STRIKE_RE.search(body):
+        return False
+    if SCHEDULE_DETAIL_RE.search(body):
+        return False
+    return len([l for l in (text or "").split("\n") if l.strip()]) <= 6
+
+
+# Job-vacancy posts (11.12.2026): «„Газмережі“ шукають слюсарів (частина ІІ)» — a nationwide list of
+# vacancies by branch (Запорізька, Київська… Бровари, Бориспіль), with the Kharkiv branch only one
+# section among many. The old recruiting rule only looked for «вакансія» in the first 300 chars.
+JOB_TITLE_RE = re.compile(
+    r"(?<!\w)шука\w*\s+(?:\w+\s+){0,2}(?:працівник|співробітник|фахівц|спеціаліст|слюсар|електр|вод[іі]я|воді\w*|"
+    r"інженер|майстр|охорон\w*|прибиральн|медсест|лікар|вчител|виховат|бухгалтер|кухар|двірник|робітник|"
+    r"оператор|слюсар|зварювальн|тракторист|механік|електрозварник|кадрів|команд)\w*"
+    r"|запрошу\w*\s+(?:\w+\s+){0,3}(?:на\s+роботу|до\s+команди|до\s+своєї\s+команди)"
+    r"|потрібн[іи]\s+(?:\w+\s+){0,2}(?:працівник|фахівц|спеціаліст|слюсар|вод[іі]\w*|робітник)\w*"
+    r"|вакансі\w*|працевлаштуванн\w*|резюме\s+(?:надсилайте|надсилати)",
+    _I,
+)
+JOB_BODY_RE = re.compile(
+    r"вакансі\w*|(?<!\w)шука\w*\s+(?:\w+\s+){0,2}(?:працівник|слюсар|фахівц|спеціаліст)\w*|"
+    r"запрошу\w*\s+(?:\w+\s+){0,3}на\s+роботу|резюме",
+    _I,
+)
+
+
+def vacancy_reason(title: str, text: str) -> str:
+    """'' to keep, else not_news:recruiting for job-vacancy posts."""
+    title = title or ""
+    body = text or ""
+    if JOB_TITLE_RE.search(title):
+        return "not_news:recruiting"
+    # a vacancy list: the post talks about vacancies / job search and lists contacts
+    if JOB_BODY_RE.search(body) and len(_PHONE_RE.findall(body)) >= 3 and not CONCRETE_EVENT_RE.search(title):
+        return "not_news:recruiting"
+    return ""
 
 
 def _concrete_event(body: str) -> bool:
@@ -223,6 +284,11 @@ def value_skip_reason(title: str, text: str, link_texts: list[str] | None = None
     body = " ".join(lines)
     if OPSUMMARY_RE.search(title) or OPSUMMARY_RE.search(lines[0]):
         return ""
+    # Commemoration posts stored before a rule was widened (daily minute of silence, 09:00).
+    # Only when the title is the commemoration or the whole post is short: a long report that
+    # merely opens an event with a minute of silence stays.
+    if COMMEMORATION_RE.search(title or "") or (len(body) < 600 and COMMEMORATION_RE.search(" ".join(body.split())[:300])):
+        return "not_news:commemoration"
     n = len(lines)
     sentences = [l for l in lines if _is_sentence(l)]
     labels = [l for l in lines if len(l.split()) <= 6]
@@ -256,6 +322,13 @@ def value_skip_reason(title: str, text: str, link_texts: list[str] | None = None
     # 5. Routine office hours without an event.
     if OFFICE_RE.search(head) and not event_sentences and not EVENT_RE.search(title):
         return "not_news:office_hours"
+    # 5b. Planned outage notice without the schedule itself.
+    if outage_notice_without_schedule(title, text):
+        return "not_news:outage_no_schedule"
+    # 5c. Job vacancies.
+    vac = vacancy_reason(title, text)
+    if vac:
+        return vac
     # 6. Generic how-to / reminder without an event.
     if HOWTO_RE.search(title + " " + head) and not has_event:
         return "not_news:howto"
@@ -275,17 +348,84 @@ def value_skip_reason(title: str, text: str, link_texts: list[str] | None = None
     return ""
 
 
+# ---------------------------------------------------------------------------
+# DSNS daily summary stub: «Харківська область: оперативна інформація станом на 07:00 …» followed
+# only by the count of call-outs («здійснили 22 оперативні виїзди: 10 – на ліквідацію пожеж …»)
+# and «Детальніше на нашому сайті: <short link>». The details are on the DSNS site, which the
+# media outlets rewrite, so the stub is not published and the fuller media story wins.
+# A daily summary that also describes incidents (a fire in a named district, people rescued)
+# is kept. Only the Kharkiv and Odesa primary feeds.
+DSNS_STUB_REGIONS = {"kharkiv-primary", "odesa-primary"}
+DSNS_STUB_HEAD_RE = re.compile(
+    r"^\s*(?:Харківська|Одеська)\s+область\s*:\s*оперативна\s+інформація\s+станом\s+на", re.IGNORECASE
+)
+DSNS_STUB_DROP_RE = re.compile(
+    r"^(?:детальніше\b|джерело\s*:|https?://|шановн\w*\b.*(?:тривог|укритт)|.*не\s+ігноруйте\s+сигнал)",
+    re.IGNORECASE,
+)
+DSNS_STUB_TRIPS_RE = re.compile(r"виїзд", re.IGNORECASE)
+DSNS_STUB_COUNT_LINE_RE = re.compile(r"^\d{1,3}\s*[–—-]\s*\S")
+DSNS_STUB_DEMINE_RE = re.compile(r"піротехніч\w*.*(?:знешкодж|вилучен)", re.IGNORECASE)
+# A named place or a concrete incident: the summary then has details and stays.
+DSNS_STUB_DETAIL_RE = re.compile(
+    r"\bрайон\w*|\bміст[оіа]\b|\bсел[оіа]\b|\bселищ\w*|\bсмт\b|\bвулиц\w*|\bвул\.|\bгромад\w*|"
+    r"\bХарков[іа]\b|\bОдес[іа]\b|\bІзюм\w*|\bЛозов\w*|\bКуп[’'ʼ]?янськ\w*|"
+    r"квартир\w*|будин\w*|гараж\w*|поверх\w*|врятува\w*|загин\w*|тіл[оа]\b|постраждал\w*|"
+    r"евакуюва\w*|вивели|травмован\w*|поранен\w*|горіл\w*|палал\w*",
+    re.IGNORECASE,
+)
+
+
+def dsns_stub_reason(title: str, text: str, region_id: str | None = None) -> str:
+    """Return '' to keep, else 'not_news:dsns_stub' for a counts-only DSNS daily summary."""
+    if region_id is None:
+        from newsfeed.generic_topics import _region_id
+
+        region_id = _region_id()
+    if (region_id or "").lower() not in DSNS_STUB_REGIONS:
+        return ""
+    lines = _lines(text)
+    head = (title or "").strip() or (lines[0] if lines else "")
+    if not DSNS_STUB_HEAD_RE.search(head) and not (lines and DSNS_STUB_HEAD_RE.search(lines[0])):
+        return ""
+    body = []
+    for l in lines:
+        if DSNS_STUB_HEAD_RE.search(l) or DSNS_STUB_DROP_RE.search(l):
+            continue
+        l = re.sub(r"https?://\S+", "", l).strip()
+        if l:
+            body.append(l)
+    if not body or not any(DSNS_STUB_TRIPS_RE.search(l) for l in body):
+        return ""
+    for l in body:
+        if DSNS_STUB_DETAIL_RE.search(l):
+            return ""
+        if DSNS_STUB_TRIPS_RE.search(l) or DSNS_STUB_COUNT_LINE_RE.search(l) or DSNS_STUB_DEMINE_RE.search(l):
+            continue
+        return ""  # something else is told here: keep
+    return "not_news:dsns_stub"
+
+
 def primary_skip_reason(title: str, text: str, n_images: int = 0, require_re: str = "",
                         min_chars: int = MIN_TEXT_CHARS, link_texts: list[str] | None = None,
-                        n_buttons: int = 0) -> str:
+                        n_buttons: int = 0, require_region_places: bool = False) -> str:
     body = " ".join((text or "").split())
     head = body[:300]
-    if require_re:
-        try:
-            if not re.search(require_re, f"{title}\n{body}", _I):
-                return "off_region"
-        except re.error:
-            pass
+    # National channel: keep only posts about the region. The region signal (a place from the
+    # region's full place list, or `require_text_re`) must stand in the title / opening of the
+    # post; a mention deeper in the body counts only when the lead names no other oblast / city
+    # (an SBU story about Lviv with «уродженці Харківської області» is not Kharkiv news).
+    if require_region_places or require_re:
+        from newsfeed.region_scope import national_scope_ok
+
+        if not national_scope_ok(title, text, require_re, require_region_places):
+            return "off_region"
+    if body:
+        from newsfeed.region_scope import other_region_reason
+
+        other = other_region_reason(title, text)
+        if other:
+            return other
     if not body:
         return "too_short:0"
     if GREETING_RE.search(head):
@@ -309,6 +449,87 @@ def primary_skip_reason(title: str, text: str, n_images: int = 0, require_re: st
     if vis < min_chars and not (vis >= MIN_INCIDENT_CHARS and INCIDENT_RE.search(body)):
         return f"too_short:{vis}"
     return value_skip_reason(title, text, link_texts, n_buttons)
+
+
+# ---------------------------------------------------------------------------
+# Forwarded posts (middle rule, 10.12.2026).
+# A forward is kept only when it mentions the region / a place of the region
+# (the region's title-keyword list) OR carries an incident / local-service signal.
+# Generic weather forecasts and national-leadership posts are dropped even when
+# they name the region in passing.
+# ---------------------------------------------------------------------------
+FORWARD_SIGNAL_RE = re.compile(
+    r"удар|атак|обстріл|пожеж|вибух|евакуац|відключен|аварійн|водопостач|підвіз\w* води"
+    r"|ремонт\w* доріг|дорожн\w* робот|перекритт\w* руху|графік|затрим|підозр",
+    _I,
+)
+FORWARD_WEATHER_RE = re.compile(
+    r"прогноз\w* погоди|погод\w*\s+умов|метеорологічн|гідрометцентр",
+    _I,
+)
+FORWARD_LEADERSHIP_RE = re.compile(
+    r"провів\w*\s+(?:селектор|нараду|ставку)|поспілкувал\w*\s+з\s+медіа"
+    r"|зверненн\w*\s+президента|зі\s+звернення\s+президента|^\s*наживо\.",
+    _I,
+)
+
+_PLACES_CACHE: dict[str, object] = {}
+
+
+def _forward_places():
+    """Compiled place keywords of the active region (forward_places_files in config)."""
+    import os
+
+    key = os.environ.get("NEWSFEED_CONFIG", "")
+    if key in _PLACES_CACHE:
+        return _PLACES_CACHE[key]
+    compiled = None
+    try:
+        from newsfeed.config import ROOT, load_config
+        from newsfeed.keywords import compile_keywords, load_title_guards, load_title_keywords
+
+        cfg = load_config()
+        fp = cfg.get("forward_places") or {}
+        kws: list[str] = []
+        guards: list[str] = []
+        for f in fp.get("keywords_files") or []:
+            p = ROOT / f
+            if p.is_file():
+                kws.extend(load_title_keywords(p))
+        for f in fp.get("guards_files") or []:
+            p = ROOT / f
+            if p.is_file():
+                guards.extend(load_title_guards(p))
+        if kws:
+            compiled = compile_keywords(kws, guards)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("forward place list unavailable: %s", exc)
+    _PLACES_CACHE[key] = compiled
+    return compiled
+
+
+def mentions_region_place(text: str) -> bool:
+    from newsfeed.keywords import apply_guards, normalize_match_text
+
+    comp = _forward_places()
+    if not comp:
+        return False
+    norm = normalize_match_text(text)
+    norm, _ = apply_guards(norm, comp)
+    return any(rx.search(norm) for _kw, rx in comp)
+
+
+def forward_skip_reason(title: str, text: str) -> str:
+    """'' to keep a forwarded post, else 'forward:<why>'."""
+    head = " ".join(((title or "") + " " + (text or "")[:300]).split())
+    if FORWARD_WEATHER_RE.search(head):
+        return "forward:weather"
+    if FORWARD_LEADERSHIP_RE.search(head):
+        return "forward:leadership"
+    full = f"{title or ''}\n{text or ''}"
+    if mentions_region_place(full) or FORWARD_SIGNAL_RE.search(full):
+        return ""
+    return "forward:no_region_signal"
 
 
 def status_for(reason: str) -> str:
@@ -378,6 +599,8 @@ def backfill_primary_value(conn, rows) -> int:
                     link_texts.append(t)
         reason = value_skip_reason(title, text, link_texts)
         if not reason:
+            reason = kharkiv_routine_reason(title, text)
+        if not reason:
             continue
         update_article(conn, int(r["id"]), {"extraction_status": NOT_NEWS_STATUS, "skip_reason": reason})
         changed += 1
@@ -385,3 +608,156 @@ def backfill_primary_value(conn, rows) -> int:
     if changed:
         conn.commit()
     return changed
+
+
+# ---------------------------------------------------------------------------
+# Kharkiv primary: trim routine official posts (15.12.2026).
+# Since the Telegram primary feed started (10.12) it published 35-72 posts a day, many of
+# them templated official posts: morning "Оперативна інформація" recaps of РВА / DSNS,
+# greetings, awards, protocol meetings and visits, event announcements, safety tips,
+# municipal PR features and police "good deed" stories. Only the Kharkiv primary feed.
+# Kept: attacks and their consequences, fires / rescues, evacuation, emergency outages,
+# water / heat / gas / transport notices, decisions and sessions of councils, crime news.
+# ---------------------------------------------------------------------------
+KH_ROUTINE_REGIONS = {"kharkiv-primary"}
+
+_KH_DAILY_RE = re.compile(
+    r"оперативн\w*\s+(?:інформаці|зведенн|дані)|(?:протягом|за)\s+минул\w+\s+доб\w*"
+    r"|ситуація\s+в\s+.{0,60}?станом\s+на",
+    _I,
+)
+_KH_GPV_RE = re.compile(r"\bгпв\b|графік\w*\s+погодинн\w*\s+відключен|погодинн\w*\s+відключен|орієнтовні\s+години\s+відсутності", _I)
+_KH_WEEKLY_ATTACK_RE = re.compile(
+    r"(?:минул\w+\s+тиж(?:день|ня)|(?:протягом|упродовж|за)\s+тижн\w*).{0,80}(?:атак|обстріл|удар)"
+    r"|(?:атак|обстріл|удар)\w*.{0,60}(?:минул\w+\s+тиж|за\s+тиждень)",
+    _I,
+)
+_KH_INCIDENT_RE = re.compile(
+    r"загин|загибл|поранен\w|травмован|пошкоджен|зруйнован|влучан|приліт|прильот"
+    r"|ворог\w*\s+(?:\S+\s+){0,3}?(?:завдав|атакував|обстріляв|ударив)|ворож\w*\s+(?:удар|атак|обстріл|дрон|бпла)"
+    r"|удар\w*\s+(?:по|із|з\s)|атак\w*\s+(?:по|на)\s|обстріл\w*\s+(?:по|міста|громад)|внаслідок\s+(?:ворож|обстріл|атак|удар|російськ)"
+    r"|пожеж|займанн|евакуюв|евакуйов|евакуац|розмінув|знешкод|вибухонебезпечн",
+    _I,
+)
+_KH_CRIME_RE = re.compile(
+    r"підозр|затрим\w*\s+(?:чоловік|жінк|особ|зловмис)|затриман|вбивств|вбив|убив|суд(?:итимуть|итиме)|засудж|вирок"
+    r"|шахрай|крадіж|викрал|пограбув|розбій|наркот|конопл|хабар|збро[яїєю]|гранат|боєприпас\w*\s+вилуч|вилучил"
+    r"|насильств|ДТП|зникл\w*\s+(?:дит|хлоп|дівч|підліт|неповноліт)|розшук|труп|тіло|смерт\w*\s+(?:людин|чоловік|жінк)",
+    _I,
+)
+_KH_SERVICE_RE = re.compile(
+    r"водопостач|водопров|водовідвед|каналізац|опаленн|теплопостач|котел|котельн|газопостач|газопровід|без\s+газ"
+    r"|електропостач|електроенерг|світл\w*\s+не\s+буде|без\s+світла|знеструмл|відключенн\w*\s+(?:електро|світл)"
+    r"|аварійн\w*\s+(?:ситуац|відключ|ремонт)|маршрут|рух\s+(?:транспорт|громадськ)|перекри\w*\s+рух|курсуватим"
+    r"|змін\w*\s+(?:графік|розклад)\w*\s+руху",
+    _I,
+)
+_KH_DECISION_RE = re.compile(
+    r"сесі[яї]\w*\s+.{0,40}рад|ухвалил|прийнял\w*\s+рішенн|рішення\s+(?:уряду|кабміну|рнбо)|затверд\w*\s+(?:механізм|порядок|програм)"
+    r"|компенсац|виплат|допомог\w*\s+(?:впо|переселенц)|тариф|бюджет|комендантськ",
+    _I,
+)
+_KH_POLICE_RE = re.compile(r"поліц|поліцейськ|патрульн|правоохорон", _I)
+_KH_POLICE_PR_RE = re.compile(
+    r"допомог|надав\w*\s+допомогу|надали\s+допомогу|врятува|поверну\w*\s+(?:дит|загублен|власник|господар)|знайшл"
+    r"|привіта|подякува|профілактичн|рейд|бесід|лекці|заняття|урок|каністерап|кінолог|акці[яїю]\s*«|застеріга"
+    r"|заклика|вдосконалюють\s+навички|вчилися|тренінг|долучил|навчанн|стало\s+зле|відзначи",
+    _I,
+)
+_KH_CAMPAIGN_RE = re.compile(r"\d+\s+днів\s+проти|проти\s+насильства|акці[яїю]\s*«|тренінг|флешмоб", _I)
+_KH_TIP_RE = re.compile(
+    r"кожен\s+перехід|може\s+бути\s+небезпечн|готуємося\s+до\s+свят|якщо\s+у\s+вашій\s+оселі\s+зникла|порад|нагадуємо|пам['’ʼ]?ятк", _I)
+_KH_SOFT_FEATURE_RE = re.compile(
+    r"харківміськліфт|застряганн\w*\s+пасажир|зі\s+збірною|має\s+особливу\s+магію|карпат|провели\s+громадські\s+слухання"
+    r"|хочеш\s+побачити|звістки\s+з\s+передової|про\s+життя\s+громади|заради\s+майбутнього\s+дітей|опікуватися\s+дітьми"
+    r"|відпрацьовувалися\s+дії|правила\s+продажу|аварійні\s+бригади|комунальні\s+служби\s+працюють|комунальник", _I)
+_KH_DROP_RULES: list[tuple[str, re.Pattern]] = [
+    ("greeting", re.compile(
+        r"привіта|вітаємо|вітаю|поздоров|з\s+днем|із\s+днем|(?:^|\d\s)(?:грудня|листопада|січня)?\s*[—–-]\s*(?:міжнародний\s+|всесвітній\s+)?день\s"
+        r"|день\s+(?:збройних|сухопутних|благодійн|прав\s+тварин|працівник|судової|місцевого)|відзнача\w*\s+(?:день|своє)|ювілей"
+        r"|сухопутні\s+війська\s+[—–-]|шановні\s+(?:працівник|військовослужбов|ліквідатор|захисник|воїн)", _I)),
+    ("memory", re.compile(
+        r"попрощалас|простилас|вшанув|пам['’ʼ]?ят[ьі]|пам['’ʼ]?ятаємо|скорбот|втрат[аи]\s+для|перестало\s+битися|роковини"
+        r"|чорнобил|ліквідатор|навіки|герої\s+живуть|в\s+останню\s+путь", _I)),
+    ("award", re.compile(
+        r"відзначи|відзнак|нагород|почесн\w*\s+(?:званн|грамот)|присвої\w*\s+.{0,40}званн|подякува|подяк|вдячн|пишаюся", _I)),
+    ("protocol", re.compile(
+        r"зустрі|відвіда|візит|форум|взя(?:в|ла|ли)\s+участь|долучил|асоціаці\w*\s+прифронтових|провів|провели|провела"
+        r"|відбул\w*ся\s+(?:засіданн|зустріч|нарад)|засіданн\w*\s+(?:робочої|комісі|ради\s+оборони|викон)|нарад[аіу]\b"
+        r"|обговорил|обговоренн|підбили\s+підсумки|підбила\s+підсумки|робоч\w*\s+поїздк|обмін\w*\s+досвідом|обмінюється\s+досвідом"
+        r"|тренінг|навчанн|учили|вчилися|вдосконалюють\s+навички|семінар|конференц|підсумковий\s+захід|брифінг"
+        r"|стратегі\w*\s+майбутнього|молодіжна\s+рада|засідання\s+виконавчого", _I)),
+    ("event", re.compile(
+        r"запрошу|оголошуємо\s+(?:конкурс|набір)|конкурс|олімпіад|змаганн|матч|ліг[аи]\b|суперліг|турнір|свято|святков"
+        r"|миколай|ялинк|новорічн\w*\s+(?:декорац|подарунк)|різдвяно-новорічн|подарунк|тизер|документальн\w*\s+фільм"
+        r"|карпатськ\w*\s+змін|відпочива|екскурс|благодійн\w*\s+акці|збір\s+на|опитуванн|ваша\s+думка|громадськ\w*\s+обговоренн"
+        r"|день\s+відкритих\s+дверей|арена\s+сили|майстер-клас", _I)),
+    ("safety_tips", re.compile(
+        r"небезпек|обережн|правил\w*\s+безпек|пам['’ʼ]?ятк|як\s+(?:отримати|діяти|захистити|поводити)|чи\s+можна|порад"
+        r"|нагадуємо|застеріга|готуємося|^\s*а\s+ви\s|попередження\s+про\s+небезпечні|чутлива\s+комунікація|зарядна\s+станція"
+        r"|піротехнік|тривога\s+[—–-]\s+не\s+формальність|зупинись|зимові\s+прогулянки|плануєте", _I)),
+    ("appeal", re.compile(
+        r"^\s*шановн|зверненн\w*\s+.{0,40}з\s+нагоди|з\s+нагоди|звертаюся|^\s*до\s+уваги|втратили\s+житло|проханням", _I)),
+    ("feature", re.compile(
+        r"комунальник|сніг|ожеледиц|зеленбуд|шляха?рембуд|зимов\w*\s+утриманн|розчищенн|ліфт|терцентр|соціальн\w*\s+послуг"
+        r"|гуманітарн|благодійн|волонтер|продуктові\s+набори|видач\w*\s+набор|психолог|стійкост|спорт|гирьов|поза\s+професією"
+        r"|культур|діт(?:и|ей)\s+з\s+харківщини|народилося|народжувал|лідер|цифров|харківміськліфт|декорац|хаб\s+єдності"
+        r"|вони\s+їдуть|урн|майданчик|гарний\s+настрій|красиво|комп['’ʼ]?ютер\s+з\s+0|екранного\s+доступу|прогулянку"
+        r"|наукові\s+дослідження|оптика|сімейні\s+лікарі|оплата\s+за\s+розподіл|рахунок\s+за\s+розподіл|реєстру\s+територіальної"
+        r"|працює\s+сайт|консультації\s+для\s+підприємців|власників\s+великої\s+рогатої|аграрі|щен\s+проти\s+сказу|щеплення"
+        r"|на\s+варті\s+тепла|енергетичну\s+незалежність|повернення\s+до\s+цивільного\s+життя|дрон\s*-\s*це|платформа"
+        r"|учасниці\s+заходу|є\s+біль|цивільного\s+життя|стабільна\s+робота|справедливість,\s+повага|вебінар|дотаці", _I)),
+]
+
+
+def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) -> str:
+    """'' to keep, else 'not_news:kh_<rule>' for routine official posts of the Kharkiv primary feed."""
+    if region_id is None:
+        from newsfeed.generic_topics import _region_id
+
+        region_id = _region_id()
+    if (region_id or "").lower() not in KH_ROUTINE_REGIONS:
+        return ""
+    t = " ".join((title or "").split())
+    body = " ".join((text or "").split())
+    if not t:
+        t = body[:160]
+    lead = body[:300]
+    # Routine morning recaps (РВА / DSNS «Оперативна інформація», «протягом минулої доби»).
+    if _KH_DAILY_RE.search(t) or (not title and _KH_DAILY_RE.search(body[:120])):
+        return "not_news:kh_daily_recap"
+    # Weekly summaries of attacks (OVA / mayor) are real news: keep.
+    if _KH_WEEKLY_ATTACK_RE.search(t):
+        return ""
+    crime = bool(_KH_CRIME_RE.search(t))
+    # Routine ГПВ timetables (Oblenergo and community reposts) stay dropped.
+    if _KH_GPV_RE.search(t + " " + lead) and not re.search(r"аварійн|гав|сгав|екстрен", t, _I):
+        return "not_news:kh_gpv"
+    # Police / officials PR "good deed" stories and prevention events.
+    if _KH_POLICE_RE.search(t) and _KH_POLICE_PR_RE.search(t) and not crime:
+        return "not_news:kh_police_pr"
+    incident = bool(_KH_INCIDENT_RE.search(t))
+    service = bool(_KH_SERVICE_RE.search(t) or (_KH_SERVICE_RE.search(lead) and re.search(
+        r"аварі|тимчасов|не\s+(?:буде|здійсню)|припинен|відключ|відсутн|змін", t + " " + lead, _I)))
+    decision = bool(_KH_DECISION_RE.search(t))
+    for name, rx in _KH_DROP_RULES:
+        if not rx.search(t):
+            continue
+        # Memory / greeting / award posts win over an incident word («солдат … який загинув»).
+        if name in ("greeting", "memory", "award"):
+            if service and name == "greeting":
+                continue
+            return f"not_news:kh_{name}"
+        if incident or decision or (crime and not _KH_CAMPAIGN_RE.search(t)):
+            return ""
+        if service and name in ("appeal", "safety_tips", "feature", "event"):
+            return ""
+        return f"not_news:kh_{name}"
+    if _KH_CAMPAIGN_RE.search(t) and not _KH_INCIDENT_RE.search(t):
+        return "not_news:kh_protocol"
+    if _KH_TIP_RE.search(t) and not crime:
+        return "not_news:kh_safety_tips"
+    if _KH_SOFT_FEATURE_RE.search(t + " " + lead[:160]) and not crime and not _KH_INCIDENT_RE.search(t):
+        return "not_news:kh_feature"
+    return ""
+

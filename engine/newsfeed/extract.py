@@ -211,6 +211,16 @@ def _attr_str(val) -> str:
 
 def image_url(img: Tag, base: str) -> str:
     """Resolve a real image URL, including lazy-loaded data-src (2day.kh.ua)."""
+    # Site profile: a bare-file-name data-src (od.npu.gov.ua "…копия.jpg") is not a URL;
+    # ignore such lazy attributes and use src.
+    bare_re = None
+    try:
+        from newsfeed.sites import profile_for
+
+        bare_re = (profile_for(base) or {}).get("ignore_bare_lazy_src")
+    except Exception:
+        bare_re = None
+
     # Lazy-load attributes are the real URL when src is a placeholder SVG.
     for attr in (
         "data-src",
@@ -221,6 +231,8 @@ def image_url(img: Tag, base: str) -> str:
         "data-bg",
     ):
         val = _attr_str(img.get(attr))
+        if val and bare_re and "/" not in val and not val.startswith(("http:", "https:")):
+            continue
         if val and not _is_placeholder(val):
             return _abs(val, base)
 

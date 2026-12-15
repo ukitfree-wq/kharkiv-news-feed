@@ -443,3 +443,39 @@ def test_ukrinform_promotes_news_slider_thumbs():
     assert all("80_80_" not in u for u in images)
     assert any("1080_600_1796241507-5181.jpeg" in u for u in images)
     assert "80_80_" not in out
+
+
+def test_cpi_body_strips_google_button_read_also_and_author():
+    html = """
+    <html><body>
+      <header><ul><li><a href="/intervyu/">Інтерв'ю</a></li><li><a href="/news/">Новини</a></li></ul></header>
+      <div class="article-block">
+        <p class="date">10 грудня 2026 р. 12:38</p>
+        <div class="my-3 d-flex"><a href="https://www.google.com/preferences/source?q=cpi.org.ua">Додайте ЦПР до бажаних джерел Google</a></div>
+        <div><a href="/odesa-tag/" class="tag-item">Одеса</a></div>
+        <img class="img-fluid mt-2" src="https://cpi-media-bucket.s3.amazonaws.com/cache/28/5e/lead.jpg" width="800" height="452">
+        <p class="text-end fst-italic">ФОТО: od.vgorode.ua</p>
+        <div class="seo_text">
+          <p>В Одесі запропонували змінити програму розвитку спорту, передбачивши на неї понад 249 мільйонів гривень.</p>
+          <div style="background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;">
+            <p>Читайте також: <strong>На <a href="https://cpi.org.ua/news/x/">енергоефективність Одеси</a> заклали 32 мільярди</strong></p>
+          </div>
+          <p>Зміни поки що оформлені як пропозиції виконавчого комітету.</p>
+          <a class="text-end fst-italic d-block" href="/authors/anna-balchinos/">Анна Літман</a>
+        </div>
+      </div>
+      <div class="col-lg-3"><div class="news_item"><img src="https://cpi-media-bucket.s3.amazonaws.com/cache/e3/e5/other.jpg"></div></div>
+    </body></html>
+    """
+    url = "https://cpi.org.ua/news/rekonstrukciya-stadionu-spartak-ta-infrastruktura/"
+    out, images, text = _extract(html, url)
+    assert "програму розвитку спорту" in text
+    assert "пропозиції виконавчого комітету" in text
+    assert "Читайте також" not in text
+    assert "бажаних джерел Google" not in text
+    assert "Анна Літман" not in text
+    assert "Інтерв'ю" not in text
+    assert not any("other.jpg" in u for u in images)
+    leads = _lead_images(BeautifulSoup(html, "lxml"), profile_for(url), url)
+    assert leads and leads[0].endswith("/lead.jpg")
+    assert profile_for(url).get("name") == "Центр публічних розслідувань"

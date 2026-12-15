@@ -524,7 +524,31 @@ def main(argv: list[str] | None = None) -> int:
         log.error("no enabled feeds in feeds.yaml / config — nothing to do")
         return 1
 
+    # ever_published (cross-feed dedup): remember whether the column already existed, so the
+    # one-time recovery from the published feed's git history runs only when it is introduced.
+    from pathlib import Path as _Path
+
+    _had_ever_published = False
+    try:
+        import sqlite3 as _sqlite3
+
+        if _Path(paths["database"]).exists():
+            _c = _sqlite3.connect(str(paths["database"]))
+            _had_ever_published = "ever_published" in {r[1] for r in _c.execute("PRAGMA table_info(articles)")}
+            _c.close()
+        else:
+            _had_ever_published = True  # fresh database: nothing published before
+    except Exception:
+        _had_ever_published = True
     conn = connect(paths["database"])
+    if not _had_ever_published and cfg.get("cross_dedup"):
+        try:
+            cross_dedup.mark_ever_published(conn)
+            _n = cross_dedup.backfill_ever_published_from_history(
+                conn, ROOT.parent, cross_dedup.published_feed_path(cfg), 72)
+            log.info("ever_published: column introduced, %d earlier feed stor(ies) recovered from git history", _n)
+        except Exception as exc:
+            log.error("ever_published history backfill failed: %s", exc)
     # Shared copy of heavily shared feeds (Suspilne RSS) and polite-host backoff.
     shared = None
     try:
@@ -929,7 +953,7 @@ def main(argv: list[str] | None = None) -> int:
         t_sem = time.monotonic()
         try:
             from newsfeed.semantic_dedup import SemanticDeduper
-            from newsfeed.store import semantic_reference
+            from newsfeed.store import semantic_reference, semantic_story_corpus
 
             ref_rows, idf_rows = semantic_reference(
                 conn,
@@ -937,7 +961,8 @@ def main(argv: list[str] | None = None) -> int:
                 idf_days=lookback_days,
             )
             semantic = SemanticDeduper(sem_cfg, ROOT)
-            semantic.load_reference(ref_rows, idf_rows)
+            story_rows = semantic_story_corpus(conn, idf_days=lookback_days) if sem_cfg.get("topic_enabled") else None
+            semantic.load_reference(ref_rows, idf_rows, story_rows)
             for peer in peers:
                 semantic.add(peer)
             log.info(
@@ -1052,7 +1077,7 @@ def main(argv: list[str] | None = None) -> int:
             if reason == "duplicate_semantic" and semantic is not None:
                 # Keep it as a reference so later rewrites of the same event also match.
                 item["id"] = row_id
-                semantic.add(item)
+                semantic.add(item, story=False)
             log.info(
                 "once-only skip (%s) %s  [kept earlier: %s]",
                 reason,
@@ -1168,6 +1193,76 @@ def main(argv: list[str] | None = None) -> int:
         revalued = backfill_primary_value(conn, _candidates())
         if revalued:
             stats["primary_revalued"] = revalued
+        # Region scope (newsfeed/region_scope.py): national channels must be about the region in
+        # the title / lead; any post about another oblast with no local place is dropped.
+        from newsfeed.region_scope import backfill_region_scope
+
+        scoped = backfill_region_scope(conn, _candidates(), feeds, cfg.get("region_id"))
+        if scoped:
+            stats["primary_off_region"] = scoped
+
+    # Generic, non-local topics (fraud / cyber-fraud warnings, safety reminders, national
+    # how-to programs) with no regional signal in the title or lead (newsfeed/generic_topics.py).
+    # Runs on the output candidates of every regional feed, so stored rows are re-checked too.
+    if (cfg.get("region_id") or "") != "world":
+        from newsfeed.generic_topics import backfill_generic_topics
+
+        generic = backfill_generic_topics(conn, _candidates())
+        if generic:
+            stats["generic_topic"] = generic
+
+    # Minimum source-body length (output.min_body_chars) and follow-up updates of an event that is
+    # already in the feed (newsfeed/min_length.py, newsfeed/update_followup.py). Regional feeds
+    # only (the world feed has no output: section); stored rows are re-checked every run.
+    output_cfg = cfg.get("output") or {}
+    if output_cfg:
+        from newsfeed.min_length import backfill_min_length
+
+        # Per-feed threshold: output.min_body_chars (0 / missing = rule off).
+        min_body_chars = int(output_cfg.get("min_body_chars") or 0)
+        if min_body_chars > 0:
+            short_n = backfill_min_length(conn, _candidates(), min_body_chars)
+            if short_n:
+                stats["too_short_body"] = short_n
+        # Telegram posts: higher minimum (output.telegram_min_body_chars), short official
+        # attack / casualty reports exempt (newsfeed/min_length.py).
+        tg_min_chars = int(output_cfg.get("telegram_min_body_chars") or 0)
+        if tg_min_chars > 0:
+            from newsfeed.min_length import backfill_telegram_min_length
+
+            from newsfeed.min_length import channel_min_chars, restore_telegram_min_length
+
+            tg_by_feed = channel_min_chars(feeds, tg_min_chars)
+            # Posts dropped earlier as too short but passing a lowered / per-channel threshold:
+            # re-accept only those that would be output now (same freshness rule as the XML),
+            # so old posts (e.g. yesterday's) never re-enter the feed.
+            from newsfeed.primary_filter import output_freshness_reason as _fresh_reason
+
+            _now_fresh = datetime.now(timezone.utc)
+
+            def _fresh_for_output(r, _ret=retention):
+                if not (_ret.get("max_age_minutes") or _ret.get("same_calendar_day")):
+                    return False
+                return not _fresh_reason(r.get("published_at"), _now_fresh, tz,
+                                         max_age_minutes=_ret.get("max_age_minutes"),
+                                         same_calendar_day=bool(_ret.get("same_calendar_day")))
+
+            tg_restored = restore_telegram_min_length(conn, tg_min_chars, min_body_chars, tg_by_feed, _fresh_for_output)
+            if tg_restored:
+                stats["tg_short_restored"] = tg_restored
+            tg_short_n = backfill_telegram_min_length(conn, _candidates(), tg_min_chars, min_body_chars, tg_by_feed)
+            if tg_short_n:
+                stats["tg_too_short_body"] = tg_short_n
+        try:
+            from newsfeed.semantic_dedup import Embedder, settings as semantic_settings
+            from newsfeed.update_followup import backfill_update_followups
+
+            sem_s = semantic_settings((dedup_cfg.get("semantic") or {}))
+            follow = backfill_update_followups(conn, _candidates(), peers, Embedder(sem_s, ROOT), sem_s)
+            if follow:
+                stats["update_followup"] = len(follow)
+        except Exception as exc:  # model unavailable: never stop the feed
+            log.warning("follow-up update check skipped: %s", exc)
 
     # Stories stored before a title/URL exclusion rule was added: drop them too.
     unlisted = backfill_exclusions(conn, title_exclude, url_exclude)
@@ -1390,6 +1485,11 @@ def main(argv: list[str] | None = None) -> int:
         log.error("feedparser validation failed: %s", exc)
         stats["feed_valid"] = False
         stats["feed_error"] = str(exc)
+
+    try:
+        cross_dedup.mark_ever_published(conn)
+    except Exception as exc:
+        log.error("ever_published update failed: %s", exc)
 
     cd = cfg.get("cross_dedup") or {}
     if cd.get("export_file"):

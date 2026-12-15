@@ -1,1 +1,22 @@
 # Unused: the primary-sources feed has no title keyword filter (every listed channel is Odesa / oblast, national ones carry a text filter).
+# Odesa city districts (used by the forward rule; the Odesa media list has no city-district names).
+Пересипський
+Пересипського
+Пересипському
+Пересипським
+Пересипьский
+Хаджибейський
+Хаджибейського
+Хаджибейському
+Хаджибейським
+Київський
+Київського
+Київському
+Київським
+Приморський
+Приморського
+Приморському
+Приморським
+Прморський
+Суворовський
+Малиновський

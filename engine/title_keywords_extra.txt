@@ -1,0 +1,11 @@
+# Supplement to title_keywords.txt (Kharkiv). Read together with it; "*" at the end = any
+# declined form of the stem. Added 2026-12-14: the plain list missed declined forms and
+# company names (Харківобленерго, Харківенергозбут, Харківміськліфт, Салтівці, Козачої Лопані ...),
+# which dropped fresh Kharkiv stories as filtered_keyword.
+харків*
+салтівк*
+салтівц*
+козачої лопані
+козачій лопані
+козачу лопань
+козачою лопанню

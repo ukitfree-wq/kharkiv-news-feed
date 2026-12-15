@@ -38,6 +38,18 @@ Decision (thresholds in config.yaml -> dedup.semantic), calibrated on state.db:
                        places in the leads and >= 2 shared case facts (uncommon amounts /
                        seized sums, or the date of the crime if older than yesterday).
 
+  or samestory:       "same story, told twice" within topic_max_hours (default 24 h), the general
+                       backstop for what the specific rules above miss (see topic_story_match):
+                       tier A  - headlines mean the same (title embedding >= topic_title_emb) and
+                                 the bodies agree (emb >= topic_emb_min, kw >= topic_kw_min);
+                       tier B  - >= topic_min_shared rare facts (names / numbers seen in <=
+                                 topic_rare_df distinct stories) shared by both, covering >=
+                                 topic_min_jaccard of the union of each story's rare facts, <=
+                                 topic_names_max_hours apart.
+                       Vetoes: templated series ("Оперативна інформація по … району станом на …"),
+                       conflicting numbers or places in the headlines, "за добу" round-ups more
+                       than topic_summary_max_hours apart (a daily summary is not the 05:50 strike).
+
 The model is downloaded once from the Hugging Face hub and cached in
 ``model_cache_dir`` (cache that directory on CI).
 """
@@ -52,7 +64,7 @@ import time
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 
 log = logging.getLogger("newsfeed.semantic")
 
@@ -588,7 +600,9 @@ class Doc:
     all_dates: set = field(default_factory=set)  # dates anywhere in the story
     slots: dict = field(default_factory=dict)
     lead: set = field(default_factory=set)  # content stems of title + first LEAD_CHARS of the text
+    recaps: list = field(default_factory=list)  # sentences opening with «Раніше …»
     emb: object = None
+    temb: object = None  # headline embedding, computed lazily by the same-story rule
 
 
 LEAD_CHARS = 400
@@ -606,6 +620,7 @@ def make_doc(key, title: str, text: str, published_at: str | None, source: str =
     doc.all_dates = extract_dates(doc.title + "\n" + body)
     doc.slots = incident_slots(doc.title, body, published_at=published_at)
     doc.lead = set(content_stems(doc.title)) | set(content_stems(body[:LEAD_CHARS]))
+    doc.recaps = [x for x in _sentences(body) if RECAP_SENT_RE.match(x)]
     return doc
 
 
@@ -702,6 +717,10 @@ DEFAULTS = {
     "w_ent": 0.25,
     "ent_min_idf": 2.0,
     "date_veto": True,
+    # Off unless a region enables it: a date that both stories name, far from either
+    # publish day (the crash date in a court report), is not evidence of different days.
+    "date_shared_ok": False,
+    "date_shared_recent_days": 2,
     # Rewrites by the same outlet are follow-ups/updates or daily series, not cross-source copies.
     "skip_same_source": True,
     # Anchor rule: moderate embedding + shared rare facts (numbers/names) within a short window.
@@ -745,6 +764,53 @@ DEFAULTS = {
     "lead_min_shared": 3,
     "lead_min_idf": 2.0,
     "lead_min_overlap": 0.40,
+    # Recap rule: the later story retells the earlier one in a "Раніше …" sentence that
+    # names >= recap_min_shared of the earlier story's people / places
+    # and repeats a distinctive fact word of it.
+    "recap_enabled": True,
+    "recap_emb_min": 0.90,
+    "recap_max_hours": 6,
+    "recap_min_shared": 3,
+    "recap_fact_min_idf": 4.0,
+    "recap_kw_min": 0.25,
+    # Same-story rule (topic_story_match): general backstop for one story told twice by
+    # different outlets / channels within a day. Off unless a region enables it.
+    "topic_enabled": False,
+    "topic_max_hours": 24,
+    "topic_emb_min": 0.92,
+    "topic_kw_min": 0.28,
+    "topic_title_emb": 0.93,
+    "topic_names_max_hours": 12,
+    "topic_rare_df": 6,
+    "topic_min_shared": 2,
+    "topic_min_jaccard": 0.33,
+    "topic_summary_max_hours": 4,
+    # Recurring subjects (outages, weather, prices): a new story a day later is a new event.
+    "topic_recurring_max_hours": 6,
+    # Operational bulletin («Оперативна інформація по … району станом на …») already published,
+    # then a single-incident story of the same village + target + strike date/time. Off unless enabled.
+    "bulletin_enabled": False,
+    "bulletin_max_hours": 12,
+    "bulletin_emb_min": 0.88,
+    "bulletin_time_tolerance_min": 30,
+    # A daily rescue-service summary («рятувальники здійснили 22 оперативні виїзди …») and another
+    # text built on the same summary: the same total of trips, both naming ДСНС / рятувальники. Off unless enabled.
+    "dsns_summary_enabled": False,
+    "dsns_summary_max_hours": 12,
+    "dsns_summary_emb_min": 0.85,
+    # Cross-feed rule (stories of the two feeds that go to one site; the peer feed's stories carry
+    # a "peer:" source). A rewrite of the same event is rarely as close as the in-feed thresholds
+    # (headline and wording differ) and may come many hours later, so it needs: close meaning,
+    # shared words, and mostly the same names/numbers, within cross_max_hours. Off unless a region
+    # enables it (Kharkiv and Odesa feed pairs only).
+    "cross_enabled": False,
+    "cross_max_hours": 36,
+    "cross_emb_min": 0.90,
+    "cross_kw_min": 0.30,
+    "cross_ent_min": 0.50,
+    "victim_sig_enabled": False,
+    "victim_sig_max_hours": 12,
+    "victim_sig_emb_min": 0.90,
 }
 
 
@@ -829,7 +895,142 @@ def _date_conflict(a: Doc, b: Doc) -> bool:
     return bool(a.all_dates and b.all_dates and not (a.all_dates & b.all_dates))
 
 
-def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
+def _shares_background_date(a: Doc, b: Doc, recent_days: int) -> bool:
+    """Both texts name the same date anywhere (a recap sentence included) and that date is
+    not a recent one: the day of the accident in two reports of its verdict months later.
+    Dates within recent_days of either publish day are excluded, so the day-by-day series
+    («13 грудня» vs «14 грудня», where one recaps the other) keep the veto."""
+    shared = a.all_dates & b.all_dates
+    if not shared:
+        return False
+    days = [d for d in (_kyiv_day(a.published_at), _kyiv_day(b.published_at)) if d is not None]
+    if not days:
+        return False
+    for day, mon in shared:
+        recent = False
+        for ref in days:
+            for year in (ref.year - 1, ref.year, ref.year + 1):
+                try:
+                    delta = abs((date(year, mon, day) - ref).days)
+                except ValueError:
+                    continue
+                if delta <= recent_days:
+                    recent = True
+        if not recent:
+            return True
+    return False
+
+
+def is_cross_pair(a: Doc, b: Doc) -> bool:
+    """One story is from the peer feed (cross_dedup), the other from this feed."""
+    pa, pb = (a.source or "").startswith("peer:"), (b.source or "").startswith("peer:")
+    return pa != pb
+
+
+def cross_match(a: Doc, b: Doc, s: dict, emb: float, kw: float, ent: float, hours: float | None) -> str:
+    """The same event published by both feeds of one site (see DEFAULTS cross_*)."""
+    if not s.get("cross_enabled") or hours is None or hours > float(s["cross_max_hours"]):
+        return ""
+    if emb < float(s["cross_emb_min"]) or kw < float(s["cross_kw_min"]) or ent < float(s["cross_ent_min"]):
+        return ""
+    ta, tb = a.title or "", b.title or ""
+    if TOPIC_TEMPLATE_RE.search(ta) and TOPIC_TEMPLATE_RE.search(tb):
+        return ""
+    na, nb = _title_numbers(ta), _title_numbers(tb)
+    if na and nb and not (na & nb):
+        return ""
+    pa, pb = _title_places(ta), _title_places(tb)
+    if pa and pb and not (pa & pb):
+        return ""
+    sum_a, sum_b = bool(TOPIC_SUMMARY_TITLE_RE.search(ta)), bool(TOPIC_SUMMARY_TITLE_RE.search(tb))
+    if sum_a != sum_b or (sum_a and hours > float(s["topic_summary_max_hours"])):
+        return ""
+    if (TOPIC_RECURRING_RE.search(ta) or TOPIC_RECURRING_RE.search(tb)) and hours > float(s["topic_recurring_max_hours"]):
+        return ""
+    return f"cross:emb={emb:.3f};kw={kw:.2f};ent={ent:.2f}"
+
+
+# Same-outlet follow-up: an outlet posts an update on one incident (official's statement,
+# then its correspondent's report) and ends both with the same "Нагадаємо, …" sentence
+# pointing at its earlier story. The same-source veto would let both through.
+FOLLOWUP_SENT_RE = re.compile(r"^\s*[«\"]?(?:Нагадаємо|Нагадуємо|Як\s+повідомлял|Раніше)\b", re.IGNORECASE)
+
+
+def _followup_sents(text: str) -> set[str]:
+    out = set()
+    for sent in re.split(r"(?<=[.!?…])\s+", text or ""):
+        if FOLLOWUP_SENT_RE.match(sent):
+            norm = re.sub(r"\W+", " ", sent).strip().casefold()
+            if len(norm) >= 40:
+                out.add(norm)
+    return out
+
+
+def same_source_followup(a: "Doc", b: "Doc", s: dict, hours: float | None) -> bool:
+    if hours is None or hours > float(s.get("followup_max_hours", 6)):
+        return False
+    if a.emb is None or b.emb is None or float((a.emb * b.emb).sum()) < float(s.get("followup_emb_min", 0.90)):
+        return False
+    return bool(_followup_sents(a.text) & _followup_sents(b.text))
+
+
+# Same strike, same victims: a later report from the other feed of the site (cross pair) tells the
+# same attack in other words, so cross_match misses it on words/entities. Signature: both stories
+# name the same Kharkiv city district and the same victim age ("10-річна" / "десятирічна"), both are
+# strike reports, within victim_sig_max_hours, emb >= victim_sig_emb_min. Daily digests and regional
+# round-ups (several places / "область") are excluded so they are not merged into one incident.
+VICTIM_DISTRICT_RE = re.compile(
+    r"\b(київськ|шевченківськ|салтівськ|немишлянськ|слобідськ|основ['’ʼ]?янськ|холодногірськ|індустріальн|новобаварськ)\w*\s+район",
+    re.IGNORECASE,
+)
+VICTIM_AGE_RE = re.compile(r"\b(\d{1,2})\s*[-–]?\s*річн", re.IGNORECASE)
+VICTIM_WORD_AGES = {"десятирічн": "10", "однорічн": "1", "дворічн": "2", "трирічн": "3", "чотирирічн": "4",
+                    "п’ятирічн": "5", "п'ятирічн": "5", "шестирічн": "6", "семирічн": "7", "восьмирічн": "8",
+                    "дев’ятирічн": "9", "дев'ятирічн": "9"}
+VICTIM_ROUNDUP_TITLE_RE = re.compile(
+    r"^\s*(?:харків|харківщина)\s+\d{1,2}\s+\w+\s*:|\bобласт\w*\s*:|\b(?:троє|четверо|п[’'ʼ]ятеро|шестеро|семеро)\s+постраждал|"
+    r"головне за|підсумк|дайджест|за добу",
+    re.IGNORECASE,
+)
+
+
+def _victim_ages(text: str) -> set[str]:
+    low = (text or "").casefold()
+    out = {m.group(1).lstrip("0") for m in VICTIM_AGE_RE.finditer(low)}
+    for w, n in VICTIM_WORD_AGES.items():
+        if w in low:
+            out.add(n)
+    return out
+
+
+def _victim_districts(text: str) -> set[str]:
+    return {m.group(1).casefold()[:6] for m in VICTIM_DISTRICT_RE.finditer(text or "")}
+
+
+def victim_signature_match(a: "Doc", b: "Doc", s: dict, emb: float, hours: float | None) -> str:
+    if not s.get("victim_sig_enabled") or not is_cross_pair(a, b):
+        return ""
+    if hours is None or hours > float(s.get("victim_sig_max_hours", 12)):
+        return ""
+    if emb < float(s.get("victim_sig_emb_min", 0.90)):
+        return ""
+    if not (a.slots.get("attack") and b.slots.get("attack")):
+        return ""
+    for d in (a, b):
+        if VICTIM_ROUNDUP_TITLE_RE.search(d.title or "") or d.slots.get("summary"):
+            return ""
+        if len(d.slots.get("places") or ()) >= 3:
+            return ""
+    ta = (a.title or "") + "\n" + (a.text or "")
+    tb = (b.title or "") + "\n" + (b.text or "")
+    ages = _victim_ages(ta) & _victim_ages(tb)
+    dist = _victim_districts(ta) & _victim_districts(tb)
+    if not ages or not dist:
+        return ""
+    return "victim_sig:" + ",".join(sorted(dist)) + "+" + ",".join(sorted(ages)) + "r"
+
+
+def score_pair(a: Doc, b: Doc, idf: Idf, s: dict, story_idf: "Idf | None" = None, title_vec=None) -> dict:
     emb = float((a.emb * b.emb).sum()) if a.emb is not None and b.emb is not None else 0.0
     kw = tfidf_cos(a, b, idf)
     ent, shared = ent_overlap(a, b, idf, float(s["ent_min_idf"]))
@@ -837,7 +1038,15 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
     veto = ""
     if s.get("skip_same_source") and a.source and a.source == b.source:
         veto = "same_source"
-    elif s.get("date_veto") and _date_conflict(a, b):
+        if s.get("same_source_followup", True) and same_source_followup(a, b, s, hours):
+            return {
+                "emb": round(emb, 4), "kw": round(kw, 4), "ent": round(ent, 4), "score": 1.0,
+                "shared": shared[:8], "anchors": [], "hours": None if hours is None else round(hours, 2),
+                "veto": "", "duplicate": True, "rule": "same_source_followup",
+            }
+    elif s.get("date_veto") and _date_conflict(a, b) and not (
+        s.get("date_shared_ok") and _shares_background_date(a, b, int(s["date_shared_recent_days"]))
+    ):
         veto = "date_conflict"
     elif hours is not None and hours > float(s["max_hours_apart"]):
         veto = "too_far_apart"
@@ -853,7 +1062,20 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
     strong_nums = _strong_numbers(anch)
     num_anch = [e for e in anch if e.startswith("#")]
     rule = ""
-    if not veto:
+    if veto in ("", "too_far_apart") and s.get("cross_enabled") and is_cross_pair(a, b):
+        rule = cross_match(a, b, s, emb, kw, ent, hours)
+        if rule:
+            veto = ""
+    if not rule and veto in ("", "too_far_apart"):
+        rule = victim_signature_match(a, b, s, emb, hours)
+        if rule:
+            veto = ""
+    if not rule and veto == "too_far_apart" and s.get("topic_enabled") and hours is not None and hours <= float(s["topic_max_hours"]):
+        # Only the same-story rule reaches beyond max_hours_apart.
+        rule = topic_story_match(a, b, story_idf or idf, s, emb, kw, hours, title_vec)
+        if rule:
+            veto = ""
+    if not veto and not rule:
         if emb >= float(s["emb_strong"]) and kw >= float(s["kw_min_for_strong"]):
             rule = "strong_embedding"
         elif emb >= lo and score >= float(s["score_threshold"]):
@@ -902,7 +1124,15 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
         if not rule:
             rule = lead_match(a, b, idf, s, emb, kw, hours)
         if not rule:
+            rule = recap_match(a, b, idf, s, emb, kw, hours)
+        if not rule:
             rule = topic_match(a, b, hours, s)
+        if not rule and s.get("topic_enabled"):
+            rule = topic_story_match(a, b, story_idf or idf, s, emb, kw, hours, title_vec)
+        if not rule and s.get("bulletin_enabled"):
+            rule = bulletin_match(a, b, s, emb, hours)
+        if not rule and s.get("dsns_summary_enabled"):
+            rule = dsns_summary_match(a, b, s, emb, hours)
     return {
         "emb": round(emb, 4),
         "kw": round(kw, 4),
@@ -915,6 +1145,88 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict) -> dict:
         "duplicate": bool(rule),
         "rule": rule,
     }
+
+
+# ---------------------------------------------------------------------------
+# Recap rule: a later story from another outlet that retells an earlier story in a
+# sentence opening with "Раніше …" (e.g. a regional round-up: "Раніше голова
+# Малоданилівської громади Олександр Гололобов повідомляв, що рух між Малою
+# Данилівкою та Дергачами був паралізований"). Headlines and wording differ, so the
+# similarity rules miss it, but the recap sentence names the same people / places as
+# the earlier story. Only the later story's recap counts, and its names must also be
+# in the earlier story.
+# Region / country names that a recap sentence shares with many unrelated stories.
+RECAP_GENERIC_ENTS = {
+    "@харко", "@харкі", "@украї", "@одес", "@одесь", "@дніпр", "@львів", "@льво",
+    "@польщ", "@польс",
+}
+
+RECAP_SENT_RE = re.compile(r"^\s*[«\"]?Раніше\b", re.IGNORECASE)
+
+
+# Words of attribution / region that say nothing about what the earlier story reported.
+RECAP_STOP_STEMS = {
+    "раніш", "повід", "повідо", "повідо", "інфор", "заявл", "заяви", "писал", "писав", "зазнач",
+    "нагал", "нагад", "розпо", "уточн", "повідо", "харкі", "харко", "облас", "украї",
+}
+# Corrections / denials ("пожежа не підтвердилась", "спростували") are news of their own.
+RECAP_CORRECTION_RE = re.compile(
+    r"не\s+підтверд|спростув|не\s+відповіда\w*\s+дійсност|виявил\w*\s+(?:\w+\s+)?(?:фейк|неправд|хибн)",
+    re.IGNORECASE,
+)
+
+
+def _published_before(a: str | None, b: str | None) -> bool | None:
+    """True if a is strictly earlier than b, None if unknown."""
+    try:
+        da = datetime.fromisoformat(str(a).replace("Z", "").replace("T", " ")[:19])
+        db = datetime.fromisoformat(str(b).replace("Z", "").replace("T", " ")[:19])
+    except Exception:
+        return None
+    if da == db:
+        return None
+    return da < db
+
+
+def recap_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float, hours: float | None) -> str:
+    """Later story retells the earlier one in a «Раніше …» sentence?
+
+    The recap sentence must name >= recap_min_shared people / places of the earlier
+    story and repeat at least one distinctive fact word (idf >= recap_fact_min_idf)
+    that is not itself a name, e.g. «паралізований». Names alone are not enough:
+    officials are quoted about many different events on the same day.
+    """
+    if not s.get("recap_enabled") or hours is None or hours > float(s["recap_max_hours"]):
+        return ""
+    if emb < float(s["recap_emb_min"]):
+        return ""
+    # The later story must still share a minimum of wording with the earlier one; the
+    # same official quoted in a "Раніше …" sentence about a different event (e.g. a
+    # power cut) shares names and a background word but little else.
+    if kw < float(s["recap_kw_min"]):
+        return ""
+    a_first = _published_before(a.published_at, b.published_at)
+    if a_first is None:
+        return ""
+    later, earlier = (b, a) if a_first else (a, b)
+    if not later.recaps:
+        return ""
+    if RECAP_CORRECTION_RE.search(later.title or ""):
+        return ""
+    names = {e[1:] for e in (later.ents | earlier.ents) if e.startswith("@")}
+    min_idf = float(s["recap_fact_min_idf"])
+    for sent in later.recaps:
+        shared = {e for e in extract_entities("", sent) & earlier.ents
+                  if e.startswith("@") and e not in RECAP_GENERIC_ENTS}
+        if len(shared) < int(s["recap_min_shared"]):
+            continue
+        facts = sorted(
+            w for w in set(content_stems(sent))
+            if w not in names and w not in RECAP_STOP_STEMS and w in earlier.stems and idf.stem_idf(w) >= min_idf
+        )
+        if facts:
+            return "recap:" + ",".join(sorted(shared)[:4]) + "+" + ",".join(facts[:3])
+    return ""
 
 
 def lead_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float, hours: float | None) -> str:
@@ -962,6 +1274,186 @@ def topic_match(a: Doc, b: Doc, hours: float | None, s: dict) -> str:
     return ""
 
 
+# ---------------------------------------------------------------------------
+# Same-story rule: the general backstop (see the module docstring).
+# Templated series that repeat the same headline skeleton for another place / hour.
+TOPIC_TEMPLATE_RE = re.compile(r"станом на|оперативна інформація|оперативна обстановка", re.IGNORECASE)
+# "Round-up" headlines: counters and summaries of a whole day, which differ by hour.
+TOPIC_SUMMARY_TITLE_RE = re.compile(
+    r"за добу|з початку доби|протягом (?:минулої )?доби|минулої доби|за минулу добу|упродовж доби|"
+    r"за тиждень|за ніч|за вихідні|підсумки|головне за день",
+    re.IGNORECASE,
+)
+TOPIC_RECURRING_RE = re.compile(
+    r"відключен|вимкнен|знеструм|електропостач|електроенерг|світл[ао]\b|блекаут|погод|прогноз|синоптик|"
+    r"ожеледиц|ожеледь|снігопад|мороз|курс\b|ціни|тарифи|комендантськ|повітряна тривога|тривог",
+    re.IGNORECASE,
+)
+CLOCK_ANY_RE = re.compile(r"\b\d{1,2}[:.]\d{2}\b")
+
+
+def _title_numbers(title: str) -> set[str]:
+    t = DATE_RE.sub(" ", _norm(title))
+    t = CLOCK_ANY_RE.sub(" ", t)
+    return set(re.findall(r"\d+", t))
+
+
+def _title_places(title: str) -> set[str]:
+    if not _REGION:
+        configure_region()
+    low = _norm(title).casefold()
+    return {p for p in _REGION["places"] if re.search(r"\b" + re.escape(p), low)}
+
+
+def _rare_facts(a: Doc, b: Doc | None, idf: Idf, max_df: int) -> set[str]:
+    """Names / numbers of a story (or shared with b) seen in at most max_df distinct stories."""
+    ents = a.ents if b is None else (a.ents & b.ents)
+    out = set()
+    for e in ents:
+        if idf.df_ent.get(e, 0) > max_df:
+            continue
+        if e.startswith("#"):
+            v = e[1:]
+            digits = v.replace(".", "")
+            if re.fullmatch(r"(19|20)\d\d", v) or len(digits) >= 6 or len(digits) < 2:
+                continue
+        out.add(e)
+    return out
+
+
+def topic_story_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float,
+                      hours: float | None, title_vec=None) -> str:
+    """One story told twice (different outlets / channels, <= topic_max_hours apart).
+
+    Needs a clear overall match (emb >= topic_emb_min and kw >= topic_kw_min), then either
+      A: the two headlines mean the same (title embedding >= topic_title_emb), or
+      B: the stories share >= topic_min_shared rare facts (names / numbers that occur in
+         <= topic_rare_df distinct stories; the idf passed in must count stories, not copies)
+         which make up >= topic_min_jaccard of the union of each story's rare facts,
+         <= topic_names_max_hours apart.
+    Vetoes: both headlines templated, conflicting headline numbers or places, a round-up
+    headline against a specific one, round-ups more than topic_summary_max_hours apart, and
+    recurring subjects (outages, weather) more than topic_recurring_max_hours apart.
+    """
+    if not s.get("topic_enabled") or hours is None or hours > float(s["topic_max_hours"]):
+        return ""
+    if emb < float(s["topic_emb_min"]) or kw < float(s["topic_kw_min"]):
+        return ""
+    ta, tb = a.title or "", b.title or ""
+    if TOPIC_TEMPLATE_RE.search(ta) and TOPIC_TEMPLATE_RE.search(tb):
+        return ""
+    na, nb = _title_numbers(ta), _title_numbers(tb)
+    if na and nb and not (na & nb):
+        return ""
+    pa, pb = _title_places(ta), _title_places(tb)
+    if pa and pb and not (pa & pb):
+        return ""
+    sum_a, sum_b = bool(TOPIC_SUMMARY_TITLE_RE.search(ta)), bool(TOPIC_SUMMARY_TITLE_RE.search(tb))
+    if sum_a != sum_b:
+        # A day round-up never suppresses a specific report, and the other way round.
+        return ""
+    if sum_a and hours > float(s["topic_summary_max_hours"]):
+        return ""
+    if (TOPIC_RECURRING_RE.search(ta) or TOPIC_RECURRING_RE.search(tb)) and hours > float(s["topic_recurring_max_hours"]):
+        return ""
+    max_df = int(s["topic_rare_df"])
+    # Tier B first: it does not need the headline embedding.
+    shared = _rare_facts(a, b, idf, max_df)
+    if len(shared) >= int(s["topic_min_shared"]) and hours <= float(s["topic_names_max_hours"]):
+        union = _rare_facts(a, None, idf, max_df) | _rare_facts(b, None, idf, max_df)
+        if union and len(shared) / len(union) >= float(s["topic_min_jaccard"]):
+            return "samestory:B:" + ",".join(sorted(shared)[:5])
+    if title_vec is not None:
+        va, vb = title_vec(a), title_vec(b)
+        if va is not None and vb is not None:
+            temb = float((va * vb).sum())
+            if temb >= float(s["topic_title_emb"]):
+                return f"samestory:A:t={temb:.3f}"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# Bulletin rule: a multi-incident operational bulletin («Оперативна інформація по … району
+# станом на …») is published first, then another outlet retells ONE of its lines as a story.
+# The retelling is a duplicate when the bulletin has a line with the same village, the same
+# target type and the same strike date (and clock time, if both give one). Only the later
+# single story is dropped; a later bulletin is never dropped for one repeated line.
+BULLETIN_VILLAGE_RE = re.compile(
+    r"(?:\bс\.|\bсел[оіаи]\b|\bселищ[еіаи]\b|\bсмт\.?)\s*([A-ZА-ЯІЇЄҐ][\w’'ʼ-]+)"
+)
+BULLETIN_CLOCK_RE = re.compile(r"(?<![\d.,:])([01]?\d|2[0-3])[.:]([0-5]\d)(?!\d|\.\d)")
+
+
+def _clock_minutes(text: str) -> set[int]:
+    return {int(m.group(1)) * 60 + int(m.group(2)) for m in BULLETIN_CLOCK_RE.finditer(text)}
+
+
+def _line_targets(low: str) -> set[str]:
+    if not _REGION:
+        configure_region()
+    return {k for k, rx in _REGION["targets"].items() if rx.search(low)}
+
+
+def bulletin_match(new: Doc, old: Doc, s: dict, emb: float, hours: float | None) -> str:
+    if hours is None or hours > float(s["bulletin_max_hours"]) or emb < float(s["bulletin_emb_min"]):
+        return ""
+    if not TOPIC_TEMPLATE_RE.search(old.title or "") or TOPIC_TEMPLATE_RE.search(new.title or ""):
+        return ""
+    if not new.all_dates:
+        return ""
+    new_targets = new.slots.get("targets") or set()
+    if not new_targets:
+        return ""
+    new_times = _clock_minutes(new.text)
+    tol = int(s["bulletin_time_tolerance_min"])
+    for line in (old.text or "").split("\n"):
+        if TOPIC_TEMPLATE_RE.search(line):
+            continue
+        dates = extract_dates(line)
+        if not (dates & new.all_dates):
+            continue
+        targets = _line_targets(_norm(line).casefold().replace("'", "’")) & new_targets
+        if not targets:
+            continue
+        villages = [m.group(1) for m in BULLETIN_VILLAGE_RE.finditer(line)]
+        same = [v for v in villages if "@" + stem(v) in new.ents]
+        if not same:
+            continue
+        line_times = _clock_minutes(DATE_RE.sub(" ", line))
+        if line_times and new_times and not any(abs(x - y) <= tol for x in line_times for y in new_times):
+            continue
+        return f"bulletin:{same[0].casefold()}+{sorted(targets)[0]}+{min(dates)[0]:02d}.{min(dates)[1]:02d}"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# DSNS daily-summary rule: the rescue service posts one «за добу … здійснили N оперативних виїздів»
+# summary; a Telegram copy of it and a media story built on it (with the incident details added)
+# tell the same story. They match when both name ДСНС / рятувальники, give the same total N of
+# trips in their first «N … виїзд…» phrase, and were published within a few hours of each other.
+# A story that only shares one incident line with a summary has no such total and never matches;
+# summaries of different days have different totals or are far apart in time. Symmetric.
+DSNS_TRIPS_RE = re.compile(r"(?<![\d.,])(\d{1,3})\s+(?:[^\W\d_]+\s+){0,2}виїзд", re.IGNORECASE)
+DSNS_WHO_RE = re.compile(r"ДСНС|рятувальник|надзвичайник", re.IGNORECASE)
+
+
+def rescue_trips_total(doc: Doc) -> int | None:
+    text = doc.title + "\n" + doc.text
+    if not DSNS_WHO_RE.search(text):
+        return None
+    m = DSNS_TRIPS_RE.search(text)
+    return int(m.group(1)) if m else None
+
+
+def dsns_summary_match(new: Doc, old: Doc, s: dict, emb: float, hours: float | None) -> str:
+    if hours is None or hours > float(s["dsns_summary_max_hours"]) or emb < float(s["dsns_summary_emb_min"]):
+        return ""
+    n_new, n_old = rescue_trips_total(new), rescue_trips_total(old)
+    if n_new is None or n_new != n_old:
+        return ""
+    return f"dsns_summary:{n_new}"
+
+
 class SemanticDeduper:
     """Holds earlier stories (with embeddings) and checks new items against them."""
 
@@ -971,9 +1463,21 @@ class SemanticDeduper:
         self.embedder = Embedder(self.s, root)
         self.docs: list[Doc] = []
         self.idf: Idf | None = None
+        # Document frequencies over distinct stories (kept ones, not their copies); used by
+        # the same-story rule so a place mentioned in eight copies of one summary stays rare.
+        self.story_idf: Idf | None = None
         self.embed_seconds = 0.0
 
-    def load_reference(self, rows: list[dict], idf_rows: list[dict] | None = None) -> None:
+    def title_vec(self, doc: Doc):
+        """Headline embedding of a doc (lazy, cached)."""
+        if doc.temb is None and (doc.title or "").strip():
+            t0 = time.monotonic()
+            doc.temb = self.embedder.embed([doc.title])[0]
+            self.embed_seconds += time.monotonic() - t0
+        return doc.temb
+
+    def load_reference(self, rows: list[dict], idf_rows: list[dict] | None = None,
+                       story_rows: list[dict] | None = None) -> None:
         """rows: dicts with id/title/content_text/published_at for the lookback window."""
         self.docs = [
             make_doc(r.get("id"), r.get("title") or "", r.get("content_text") or "", r.get("published_at"),
@@ -985,6 +1489,9 @@ class SemanticDeduper:
         if idf_rows:
             idf_docs = [make_doc(None, r.get("title") or "", r.get("content_text") or "", None) for r in idf_rows]
         self.idf = Idf(idf_docs)
+        if story_rows is not None:
+            self.story_idf = Idf([make_doc(None, r.get("title") or "", r.get("content_text") or "", None)
+                                  for r in story_rows])
         self._embed(self.docs)
 
     def _embed(self, docs: list[Doc]) -> None:
@@ -996,6 +1503,19 @@ class SemanticDeduper:
         for d, v in zip(todo, vecs):
             d.emb = v
         self.embed_seconds += time.monotonic() - t0
+
+    def _story_df(self, doc: Doc, sign: int) -> None:
+        """Add (+1) or remove (-1) a doc's facts in the distinct-story document frequencies."""
+        sid = self.story_idf
+        if sid is None:
+            return
+        sid.n += sign
+        if sign > 0:
+            sid.df_stem.update(set(doc.stems))
+            sid.df_ent.update(doc.ents)
+        else:
+            sid.df_stem.subtract(set(doc.stems))
+            sid.df_ent.subtract(doc.ents)
 
     def check(self, item: dict) -> tuple[object | None, dict | None]:
         """Return (matching doc key, scores) of the best duplicate match, or (None, None)."""
@@ -1009,19 +1529,23 @@ class SemanticDeduper:
         self.idf.n += 1
         self.idf.df_stem.update(set(doc.stems))
         self.idf.df_ent.update(doc.ents)
+        self._story_df(doc, +1)
         best = None
         try:
             for other in self.docs:
-                sc = score_pair(doc, other, self.idf, self.s)
+                sc = score_pair(doc, other, self.idf, self.s, story_idf=self.story_idf, title_vec=self.title_vec)
                 if sc["duplicate"] and (best is None or sc["score"] > best[1]["score"]):
                     best = (other.key, sc)
         finally:
             self.idf.n -= 1
             self.idf.df_stem.subtract(set(doc.stems))
             self.idf.df_ent.subtract(doc.ents)
+            self._story_df(doc, -1)
         return best if best else (None, None)
 
-    def add(self, item: dict) -> None:
+    def add(self, item: dict, story: bool = True) -> None:
+        """Add a story as a reference. story=False for a copy of an earlier story (a duplicate):
+        it stays a reference so later rewrites keep matching, but does not count as a distinct story."""
         text = item.get("content_text") or ""
         if len(text) < 200:
             return
@@ -1034,3 +1558,5 @@ class SemanticDeduper:
             self.idf.n += 1
             self.idf.df_stem.update(set(doc.stems))
             self.idf.df_ent.update(doc.ents)
+        if story:
+            self._story_df(doc, +1)

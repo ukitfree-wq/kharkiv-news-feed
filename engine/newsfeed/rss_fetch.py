@@ -115,8 +115,30 @@ def fetch_feeds(
             seen_links.add(it["source_url"])
             items.append(it)
 
+    # News-list sources from a public JSON timeline (newsfeed/json_timeline.py).
+    jt_feeds = [f for f in feeds if (f.get("type") or "") == "json_timeline"]
+    if jt_feeds:
+        from newsfeed.json_timeline import fetch_json_timeline_feeds
+
+        for it in fetch_json_timeline_feeds(jt_feeds, session, timeout, telegram_window_minutes, stats):
+            if it["source_url"] in seen_links:
+                continue
+            seen_links.add(it["source_url"])
+            items.append(it)
+
+    # News-list sources from a public Google-News sitemap (newsfeed/news_sitemap.py).
+    ns_feeds = [f for f in feeds if (f.get("type") or "") == "news_sitemap"]
+    if ns_feeds:
+        from newsfeed.news_sitemap import fetch_news_sitemap_feeds
+
+        for it in fetch_news_sitemap_feeds(ns_feeds, session, timeout, stats):
+            if it["source_url"] in seen_links:
+                continue
+            seen_links.add(it["source_url"])
+            items.append(it)
+
     for feed in feeds:
-        if (feed.get("type") or "") == "telegram":
+        if (feed.get("type") or "") in ("telegram", "json_timeline", "news_sitemap"):
             continue
         url = feed["url"]
         feed_id = feed.get("id") or url

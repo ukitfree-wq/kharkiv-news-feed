@@ -91,3 +91,15 @@ feeds:
     enabled: true
     category: Одеса
     name: Інтент
+
+  # Центр публічних розслідувань (cpi.org.ua): Odesa investigative outlet (linked
+  # to Інтент, which sometimes republishes its stories; strict dedup decides).
+  # One general RSS (/rss/, 8 newest items, no regional feeds); the Odesa title
+  # keywords keep the Odesa stories. Checked 10.12.2026: of the 600 newest titles
+  # 341 are Odesa; Kharkiv / Dnipro / Lviv matches were ~1 each (mostly false
+  # positives), so it is not added to those feeds. Body: div.seo_text (sites.py).
+  - id: cpi
+    url: https://cpi.org.ua/rss/
+    enabled: true
+    category: Одеса
+    name: Центр публічних розслідувань

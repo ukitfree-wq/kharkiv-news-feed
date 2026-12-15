@@ -40,13 +40,88 @@ TEXT_CHARS = 1200  # lead for the semantic check; minhash covers the full text
 PEER_PREFIX = "peer:"
 
 
+def mark_ever_published(conn) -> int:
+    """Sticky flag: every story that is accepted now (ok/partial/failed) is remembered as
+    ever accepted, so it stays in the cross-feed export even if a later rule reclassifies it."""
+    cur = conn.execute(
+        "UPDATE articles SET ever_published = 1 "
+        "WHERE extraction_status IN ('ok', 'partial', 'failed') AND COALESCE(ever_published, 0) = 0"
+    )
+    conn.commit()
+    return cur.rowcount
+
+
+def _norm_url(u: str) -> str:
+    u = (u or "").strip()
+    u = u.replace("://www.", "://", 1)
+    return u.rstrip("/")
+
+
+def published_feed_path(cfg: dict) -> str:
+    """Path of this feed's published XML on main, derived from feed_self_link."""
+    link = str(cfg.get("feed_self_link") or "")
+    marker = "kharkiv-news-feed/"
+    if marker in link:
+        return link.split(marker, 1)[1].strip("/")
+    return ""
+
+
+def history_published_urls(repo_root, feed_path: str, hours: float = 72) -> set:
+    """GUIDs that appeared in any committed version of the published feed in the last ``hours``.
+
+    Used once, when the ever_published column is introduced, to recover stories that were in
+    the feed earlier but have since been reclassified by a newer filter."""
+    import re
+    import subprocess
+
+    if not feed_path:
+        return set()
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo_root), "log", "-p", "--format=", "--since=%d hours ago" % int(hours), "--", feed_path],
+            capture_output=True, text=True, timeout=120,
+        )
+    except Exception as exc:  # no git / not a checkout: nothing to recover
+        log.warning("ever_published history: git log failed: %s", exc)
+        return set()
+    if out.returncode != 0:
+        log.warning("ever_published history: git log rc=%s", out.returncode)
+        return set()
+    urls = set()
+    for line in out.stdout.splitlines():
+        if not line.startswith("+"):
+            continue
+        for m in re.finditer(r"<guid[^>]*>([^<]+)</guid>", line):
+            urls.add(_norm_url(m.group(1)))
+    return urls
+
+
+def backfill_ever_published_from_history(conn, repo_root, feed_path: str, hours: float = 72) -> int:
+    urls = history_published_urls(repo_root, feed_path, hours)
+    if not urls:
+        return 0
+    changed = 0
+    rows = conn.execute(
+        "SELECT id, guid, canonical_url, source_url FROM articles "
+        "WHERE COALESCE(ever_published, 0) = 0 AND datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)",
+        ("-%d minutes" % int(hours * 60),),
+    ).fetchall()
+    for r in rows:
+        if {_norm_url(r["guid"]), _norm_url(r["canonical_url"]), _norm_url(r["source_url"])} & urls:
+            conn.execute("UPDATE articles SET ever_published = 1 WHERE id = ?", (int(r["id"]),))
+            changed += 1
+    conn.commit()
+    log.info("ever_published history: %d feed URL(s) in history, %d stored stor(ies) marked", len(urls), changed)
+    return changed
+
 def export_fingerprints(conn, path: str | Path, hours: float = 48, region: str = "") -> int:
     rows = conn.execute(
         """
         SELECT id, feed_id, title, title_norm, url_hash, canonical_url, publisher,
                published_at, minhash, content_text, content_len
         FROM articles
-        WHERE extraction_status IN ('ok', 'partial', 'failed')
+        WHERE (extraction_status IN ('ok', 'partial', 'failed') OR COALESCE(ever_published, 0) = 1)
+          AND COALESCE(skip_reason, '') != 'not_news:dsns_stub'
           AND datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)
         ORDER BY id
         """,

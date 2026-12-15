@@ -6,6 +6,11 @@ Rules:
 - a keyword must appear as a whole word: bounded by non-letter characters
   (Unicode-aware), so "Валки" does not match inside another word, while
   "Харків" matches the word "Харків" but not "Харківський".
+- a keyword that ends with "*" is a word-prefix wildcard: "одесит*" matches
+  одесит, одеситам, одеситів, одеситку ... (any letters after the stem; the stem
+  still starts at a word boundary). Used for declined forms the plain list misses.
+- next to every keyword file an optional "<name>_extra.txt" is read as well
+  (same format) - a supplement kept apart from the user's own list.
 """
 
 from __future__ import annotations
@@ -31,22 +36,32 @@ def normalize_match_text(text: str) -> str:
 
 
 def load_title_keywords(path: str | Path) -> list[str]:
-    raw = Path(path).read_text(encoding="utf-8")
+    path = Path(path)
+    raws = [path.read_text(encoding="utf-8")]
+    extra = path.with_name(f"{path.stem}_extra{path.suffix}")
+    if extra.is_file():
+        raws.append(extra.read_text(encoding="utf-8"))
     seen: set[str] = set()
     keywords: list[str] = []
-    for line in raw.splitlines():
-        word = line.strip()
-        if not word or word.startswith("#"):
-            continue
-        key = normalize_match_text(word)
-        if key and key not in seen:
-            seen.add(key)
-            keywords.append(word)
+    for raw in raws:
+        for line in raw.splitlines():
+            word = line.strip()
+            if not word or word.startswith("#"):
+                continue
+            key = normalize_match_text(word)
+            if key and key not in seen:
+                seen.add(key)
+                keywords.append(word)
     return keywords
 
 
 def _word_pattern(keyword: str) -> re.Pattern[str]:
     norm = normalize_match_text(keyword)
+    if norm.endswith("*") and len(norm) > 1:
+        return re.compile(
+            rf"(?<!{_LETTER}){re.escape(norm[:-1])}{_LETTER}*(?!{_LETTER})",
+            flags=re.UNICODE,
+        )
     return re.compile(
         rf"(?<!{_LETTER}){re.escape(norm)}(?!{_LETTER})",
         flags=re.UNICODE,
@@ -158,7 +173,7 @@ def near_misses(title: str, compiled: list[tuple[str, re.Pattern[str]]], min_ste
     if title_match(title, compiled):
         return []
     words = title_words(title)
-    norms = [(kw, normalize_match_text(kw)) for kw, _ in compiled]
+    norms = [(kw, normalize_match_text(kw).rstrip("*")) for kw, _ in compiled]
     found: list[str] = []
     seen: set[str] = set()
     for word in words:

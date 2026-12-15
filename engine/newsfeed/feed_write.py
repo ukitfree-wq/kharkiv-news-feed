@@ -16,6 +16,7 @@ from dateutil import parser as dateparser
 
 from newsfeed.extract import guess_image_type
 from newsfeed.feed_html import sanitize_feed_html
+from newsfeed.primary_links import clean_primary_html, is_telegram_item
 from newsfeed.lead_image import choose_lead
 from newsfeed.title_badges import strip_leading_title_badges
 
@@ -171,6 +172,10 @@ def render_feed(
         lead, images = _images_of(row)
         content_html = (row["content_html"] if "content_html" in row.keys() else "") or ""
         content_html, lead, images = sanitize_feed_html(content_html, base_url=link, lead_image=lead)
+        if is_telegram_item(link):
+            # Primary sources (Telegram): no outbound links / channel footers in the body
+            # (newsfeed/primary_links.py). Done at render time, so stored rows are cleaned too.
+            content_html = clean_primary_html(content_html, link, publisher)
         if not content_html:
             fallback = _plain_description(row)
             if fallback:

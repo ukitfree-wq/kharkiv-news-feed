@@ -114,6 +114,10 @@ EXTRA_COLUMNS = [
     # Duplicates: id of the kept (earliest) story this row repeats; NULL otherwise.
     # Feeds with `source_metadata: true` list these publishers as "also reported".
     ("dup_of", "INTEGER"),
+    # Sticky: set once a story has been accepted (status ok/partial/failed). Never cleared, so a
+    # story that a later rule reclassifies (e.g. not_news:tg_too_short) stays a cross-feed dedup
+    # reference for the retention window (newsfeed/cross_dedup.py).
+    ("ever_published", "INTEGER DEFAULT 0"),
 ]
 
 
@@ -522,6 +526,23 @@ def semantic_reference(
         (f"-{int(idf_days)} days",),
     ).fetchall()
     return [dict(r) for r in ref], [dict(r) for r in corpus]
+
+
+def semantic_story_corpus(conn: sqlite3.Connection, idf_days: int) -> list[dict]:
+    """Distinct stories (accepted into a feed, not their duplicates) of the last idf_days days.
+
+    Document frequencies over these stories tell how rare a name or a number is as an event:
+    a village named in eight copies of one daily summary is still a single story."""
+    rows = conn.execute(
+        """
+        SELECT title, content_text FROM articles
+        WHERE (extraction_status IN ('ok', 'partial', 'failed') OR COALESCE(ever_published, 0) = 1)
+          AND content_len >= 200 AND content_text IS NOT NULL
+          AND datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)
+        """,
+        (f"-{int(idf_days)} days",),
+    ).fetchall()
+    return [dict(r) for r in rows]
 
 
 def unscanned_ad_rows(conn: sqlite3.Connection, ids: list[int]) -> list[sqlite3.Row]:
