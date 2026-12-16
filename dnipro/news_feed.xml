@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 10:35:11 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 10:39:51 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1652,42 +1652,6 @@
 <enclosure url="https://dnipro.tv/wp-content/uploads/2026/12/15-rokiv-simeinoi-medytsyny-u-dnipri-iak-zminylysia-tsentry-pervynnoi-dopomohy.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dnipro.tv/wp-content/uploads/2026/12/15-rokiv-simeinoi-medytsyny-u-dnipri-iak-zminylysia-tsentry-pervynnoi-dopomohy.jpg"/>
 <media:content url="https://dnipro.tv/wp-content/uploads/2026/12/15-rokiv-simeinoi-medytsyny-u-dnipri-iak-zminylysia-tsentry-pervynnoi-dopomohy.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Ігрені у Дніпрі після смерті господаря залишилися близько 50 кіз: чим завершилася історія</title>
-<link>https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya</guid>
-<pubDate>Tue, 15 Dec 2026 20:00:34 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">
-<figure>
-
-<figcaption>Кози залишились без господаря. Фото з соцмереж </figcaption>
-</figure>
-<p>На житловому масиві Ігрень у Дніпрі після смерті чоловіка, який розводив кіз, без нагляду залишилися близько 50 тварин. Серед них були дорослі кози та козенята. За повідомленнями місцевих жителів, частина тварин уже загинула, ймовірно, від голоду.</p>
-<p>Про ситуацію повідомили місцеві Telegram-канали.</p>
-<p>За словами авторів дописів, сусіди знайшли чоловіка мертвим лише вранці 15 грудня. Після цього у дворі залишилися тварини, які потребували допомоги та догляду.</p>
-<p>Небайдужі почали шукати фермерів або людей із власним господарством, які могли б приїхати на Ігрень і безкоштовно забрати хоча б кількох кіз чи козенят. Для охочих допомогти залишили контактні номери Олени, яка мала повідомити адресу.</p>
-<p>Згодом з'явилося <a href="https://t.me/bazadnipro/42531">оновлення</a>: усіх кіз і козенят уже розібрали. Тварин, яких шукали кому передати, більше не залишилося.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">
-<figure>
-
-<figcaption>Кози залишились без господаря. Фото з соцмереж </figcaption>
-</figure>
-<p>На житловому масиві Ігрень у Дніпрі після смерті чоловіка, який розводив кіз, без нагляду залишилися близько 50 тварин. Серед них були дорослі кози та козенята. За повідомленнями місцевих жителів, частина тварин уже загинула, ймовірно, від голоду.</p>
-<p>Про ситуацію повідомили місцеві Telegram-канали.</p>
-<p>За словами авторів дописів, сусіди знайшли чоловіка мертвим лише вранці 15 грудня. Після цього у дворі залишилися тварини, які потребували допомоги та догляду.</p>
-<p>Небайдужі почали шукати фермерів або людей із власним господарством, які могли б приїхати на Ігрень і безкоштовно забрати хоча б кількох кіз чи козенят. Для охочих допомогти залишили контактні номери Олени, яка мала повідомити адресу.</p>
-<p>Згодом з'явилося <a href="https://t.me/bazadnipro/42531">оновлення</a>: усіх кіз і козенят уже розібрали. Тварин, яких шукали кому передати, більше не залишилося.</p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
