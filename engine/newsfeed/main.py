@@ -1589,6 +1589,12 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:
             log.warning("also-reported lookup failed, writing primary sources only: %s", exc)
             source_meta = {}
+    try:
+        from newsfeed import attack_wave as _aw_img
+
+        _aw_img.drop_missing_synthetic_images(rows, mirror, ROOT.parent, str(cfg.get("region_id") or ""))
+    except Exception as exc:  # never stop the feed
+        log.error("wave/chronicle image guard failed: %s", exc)
     xml_text = render_feed(
         channel={
             "title": region["feed_title"],

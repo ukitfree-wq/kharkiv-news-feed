@@ -883,6 +883,10 @@ MEDIA_NAME = {"dumka": "«Думка»", "atn": "АТН", "status-quo": "Status 
 
 
 def _attrib(m: dict) -> str:
+    if _district_channel_repost(m, "kharkiv"):
+        if _chron_feed(m).startswith(("tg-kupiansk-", "tg-kupyansk-", "web-kupiansk-")):
+            return ATTRIB["tg-synegubov"]
+        return ""
     fid = (m.get("feed_id") or "").split(":")[-1]
     if fid in ATTRIB:
         return ATTRIB[fid]
@@ -1548,7 +1552,7 @@ def summary_postcheck(body: str, source: str, min_len: int = SUMMARY_MIN,
             sents.append(x)
     for i, a in enumerate(sents):
         for b in sents[i + 1:]:
-            if _norm(a) == _norm(b) or _tok_overlap(a, b) >= 0.75:
+            if _norm(a) == _norm(b) or _tok_overlap(a, b) >= 0.85:
                 problems.append("repeated sentence: " + a[:60])
                 break
     if re.search(r"[<>]|\*\*|^#", text):
@@ -2002,6 +2006,8 @@ def build_summary(family: str, wave: list[dict], conn=None) -> tuple[str, str]:
     if cached:
         return cached
     min_len = 800 if len(facts) <= 2 else SUMMARY_MIN  # small waves are naturally shorter
+    if len(order) <= 1 and len(wave) <= 3:
+        min_len = 450  # one district and at most 3 reports: ~450 characters is enough
     lead_txt = _plain(parts[0]) if parts else ""
     got = None
     for attempt in range(3):  # up to 3 attempts; the last one strips remaining media names
@@ -2859,10 +2865,44 @@ _CHRON_SRC_LABEL = {
                "tg-police": "поліція Дніпропетровщини", "tg-dsns": "ДСНС"},
 }
 
+_KH_CITY_DISTRICT_RE = re.compile(
+    r"(?:київськ|шевченківськ|салтівськ|немишлянськ|індустріальн|слобідськ|основ'?янськ|основ’янськ|"
+    r"новобаварськ|холодногірськ)\w*\s+район", re.I)
+_DISTRICT_CHANNEL_AREAS = {
+    "kupiansk": r"куп'?янськ|куп’янськ", "kupyansk": r"куп'?янськ|куп’янськ",
+    "izium": r"ізюм", "lozova": r"лозов", "chuhuiv": r"чугу", "bohodukhiv": r"богодухів",
+    "berestyn": r"берестин|красноград", "balakliia": r"балаклі", "derhachi": r"дергач",
+}
+
+
+def _district_channel_repost(m: dict, family: str) -> bool:
+    """A Kharkiv district-administration channel whose post is about a Kharkiv city district
+    (e.g. kupyansk_rva forwarding Synegubov) is a repost, not that district's own report."""
+    if family != "kharkiv":
+        return False
+    fid = _chron_feed(m)
+    mm = re.match(r"^(?:tg|web)-([a-z]+)-(?:rva|mva|rada|head)$", fid)
+    if not mm or mm.group(1) not in _DISTRICT_CHANNEL_AREAS:
+        return False
+    text = (m.get("title") or "") + " " + (m.get("content_text") or "")
+    if not _KH_CITY_DISTRICT_RE.search(text):
+        return False
+    return not re.search(_DISTRICT_CHANNEL_AREAS[mm.group(1)], text, re.I)
+
+
 def _chron_src(r: dict, family: str = "kharkiv") -> str:
     """Official source label for a chronicle line, or '' when the report has only media sources."""
     members = r.get("_members", [r])
     officials = [m for m in members if _chron_is_official(m)]
+    reposts = [m for m in officials if _district_channel_repost(m, family)]
+    if reposts:
+        others = [m for m in officials if m not in reposts]
+        if others:
+            officials = others
+        elif all(_chron_feed(m).startswith(("tg-kupiansk-", "tg-kupyansk-", "web-kupiansk-")) for m in reposts):
+            return "начальник Харківської ОВА Олег Синєгубов"  # kupyansk_rva forwards Synegubov's posts
+        else:
+            return ""
     if not officials:
         return ""
     best = sorted(officials, key=lambda m: (0 if _chron_feed(m) in _CHRON_SRC_PREF else 1, _rank_safe(m)))[0]
@@ -3068,6 +3108,64 @@ def summaries_for(family: str, region: str, waves: list[list[dict]], now: dateti
             row = _synthetic_row(title, link, emit_at, body, text, "", "", "", 0, "high", "summary")
             rows.append(_finish_row(row, part, cfg or {}, region))
     return rows
+
+
+def drop_missing_synthetic_images(rows: list, mirror=None, repo_root: Path | None = None, region: str = "") -> int:
+    """Summary/chronicle rows: drop <img> (and lead images) whose mirrored file is in neither the
+    staging dir, the publish dir, nor the repo's region img dir. Local check only."""
+    dirs: list[Path] = []
+    if mirror is not None:
+        dirs += [Path(mirror.staging), Path(mirror.public_dir)]
+    if repo_root is not None and region:
+        dirs.append(Path(repo_root) / region / "img")
+
+    def ok(u: str) -> bool:
+        if not u or "github.io" not in u or "/img/" not in u:
+            return True  # not a mirrored file of ours
+        name = u.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+        if any((d / name).is_file() for d in dirs):
+            return True
+        m = re.search(r"kharkiv-news-feed/(.*/img)/([^/?#]+)", u)
+        return bool(m and repo_root is not None and (Path(repo_root) / m.group(1) / m.group(2)).is_file())
+
+    dropped = 0
+    for row in rows:
+        if not (isinstance(row, dict) and row.get("synthetic")):
+            continue
+        body = row.get("content_html") or ""
+
+        def repl(mm: re.Match) -> str:
+            nonlocal dropped
+            src = re.search(r"\bsrc=[\"']([^\"']+)[\"']", mm.group(0))
+            if src and not ok(html.unescape(src.group(1))):
+                dropped += 1
+                return ""
+            return mm.group(0)
+
+        new_body = re.sub(r"<img\b[^>]*>", repl, body)
+        new_body = re.sub(r"<(p|figure|div)>\s*</\1>", "", new_body)
+        if new_body != body:
+            row["content_html"] = new_body
+        lead = row.get("lead_image") or ""
+        try:
+            imgs = [u for u in json.loads(row.get("images_json") or "[]") if isinstance(u, str)]
+        except Exception:
+            imgs = []
+        keep = [u for u in imgs if ok(u)]
+        if lead and not ok(lead):
+            dropped += 1
+            body_imgs = [html.unescape(u) for u in re.findall(r"<img\b[^>]*\bsrc=[\"']([^\"']+)", new_body)]
+            lead = keep[0] if keep else (body_imgs[0] if body_imgs else "")
+            if lead and lead not in keep:
+                keep = [lead] + keep
+            row["lead_image"] = lead
+        if keep != imgs:
+            row["images_json"] = json.dumps(keep)
+            if isinstance(row.get("images"), list):
+                row["images"] = keep
+    if dropped:
+        log.warning("wave/chronicle images: %d missing image reference(s) dropped", dropped)
+    return dropped
 
 
 def apply_waves_and_chronicle(conn, cfg: dict, repo_root: Path, rows: list, now: datetime) -> tuple[list, dict]:

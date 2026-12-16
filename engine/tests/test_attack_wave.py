@@ -458,3 +458,38 @@ def test_media_strip_suspilne_city_and_pro_tse():
     assert f("За даними Суспільного Харкова, постраждали двоє.") == "Постраждали двоє."
     assert f("Про це повідомляє Укрінформ.") == ""
     assert f("Рятувальники працюють на місці. Про це повідомляє Укрінформ.") == "Рятувальники працюють на місці."
+
+
+def test_district_channel_repost_credited_to_synegubov():
+    kup = {"feed_id": "tg-kupiansk-rva", "publisher": "Telegram-канал Куп'янської районної військової адміністрації",
+           "title": "За попередньою інформацією, ворог завдав удару КАБ по Київському району",
+           "content_text": "За попередньою інформацією, ворог завдав удару КАБ по Київському району. Зʼясовуємо наслідки."}
+    assert aw._district_channel_repost(kup, "kharkiv")
+    assert aw._chron_src(kup, "kharkiv") == "начальник Харківської ОВА Олег Синєгубов"
+    assert "Синєгубов" in aw._attrib(kup)
+    # own district news keeps the district channel
+    own = dict(kup, title="Ворог обстріляв Куп'янськ", content_text="Ворог обстріляв Куп'янськ, пошкоджено будинок.")
+    assert not aw._district_channel_repost(own, "kharkiv")
+    assert "Куп'янськ" in aw._chron_src(own, "kharkiv")
+    # another district channel: unsure of the original source -> no parentheses
+    iz = dict(kup, feed_id="tg-izium-mva", publisher="Telegram-канал Ізюмської міської військової адміністрації")
+    assert aw._chron_src(iz, "kharkiv") == ""
+    # a real city/OVA copy in the same group wins
+    syn = dict(kup, feed_id="tg-synegubov", publisher="Олег Синєгубов")
+    assert aw._chron_src({"_members": [kup, syn]}, "kharkiv") == "начальник Харківської ОВА Олег Синєгубов"
+
+
+def test_missing_synthetic_images_dropped(tmp_path):
+    base = "https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/"
+    (tmp_path / "kharkiv-primary" / "img").mkdir(parents=True)
+    (tmp_path / "kharkiv-primary" / "img" / "aaaaaaaaaaaaaaaaaaaa.jpg").write_bytes(b"x")
+    row = aw._synthetic_row("t", "l", datetime(2026, 12, 16, tzinfo=UTC),
+                            f'<p>Текст</p>\n<p><img src="{base}aaaaaaaaaaaaaaaaaaaa.jpg" alt=""/></p>\n'
+                            f'<p><img src="{base}bbbbbbbbbbbbbbbbbbbb.jpg" alt=""/></p>',
+                            "Текст", base + "bbbbbbbbbbbbbbbbbbbb.jpg", "", "", 0, "high", "summary")
+    plain = {"content_html": f'<p><img src="{base}bbbbbbbbbbbbbbbbbbbb.jpg"/></p>', "lead_image": ""}
+    aw.drop_missing_synthetic_images([row, plain], None, tmp_path, "kharkiv-primary")
+    assert "aaaaaaaaaaaaaaaaaaaa.jpg" in row["content_html"]
+    assert "bbbbbbbbbbbbbbbbbbbb.jpg" not in row["content_html"]
+    assert row["lead_image"] == base + "aaaaaaaaaaaaaaaaaaaa.jpg"
+    assert "bbbbbbbbbbbbbbbbbbbb.jpg" in plain["content_html"]  # ordinary rows untouched
