@@ -3,13 +3,14 @@
     xmlns:content="http://purl.org/rss/1.0/modules/content/"
     xmlns:media="http://search.yahoo.com/mrss/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:nf="https://ukitfree-wq.github.io/kharkiv-news-feed/ns"
     xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Дніпро та Дніпропетровщина — агреговані новини</title>
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:28:04 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:32:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -22,6 +23,7 @@
 <source url="https://dnipro.tv/news-dnipro/na-dnipropetrovshchyni-pid-chas-ataky-na-elektropoizd-zahynuv-pomichnyk-mashynista">Телеканал «ДніпроTV»</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/na-dnipropetrovshchyni-pid-chas-ataky-na-elektropoizd-zahynuv-pomichnyk-mashynista.jpg"/></p>
 <div>
 <p><strong>Російські війська атакували залізничну інфраструктуру на Харківщині та Дніпропетровщині. Загинув помічник машиніста приміського електропоїзда, пошкоджено електровоз і три електрички. Про це повідомив голова правління «Укрзалізниці» Олександр Перцовський.</strong></p>
@@ -65,6 +67,7 @@
 <source url="https://kryvyirih.dp.ua/stanislav-jaskevich-z-krivogo-rogu-polig-v-boju-na-donechchini">Новости Кривого Рога</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/stanislav-jaskevich-z-krivogo-rogu-polig-v-boju-na-donechchini-24a33ad.jpg"/></p><div>
 <p>Станіслав ЯСКЕВИЧ на щиті повернувся до Кривого Рогу, останній бій Герой прийняв на Донеччині</p>
 <p></p>
@@ -102,6 +105,7 @@
 <source url="https://kr.informator.ua/2026/12/16/pislya-vbyvstva-vijskovogo-ta-dvoh-politsejskyh-striltsya-likviduvaly-na-dnipropetrovshhyni">Інформатор Кривий Ріг</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8858.jpeg"/></p>
 <div>
 <p><strong><span>На Дніпропетровщині завершилася масштабна операція з пошуку озброєного чоловіка, якого підозрювали у вбивстві військовослужбовця та двох правоохоронців. Під час затримання він відкрив вогонь по поліцейських. Спецпризначенці ліквідували нападника, ніхто з учасників операції не постраждав.</span></strong></p>
@@ -139,6 +143,7 @@
 <source url="https://nashemisto.dp.ua/2026/12/16/zakhyshchav-krainu-z-pochatku-povnomasshtabnoho-vtorhnennia-na-viini-zahynuv-viiskovyi-z-nikopolia">Наше Місто</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3c0c52bfb8ad2c2fc314.jpg"/></p><div>
 
 <p>Трагічна втрата в колективі ІНТЕРПАЙП НІКО ТЬЮБ (м. Нікополь) — на війні загинув Денис Байша. Про це повідомляє «Наше місто» з посиланням на <a href="https://www.facebook.com/InterpipeNikoTube/posts/pfbid02neUs63yW3Lqs8Ds6Ni3GFGiPL91N5WwgMUUHg55DHNHYrWSHLmF3gW4UEzEMBPzzl">фейсбук-сторінку</a> підприємства.</p>
@@ -172,6 +177,7 @@
 <source url="https://kamenskoe.city/news/view/u-kamyanskomu-rajoni-zavershilasya-spetsoperatsiya-pidozryuvanogo-u-vbivstvi-likviduvali">KAMENSKOE.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/z8gwukpc567lci6xrzlhlw1o0srtuewx.jpg"/></p>
 <div><h2>На Дніпропетровщині ліквідували підозрюваного у вбивстві військового та двох поліцейських</h2>
 <p>На Дніпропетровщині <a href="https://t.me/gunpvdp/39066">завершилася</a> спеціальна поліцейська операція з <a href="https://kamenskoe.city/search?tag=розшук">розшуку</a> чоловіка, якого підозрювали у вбивстві військовослужбовця та двох поліцейських. Вранці 16 грудня правоохоронці виявили розшукуваного неподалік його будинку. Під час затримання він відкрив вогонь, після чого поліцейські ліквідували його.</p>
@@ -209,6 +215,7 @@
 <source url="https://krivbass.city/news/view/na-krivorizhzhi-pomitili-chornogo-drozda-chomu-tsej-ptah-zalishaetsya-zimuvati-v-ukraini">KRIVBASS.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://krivbass.city/uploads/news/1200x675/uyidwxmaqnib4wgfiziraqurx671i3ke.jpg"/></p>
 <div>
 <p>На Криворіжжі помітили чорного дрозда (<em>Turdus merula</em>), одного з найвпізнаваніших співочих птахів України. Його можна зустріти не лише в лісах, а й у міських парках, садах та зелених зонах біля житлових будинків. Цікаво, що частина цих птахів не залишає Україну навіть узимку. Така поведінка пов'язана зі здатністю пристосовуватися до життя поруч із людьми та знаходити корм у холодний сезон.</p>
@@ -258,6 +265,7 @@
 <source url="https://krivbass.city/news/view/dolar-u-krivomu-rozi-16-grudnya-de-kupiti-valyutu-deshevshe-nizh-u-bankah">KRIVBASS.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://krivbass.city/uploads/news/1200x675/y8kxrkgc5is2j90sp9umzx9p5kayx4tp.jpg"/></p>
 <div>
 <p>У середу, 16 грудня 2026 року, офіційний курс долара в Україні знизився до 45,3259 грн. Водночас у Кривому Розі готівкову валюту продають від 45,35 грн. Найвигідніша пропозиція серед обмінників виявилася на 20 копійок за долар дешевшою, ніж найкращий курс продажу в банках міста. Скільки коштують 100 і 1000 доларів, де вигідніше купувати валюту та за яким курсом банки приймають американські долари, з'ясував Кривбас. City.</p><h2><strong>Який курс долара встановив НБУ 16 грудня</strong></h2>
@@ -631,6 +639,7 @@
 <source url="https://nashemisto.dp.ua/2026/12/16/iak-u-dnipri-16-hrudnia-pratsiuie-hromadskyi-transport">Наше Місто</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b6fdf118a6d8ae355790.jpg"/></p><div>
 
 <p>У Дніпрі сьогодні діють тимчасові зміни у русі громадського транспорту, пише «Наше місто» з посиланням на міську владу.</p>
@@ -690,6 +699,7 @@
 <source url="https://kamenskoe.city/news/view/zagibli-u-dnipri-ta-kamyanskomu-rajoni-naslidki-rosijskih-atak-16-grudnya">KAMENSKOE.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/ky1jc225knsvmp5avwihjrwyx5jcdi23.jpg"/></p>
 <div>
 <p><span>Російські війська продовжують атакувати <a href="https://kamenskoe.city/search?tag=Дніпро">Дніпропетровщину</a>. Цієї ночі та вранці 16 грудня ворог застосовував ракети, зокрема балістичні, безпілотники, <a href="https://kamenskoe.city/search?tag=FPV-дрони">FPV-дрони</a> й артилерію. Внаслідок обстрілів загинули двоє людей, пошкоджені об’єкти залізничної інфраструктури, житлові будинки, навчальні заклади та транспорт.</span></p>
@@ -741,6 +751,7 @@
 <source url="https://nashemisto.dp.ua/2026/12/16/nich-u-dnipri-mynula-bez-obstriliv-sytuatsiia-u-misti-na-ranok-16-hrudnia-2">Наше Місто</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/71dc65f972151580b328.jpg"/></p><div>
 
 <p>1757 доба широкомасштабної російсько-української війни. Наразі всі комунальні служби вже розпочали свою роботу та працюють над усуненням будь-яких проблем у нашому місті. Про це повідомляє «Наше місто» з посиланням на пресслужбу міської влади Дніпра.</p>
@@ -776,6 +787,7 @@
 <source url="https://krivbass.city/news/view/u-krivomu-rozi-vidkrivayut-majzhe-vdvichi-bilshe-biznesiv-nizh-zakrivayut-yaki-napryami-obirayut-pidpriemtsi">KRIVBASS.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://krivbass.city/uploads/news/1200x675/pyo0hjxs9cd3pjxjv8etrz45jydjn97e.jpeg"/></p>
 <div><p>У першому півріччі 2026 року в Кривому Розі зареєстрували 173 нові суб’єкти господарювання, тоді як діяльність припинили 95. На перший погляд, це свідчить про пожвавлення підприємництва. Але цікавіша деталь ховається всередині статистики: серед нових реєстрацій переважають ФОПи, а серед закриттів майже всі також були підприємцями-фізичними особами.</p>
 <p>За даними <a href="https://spilkuisia.kr.gov.ua/кривий-ріг-демонструє-позитивну-динаміку-підприємництва-майже-вдвічі-більше-нових-бізнесів-ніж-закритих/">Криворізької міської ради</a>, за шість місяців зареєстрували 97 ФОПів та 76 юридичних осіб. Водночас із 95 суб’єктів, які припинили діяльність, 92 були ФОПами, а три – юридичними особами.</p>
@@ -845,6 +857,7 @@
 <source url="https://kamenskoe.city/news/view/do-troh-periodiv-bez-svitla-vidklyuchennya-dtek-i-tsek-na-16-grudnya-dlya-kamyanskogo">KAMENSKOE.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/twi3yppq3trg0szdarusxaysccxlsmgx.jpg"/></p>
 <div>
 <p>У середу, 16 грудня, у Дніпропетровській області продовжують діяти стабілізаційні <a href="https://kamenskoe.city/grafik-vidkliuchen">графіки відключення електроенергії</a>. Для абонентів <a href="https://kamenskoe.city/search?tag=ДТЕК">ДТЕК</a> час обмежень визначається індивідуально за кожною адресою, а ЦЕК опублікувала графік для всіх шести черг.</p>
@@ -988,6 +1001,7 @@
 <source url="https://kryvyirih.dp.ua/kazkovij-svit-nini-danilchenko-u-krivomu-rozi-vidkrilasja-persha-personalna-vistavka-avtorskih-ljalok">Новости Кривого Рога</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/kazkovij-svit-nini-danilchenko-u-krivomu-rozi-vidkrilasja-persha-personalna-vistavka-avtorskih-ljalok-7fb251e.jpg"/></p><div>
 <p><strong>15 грудня у Кривому Розі відкрилася виставка авторських ляльок «Казковий світ». Близько пів сотні казкових персонажів, створених вручну місцевою майстринею Ніною Данільченко, представили у Мистецькій галереї на площі Захисників України (кол. Визволення). Оглянути експозицію можна до 24 грудня.</strong></p>
 <p>  </p>
@@ -1024,6 +1038,7 @@
 <source url="https://kryvyirih.dp.ua/u-krivomu-rozi-vodij-bez-prav-p-jat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol">Новости Кривого Рога</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg"/></p><div>
 <p> <b> </b></p>
 <p>  39-річний водій Honda не лише порушував правила дорожнього руху, а й проігнорував судову заборону на керування автомобілем. Ба більше, у патрульних виникла підозра, що чоловік нетверезий, однак від огляду він відмовився.</p>
@@ -1049,6 +1064,7 @@
 <source url="https://kryvyirih.dp.ua/do-krivogo-rogu-dopravili-vifleiemskij-vogon-vzhe-rozpochato">Новости Кривого Рога</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/do-krivogo-rogu-dopravili-vifleyemskij-vogon-vzhe-rozpochato-70b39d8.jpg"/></p><div>
 <p>Як повідомив «ПЛАСТ Кривий Ріг», Станиця Кривий Ріг почала марафон передачі Вифлеємського вогню миру</p>
 <p></p>
@@ -1078,6 +1094,7 @@
 <source url="https://dnipro.tv/news-dnipro/vechirnia-rosiiska-ataka-po-dnipru-zabrala-zhyttia-molodoi-zhinky-borys-filatov">Телеканал «ДніпроTV»</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/vechirnia-rosiiska-ataka-po-dnipru-zabrala-zhyttia-molodoi-zhinky-borys-filatov.jpeg"/></p>
 <div>
 <p><strong>Унаслідок <a href="https://dnipro.tv/news-dnipro/rf-atakuvala-dnipro-raketamy-zahynula-37-richna-zhinka-poshkodzheno-pidpryiemstvo/">вечірньої ракетної атаки</a> росіян на Дніпро загинула 37-річна жінка. Також пошкоджено заклад професійно-технічної освіти, його гуртожиток і трамвай. Про це повідомив міський голова Борис Філатов.</strong></p>
@@ -1123,6 +1140,7 @@
 <source url="https://dnipro.tv/news-dnipro/rf-atakuvala-dnipro-raketamy-zahynula-37-richna-zhinka-poshkodzheno-pidpryiemstvo">Телеканал «ДніпроTV»</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/rf-atakuvala-dnipro-raketamy-zahynula-37-richna-zhinka-poshkodzheno-pidpryiemstvo.jpg"/></p>
 <div>
 <p><strong>росіяни атакували Дніпро ракетами. Загинула 37-річна жінка, пошкоджені підприємство, навчальний заклад, гуртожиток і трамвай. Про це повідомили у Дніпропетровській ОВА.</strong></p>
@@ -1164,6 +1182,7 @@
 <source url="https://dnipro.tv/news-dnipro/pandemiia-viina-i-medychna-reforma-iak-tsentry-pervynnoi-dopomohy-dnipra-prokhodyly-vyprobuvannia">Телеканал «ДніпроTV»</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/15-rokiv-simeinoi-medytsyny-u-dnipri-iak-zminylysia-tsentry-pervynnoi-dopomohy.jpg"/></p>
 <div>
 <p data-size="16">У Дніпрі відзначають 15-річчя центрів первинної медичної допомоги. За цей час у місті створили систему сімейної медицини, змінили підхід до роботи з пацієнтами, оновили обладнання амбулаторій і запровадили електронні сервіси. Центри продовжували працювати під час пандемії COVID-19 та після початку повномасштабного вторгнення.</p>
@@ -1351,6 +1370,7 @@
 <source url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">Дніпро Інфо</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">
 <figure>
 
@@ -1386,6 +1406,7 @@
 <source url="https://dnepr.info/uk/news/sakuri-klen-i-gorobini-u-dnipri-poskarzhilis-na-vandala-yakiy-nishchit-molodi-dereva">Дніпро Інфо</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/f7d57f2d-67d8-49b9-b2af-ae11d5b3aea7.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/sakuri-klen-i-gorobini-u-dnipri-poskarzhilis-na-vandala-yakiy-nishchit-molodi-dereva">
 <figure>
 
@@ -1426,6 +1447,7 @@
 <source url="https://dnipro.tv/news-dnipro/maizhe-40-marshrutiv-bez-oplaty-iakyi-transport-u-dnipri-stav-bezkoshtovnym">Телеканал «ДніпроTV»</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/5.jpg"/></p>
 <div>
 <p data-pm-slice="1 1 []"><strong>У Дніпрі запрацювала програма безкоштовного проїзду в комунальному транспорті. Протягом чотирьох місяців пасажири зможуть без оплати користуватися трамваями, тролейбусами, метро та окремими автобусними маршрутами. Водночас приватні маршрутки залишаються платними. Ініціатива «Державні маршрути підтримки» охоплює 29 міст у десяти областях України. Її мета — забезпечити стабільне транспортне сполучення під час блекаутів та інших викликів воєнного часу. Окремі зміни передбачені й для Дніпропетровщини: зокрема, планують розширити приміські перевезення та запустити додаткові маршрути.</strong></p>
@@ -1473,6 +1495,7 @@
 <source url="https://nashemisto.dp.ua/2026/12/15/skhyliaiemo-holovy-u-skorboti-na-viini-zahynuv-viiskovyi-z-dnipropetrovshchyny-4">Наше Місто</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/441cfc37ef0e2b721189.png"/></p><div>
 
 <p>Війна продовжує забирати найкращих — синів і доньок України, які стали на захист рідної землі. У Червоногригорівській громаді повідомили про втрату військовослужбовця Геннадія Мегері. Захисник помер 4 грудня 2026 року. Йому був 51 рік, пише «Наше місто» з посиланням на <a href="https://www.facebook.com/groups/194464177805934/?__cft__[0]=AZi0Pv3nbMy8xDo-NxfJ2x9V9RLd_zGRFy023LGmBCl-FuqLsAzLigcXy7H2LOwxvpFVdbQltgHNl5h7dI6lAHj-SGtvT2k6tTScQpycL44xL77GiQNpl80DqIsPMx3cflV1cz0BToW5T5s&amp;__tn__=-UC,P-R&amp;utm_source=chatgpt.com">Червоногригорівську селищну територіальну громаду</a>.</p>
@@ -1511,6 +1534,7 @@
 <source url="https://ukrinform.ua/rubric-regions/4195629-rosiani-atakuvali-raketami-pidpriemstvo-u-dnipri.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/bb7589be8dbe2a41aa4e.jpg"/></p>
 <div>
 <div>Російські загарбники атакували ракетами підприємство у Дніпрі.</div>
@@ -1546,6 +1570,7 @@
 <source url="https://dnepr.info/uk/news/u-dnipri-na-tli-zagrozi-balistiki-prolunali-vibuhi-shcho-vidomo-pro-naslidki">Дніпро Інфо</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/d8e05a20-3af9-4c34-a2ea-72e6d05b58e6.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-na-tli-zagrozi-balistiki-prolunali-vibuhi-shcho-vidomo-pro-naslidki">
 <figure>
 
@@ -1583,6 +1608,7 @@
 <source url="https://dnipro.tv/news-dnipro/u-dnipri-tsohorich-kapitalno-vidremontuvaly-82-lifty-v-budynkakh-osbb-ta-zhbk-shche-5-planuiut-do-kintsia-roku">Телеканал «ДніпроTV»</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/o_1k9skb8drp88u3si48102s1ktf2j.jpeg"/></p>
 <div>
 <p><strong>У Дніпрі продовжують капітально ремонтувати ліфтове обладнання в будинках ОСББ та ЖБК за міською Програмою співфінансування. Так в ОСББ «Перемога 2018», що на просп. Героїв, 32, завершили ремонт ліфтів у першому та другому під’їздах.</strong></p>
@@ -1652,6 +1678,7 @@
 <source url="https://nashemisto.dp.ua/2026/12/15/balistyka-na-dnipro-u-misti-15-hrudnia-prolunaly-vybukhy">Наше Місто</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a668ffda85c3a8329dae.png"/></p><div>
 
 <p>Ввечері 15 грудня у Дніпрі пролунали вибухи. Мешканці повідомляли у соцмережах про гучні звуки, пише «Наше місто».</p>
@@ -1685,6 +1712,7 @@
 <source url="https://dnepr.express/ua/post/balistika-na-dnipro-misto-zdrigayetsya-vid-potuzhnih-vibuhiv">Новини Дніпра | Останні новини Дніпро Оперативний</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/02d6e660493cb3a01f78.jpg"/></p>
 <div>
 <p>У вівторок, 15 грудня, у Дніпрі було чутно звуки вибухів. Про це повідомляє кореспондент ІА «Дніпро Оперативний».</p>
@@ -1716,6 +1744,7 @@
 <source url="https://ukrinform.ua/rubric-regions/4195619-na-dnipropetrovsini-rosiani-atakuvali-zaliznicnu-infrastrukturu.html">Укрінформ</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2596b877daab579e1a88.jpg"/></p>
 <div>
 <div>У Дніпропетровській області російські загарбники атакували безпілотником залізничну інфраструктуру у Кам'янському районі.</div>
@@ -1749,6 +1778,7 @@
 <source url="https://dnepr.info/uk/news/u-dnipri-vitratyat-5-mln-grn-na-obrizku-ta-vidalennya-derev-spisok-lokaciy">Дніпро Інфо</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/34b47f5e-a711-4cb7-9d85-6dcb509a4083.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-vitratyat-5-mln-grn-na-obrizku-ta-vidalennya-derev-spisok-lokaciy">
 <figure>
 
@@ -1808,6 +1838,7 @@
 <source url="https://sobitie.com.ua/pogoda/na-dnipropetrovshhyni-16-grudnya-prognozuyut-moroz-ta-ozheledyczyu-448229">Sobitie</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2024/01/ozheledyczya1.jpg"/></p>
 <div>
 <p>У Дніпропетровській області 16 грудня опадів не очікується, проте на дорогах місцями буде ожеледиця. Вночі температура повітря опуститься до -12°.</p>
