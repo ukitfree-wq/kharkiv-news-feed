@@ -70,7 +70,7 @@ def test_daily_outage_and_weather_titles_not_merged_late():
 def test_regions_enable_late_rule_and_keep_108h_history():
     root = Path(__file__).resolve().parents[1]
     for rel in ("config.yaml", "regions/kharkiv-primary/config.yaml", "regions/odesa/config.yaml",
-                "regions/odesa-primary/config.yaml"):
+                "regions/odesa-primary/config.yaml", "regions/dnipro/config.yaml", "regions/dnipro-primary/config.yaml"):
         cfg = load_config(root / rel)
         sem = cfg["dedup"]["semantic"]
         assert sem.get("late_enabled") is True, rel
@@ -78,7 +78,7 @@ def test_regions_enable_late_rule_and_keep_108h_history():
         cd = cfg["cross_dedup"]
         assert float(cd.get("export_hours") or cd["hours"]) >= 108, rel
         assert float(cd["hours"]) >= 108, rel
-    for rel in ("regions/dnipro/config.yaml", "regions/lviv/config.yaml"):
+    for rel in ("regions/lviv/config.yaml",):
         sem = load_config(root / rel)["dedup"]["semantic"]
         assert not sem.get("late_enabled"), rel
         assert float(sem["lookback_hours"]) == 48, rel

@@ -1,0 +1,185 @@
+# Dnipro PRIMARY sources (16.12.2026): official public Telegram channels, read through the
+# public web preview https://t.me/s/<channel> (no login, no account, no API key).
+# `name` is the attribution shown in the feed (<source>, dc:creator and «Джерело: …»).
+# Every channel was checked live on 16.12.2026 (t.me/s preview, official title / description, posts
+# in the last days). Same rules as the Kharkiv primary feed (newsfeed/primary_filter.py).
+#
+# Not used (checked 16.12.2026; blocks and bot challenges are never bypassed):
+#   @MNSDNE (claims ДСНС Дніпропетровщини)      308 subscribers, silent since 08.2026, not official
+#   @preskr (Криворізька міська рада)            web preview disabled (t.me/s redirects); Vilkul's
+#                                                channel carries the Kryvyi Rih news instead
+#   @kammiskrada (Кам'янська міська рада)        silent since 08.2024
+#   @yevtushenko_e                               ex-head of the Nikopol RVA (not an official source now);
+#                                                the official @adm_nikrda is used
+#   @metrodp                                     author's project, not the metro operator
+#   @dnipravskarda (Дніпровська РДА)             69 subscribers, silent since 23.11.2026
+#   ДТЕК Дніпровські електромережі               no news channel (bot only); routine ГПВ is filtered anyway
+#   dsns.gov.ua / dp.dsns.gov.ua                 Cloudflare challenge (same as Kharkiv)
+
+feeds:
+  # --- Oblast / city authorities ---
+  - id: tg-oda
+    type: telegram
+    channel: dnipropetrovskaODA
+    tg_min_chars: 400  # top official channel: lower Telegram minimum (default 550)
+    url: https://t.me/s/dnipropetrovskaODA
+    category: Дніпропетровщина
+    name: "Telegram-канал начальника Дніпропетровської ОВА Олександра Ганжі"
+
+  - id: tg-filatov
+    type: telegram
+    channel: borys_filatovv
+    tg_min_chars: 400  # top official channel: lower Telegram minimum (default 550)
+    url: https://t.me/s/borys_filatovv
+    category: Дніпро
+    name: "Telegram-канал міського голови Дніпра Бориса Філатова"
+
+  - id: tg-city
+    type: telegram
+    channel: DniproCityOfficial
+    tg_min_chars: 400  # top official channel: lower Telegram minimum (default 550)
+    url: https://t.me/s/DniproCityOfficial
+    category: Дніпро
+    name: "Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради"
+
+  - id: tg-vilkul
+    type: telegram
+    channel: vilkul
+    tg_min_chars: 400  # top official channel: lower Telegram minimum (default 550)
+    url: https://t.me/s/vilkul
+    category: Кривий Ріг
+    name: "Telegram-канал начальника Криворізької міської військової адміністрації Олександра Вілкула"
+
+  - id: tg-oblrada
+    type: telegram
+    channel: oblasnarada
+    url: https://t.me/s/oblasnarada
+    category: Дніпропетровщина
+    name: "Telegram-канал Дніпропетровської обласної ради"
+
+  # --- Emergency services and law enforcement ---
+  - id: tg-dsns
+    type: telegram
+    channel: dsns_telegram
+    url: https://t.me/s/dsns_telegram
+    category: Дніпропетровщина
+    name: "Telegram-канал ДСНС України"
+    # National channel (the regional DSNS has no live official channel): only stories about Dnipro / the oblast.
+    require_text_re: "дніпр|дніпропетровщ|кривий ріг|кривого рогу|кривому розі|криворіз|нікопол|павлоград|кам['’ʼ]?янськ|марганц|марганець|синельников|жовті води|жовтих вод|апостолов|п['’ʼ]?ятихатк|новомосковськ|самарівськ"
+
+  - id: tg-police
+    type: telegram
+    channel: gunpvdp
+    url: https://t.me/s/gunpvdp
+    category: Дніпропетровщина
+    name: "Telegram-канал ГУНП в Дніпропетровській області"
+
+  - id: tg-patrol
+    type: telegram
+    channel: patrolinfo_dnipro
+    url: https://t.me/s/patrolinfo_dnipro
+    category: Дніпропетровщина
+    name: "Telegram-канал Патрульної поліції Дніпропетровської області"
+
+  - id: tg-prokuratura
+    type: telegram
+    channel: dnipr_gp_gov_ua
+    url: https://t.me/s/dnipr_gp_gov_ua
+    category: Дніпропетровщина
+    name: "Telegram-канал Дніпропетровської обласної прокуратури"
+
+  - id: tg-sbu
+    type: telegram
+    channel: SBUkr
+    url: https://t.me/s/SBUkr
+    category: Дніпропетровщина
+    name: "Telegram-канал Служби безпеки України"
+    # National channel: only stories about Dnipro / the oblast.
+    require_text_re: "дніпр|дніпропетровщ|кривий ріг|кривого рогу|кривому розі|криворіз|нікопол|павлоград|кам['’ʼ]?янськ|марганц|марганець|синельников|жовті води|жовтих вод|апостолов|п['’ʼ]?ятихатк|новомосковськ|самарівськ"
+
+  # --- Utilities and transport ---
+  - id: tg-vodokanal
+    type: telegram
+    channel: Dniprovodokanal_Dnipro
+    url: https://t.me/s/Dniprovodokanal_Dnipro
+    category: Дніпро
+    name: "Telegram-канал КП «Дніпроводоканал»"
+
+  - id: tg-transport
+    type: telegram
+    channel: DepTrDMR
+    url: https://t.me/s/DepTrDMR
+    category: Дніпро
+    name: "Telegram-канал «Транспорт Дніпра» Департаменту транспорту і транспортної інфраструктури Дніпровської міської ради"
+
+  # --- Cities, districts and hromadas (community channels: capped at 2 non-urgent posts a day) ---
+  - id: tg-pavlohrad
+    type: telegram
+    channel: pavlogradmrada
+    url: https://t.me/s/pavlogradmrada
+    category: Павлоград
+    name: "Telegram-канал виконкому Павлоградської міської ради"
+
+  - id: tg-kamianske
+    type: telegram
+    channel: belousov_andrei
+    url: https://t.me/s/belousov_andrei
+    category: Кам'янське
+    name: "Telegram-канал міського голови Кам'янського Андрія Білоусова"
+
+  - id: tg-nikopol-rada
+    type: telegram
+    channel: pressnmr
+    url: https://t.me/s/pressnmr
+    category: Нікополь
+    name: "Telegram-канал Нікопольської міської ради"
+
+  - id: tg-nikopol-rva
+    type: telegram
+    channel: adm_nikrda
+    url: https://t.me/s/adm_nikrda
+    category: Нікопольщина
+    name: "Telegram-канал Нікопольської районної військової адміністрації"
+
+  - id: tg-marhanets
+    type: telegram
+    channel: mn_rada
+    url: https://t.me/s/mn_rada
+    category: Марганець
+    name: "Telegram-канал Марганецької міської ради"
+
+  - id: tg-samar
+    type: telegram
+    channel: samargromada
+    url: https://t.me/s/samargromada
+    category: Самар
+    name: "Telegram-канал Самарівської міської територіальної громади"
+
+  # --- Added 16.12.2026 from the competitor analysis (checked live on t.me/s the same day) ---
+  - id: tg-cek
+    type: telegram
+    channel: cek_info
+    url: https://t.me/s/cek_info
+    category: Дніпропетровщина
+    name: "Telegram-канал ПрАТ «ПЕЕМ «ЦЕК»»"
+
+  - id: tg-nikopol-mayor
+    type: telegram
+    channel: nikopoloperativniy
+    url: https://t.me/s/nikopoloperativniy
+    category: Нікополь
+    name: "Telegram-канал міського голови Нікополя Олександра Саюка"
+
+  - id: tg-kryvyirih-rva
+    type: telegram
+    channel: kryvorizkarda
+    url: https://t.me/s/kryvorizkarda
+    category: Криворіжжя
+    name: "Telegram-канал Криворізької районної військової адміністрації"
+
+  - id: tg-lukashuk
+    type: telegram
+    channel: mykola_lukashuk
+    url: https://t.me/s/mykola_lukashuk
+    category: Дніпропетровщина
+    name: "Telegram-канал голови Дніпропетровської обласної ради Миколи Лукашука"

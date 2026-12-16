@@ -131,6 +131,7 @@ def test_both_options_are_off_by_default_and_in_the_regions_that_have_same_story
     root = Path(__file__).parent.parent
     for rel, on in [("config.yaml", True), ("regions/kharkiv-primary/config.yaml", True),
                     ("regions/odesa/config.yaml", True), ("regions/odesa-primary/config.yaml", True),
-                    ("regions/dnipro/config.yaml", False), ("regions/lviv/config.yaml", False)]:
+                    ("regions/dnipro/config.yaml", True), ("regions/dnipro-primary/config.yaml", True),
+                    ("regions/lviv/config.yaml", False)]:
         sem = yaml.safe_load((root / rel).read_text(encoding="utf-8"))["dedup"]["semantic"]
         assert bool(sem.get("date_shared_ok")) is on and bool(sem.get("bulletin_enabled")) is on, rel

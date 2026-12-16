@@ -359,9 +359,9 @@ def value_skip_reason(title: str, text: str, link_texts: list[str] | None = None
 # media outlets rewrite, so the stub is not published and the fuller media story wins.
 # A daily summary that also describes incidents (a fire in a named district, people rescued)
 # is kept. Only the Kharkiv and Odesa primary feeds.
-DSNS_STUB_REGIONS = {"kharkiv-primary", "odesa-primary"}
+DSNS_STUB_REGIONS = {"kharkiv-primary", "odesa-primary", "dnipro-primary"}
 DSNS_STUB_HEAD_RE = re.compile(
-    r"^\s*(?:Харківська|Одеська)\s+область\s*:\s*оперативна\s+інформація\s+станом\s+на", re.IGNORECASE
+    r"^\s*(?:Харківська|Одеська|Дніпропетровська)\s+область\s*:\s*оперативна\s+інформація\s+станом\s+на", re.IGNORECASE
 )
 DSNS_STUB_DROP_RE = re.compile(
     r"^(?:детальніше\b|джерело\s*:|https?://|шановн\w*\b.*(?:тривог|укритт)|.*не\s+ігноруйте\s+сигнал)",
@@ -373,7 +373,7 @@ DSNS_STUB_DEMINE_RE = re.compile(r"піротехніч\w*.*(?:знешкодж|
 # A named place or a concrete incident: the summary then has details and stays.
 DSNS_STUB_DETAIL_RE = re.compile(
     r"\bрайон\w*|\bміст[оіа]\b|\bсел[оіа]\b|\bселищ\w*|\bсмт\b|\bвулиц\w*|\bвул\.|\bгромад\w*|"
-    r"\bХарков[іа]\b|\bОдес[іа]\b|\bІзюм\w*|\bЛозов\w*|\bКуп[’'ʼ]?янськ\w*|"
+    r"\bХарков[іа]\b|\bОдес[іа]\b|\bДніпр[іа]\b|\bКривому\s+Розі\b|\bНікопол\w*|\bПавлоград\w*|\bКам[’'ʼ]?янськ\w*|\bІзюм\w*|\bЛозов\w*|\bКуп[’'ʼ]?янськ\w*|"
     r"квартир\w*|будин\w*|гараж\w*|поверх\w*|врятува\w*|загин\w*|тіл[оа]\b|постраждал\w*|"
     r"евакуюва\w*|вивели|травмован\w*|поранен\w*|горіл\w*|палал\w*",
     re.IGNORECASE,
@@ -625,7 +625,7 @@ def backfill_primary_value(conn, rows) -> int:
 # Kept: attacks and their consequences, fires / rescues, evacuation, emergency outages,
 # water / heat / gas / transport notices, decisions and sessions of councils, crime news.
 # ---------------------------------------------------------------------------
-KH_ROUTINE_REGIONS = {"kharkiv-primary"}
+KH_ROUTINE_REGIONS = {"kharkiv-primary", "dnipro-primary"}  # Dnipro primary added 16.12.2026
 
 _KH_DAILY_RE = re.compile(
     r"оперативн\w*\s+(?:інформаці|зведенн|дані)|(?:протягом|за)\s+минул\w+\s+доб\w*"
@@ -716,6 +716,21 @@ _KH_DROP_RULES: list[tuple[str, re.Pattern]] = [
 ]
 
 
+_DP_CALENDAR_RE = re.compile(
+    r"^\s*(?:що|які\s+свята)\s+(?:відзнача\w*|святку\w*)|^\s*(?:цей|сьогоднішній)\s+день\s+в\s+історії"
+    r"|^\s*(?:народний|церковний)\s+календар|\bвідзнача\w*\s+(?:в|у)\s+україні\s+та\s+світі"
+    r"|^\s*\d{1,2}\s+\w+\s+(?:відзнача\w*|святку\w*)|відзнача\w*\s+(?:щороку|щороку\s+)?\d{1,2}\s+\w+",
+    _I,
+)
+_DP_INFORM_RE = re.compile(r"\bінформу(?:є|ють)\s*[.!]?\s*$", _I)
+_DP_EMERG_NOTICE_RE = re.compile(
+    r"атак|обстріл|удар|вибух|пожеж|евакуац|тривог|без\s+(?:води|світла|газу|тепла)|відключ|припинен|перекри", _I)
+
+
+def is_emergency_notice(text: str) -> bool:
+    return bool(_DP_EMERG_NOTICE_RE.search(text or ""))
+
+
 def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) -> str:
     """'' to keep, else 'not_news:kh_<rule>' for routine official posts of the Kharkiv primary feed."""
     if region_id is None:
@@ -735,6 +750,14 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
     # Weekly summaries of attacks (OVA / mayor) are real news: keep.
     if _KH_WEEKLY_ATTACK_RE.search(t):
         return ""
+    if (region_id or "").lower() == "dnipro-primary":
+        if _DP_CALENDAR_RE.search(t):
+            return "not_news:dp_calendar"
+        if _DP_INFORM_RE.search(t) and not (
+            _KH_INCIDENT_RE.search(t) or _KH_CRIME_RE.search(t) or _KH_SERVICE_RE.search(t + " " + lead)
+            or _KH_DECISION_RE.search(t) or is_emergency_notice(t + " " + lead)
+        ):
+            return "not_news:dp_inform_notice"
     crime = bool(_KH_CRIME_RE.search(t))
     # Routine ГПВ timetables (Oblenergo and community reposts) stay dropped.
     if _KH_GPV_RE.search(t + " " + lead) and not re.search(r"аварійн|гав|сгав|екстрен", t, _I):

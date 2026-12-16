@@ -64,8 +64,9 @@ def test_odesa_local_court_and_fallen_kept(odesa):
     assert g.origin_only_reason("Одесит став чемпіоном України з боксу в Одесі", "") == ""
 
 
-def test_dnipro_and_lviv_unaffected(monkeypatch):
-    for path in ("regions/dnipro/config.yaml", "regions/lviv/config.yaml"):
+def test_lviv_unaffected(monkeypatch):
+    # Dnipro joined the general / non-local rules on 16.12.2026 (owner's request); Lviv stays out.
+    for path in ("regions/lviv/config.yaml",):
         _cfg(monkeypatch, path)
         assert not rs.general_rules_enabled()
         assert rs.multi_region_reason("Дніпропетровщина серед семи областей, де немає світла") == ""
@@ -85,9 +86,11 @@ def test_national_company_local_news_kept(kharkiv):
     assert g.national_results_reason("Укренерго: аварійні відключення на Харківщині") == ""
 
 
-def test_national_results_not_applied_to_dnipro(monkeypatch):
+def test_national_results_applied_to_dnipro(monkeypatch):
     _cfg(monkeypatch, "regions/dnipro/config.yaml")
-    assert g.national_results_reason("Людмила Кіндер підбила підсумки 100 днів на чолі «Газорозподільних мереж України»") == ""
+    assert rs.general_rules_enabled()
+    assert g.national_results_reason("Людмила Кіндер підбила підсумки 100 днів на чолі «Газорозподільних мереж України»") == "not_news:national_results"
+    assert g.national_results_reason("Нафтогаз відновив газопостачання у Дніпрі після обстрілу") == ""
     g._PLACES.clear()
 
 

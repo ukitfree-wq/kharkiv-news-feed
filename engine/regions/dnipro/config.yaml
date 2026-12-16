@@ -2,6 +2,9 @@
 # and Odesa feeds; only the region-specific parts differ.
 # Run from engine/:  NEWSFEED_CONFIG=regions/dnipro/config.yaml python -m newsfeed
 
+# region_id (16.12.2026): turns on the Dnipro family of the general / non-local rules, the
+# volume model and the priority export (same model as Kharkiv).
+region_id: dnipro
 feeds_file: regions/dnipro/feeds.yaml
 # Generated from the official KATOTTH (see the file header). An item is kept
 # only if its title contains one of these as a whole word (Unicode-aware; apostrophes and hyphens count as
@@ -78,7 +81,7 @@ dedup:
   semantic:
     enabled: true
     model_cache_dir: data/models
-    lookback_hours: 48
+    lookback_hours: 108
     max_hours_apart: 20
     emb_min: 0.86
     emb_strong: 0.955
@@ -122,6 +125,21 @@ dedup:
       "слобожанськ", "юріївк", "софіївк", "лихівк", "губиних", "личків", "межиріч",
     ]
     # Source names that appear in every article and say nothing about the event.
+    # --- Kharkiv rules ported 16.12.2026 (same thresholds as Kharkiv) ---
+    # Same-story backstop 24 h (topic_story_match: emb 0.92 / title 0.93 / rare df<=6).
+    topic_enabled: true
+    date_shared_ok: true
+    bulletin_enabled: true
+    dsns_summary_enabled: true
+    # Cross-feed rule with the Dnipro primary feed (emb >= 0.90, words >= 0.30, entities >= 0.50).
+    cross_enabled: true
+    # Same strike + same city district + same victim age across the two feeds (<= 12 h).
+    victim_sig_enabled: true
+    victim_districts: ["амур", "індустріальн", "новокодацьк", "самарськ", "соборн", "центральн", "чечелівськ",
+      "шевченківськ", "довгинцівськ", "інгулецьк", "металургійн", "саксаганськ", "тернівськ", "покровськ",
+      "центрально-міськ"]
+    # Late same-event rule (20-108 h, emb >= 0.945, words >= 0.40, >= 3 shared rare entities).
+    late_enabled: true
     entity_stop_extra: ["суспі", "inform", "infor", "дніпр", "стежт", "googl", "whats", "новин", "опера", "укрін", "kriv", "krivb", "sobit"]
 
 feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml"
@@ -145,6 +163,17 @@ image_mirror:
   public_dir: dnipro/img
   base_url: "https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/"
 
+# One event is never in both this feed and the Dnipro primary-sources feed (both go to
+# bloggers.dp.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
+cross_dedup:
+  hours: 108
+  # 108 h so the late same-event rule (up to 108 h) can compare with the peer feed.
+  export_hours: 108
+  export_file: output/dnipro-fingerprints.json
+  peers:
+    - name: dnipro-primary
+      file: fp/dnipro-primary.json
+
 paths:
   database: data/dnipro/state.db
   output_feed: output/dnipro/feed.xml
@@ -152,3 +181,15 @@ paths:
 
 request:
   rss_timeout_seconds: 20
+
+# Volume model (newsfeed/volume_control.py), shared with the Dnipro primary feed: ~60 posts a
+# weekday / 30 a weekend day across both feeds; high-priority items are never held.
+volume_control:
+  enabled: true
+  weekday_cap: 60
+  weekend_cap: 30
+  mid_margin: 2
+  low_pace_share: 0.6
+  pace_start_hour: 6
+  community_channel_cap: 2
+  peer_file: fp/dnipro-primary.json

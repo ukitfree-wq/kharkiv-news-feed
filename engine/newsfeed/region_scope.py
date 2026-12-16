@@ -261,7 +261,7 @@ def general_rules_enabled(region_id: str | None = None) -> bool:
             region_id = ""
         if not region_id and not os.environ.get("NEWSFEED_CONFIG"):
             region_id = "kharkiv"  # default config (engine/config.yaml) is the Kharkiv feed
-    return region_family(region_id) in ("kharkiv", "odesa")
+    return region_family(region_id) in ("kharkiv", "odesa", "dnipro")
 
 
 def multi_region_reason(title: str, text: str = "", region_id: str | None = None) -> str:

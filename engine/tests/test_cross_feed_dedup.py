@@ -113,6 +113,7 @@ def test_option_is_on_for_kharkiv_and_odesa_feed_pairs_only():
     root = Path(__file__).parent.parent
     for rel, on in [("config.yaml", True), ("regions/kharkiv-primary/config.yaml", True),
                     ("regions/odesa/config.yaml", True), ("regions/odesa-primary/config.yaml", True),
-                    ("regions/dnipro/config.yaml", False), ("regions/lviv/config.yaml", False)]:
+                    ("regions/dnipro/config.yaml", True), ("regions/dnipro-primary/config.yaml", True),
+                    ("regions/lviv/config.yaml", False)]:
         cfg = yaml.safe_load((root / rel).read_text(encoding="utf-8"))
         assert bool(cfg["dedup"]["semantic"].get("cross_enabled")) is on, rel

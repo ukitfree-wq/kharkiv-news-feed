@@ -20,6 +20,8 @@ permissions:
 # branch `state-odesa`), `update-dnipro` (dnipro/news_feed.xml, `state-dnipro`),
 # `update-lviv` (lviv/news_feed.xml, `state-lviv`) and `update-world`
 # (world/news_feed.xml, `state-world`; PAUSED until the 1bpost.com launch).
+# `update-dnipro-primary` (Dnipro primary sources, dnipro-primary/news_feed.xml, state branch
+# `state-dnipro-primary`) runs before `update-dnipro` the same way.
 # `update-odesa-primary` (Odesa primary sources, odesa-primary/news_feed.xml, state branch
 # `state-odesa-primary`) runs before `update-odesa` for the same cross-feed dedup reason.
 # publish.sh rebuilds every commit on a freshly fetched main, and only the
@@ -325,7 +327,75 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+  update-dnipro-primary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      TZ: UTC
+      PYTHONUNBUFFERED: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      NEWSFEED_CONFIG: regions/dnipro-primary/config.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --disable-pip-version-check -q -r engine/requirements.txt
+
+      # Same model and cache key as the other jobs (shared cache entry).
+      - name: Cache semantic dedup model
+        uses: actions/cache@v6
+        with:
+          path: engine/data/models
+          key: hf-e5-small-q-761b726d
+
+      # Missing branch = first run: start with an empty state.db.
+      - name: Restore state.db from the state-dnipro-primary branch
+        run: |
+          mkdir -p engine/data/dnipro-primary
+          if git fetch --no-tags origin +refs/heads/state-dnipro-primary:refs/remotes/origin/state-dnipro-primary 2>/dev/null; then
+            git show origin/state-dnipro-primary:state.db > engine/data/dnipro-primary/state.db
+            test -s engine/data/dnipro-primary/state.db
+            ls -l engine/data/dnipro-primary/state.db
+          else
+            echo "no state-dnipro-primary branch yet; starting fresh"
+          fi
+
+      - name: Fetch channels, filter, dedup, build feed
+        working-directory: engine
+        run: python -m newsfeed
+
+      - name: Compact state.db (old bodies and run history only)
+        working-directory: engine
+        run: python -m ci.compact data/dnipro-primary/state.db
+
+      - name: Save state and publish feed
+        env:
+          STATE_BRANCH: state-dnipro-primary
+          STATE_DB: engine/data/dnipro-primary/state.db
+          FEED_SRC: engine/output/dnipro-primary/feed.xml
+          FEED_DEST: dnipro-primary/news_feed.xml
+          FEED_LABEL: Update Dnipro primary feed
+          IMG_SRC: engine/output/dnipro-primary/img
+          IMG_DEST: dnipro-primary/img
+          FP_SRC: engine/output/dnipro-primary/fingerprints.json
+          FP_DEST: fp/dnipro-primary.json
+          SQUASH: '0'
+        run: engine/ci/publish.sh
+
+
+  # Dnipro media feed. Starts after the Dnipro primary-sources job (even if that one failed).
   update-dnipro:
+    needs: update-dnipro-primary
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -393,6 +463,8 @@ jobs:
           FEED_LABEL: Update Dnipro feed
           IMG_SRC: engine/output/dnipro/img
           IMG_DEST: dnipro/img
+          FP_SRC: engine/output/dnipro-fingerprints.json
+          FP_DEST: fp/dnipro.json
           SQUASH: '0'
         run: engine/ci/publish.sh
 

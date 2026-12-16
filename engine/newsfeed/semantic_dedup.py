@@ -1001,7 +1001,7 @@ VICTIM_WORD_AGES = {"десятирічн": "10", "однорічн": "1", "дв
                     "п’ятирічн": "5", "п'ятирічн": "5", "шестирічн": "6", "семирічн": "7", "восьмирічн": "8",
                     "дев’ятирічн": "9", "дев'ятирічн": "9"}
 VICTIM_ROUNDUP_TITLE_RE = re.compile(
-    r"^\s*(?:харків|харківщина)\s+\d{1,2}\s+\w+\s*:|\bобласт\w*\s*:|\b(?:троє|четверо|п[’'ʼ]ятеро|шестеро|семеро)\s+постраждал|"
+    r"^\s*(?:харків|харківщина|дніпро|дніпропетровщина)\s+\d{1,2}\s+\w+\s*:|\bобласт\w*\s*:|\b(?:троє|четверо|п[’'ʼ]ятеро|шестеро|семеро)\s+постраждал|"
     r"головне за|підсумк|дайджест|за добу",
     re.IGNORECASE,
 )
@@ -1016,8 +1016,22 @@ def _victim_ages(text: str) -> set[str]:
     return out
 
 
-def _victim_districts(text: str) -> set[str]:
-    return {m.group(1).casefold()[:6] for m in VICTIM_DISTRICT_RE.finditer(text or "")}
+_VICTIM_DISTRICT_CACHE: dict[tuple, re.Pattern] = {}
+
+
+def _victim_district_re(stems) -> re.Pattern:
+    """District regex: the Kharkiv default, or the config list victim_districts (stems)."""
+    if not stems:
+        return VICTIM_DISTRICT_RE
+    key = tuple(stems)
+    if key not in _VICTIM_DISTRICT_CACHE:
+        alt = "|".join(re.escape(str(x)).replace("’", "['’ʼ]") for x in stems)
+        _VICTIM_DISTRICT_CACHE[key] = re.compile(r"\b(" + alt + r")\w*\s+район", re.IGNORECASE)
+    return _VICTIM_DISTRICT_CACHE[key]
+
+
+def _victim_districts(text: str, stems=None) -> set[str]:
+    return {m.group(1).casefold()[:6] for m in _victim_district_re(stems).finditer(text or "")}
 
 
 def victim_signature_match(a: "Doc", b: "Doc", s: dict, emb: float, hours: float | None) -> str:
@@ -1037,7 +1051,8 @@ def victim_signature_match(a: "Doc", b: "Doc", s: dict, emb: float, hours: float
     ta = (a.title or "") + "\n" + (a.text or "")
     tb = (b.title or "") + "\n" + (b.text or "")
     ages = _victim_ages(ta) & _victim_ages(tb)
-    dist = _victim_districts(ta) & _victim_districts(tb)
+    stems = s.get("victim_districts") or None
+    dist = _victim_districts(ta, stems) & _victim_districts(tb, stems)
     if not ages or not dist:
         return ""
     return "victim_sig:" + ",".join(sorted(dist)) + "+" + ",".join(sorted(ages)) + "r"
@@ -1111,6 +1126,25 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict, story_idf: "Idf | None" = None
                 "shared": shared[:8], "anchors": [], "hours": None if hours is None else round(hours, 2),
                 "veto": "", "duplicate": True, "rule": "same_source_followup",
             }
+        # Option same_source_story (Dnipro primary, 16.12.2026): one channel tells one event twice
+        # within a few hours in other words (police «ліквідували чоловіка…» / «ліквідували стрільця…»).
+        if (s.get("same_source_story") and s.get("topic_enabled") and hours is not None
+                and hours <= float(s.get("same_source_story_max_hours", 6))):
+            rule = topic_story_match(a, b, story_idf or idf, s, emb, kw, hours, title_vec)
+            if not rule and emb >= float(s["topic_emb_min"]) and title_vec is not None \
+                    and not _weather_dates_differ(a, b):
+                va, vb = title_vec(a), title_vec(b)
+                if va is not None and vb is not None and float((va * vb).sum()) >= float(s.get("same_source_story_title_emb", 0.93)) \
+                        and not (TOPIC_TEMPLATE_RE.search(a.title or "") and TOPIC_TEMPLATE_RE.search(b.title or "")):
+                    na_, nb_ = _title_numbers(a.title or ""), _title_numbers(b.title or "")
+                    if not (na_ and nb_ and not (na_ & nb_)):
+                        rule = f"samestory:title={float((va * vb).sum()):.3f}"
+            if rule:
+                return {
+                    "emb": round(emb, 4), "kw": round(kw, 4), "ent": round(ent, 4), "score": 1.0,
+                    "shared": shared[:8], "anchors": [], "hours": round(hours, 2),
+                    "veto": "", "duplicate": True, "rule": "same_source_" + rule,
+                }
     elif s.get("date_veto") and _date_conflict(a, b) and not (
         s.get("date_shared_ok") and _shares_background_date(a, b, int(s["date_shared_recent_days"]))
     ):
@@ -1410,6 +1444,8 @@ def topic_story_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float,
         return ""
     if emb < float(s["topic_emb_min"]) or kw < float(s["topic_kw_min"]):
         return ""
+    if _weather_dates_differ(a, b):
+        return ""
     ta, tb = a.title or "", b.title or ""
     if TOPIC_TEMPLATE_RE.search(ta) and TOPIC_TEMPLATE_RE.search(tb):
         return ""
@@ -1441,6 +1477,28 @@ def topic_story_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float,
             if temb >= float(s["topic_title_emb"]):
                 return f"samestory:A:t={temb:.3f}"
     return ""
+
+
+WEATHER_TITLE_RE = re.compile(r"погод|прогноз|синоптик", re.IGNORECASE)
+_DATE_RANGE_RE = re.compile(r"\b(\d{1,2})\s*[-–—]\s*(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
+
+
+def _forecast_dates(title: str) -> set[tuple[int, int]]:
+    t = _norm(title)
+    out = set(extract_dates(t))
+    for m in _DATE_RANGE_RE.finditer(t):
+        d1, d2, mon = int(m.group(1)), int(m.group(2)), MONTHS[m.group(3).casefold()]
+        if 1 <= d1 <= 31 and d1 <= d2 <= 31 and d2 - d1 <= 14:
+            out.update((d, mon) for d in range(d1, d2 + 1))
+    return out
+
+
+def _weather_dates_differ(a: "Doc", b: "Doc") -> bool:
+    """A weekly forecast («15–20 грудня») and a daily one («15 грудня») are different stories."""
+    if not (WEATHER_TITLE_RE.search(a.title or "") or WEATHER_TITLE_RE.search(b.title or "")):
+        return False
+    da, db = _forecast_dates(a.title or ""), _forecast_dates(b.title or "")
+    return bool(da and db and da != db)
 
 
 # ---------------------------------------------------------------------------
