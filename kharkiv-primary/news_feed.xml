@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 12:21:56 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 12:27:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -68,6 +68,50 @@
 <enclosure url="https://dumka.media/static/img/5/_/5___272_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/5/_/5___272_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/5/_/5___272_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Тонкий лід — не місце для розваг!</title>
+<link>https://t.me/izyumrda/62504</link>
+<guid isPermaLink="true">https://t.me/izyumrda/62504</guid>
+<pubDate>Wed, 16 Dec 2026 11:28:01 +0000</pubDate>
+<dc:creator>Telegram-канал Ізюмської районної військової адміністрації</dc:creator>
+<source url="https://t.me/izyumrda/62504">Telegram-канал Ізюмської районної військової адміністрації</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<category>без фото</category>
+<description><![CDATA[
+<p>Т<strong>онкий лід — не місце для розваг!</strong></p>
+<p>Зима перетворює водойми на зону прихованого ризику: лід здається міцним, але часто не витримує ваги дитини.</p>
+<p><strong>ДСНС України </strong>розповідає головні правила, які батьки мають проговорити з дітьми просто зараз, щоб зимові розваги не закінчились трагедією.</p>
+<p><strong>Обов'язково поясніть дітям наступне:</strong></p>
+<p>не виходь на лід - є ризик провалитися, особливо, коли лід тонкий;</p>
+<p>не грайся біля річок, ставків та озер;</p>
+<p>не ризикуй заради фото чи відео;</p>
+<p>не йди рятувати друга сам — клич дорослих і телефонуй <strong>101!</strong></p>
+<p><strong>ПАМ!ЯТАЙТЕ</strong>:<strong> одна мить необережності на зимовій водоймі може коштувати життя!</strong></p>
+<p><strong>ℹ</strong> Більше правил — на національній вебплатформі «101: Простір безпеки для дітей, батьків та освітян»: bezpeka.dsns.gov.ua</p>
+<p>За матеріалами ДСНС України</p>
+
+<p>https://t.me/izyumrda/62504</p>
+
+<p>Джерело: <a href="https://t.me/izyumrda/62504">Telegram-канал Ізюмської районної військової адміністрації</a></p>]]></description>
+<content:encoded><![CDATA[
+<p>Т<strong>онкий лід — не місце для розваг!</strong></p>
+<p>Зима перетворює водойми на зону прихованого ризику: лід здається міцним, але часто не витримує ваги дитини.</p>
+<p><strong>ДСНС України </strong>розповідає головні правила, які батьки мають проговорити з дітьми просто зараз, щоб зимові розваги не закінчились трагедією.</p>
+<p><strong>Обов'язково поясніть дітям наступне:</strong></p>
+<p>не виходь на лід - є ризик провалитися, особливо, коли лід тонкий;</p>
+<p>не грайся біля річок, ставків та озер;</p>
+<p>не ризикуй заради фото чи відео;</p>
+<p>не йди рятувати друга сам — клич дорослих і телефонуй <strong>101!</strong></p>
+<p><strong>ПАМ!ЯТАЙТЕ</strong>:<strong> одна мить необережності на зимовій водоймі може коштувати життя!</strong></p>
+<p><strong>ℹ</strong> Більше правил — на національній вебплатформі «101: Простір безпеки для дітей, батьків та освітян»: bezpeka.dsns.gov.ua</p>
+<p>За матеріалами ДСНС України</p>
+
+<p>https://t.me/izyumrda/62504</p>
+
+<p>Джерело: <a href="https://t.me/izyumrda/62504">Telegram-канал Ізюмської районної військової адміністрації</a></p>]]></content:encoded>
 </item>
 <item>
 <title>У Харкові продовжують надавати допомогу мешканцям, чиє житло постраждало внаслідок ворожих обстрілів</title>
