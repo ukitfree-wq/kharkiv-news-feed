@@ -133,14 +133,14 @@ def test_summary_waits_for_20_min_quiet_and_is_idempotent(tmp_path):
     rows, _ = aw.apply_waves_and_chronicle(prim_c, cp, tmp_path, [], kyiv(12, 40))
     assert not [r for r in rows if r["synthetic"] == "summary"]  # last item 12:27, quiet only 13 min
     a, _ = aw.apply_waves_and_chronicle(prim_c, cp, tmp_path, [], kyiv(12, 48))
-    b, _ = aw.apply_waves_and_chronicle(prim_c, cp, tmp_path, [], kyiv(15, 0))
+    b, _ = aw.apply_waves_and_chronicle(prim_c, cp, tmp_path, [], kyiv(14, 30))
     sa = [r for r in a if r["synthetic"] == "summary"]
     sb = [r for r in b if r["synthetic"] == "summary"]
     assert len(sa) == len(sb) == 1
     for k in ("canonical_url", "title", "content_html", "published_at"):
         assert sa[0][k] == sb[0][k]
     gone, _ = aw.apply_waves_and_chronicle(prim_c, cp, tmp_path, [], kyiv(19, 0))
-    assert not [r for r in gone if r["synthetic"] == "summary"]  # 6 h later
+    assert not [r for r in gone if r["synthetic"] == "summary"]  # stale: not re-emitted
 
 
 def test_summary_text_quality(tmp_path):
@@ -244,3 +244,99 @@ def test_synthetic_rows_render_valid_rss(tmp_path):
     assert len(items) == 1
     assert items[0].findtext("guid") == items[0].findtext("link")
     assert "story_id" not in xml
+
+
+# ------------------------------------------------------------------ one summary per wave, stable link
+def _long_wave(extra_last_title, extra_last_text):
+    base = datetime(2026, 12, 16, 6, 0, tzinfo=UTC)  # 08:00 Kyiv
+    items = []
+    for i, m in enumerate([0, 10, 20, 60, 90, 115]):
+        d = base + timedelta(minutes=m)
+        t = "Ворог атакував ракетами Київський район Харкова"
+        items.append({"key": f"L{i}", "title": t, "content_text": t + ". Постраждали двоє людей.", "published_at": d.isoformat(),
+                      "feed_id": "tg-terekhov", "_first_dt": d,
+                      "_members": [{"key": f"L{i}", "title": t, "published_at": d.isoformat(), "feed_id": "tg-terekhov"}]})
+    for j, m in enumerate([135, 145, 150]):
+        d = base + timedelta(minutes=m)
+        items.append({"key": f"X{j}", "title": extra_last_title, "content_text": extra_last_text, "published_at": d.isoformat(),
+                      "feed_id": "tg-synegubov", "_first_dt": d,
+                      "_members": [{"key": f"X{j}", "title": extra_last_title, "published_at": d.isoformat(),
+                                    "feed_id": "tg-synegubov"}]})
+    return items
+
+
+def test_second_summary_only_with_new_district_or_casualties():
+    now = datetime(2026, 12, 16, 9, 0, tzinfo=UTC)
+    same = _long_wave("Рятувальники працюють у Київському районі після ракетного удару",
+                      "Рятувальники працюють у Київському районі після ракетного удару.")
+    rows = aw.summaries_for("kharkiv", "kharkiv-primary", [same], now)
+    assert [r["canonical_url"].rsplit("/", 1)[-1] for r in rows] == ["summary"]
+    newd = _long_wave("Ворог атакував БпЛА Салтівський район Харкова", "Ворог атакував БпЛА Салтівський район Харкова.")
+    rows = aw.summaries_for("kharkiv", "kharkiv-primary", [newd], now)
+    links = [r["canonical_url"].rsplit("/", 1)[-1] for r in rows]
+    assert links in (["summary"], ["summary", "summary-2"])
+    if len(links) == 2:
+        assert rows[0]["canonical_url"].endswith("/summary")
+
+
+def test_stale_summary_not_reemitted():
+    wave = _long_wave("Рятувальники працюють у Київському районі після ракетного удару",
+                      "Рятувальники працюють у Київському районі.")[:6]
+    emit = aw.summary_schedule(wave)[0][0]
+    assert aw.summaries_for("kharkiv", "kharkiv-primary", [wave], emit + timedelta(minutes=30))
+    assert not aw.summaries_for("kharkiv", "kharkiv-primary", [wave], emit + timedelta(hours=2, minutes=5))
+
+
+def test_summary_cache_keeps_text(tmp_path):
+    c = db(tmp_path, "cache")
+    wave = _long_wave("x", "x")[:6]
+    a = aw.build_summary("kharkiv", wave, c)
+    c.execute("CREATE TABLE IF NOT EXISTS wave_summaries (key TEXT PRIMARY KEY, title TEXT, body TEXT, created_at TEXT)")
+    key = "wave:" + aw.wave_id_for("kharkiv", wave) + ":" + wave[-1]["_first_dt"].isoformat()
+    c.execute("INSERT OR REPLACE INTO wave_summaries (key, title, body) VALUES (?, 'Підсумок атаки: кеш', '<p>кеш</p>')", (key,))
+    c.commit()
+    assert aw.build_summary("kharkiv", wave, c) == ("Підсумок атаки: кеш", "<p>кеш</p>")
+    assert a[0].startswith("Підсумок")
+
+
+def test_followup_only_wave_has_no_summary():
+    base = datetime(2026, 12, 16, 11, 0, tzinfo=UTC)
+    titles = ["У Харкові в палаючому після обстрілу будинку лишаються заблоковані люди",
+              "Удар по багатоповерхівці в Харкові: серед постраждалих – дитина",
+              "У Немишлянському районі постраждали троє людей"]
+    wave = []
+    for i, t in enumerate(titles):
+        d = base + timedelta(minutes=9 * i)
+        wave.append({"key": f"F{i}", "title": t, "content_text": t + ".", "published_at": d.isoformat(), "feed_id": "dumka",
+                     "_first_dt": d, "_members": [{"key": f"F{i}", "title": t, "published_at": d.isoformat(), "feed_id": "dumka"}]})
+    assert not aw.summaries_for("kharkiv", "kharkiv-primary", [wave], base + timedelta(minutes=45))
+
+
+def test_chronicle_excludes_power_schedule_and_uses_nominative_source():
+    assert aw._nominative_src("Куп'янської районної військової адміністрації") == "Куп'янська районна військова адміністрація"
+    assert not aw._chron_allowed({"title": "Графіки погодинних відключень у Харківській області", "content_text": "ГПВ"})
+
+
+def test_strip_media_attribution_lists_and_singles():
+    f = aw.strip_media_attribution
+    assert f("Реактивний дрон влучив у будинок, повідомляють KHARKIV Today та Харківська ОВА.") == \
+        "Реактивний дрон влучив у будинок, повідомляє Харківська ОВА."
+    assert f("Пожежа, повідомляють Думка і мер Ігор Терехов.") == "Пожежа, повідомляє мер Ігор Терехов."
+    assert f("Пожежа, повідомляють Думка та Накипіло.") == "Пожежа."
+    assert f("За даними Думки та ОВА, є поранені.") == "За даними ОВА, є поранені."
+    assert f("У Харкові лунали вибухи, повідомляють Суспільне та УП.") == "У Харкові лунали вибухи."
+    assert "Думк" not in f("За даними видання Думка, з місця удару надходила інформація.")
+    official = "За даними начальника Харківської ОВА Олега Синєгубова, поранень зазнали жінки."
+    assert f(official) == official
+    assert f("Про це повідомив мер Ігор Терехов.") == "Про це повідомив мер Ігор Терехов."
+
+
+def test_chronicle_drops_event_described_before_midnight():
+    d = {"title": "Наслідки удару", "published_at": "2026-12-15T22:08:00+00:00",
+         "content_text": "Увечері 15 грудня, близько 23:02, ворог атакував Київський район."}
+    assert aw._chron_about_past(d)
+
+
+def test_strip_media_past_tense_lead():
+    assert aw.strip_media_attribution("Як повідомляло Накипіло, зусилля були спрямовані на порятунок людей.") == \
+        "Зусилля були спрямовані на порятунок людей."

@@ -1541,6 +1541,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         from newsfeed import attack_wave as _aw
 
+        _aw.set_mirror(mirror)
         rows, _aw_stats = _aw.apply_waves_and_chronicle(conn, cfg, ROOT.parent, rows, datetime.now(timezone.utc))
         stats.update(_aw_stats)
     except Exception as exc:  # never stop the feed
