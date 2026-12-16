@@ -10,26 +10,10 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:50:46 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:54:15 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
-<item>
-<title>Внаслідок удару ворожого БпЛА в Київському районі постраждали двоє людей</title>
-<link>https://t.me/kupyansk_rva/51214</link>
-<guid isPermaLink="true">https://t.me/kupyansk_rva/51214</guid>
-<pubDate>Wed, 16 Dec 2026 09:48:07 +0000</pubDate>
-<dc:creator>Telegram-канал Куп&apos;янської районної військової адміністрації</dc:creator>
-<source url="https://t.me/kupyansk_rva/51214">Telegram-канал Куп&apos;янської районної військової адміністрації</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p>Медики надають необхідну допомогу.</p>
-<p>Джерело: <a href="https://t.me/kupyansk_rva/51214">Telegram-канал Куп'янської районної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p>Медики надають необхідну допомогу.</p>
-<p>Джерело: <a href="https://t.me/kupyansk_rva/51214">Telegram-канал Куп'янської районної військової адміністрації</a></p>]]></content:encoded>
-</item>
 <item>
 <title>Харківщина розширює коло європейських партнерів</title>
 <link>https://t.me/oblrada_kh/16673</link>
