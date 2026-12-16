@@ -10,10 +10,31 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 17:19:23 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 17:23:14 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Підсумок атаки: БпЛА вдарили по Дніпра: є загиблі, є поранені та пожежа</title>
+<link>https://ukitfree-wq.github.io/kharkiv-news-feed/wave/dnipro-wave-20261216-1826-1b39f2/summary</link>
+<guid isPermaLink="true">https://ukitfree-wq.github.io/kharkiv-news-feed/wave/dnipro-wave-20261216-1826-1b39f2/summary</guid>
+<pubDate>Wed, 16 Dec 2026 17:20:31 +0000</pubDate>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff098385a09d58dc3c86.jpg"/></p><p>16.12.2026 з 18:26 до 19:00 російські війська атакували Дніпро (БпЛА). За останніми даними, загинули 2 людини, постраждали 2 людини та виникла пожежа.</p>
+<p>Наслідки та робота служб. Через пережитий стрес 75-річній жінці знадобилася допомога медиків, які надали її на місці. У жодному разі не наближайтеся до підозрілих чи вибухонебезпечних предметів, у разі їх виявлення негайно повідомляйте екстрені служби.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/151d976130950f4e54ad.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e61ca9a1fc70a476cd74.jpg"/></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff098385a09d58dc3c86.jpg"/></p><p>16.12.2026 з 18:26 до 19:00 російські війська атакували Дніпро (БпЛА). За останніми даними, загинули 2 людини, постраждали 2 людини та виникла пожежа.</p>
+<p>Наслідки та робота служб. Через пережитий стрес 75-річній жінці знадобилася допомога медиків, які надали її на місці. У жодному разі не наближайтеся до підозрілих чи вибухонебезпечних предметів, у разі їх виявлення негайно повідомляйте екстрені служби.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/151d976130950f4e54ad.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e61ca9a1fc70a476cd74.jpg"/></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff098385a09d58dc3c86.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff098385a09d58dc3c86.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff098385a09d58dc3c86.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/151d976130950f4e54ad.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e61ca9a1fc70a476cd74.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>День на Нікопольщині минув під ворожими атаками</title>
 <link>https://t.me/adm_nikrda/4234</link>
