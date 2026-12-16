@@ -10,10 +10,29 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 15:47:35 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 15:52:38 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Підсумок атаки: «Шахеди» вдарили по Одеси: пожежа</title>
+<link>https://ukitfree-wq.github.io/kharkiv-news-feed/wave/odesa-wave-20261216-1709-941705/summary</link>
+<guid isPermaLink="true">https://ukitfree-wq.github.io/kharkiv-news-feed/wave/odesa-wave-20261216-1709-941705/summary</guid>
+<pubDate>Wed, 16 Dec 2026 15:48:47 +0000</pubDate>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>16.12.2026 з 17:09 до 17:28 російські війська атакували Одесу («Шахеди», реактивні дрони). За останніми даними, виникла пожежа.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/59ab34e1dede393fb9af.webp"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3ca32065b23e3d2934d5.jpg"/></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>16.12.2026 з 17:09 до 17:28 російські війська атакували Одесу («Шахеди», реактивні дрони). За останніми даними, виникла пожежа.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/59ab34e1dede393fb9af.webp"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3ca32065b23e3d2934d5.jpg"/></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/59ab34e1dede393fb9af.webp" medium="image" type="image/webp"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3ca32065b23e3d2934d5.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Молодіжний конгрес Одещини визначив пріоритети роботи на 2027 рік</title>
 <link>https://t.me/odesaoda/18223</link>
