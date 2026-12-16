@@ -1133,14 +1133,54 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime) ->
             items.append(d)
     if not items:
         return None
+    items = [d for d in items if not is_later_recap(d)]
+    if not items:
+        return None
     reps = dedupe_reports(items)
+    lines: list[tuple[datetime, str, str]] = []
+    for r in reps:
+        line = _chron_line(r)
+        if not line:
+            continue
+        if any(_near_dup(line, l2) or _loose_dup(line, l2) for _, l2, _s in lines[-6:]):
+            continue
+        lines.append((r["_first_dt"], line, _chron_src(r)))
+    if not lines:
+        return None
     title = f"Обстріли {CHRONICLE_REGION[region]} {day.day} {MONTHS_GEN[day.month - 1]}: хроніка дня"
     body = [f"<p>Хроніка обстрілів та надзвичайних подій за {day.day} {MONTHS_GEN[day.month - 1]} (00:00–20:00).</p>"]
-    body += [_paragraph(r) for r in reps]
+    body += [f"<p><strong>{t.astimezone(KYIV).strftime('%H:%M')}</strong> — {html.escape(l)}"
+             + (f" <em>({html.escape(src)})</em>" if src else "") + "</p>" for t, l, src in lines[:80]]
     b = "\n".join(body)
     link = f"{SITE}/{region}/chronicle/{day.isoformat()}"
     text = " ".join(re.sub(r"<[^>]+>", " ", b).split())
     return _synthetic_row(title, link, start, b, text, _best_image(reps), "", "", 0, "high", "chronicle")
+
+
+def _chron_src(r: dict) -> str:
+    members = r.get("_members", [r])
+    best = sorted(members, key=lambda m: _rank_safe(m))[0]
+    a = _attrib(best)
+    return re.sub(r"^(?:повідомляє|повідомив|за даними)\s+", "", a)
+
+
+def _chron_line(r: dict) -> str:
+    """One short line: the first one or two sentences of the best copy (max ~260 chars)."""
+    members = r.get("_members", [r])
+    best = sorted(members, key=lambda m: (_rank_safe(m), -_len(m)))[0]
+    out = ""
+    for sen in _sentences(_clean_text(best.get("title"), best.get("content_text"))):
+        t = _unquote(_tidy(sen))
+        if _is_fragment(t) or _TYPO_RE.search(t) or _META_SENT_RE.search(t) or _BACKGROUND_RE.search(t):
+            continue
+        if out and (len(out) + len(t) > 260 or _near_dup(out, t)):
+            break
+        out = (out + " " + t).strip()
+        if len(out) > 160:
+            break
+    if not out:
+        out = _unquote(_tidy(best.get("title") or ""))
+    return out
 
 
 # ------------------------------------------------------------------ main entry
