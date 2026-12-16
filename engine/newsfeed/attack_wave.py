@@ -446,7 +446,7 @@ def _finish_row(row: dict, reports: list[dict], cfg: dict, region: str) -> dict:
                 tail = ""
             inner = inner[:em.start()]
         prefix = ""
-        pm = re.match(r"^(<strong>\d\d:\d\d</strong> — )", inner)
+        pm = re.match(r"^(<strong>(?:\d\d:\d\d|Уранці|Зранку|Вранці|Удень|Вдень|Увечері|Ввечері)</strong> — )", inner)
         if pm:
             prefix, inner = pm.group(1), inner[pm.end():]
         inner = strip_media_attribution(html.unescape(inner))
@@ -2135,11 +2135,18 @@ _CHRON_RECAP2_RE = re.compile(
     r"$^", re.I)
 
 
+_CHRON_DETAIL_SENT_RE = re.compile(r"пошкодж|зруйнов|руйнув|загин|загибл|поранен|постраждал|пожеж|загорів|горі", re.I)
+_CHRON_VAGUE_SENT_RE = re.compile(r"уточню|з'ясов|з’ясов|встановлю|оновлю", re.I)
+
+
 def _chron_fallback_sentence(line: str) -> str:
     """Deterministic chronicle line: the first sentence only, without date/lead-in fillers."""
     # split also after a time like "11:25." (the generic splitter keeps "12. " style abbreviations together)
     sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[А-ЯІЇЄҐA-Z«\"])", " ".join(line.split())) if x.strip()]
     t = sents[0] if sents else line.strip()
+    for nxt in sents[1:3]:
+        if _CHRON_DETAIL_SENT_RE.search(nxt) and not _CHRON_VAGUE_SENT_RE.search(nxt) and len(t) + len(nxt) < 240:
+            t = t.rstrip(".!") + ". " + nxt  # keep «Пошкоджений житловий будинок.» after a short first sentence
     t = re.sub(r"^На\s+цей\s+раз\s+", "", t, flags=re.I)
     months = "|".join(MONTHS_GEN)
     for _ in range(3):
@@ -2176,10 +2183,12 @@ def _chron_llm_polish(lines: list[dict], family: str) -> list[str] | None:
         if not key:
             log.warning("chronicle: OPENAI_API_KEY is not set; using deterministic lines")
         return None
-    src = "\n".join(f"{i + 1}. {c['dt'].astimezone(KYIV).strftime('%H:%M')} — {c['line']}" for i, c in enumerate(lines))
+    src = "\n".join(f"{i + 1}. {c.get('approx') or c['dt'].astimezone(KYIV).strftime('%H:%M')} — {c['line']}" for i, c in enumerate(lines))
     prompt = (
         "Ти редактор новин. Перепиши кожен рядок хроніки одним стислим реченням українською: що сталося, де, які наслідки. "
         "Не додавай час на початку, не додавай джерело в дужках, нічого не вигадуй і не змінюй числа, час чи район. "
+        "Не додавай у текст час за годинником (наприклад «о 08:00»), якщо його немає в самому рядку; "
+        "якщо точний час невідомий, можна лише «уранці», «вдень» або «увечері». "
         "Прибери вступні слова на кшталт «Уранці 16 грудня», «За попередньою інформацією». "
         "Поверни рівно стільки рядків, скільки подано, у форматі «N. речення», без markdown.\n\n" + src
     )
@@ -2216,8 +2225,96 @@ def _chron_llm_polish(lines: list[dict], family: str) -> list[str] | None:
                 ok = False
         if not ok and cand:
             log.warning("chronicle: LLM line %d rejected; using deterministic sentence", i + 1)
+        if ok and cand and _CHRON_DETAIL_SENT_RE.search(c["line"]):
+            for stem in ("пошкодж", "зруйнов", "загин", "загибл", "поранен", "постраждал", "пожеж"):
+                if stem in c["line"].lower() and not re.search(
+                        {"пошкодж": "пошкодж", "зруйнов": "зруйнов|руйнув", "загин": "загин|загибл|жертв|помер",
+                         "загибл": "загин|загибл|жертв|помер", "поранен": "поранен|постраждал",
+                         "постраждал": "постраждал|поранен", "пожеж": "пожеж|загорів|горі"}[stem], cand, re.I):
+                    ok = False  # the rewrite dropped a damage/casualty detail
+                    break
+        if ok and cand:
+            src_times = set(re.findall(r"\b\d{1,2}[:.]\d{2}\b", c["line"]))
+            if not set(re.findall(r"\b\d{1,2}[:.]\d{2}\b", cand)) <= src_times:
+                ok = False  # the rewrite added a clock time that is not in the facts
         res.append(cand if ok else fb)
     return res
+
+
+_CHRON_PREV_EVENING_RE = re.compile(
+    r"(?:увечері|ввечері)\s+(?:учора|вчора)|(?:учора|вчора)\s+(?:увечері|ввечері)|"
+    r"(?:учорашн|вчорашн)\w*\s+вечірн|вечірн\w*\s+(?:учорашн|вчорашн)|"
+    r"вечірнь\w*\s+(?:російськ\w*\s+|ворож\w*\s+)?(?:атак|удар|обстріл)\w*\s+(?:\w+\s+){0,3}?\d{1,2}\s+(?:" + "|".join(MONTHS_GEN) + r")|"
+    r"\d{1,2}\s+(?:" + "|".join(MONTHS_GEN) + r")\s+(?:увечері|ввечері)", re.I)
+
+
+_CHRON_DEATH_RE = re.compile(r"загин|загибл|жертв", re.I)
+
+
+_CHRON_CITY_PLACE_RE = re.compile(
+    r"\b(дніпр[оаіу]\b(?!етровщ)|кам'?янськ|кам’янськ|крив\w*\s+ріг|криворі|нікопол|харків(?!щин)|ізюм|лозов|куп'?янськ|одес(?!щин))", re.I)
+
+
+def _chron_city_places(text: str) -> set[str]:
+    out = set()
+    for m in _CHRON_CITY_PLACE_RE.finditer(text or ""):
+        w = m.group(0).lower().replace("’", "'")
+        out.add("kryvyi" if w.startswith("крив") else w[:4])
+    return out
+
+
+def _chron_prev_evening_places(pool: list[dict], d0: datetime) -> set[str]:
+    """Places where a death is reported as caused by the previous evening's attack."""
+    places: set[str] = set()
+    for o in pool:
+        odt = _item_dt(o)
+        if odt is None or odt.astimezone(KYIV) < d0:
+            continue
+        blob = (o.get("title") or "") + ". " + (o.get("content_text") or "")
+        if not _CHRON_PREV_EVENING_RE.search(blob):
+            continue
+        sens = _sentences(blob)
+        cur: set[str] = set()
+        for i, sen in enumerate(sens):
+            own = _chron_city_places(sen)
+            tail = [m for m in _CHRON_CITY_PLACE_RE.finditer(sen) if m.end() >= len(sen.rstrip(". :")) - 1]
+            if tail:
+                cur = _chron_city_places(tail[-1].group(0))  # «… поранені Дніпро. Вчора ввечері …»
+            if _CHRON_PREV_EVENING_RE.search(sen) and any(_CHRON_DEATH_RE.search(x) for x in sens[i:i + 2]):
+                places |= own or cur or _chron_city_places((o.get("title") or ""))
+    return places
+
+
+def _chron_counts_prev_evening_death(pool: list[dict], blob: str, dt: datetime) -> bool:
+    d0 = dt.astimezone(KYIV).replace(hour=0, minute=0, second=0, microsecond=0)
+    fam = ""
+    for fam_name, words in _CHRON_REGION_WORDS.items():
+        if re.search(words, blob[:300], re.I):
+            fam = fam_name
+            break
+    prev = _chron_prev_evening_places(pool, d0)
+    if not prev:
+        return False
+    return bool(prev & _chron_city_places(blob[:1500]))
+
+
+def _chron_lines_death_total(lines: list[dict]) -> str:
+    """No usable official day total: count deaths stated by the listed events themselves."""
+    dead = 0
+    for c in lines:
+        for sen in _sentences(c.get("line") or ""):
+            if not _CHRON_DEATH_RE.search(sen):
+                continue
+            _inj, n = _cas_numbers(sen)
+            if n:
+                dead += n
+            elif re.search(r"загин(?:ув|ула|уло)\b|помер(?:ла)?\b", sen, re.I) and not re.search(
+                    r"\b(?:двоє|троє|четверо|п'ятеро|п’ятеро|\d+)\b", sen):
+                dead += 1
+    if not dead:
+        return ""
+    coll = {2: "двоє", 3: "троє", 4: "четверо", 5: "п'ятеро", 6: "шестеро", 7: "семеро"}.get(dead)
+    return "Підсумок дня: " + ("загинула одна людина" if dead == 1 else "загинули " + (coll + " людей" if coll else f"{dead} людей")) + "."
 
 
 def _chron_day_total(pool: list[dict], d0: datetime, start: datetime) -> str:
@@ -2230,6 +2327,10 @@ def _chron_day_total(pool: list[dict], d0: datetime, start: datetime) -> str:
         blob = (d.get("title") or "") + ". " + (d.get("content_text") or "")
         if re.search(r"минулої\s+доби|протягом\s+доби|за\s+добу", blob, re.I):
             continue  # daily recap of the previous day
+        if _CHRON_PREV_EVENING_RE.search(blob):
+            continue  # includes deaths from the previous evening's attack
+        if _chron_counts_prev_evening_death(pool, blob, dt):
+            continue  # its death toll counts a person killed in the previous evening's attack
         bg = False
         for sen in _sentences(blob):
             if _BACKGROUND_RE.search(sen):
@@ -2282,6 +2383,215 @@ def _people_word(n: int) -> str:
     return "людей"
 
 
+
+# ---- chronicle relevance / official sources (16.12) ----
+_CHRON_REGION_WORDS = {
+    "kharkiv": r"харк[іо]в|харківщин|ізюм|куп'?янськ|куп’янськ|лозов|чугу",
+    "odesa": r"одес|одещин|ізмаїл|чорноморськ|білгород-дністров",
+    "dnipro": r"дніпр|дніпропетровщин|крив|нікопол|кам'?янськ|кам’янськ|павлоград|самар",
+}
+_CHRON_OTHER_REGION_RE = re.compile(
+    r"сумщин|\bсуми\b|\bсумах\b|київщин|\bкиєв|\bкиїв\b|\bкиєві\b|запоріз|\bзапоріжжі|кіровоград|кропивницьк|миколаїв|полтав|черніг|"
+    r"херсон|донеччин|\bдонецьк|луганщин|житомир|вінниц|черкас|львів|рівнен|воли[ні]|тернопіл|хмельниц|закарпат|прикарпат|буковин",
+    re.I)
+_CHRON_NONATTACK_RE = re.compile(
+    r"хвилин\w*\s+мовчання|вшанов|вшанув|пам'?ят|пам’ят|посмертно|нагород|відзначил|"
+    r"приїхав|приїзд|візит|посол|посольств|делегаці|"
+    r"засудж|вирок|підозр|ножов|під\s+час\s+сварки|вбивств|убивств|"
+    r"на\s+фронті\s+загин|на\s+війні\s+загин|захищав\s+країну|захисник\w*\s+з\s|"
+    r"без\s+обстрілів|минула\s+без|вікн\w*\s+отри|отримали\s+нов\w*\s+вікн|енергозберіга|"
+    r"заняття\s+для|чотирилап",
+    re.I)
+_CHRON_TERROR_RE = re.compile(r"теракт|терористичн\w*\s+акт|терорист", re.I)
+_CHRON_EXPLOSION_RE = re.compile(r"вибух", re.I)
+_CHRON_STRIKE_RE = re.compile(r"удар|обстріл|атак|ракет|бпла|безпілотн|дрон|каб|авіабомб|шахед|влучи|влучан|приліт|прильот", re.I)
+_CHRON_OFFICIAL_FEED_RE = re.compile(
+    r"^(?:tg|web)-(?:.*(?:oda|ova|rva|mva|rada|city|dsns|police|prokurat|sbu|ssu|pgo|patrol|guard|terekhov|synegubov|kiper|"
+    r"filatov|lukashuk|vilkul|lysak|koval|vodokanal|gas|uz|dtek|npu|gunp|omva).*)$", re.I)
+_CHRON_OFFICIAL_LABEL_RE = re.compile(
+    r"ова\b|хова|адміністрац|військов\w*\s+адміністрац|міськрад|міськ\w*\s+рад|обласн\w*\s+рад|міська\s+рада|рада\b|"
+    r"\bмер|голов|дснс|рятувальник|поліц|прокуратур|сбу|служба\s+безпеки|терехов|синєгубов|філатов|кіпер|ганж|лисак",
+    re.I)
+
+
+def _chron_feed(d: dict) -> str:
+    return (d.get("feed_id") or "").split(":")[-1]
+
+
+def _chron_is_official(d: dict) -> bool:
+    fid = _chron_feed(d)
+    if str(d.get("key") or "").startswith("P:"):
+        return False
+    if fid in _OFFICIAL:
+        return True
+    pub = (d.get("publisher") or "")
+    if fid.startswith(("tg-", "web-")) and not _MEDIA_NAMES_RE.search(pub):
+        return bool(_CHRON_OFFICIAL_FEED_RE.match(fid) or _CHRON_OFFICIAL_LABEL_RE.search(pub) or "офіційно" in pub.lower())
+    return False
+
+
+def _chron_region_ok(d: dict, family: str) -> bool:
+    """The item is about this region and not about another one."""
+    head = (d.get("title") or "") + " " + " ".join(_sentences(d.get("content_text") or "")[:2])
+    own = _CHRON_REGION_WORDS.get(family)
+    if _CHRON_OTHER_REGION_RE.search(d.get("title") or ""):
+        return False
+    if own and not re.search(own, head, re.I) and _CHRON_OTHER_REGION_RE.search(head):
+        return False
+    return True
+
+
+def _chron_terror_confirmed(d: dict, pool: list[dict], family: str) -> bool:
+    """A non-attack explosion stays only if an official source calls it a terror act / attack."""
+    blob = (d.get("title") or "") + " " + (d.get("content_text") or "")
+    if _CHRON_TERROR_RE.search(blob):
+        return True
+    dt = _item_dt(d)
+    keys = set(re.findall(r"люстдорф\w*|bmw|автомобіл\w*|автівк\w*", blob, re.I))
+    for o in pool:
+        if not _chron_is_official(o):
+            continue
+        ob = (o.get("title") or "") + " " + (o.get("content_text") or "")
+        if not _CHRON_TERROR_RE.search(ob) or "вибух" not in ob.lower():
+            continue
+        odt = _item_dt(o)
+        if dt and odt and abs((odt - dt).total_seconds()) > 12 * 3600:
+            continue
+        if not keys or any(re.search(re.escape(k[:6]), ob, re.I) for k in keys):
+            return True
+    return False
+
+
+def _chron_relevant(d: dict, pool: list[dict], family: str) -> bool:
+    title = d.get("title") or ""
+    head = title + " " + " ".join(_sentences(d.get("content_text") or "")[:2])
+    if _CHRON_NONATTACK_RE.search(title) or _CHRON_NONATTACK_RE.search(head):
+        return False
+    if not _chron_region_ok(d, family):
+        return False
+    blob = title + " " + (d.get("content_text") or "")
+    if _CHRON_EXPLOSION_RE.search(head) and not _CHRON_STRIKE_RE.search(blob) and not _chron_terror_confirmed(d, pool, family):
+        return False
+    return True
+
+
+def _chron_short_official(d: dict) -> bool:
+    """Short official strike posts dropped by the feed as empty/too short still belong in the chronicle."""
+    st = (d.get("extraction_status") or "").lower()
+    sr = (d.get("skip_reason") or "").lower()
+    if not (st in ("empty_article", "too_short", "not_news") or "too_short" in sr):
+        return False
+    if st == "not_news" and not ("too_short" in sr or _CHRON_TERROR_RE.search((d.get("title") or "") + " " + (d.get("content_text") or ""))):
+        return False
+    if not _chron_is_official(d):
+        return False
+    title = d.get("title") or ""
+    if re.search(r"повітрян\w*\s+тривог|відбій|загроза", title, re.I):
+        return False
+    return bool(_CHRON_STRIKE_RE.search(title + " " + (d.get("content_text") or "")))
+
+
+
+_CHRON_NONEVENT_LINE_RE = re.compile(
+    r"пуск\w*\s+каб|каб\w*\s+(?:не\s+)?фіксу|увага\s*каб|загроз\w*\s+(?:застосуванн\w*\s+)?каб|каб\w*\s+у\s+напрямку|"
+    r"зеленбуд|працюють\s+на\s+місц|працює\s+на\s+місц|комунальник|прибира\w*|"
+    r"оприлюднил\w*\s+(?:відео|кадри|фото)|показал\w*\s+(?:відео|кадри)|на\s+кадрах|"
+    r"тривають\s+(?:пошуково-рятувальні|аварійно-рятувальні|рятувальні)\s+роботи|триває\s+(?:пошукова|рятувальна)\s+операція|"
+    r"під\s+завалами\s+(?:\w+\s+){0,4}?(?:можуть|може)\s+(?:залишатися|перебувати|бути)|пошук\w*\s+(?:\w+\s+){0,3}під\s+завалами\s+трива|"
+    r"ліквідаці\w*\s+наслідків|вечірнь\w*\s+(?:російськ\w*\s+)?атак|вчора\s+ввечері|учора\s+ввечері|вчорашн",
+    re.I)
+_CHRON_NEWVICTIM_RE = re.compile(r"врятувал|врятован|деблокувал|деблокован|дістал\w*\s+(?:з-під|тіло)|знайшли\s+тіл|виявил\w*\s+тіл", re.I)
+_CHRON_RECAP_CAS_RE = re.compile(
+    r"^(?:унаслідок|внаслідок|загалом|станом\s+на|наразі|вже\s+відомо|відомо|за\s+даними|у\s+\w+(?:ській|цькій)\s+області|на\s+\w+щині|"
+    r"через\s+російські\s+удари|\d{1,2}\s+грудня\s+внаслідок|росіяни\s+атакували\s+\w+\s+вранці|унаслідок\s+ранкової)",
+    re.I)
+
+
+def _chron_nonevent_line(line: str) -> bool:
+    if _CHRON_NONEVENT_LINE_RE.search(line):
+        if re.search(r"тривають\s+(?:пошуково-рятувальні|аварійно-рятувальні|рятувальні)\s+роботи|триває\s+(?:пошукова|рятувальна)\s+операція", line, re.I) \
+                and _CHRON_NEWVICTIM_RE.search(line):
+            return False
+        return True
+    return False
+
+
+def _chron_casualty_recap(line: str) -> bool:
+    """A line that only restates cumulative dead/injured totals, without a new strike."""
+    if not re.search(r"загин|загибл|постраждал|поранен", line, re.I):
+        return False
+    if _NEW_STRIKE_RE.search(line) or re.search(r"влучи|влучан|поцілив|удару\s+(?:ворожого\s+|російського\s+)?(?:бпла|дрон|безпілотн|шахед)|завдав\w*\s+удар|атакував\w*\s+(?:\w+\s+){0,2}район|приліт|прильот", line, re.I):
+        # a concrete strike is described; keep unless it is explicitly a cumulative recap
+        if not re.search(r"загалом|серії\s+(?:\w+\s+){0,2}ударів|унаслідок\s+(?:російських\s+)?ударів\s+по\s+\w+\s+\d", line, re.I):
+            return False
+    # only multi-event day / overnight totals are recaps; a single incident with victims is an event
+    if re.search(r"загалом|серії\s+(?:\w+\s+){0,2}ударів|цієї\s+ночі|уночі\s+та\s+вранці|вночі\s+та\s+вранці|"
+                 r"протягом\s+(?:ночі|доби|дня)|за\s+(?:ніч|добу|день)|унаслідок\s+(?:російських\s+|ворожих\s+)?ударів|"
+                 r"внаслідок\s+(?:російських\s+|ворожих\s+)?ударів|через\s+(?:російські\s+|ворожі\s+)?удари", line, re.I):
+        return True
+    if re.search(r"\b(?:унаслідок|внаслідок)\s+(?:російського\s+|ворожого\s+)?(?:удару|обстрілу|атаки)\b|"
+                 r"\b(?:під\s+час|унаслідок|внаслідок)\s+(?:\w+\s+){0,3}атаки\s+на\b", line, re.I):
+        return False
+    return bool(_CHRON_RECAP_CAS_RE.search(line))
+
+
+
+_CHRON_OUTSIDE_RE = re.compile(r"ізюм|левківк|лозов|куп'?янськ|куп’янськ|чугу|мереф|затишш", re.I)
+
+
+def _chron_place_key(line: str) -> str:
+    m = _CHRON_OUTSIDE_RE.search(line or "")
+    if not m:
+        return ""
+    w = m.group(0).lower()
+    if w.startswith(("ізюм", "левківк")):
+        return "izium"
+    if "лозов" in w:
+        return "lozova"
+    return w[:5]
+
+
+
+def _chron_late_morning_recap(c: dict) -> bool:
+    """«Росіяни атакували Харків вранці … загинула одна людина» published hours later is a recap."""
+    line = c["line"]
+    if c["dt"].astimezone(KYIV).hour >= 10 and re.search(r"\b(?:вранці|зранку|уранці)\b", line, re.I) \
+            and re.search(r"загин|загибл|постраждал|поранен", line, re.I):
+        return True
+    return False
+
+
+
+def _chron_official_terror(d: dict) -> bool:
+    """Official post (even one the feed rejected as not_news) calling an explosion a terror act."""
+    if not _chron_is_official(d):
+        return False
+    sr = (d.get("skip_reason") or "").lower()
+    if re.search(r"alert|off_region|other_region|advertorial", sr):
+        return False
+    blob = (d.get("title") or "") + " " + (d.get("content_text") or "")
+    return bool(_CHRON_TERROR_RE.search(blob) and "вибух" in blob.lower())
+
+
+def _chron_terror_line(d: dict) -> tuple[str, str]:
+    blob = " ".join(((d.get("title") or "") + ". " + (d.get("content_text") or "")).split())
+    m = re.search(r"вибух\w*\s+(автомобіля|автівки|авто|машини)", blob, re.I)
+    what = "автомобіля" if m else "невідомого предмета"
+    district = ""
+    dm = re.search(r"\b(Київському|Приморському|Хаджибейському|Пересипському)\s+районі", blob)
+    if dm:
+        district = {"Київському": "Київському", "Приморському": "Приморському", "Хаджибейському": "Хаджибейському",
+                    "Пересипському": "Пересипському"}[dm.group(1)]
+    street = " на Люстдорфській дорозі" if re.search(r"люстдорф", blob, re.I) else ""
+    victim = " Постраждав водій." if re.search(r"постраждав\s+водій", blob, re.I) else ""
+    where = f" у {district} районі" if district else ""
+    return f"Уранці стався вибух {what}{where} Одеси{street}; СБУ кваліфікувала його як теракт.{victim}", ""
+
+
+_CHRON_AFTERMATH_RE = re.compile(r"^\s*наслідки\s+(?:російськ|ворож|нічь?н|нічної|обстріл|атак|удар)", re.I)
+_CHRON_NIGHT_SUMMARY_RE = re.compile(r"цієї\s+ночі|уночі\s+та\s+вранці|вночі\s+та\s+вранці|ніч\s+та\s+ранок", re.I)
+
+
 def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cfg: dict | None = None) -> dict | None:
     loc = now.astimezone(KYIV)
     day = loc.date()
@@ -2300,9 +2610,17 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
         dt = _item_dt(d)
         if dt is None or not (d0 <= dt.astimezone(KYIV) < start):
             continue
-        if not is_chronicle_incident(d.get("title") or "", d.get("content_text") or "", d.get("extraction_status"), d.get("skip_reason")):
+        short_official = _chron_short_official(d) or _chron_official_terror(d)
+        if not short_official and not is_chronicle_incident(d.get("title") or "", d.get("content_text") or "", d.get("extraction_status"), d.get("skip_reason")):
             continue
-        if is_later_recap(d) or not _chron_allowed(d) or _chron_about_past(d):
+        terror_official = (_chron_is_official(d) and _CHRON_TERROR_RE.search((d.get("title") or "") + " " + (d.get("content_text") or ""))
+                           and not _chron_about_past(d))
+        if not short_official and not terror_official:
+            if is_later_recap(d) or not _chron_allowed(d) or _chron_about_past(d):
+                continue
+        elif short_official and (_CHRON_EXCLUDE_RE.search(d.get("title") or "") or _chron_about_past(d)):
+            continue
+        if not _chron_relevant(d, pool, family):
             continue
         items.append(d)
     if not items:
@@ -2324,6 +2642,15 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
     cands = []
     for r in reps:
         line = _chron_line(r)
+        terror = False
+        t_members = [m for m in r.get("_members", [r]) if _chron_official_terror(m)]
+        if t_members:
+            line = _chron_terror_line(t_members[0])[0]
+            terror = True
+        elif _CHRON_EXPLOSION_RE.search(line) and not _CHRON_STRIKE_RE.search(line):
+            # media report of a non-attack explosion: keep only the official terror qualification
+            if any(_chron_official_terror(m) for m in items):
+                continue
         if (not line or _CHRON_DAYTOTAL_RE.search(line) or _CHRON_CLARIFY_RE.search(line) or _CHRON_CLARIFY_RE.search(r.get("title") or "")
                 or _CHRON_RECAP2_RE.search(line)):
             continue  # pure clarification: used only to correct districts
@@ -2338,7 +2665,25 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
             near = [right for fdt, _w, right in fixes if timedelta(0) <= r["_first_dt"] - fdt <= timedelta(minutes=60)]
             if near:
                 d = near[-1]
-        cands.append({"dt": r["_first_dt"], "line": line, "src": _nominative_src(_chron_src(r)), "district": d,
+        if _chron_nonevent_line(line) or _chron_nonevent_line(r.get("title") or ""):
+            continue
+        recap_cas = _chron_casualty_recap(line)
+        src_ = _chron_src(r, family)
+        cdt = r["_first_dt"]
+        if terror:
+            src_ = _chron_src({"_members": t_members}, family) or "СБУ"
+            blob_t = " ".join((m.get("content_text") or "") for m in t_members).lower()
+            recap_cas = False
+        approx = ""
+        if terror:
+            blob_t = " ".join((m.get("content_text") or "") for m in t_members).lower()
+            if "вранці" in blob_t or "зранку" in blob_t or "уранці" in blob_t:
+                approx = "Уранці"
+            elif "удень" in blob_t or "вдень" in blob_t:
+                approx = "Удень"
+            elif "увечері" in blob_t or "ввечері" in blob_t:
+                approx = "Увечері"
+        cands.append({"approx": approx, "terror": terror, "recap_cas": recap_cas, "official": bool(src_), "dt": cdt, "line": line, "src": src_, "district": d,
                       "injured": _chron_injured(line), "dead": bool(_CHRON_DEAD_RE.search(line)), "rep": rep_ref,
                       "strike": bool(_NEW_STRIKE_RE.search(line)) or not (aw_casualty_only(line))})
     cands.sort(key=lambda c: c["dt"])
@@ -2347,13 +2692,16 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
         if c["injured"] or c["dead"]:
             if (c["injured"] and not k["injured"]) or (c["dead"] and not k["dead"]) or len(c["line"]) > len(k["line"]):
                 if (c["line"] not in k["line"] and len(k["line"]) + len(c["line"]) <= 330
+                        and _chron_src_key(c["src"]) == _chron_src_key(k["src"])
                         and not any(_tok_overlap(c["line"], x) >= 0.6 for x in _sentences(k["line"]))):
                     base = k["line"].rstrip()
                     if base and base[-1] not in ".!?»:":
                         base += "."
                     k["line"] = base + " " + c["line"]
-                elif len(c["line"]) > len(k["line"]) and len(k["line"]) < 60 and not _CHRON_BUILDING_RE.search(k["line"]):
+                elif (len(c["line"]) > len(k["line"]) and len(k["line"]) < 60 and not _CHRON_BUILDING_RE.search(k["line"])
+                      and (c["official"] or not k["official"]) and not c.get("recap_cas")):
                     k["line"], k["src"] = c["line"], c["src"]
+                    k["official"] = c["official"]
             k["injured"] = k["injured"] or c["injured"]
             k["dead"] = k["dead"] or c["dead"]
 
@@ -2370,6 +2718,8 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
                     break
                 if c["district"] and k["district"] and c["district"] != k["district"]:
                     continue
+                if _chron_place_key(c["line"]) != _chron_place_key(k["line"]):
+                    continue
                 target = k
                 break
             if target is not None:
@@ -2379,21 +2729,24 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
             gap = abs((c["dt"] - k["dt"]).total_seconds()) / 60
             same_place = c["district"] == k["district"]
             conflict = bool(c["district"] and k["district"] and c["district"] != k["district"])
+            if _chron_place_key(c["line"] + " " + (c["rep"].get("title") or "")) != _chron_place_key(k["line"] + " " + (k["rep"].get("title") or "")):
+                conflict = True
             ov = _tok_overlap(c["line"], k["line"])
-            if (not conflict and not (_CHRON_NEW_HIT_RE.search(c["line"]) and not _CHRON_NEW_HIT_RE.search(k["line"]))
+            if (not conflict and gap <= 180
+                    and not (_CHRON_NEW_HIT_RE.search(c["line"]) and not _CHRON_NEW_HIT_RE.search(k["line"]))
                     and (_near_dup(c["line"], k["line"]) or _loose_dup(c["line"], k["line"]) or ov >= 0.6)):
+                dup = True  # similar wording hours apart is a different strike (16.12)
+            elif (not conflict and gap <= 30 and same_place and ov >= 0.15 and not _CHRON_NEW_HIT_RE.search(c["line"])):
                 dup = True
-            elif (gap <= 30 and same_place and ov >= 0.15 and not _CHRON_NEW_HIT_RE.search(c["line"])):
-                dup = True
-            elif gap <= 30 and same_place and _CHRON_BUILDING_RE.search(c["line"]) and _CHRON_BUILDING_RE.search(k["line"]):
+            elif not conflict and gap <= 30 and same_place and _CHRON_BUILDING_RE.search(c["line"]) and _CHRON_BUILDING_RE.search(k["line"]):
                 dup = True
             elif (gap <= 90 and c["district"] and c["district"] == k["district"] and not casualty_only
                   and _CHRON_COLLAPSE_RE.search(c["line"]) and _CHRON_BUILDING_RE.search(k["line"])
                   and not _NEW_STRIKE_RE.search(c["line"])):
                 dup = True
-            elif gap <= 20 and same_place and c["district"] and not casualty_only:
+            elif not conflict and gap <= 20 and same_place and c["district"] and not casualty_only:
                 dup = True
-            elif (gap <= 50 and same_place and c["district"] and not _CHRON_NEW_HIT_RE.search(c["line"])
+            elif (not conflict and gap <= 50 and same_place and c["district"] and not _CHRON_NEW_HIT_RE.search(c["line"])
                   and not casualty_only):
                 dup = True
             elif gap <= 20 and not conflict and (c["injured"] and k["injured"] or c["dead"] and k["dead"]):
@@ -2403,13 +2756,46 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
                     apply_casualty(k, c)
                 elif (len(k["line"]) < 70 and len(c["line"]) > len(k["line"]) * 1.3 and len(c["line"]) <= 300
                       and (c["dt"] - k["dt"]).total_seconds() <= 15 * 60
-                      and not _CHRON_NEW_HIT_RE.search(c["line"]) and not re.search(r"повтор", c["line"], re.I)):
+                      and not _CHRON_NEW_HIT_RE.search(c["line"]) and not re.search(r"повтор", c["line"], re.I)
+                      and (c["official"] or not k["official"]) and not c.get("recap_cas")):
                     # the first line was too short to describe the event: use the fuller later copy
                     k.update(line=c["line"], src=c["src"], district=c["district"] or k["district"],
-                             injured=c["injured"], dead=c["dead"], rep=c["rep"])
+                             injured=c["injured"], dead=c["dead"], rep=c["rep"], official=c["official"])
+                elif (c["official"] and not k["official"]
+                      and (_tok_overlap(c["line"], k["line"]) >= 0.45 or _near_dup(c["line"], k["line"]))):
+                    # official and media describe the same event: the official source wins
+                    if len(c["line"]) >= 25:
+                        k.update(line=c["line"], district=c["district"] or k["district"], rep=c["rep"], dt=c["dt"])
+                    k["src"], k["official"] = c["src"], True
                 break
         if not dup:
             kept.append(c)
+    # casualty recaps are not events: the day total line carries the figures
+    kept = [c for c in kept if not c.get("recap_cas") and not _chron_late_morning_recap(c)]
+    # media retellings of events already listed from official sources
+    _off = [k for k in kept if k.get("official")]
+    def _retelling(c):
+        if c.get("official"):
+            return False
+        for k in _off:
+            gap = (c["dt"] - k["dt"]).total_seconds() / 60
+            if gap < 45:
+                continue
+            same_d = (not c["district"] or not k["district"] or c["district"] == k["district"])
+            if same_d and _chron_place_key(c["line"]) == _chron_place_key(k["line"]) and (
+                    c["district"] or _tok_overlap(c["line"], k["line"]) >= 0.3 or gap > 0 and _chron_place_key(c["line"])):
+                if c["district"] or _chron_place_key(c["line"]) or _tok_overlap(c["line"], k["line"]) >= 0.3:
+                    return True
+        return bool(re.match(r"^\s*(?:зокрема|водночас|також)\b", c["line"], re.I))
+    kept = [c for c in kept if not _retelling(c)]
+    kept = [c for c in kept if not _CHRON_AFTERMATH_RE.search(c["line"])
+            and not (not c.get("official") and _CHRON_NIGHT_SUMMARY_RE.search(c["line"]))
+            and not (re.search(r"попередньо", c["line"], re.I) and re.search(r"загин|загибл", c["line"], re.I)
+                     and re.search(r"масован", c["line"], re.I))]
+    kept.sort(key=lambda c: c["dt"])
+    # media-only lines stay (without parentheses) only when they clearly describe an attack
+    kept = [c for c in kept if c.get("official") or c.get("terror")
+            or (_CHRON_STRIKE_RE.search(c["line"]) and not _CHRON_TERROR_RE.search(c["line"]))]
     if not kept:
         return None
 
@@ -2419,10 +2805,10 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
         body = [f"<p>Хроніка обстрілів та надзвичайних подій за {day.day} {MONTHS_GEN[day.month - 1]} (00:00–20:00).</p>"]
         for c in cs:
             line = polished.get(id(c)) or _chron_fallback_sentence(c["line"])
-            src = c["src"] if c["src"] and not _MEDIA_NAMES_RE.search(c["src"]) else ""
-            body.append(f"<p><strong>{c['dt'].astimezone(KYIV).strftime('%H:%M')}</strong> — {html.escape(line)}"
+            src = c["src"] if c["src"] and not _MEDIA_NAMES_RE.search(c["src"]) and _CHRON_OFFICIAL_LABEL_RE.search(c["src"]) else ""
+            body.append(f"<p><strong>{c.get('approx') or c['dt'].astimezone(KYIV).strftime('%H:%M')}</strong> — {html.escape(line)}"
                         + (f" <em>({html.escape(src)})</em>" if src else "") + "</p>")
-        total = _chron_day_total(pool, d0, start)
+        total = _chron_day_total(pool, d0, start) or _chron_lines_death_total(cs)
         if total:
             body.append(f"<p>{html.escape(total)}</p>")
         b = "\n".join(body)
@@ -2459,14 +2845,45 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
     return _finish_row(row, reps, cfg or {}, region)
 
 
-def _chron_src(r: dict) -> str:
+
+_CHRON_SRC_PREF = ("tg-omva", "tg-oda", "tg-synegubov", "tg-kharkivoda")
+_CHRON_SRC_LABEL = {
+    "kharkiv": {"tg-prokuratura": "Харківська обласна прокуратура", "tg-police": "поліція Харківщини"},
+    "odesa": {"tg-omva-lysak": "начальник Одеської МВА Сергій Лисак", "tg-omva": "Одеська міська військова адміністрація",
+              "tg-cityrada": "Одеська міська рада", "tg-oda": "Одеська обласна військова адміністрація",
+              "tg-kiper": "начальник Одеської ОВА Олег Кіпер", "tg-ssu-odesa": "СБУ в Одеській області",
+              "tg-sbu": "Служба безпеки України", "web-gunp-odesa": "поліція Одещини", "tg-prokuratura": "Одеська обласна прокуратура",
+              "tg-dsns": "ДСНС"},
+    "dnipro": {"tg-oda": "начальник Дніпропетровської ОВА Олександр Ганжа", "tg-city": "Дніпровська міська рада",
+               "tg-filatov": "Дніпровський міський голова Борис Філатов", "tg-prokuratura": "Дніпропетровська обласна прокуратура",
+               "tg-police": "поліція Дніпропетровщини", "tg-dsns": "ДСНС"},
+}
+
+def _chron_src(r: dict, family: str = "kharkiv") -> str:
+    """Official source label for a chronicle line, or '' when the report has only media sources."""
     members = r.get("_members", [r])
-    best = sorted(members, key=lambda m: _rank_safe(m))[0]
-    a = _attrib(best)
-    if not a or a.startswith("повідомляє "):
-        pub = (best.get("publisher") or a.replace("повідомляє ", "")).replace("Telegram-канал ", "").strip()
-        return pub or a
-    return a
+    officials = [m for m in members if _chron_is_official(m)]
+    if not officials:
+        return ""
+    best = sorted(officials, key=lambda m: (0 if _chron_feed(m) in _CHRON_SRC_PREF else 1, _rank_safe(m)))[0]
+    fid = _chron_feed(best)
+    if fid in _CHRON_SRC_LABEL.get(family, {}):
+        return _CHRON_SRC_LABEL[family][fid]
+    if family == "kharkiv" and fid in ATTRIB:
+        return _nominative_src(ATTRIB[fid])
+    pub = (best.get("publisher") or "").replace("Telegram-канал ", "").strip()
+    pub = re.sub(r"^(?:начальника|начальниці)\s+", lambda m: "Начальник " if m.group(0).lower().startswith("начальника") else "Начальниця ", pub)
+    return _nominative_src(pub)
+
+
+def _chron_src_key(src: str) -> str:
+    s = (src or "").lower()
+    for key, rx in (("ova", r"ова\b|хова|синєгубов|ганж|кіпер"), ("mayor", r"\bмер|міськ\w*\s+голов|терехов|філатов"),
+                    ("rada", r"рад[аи]|міськрад"), ("dsns", r"дснс|рятувальник"), ("police", r"поліц"),
+                    ("proc", r"прокуратур"), ("sbu", r"сбу|служб\w*\s+безпеки")):
+        if re.search(rx, s):
+            return key
+    return s
 
 
 def _chron_line(r: dict, two: bool = False) -> str:
