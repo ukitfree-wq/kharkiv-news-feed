@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 11:27:46 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 11:30:47 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -274,44 +274,6 @@
 <enclosure url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg"/>
 <media:content url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Хто захистить інтереси держави, якщо орган, відповідальний за їх захист, сам порушує закон?</title>
-<link>https://t.me/odesa_prokuratura/4506</link>
-<guid isPermaLink="true">https://t.me/odesa_prokuratura/4506</guid>
-<pubDate>Wed, 16 Dec 2026 08:29:00 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної прокуратури</dc:creator>
-<source url="https://t.me/odesa_prokuratura/4506">Telegram-канал Одеської обласної прокуратури</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/cd4a0472d3cc6afd095a.jpg"/></p>
-<p>Хто захистить інтереси держави, якщо орган, відповідальний за їх захист, сам порушує закон?</p>
-<p>Саме в таких випадках прокуратура реалізує одну зі своїх конституційних функцій – представництво інтересів держави в суді.</p>
-<p>На Одещині за позовами прокуратури вдалося повернути понад 230 гектарів</p>
-<p>сільськогосподарських угідь у Роздільнянському районі та державне майно курорту «Куяльник» площею понад 100 тисяч кв. м.</p>
-<p>Це лише два приклади результатів представницької діяльності прокуратури.</p>
-<p>За цією роботою - повернуті кошти платників податків, державне майно, збережені ліси, водойми та пам’ятки культурної спадщини.</p>
-<p>Що означає представницька функція прокуратури, які її реальні результати та чому вона стосується кожного з нас - розповідаємо у відео.</p>
-
-<p>https://t.me/odesa_prokuratura/4506</p>
-
-<p>Джерело: <a href="https://t.me/odesa_prokuratura/4506">Telegram-канал Одеської обласної прокуратури</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/cd4a0472d3cc6afd095a.jpg"/></p>
-<p>Хто захистить інтереси держави, якщо орган, відповідальний за їх захист, сам порушує закон?</p>
-<p>Саме в таких випадках прокуратура реалізує одну зі своїх конституційних функцій – представництво інтересів держави в суді.</p>
-<p>На Одещині за позовами прокуратури вдалося повернути понад 230 гектарів</p>
-<p>сільськогосподарських угідь у Роздільнянському районі та державне майно курорту «Куяльник» площею понад 100 тисяч кв. м.</p>
-<p>Це лише два приклади результатів представницької діяльності прокуратури.</p>
-<p>За цією роботою - повернуті кошти платників податків, державне майно, збережені ліси, водойми та пам’ятки культурної спадщини.</p>
-<p>Що означає представницька функція прокуратури, які її реальні результати та чому вона стосується кожного з нас - розповідаємо у відео.</p>
-
-<p>https://t.me/odesa_prokuratura/4506</p>
-
-<p>Джерело: <a href="https://t.me/odesa_prokuratura/4506">Telegram-канал Одеської обласної прокуратури</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/cd4a0472d3cc6afd095a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/cd4a0472d3cc6afd095a.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/cd4a0472d3cc6afd095a.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
