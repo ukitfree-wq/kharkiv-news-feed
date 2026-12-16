@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 11:44:27 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 11:47:33 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1396,56 +1396,6 @@
 <media:thumbnail url="https://cpi-media-bucket.s3.amazonaws.com/cache/f4/b2/f4b259b088087a11b46894a9505467fa.jpg"/>
 <media:content url="https://cpi-media-bucket.s3.amazonaws.com/cache/f4/b2/f4b259b088087a11b46894a9505467fa.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://cdn.uuuu.org.ua/ckeditor_upload/2026/12/15/grafik.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Вночі підморозить, вдень відпустить: прогноз погоди в Одесі на 16 грудня</title>
-<link>https://odessa-life.od.ua/uk/news-uk/vnochi-pidmorozyt-vden-vidpustyt-prognoz-pogody-v-odesi-na-16-grudnya</link>
-<guid isPermaLink="true">https://odessa-life.od.ua/uk/news-uk/vnochi-pidmorozyt-vden-vidpustyt-prognoz-pogody-v-odesi-na-16-grudnya</guid>
-<pubDate>Tue, 15 Dec 2026 18:32:37 +0000</pubDate>
-<dc:creator>Одеське Життя</dc:creator>
-<source url="https://odessa-life.od.ua/uk/news-uk/vnochi-pidmorozyt-vden-vidpustyt-prognoz-pogody-v-odesi-na-16-grudnya">Одеське Життя</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/01/more_yuryj-bershadskyj.webp"/></p>
-<div>
-<p><strong>Ключові моменти:</strong></p>
-<ul>
-<li>В Одесі вночі очікується 2–4°С морозу, вдень – до +3°С.</li>
-<li>В Одеській області вночі буде до 7°С морозу, вдень – до +5°С.</li>
-<li>Вітер західний, 5–10 м/с.</li>
-</ul>
-<h2>Прогноз погоди в Одесі на 16 грудня</h2>
-<p>За даними Гідрометцентру Чорного та Азовського морів, в Одесі завтра очікується хмарна погода з проясненнями. Істотних опадів не буде.</p>
-<p>Вітер західний, 5–10 м/с.</p>
-<p>Температура повітря вночі становитиме 2–4°С морозу, вдень – 1–3°С тепла.</p>
-<h2>Прогноз погоди в Одеській області на 16 грудня</h2>
-<p>В області в середу також буде хмарно з проясненнями, без істотних опадів.</p>
-<p>Вітер західний, 5–10 м/с.</p>
-<p>Уночі стовпчики термометрів покажуть 2–7°С морозу, вдень – від 0 до +5°С тепла.</p>
-<p>На автошляхах області видимість добра.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/01/more_yuryj-bershadskyj.webp"/></p>
-<div>
-<p><strong>Ключові моменти:</strong></p>
-<ul>
-<li>В Одесі вночі очікується 2–4°С морозу, вдень – до +3°С.</li>
-<li>В Одеській області вночі буде до 7°С морозу, вдень – до +5°С.</li>
-<li>Вітер західний, 5–10 м/с.</li>
-</ul>
-<h2>Прогноз погоди в Одесі на 16 грудня</h2>
-<p>За даними Гідрометцентру Чорного та Азовського морів, в Одесі завтра очікується хмарна погода з проясненнями. Істотних опадів не буде.</p>
-<p>Вітер західний, 5–10 м/с.</p>
-<p>Температура повітря вночі становитиме 2–4°С морозу, вдень – 1–3°С тепла.</p>
-<h2>Прогноз погоди в Одеській області на 16 грудня</h2>
-<p>В області в середу також буде хмарно з проясненнями, без істотних опадів.</p>
-<p>Вітер західний, 5–10 м/с.</p>
-<p>Уночі стовпчики термометрів покажуть 2–7°С морозу, вдень – від 0 до +5°С тепла.</p>
-<p>На автошляхах області видимість добра.</p>
-</div>]]></content:encoded>
-<enclosure url="https://odessa-life.od.ua/wp-content/uploads/2026/01/more_yuryj-bershadskyj.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://odessa-life.od.ua/wp-content/uploads/2026/01/more_yuryj-bershadskyj.webp"/>
-<media:content url="https://odessa-life.od.ua/wp-content/uploads/2026/01/more_yuryj-bershadskyj.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
