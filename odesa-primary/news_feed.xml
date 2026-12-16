@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 12:23:35 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 12:26:49 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -24,7 +24,8 @@
 <category>Одещина</category>
 <category>extraction:ok</category>
 <nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3072d35c0c4839c37626.jpg"/></p>
+<category>без фото</category>
+<description><![CDATA[
 <p>Ми виявили водія, який здійснював перевезення пасажирів, мав ознаки наркотичного сп’яніння, ігнорував вимогу про зупинку та його авто було у розшуку</p>
 <p>Учора інспектори відділу безпеки дорожнього руху виявили водія автомобіля Mercedes-Benz, який протягом руху неодноразово порушував правила дорожнього руху: не подавав сигнали повороту під час маневрування.</p>
 <p>Коли патрульні подали водієві вимогу про зупинку, він її проігнорував та продовжив рух. Згодом автомобіль вдалося зупинити.</p>
@@ -38,7 +39,7 @@
 <p>https://t.me/od_patrolpolice/21407</p>
 
 <p>Джерело: <a href="https://t.me/od_patrolpolice/21407">Telegram-канал патрульної поліції Одеської області</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3072d35c0c4839c37626.jpg"/></p>
+<content:encoded><![CDATA[
 <p>Ми виявили водія, який здійснював перевезення пасажирів, мав ознаки наркотичного сп’яніння, ігнорував вимогу про зупинку та його авто було у розшуку</p>
 <p>Учора інспектори відділу безпеки дорожнього руху виявили водія автомобіля Mercedes-Benz, який протягом руху неодноразово порушував правила дорожнього руху: не подавав сигнали повороту під час маневрування.</p>
 <p>Коли патрульні подали водієві вимогу про зупинку, він її проігнорував та продовжив рух. Згодом автомобіль вдалося зупинити.</p>
@@ -52,9 +53,6 @@
 <p>https://t.me/od_patrolpolice/21407</p>
 
 <p>Джерело: <a href="https://t.me/od_patrolpolice/21407">Telegram-канал патрульної поліції Одеської області</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3072d35c0c4839c37626.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3072d35c0c4839c37626.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/3072d35c0c4839c37626.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>В Одесі відзначили учасників ліквідації наслідків аварії на Чорнобильській АЕС</title>
@@ -66,28 +64,23 @@
 <category>Одеса</category>
 <category>extraction:ok</category>
 <nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ad906c3739c497b1aee9.jpg"/></p>
+<category>без фото</category>
+<description><![CDATA[
 <p>З нагоди 40-х роковин Чорнобильської катастрофи та Дня вшанування учасників ліквідації наслідків аварії на ЧАЕС Одеська міська військова адміністрація оголосила подяки одеситам - учасникам ліквідації аварії.</p>
 <p>Відзнаки вручила заступник начальника Одеської міської військової адміністрації Ольга Лозова. Подяки за особисту мужність, самовідданість і високий громадянський обов’язок, виявлені під час подолання наслідків однієї з наймасштабніших техногенних катастроф в історії людства, вагомий внесок у захист населення від радіаційної загрози та активну життєву позицію.</p>
 <p>Це знак вдячності людям, які ціною власного здоров’я та самовідданої праці стали на захист інших. Їхній подвиг назавжди залишиться прикладом мужності, відповідальності та справжньої сили духу.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6b95e7568716d9a08544.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/fa042d1cac94f08f7ad4.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/b2b07a32d006977a1aa8.jpg"/></p>
+
+
+
 <p>Джерело: <a href="https://t.me/od_mva/5581">Telegram-канал Одеської міської військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ad906c3739c497b1aee9.jpg"/></p>
+<content:encoded><![CDATA[
 <p>З нагоди 40-х роковин Чорнобильської катастрофи та Дня вшанування учасників ліквідації наслідків аварії на ЧАЕС Одеська міська військова адміністрація оголосила подяки одеситам - учасникам ліквідації аварії.</p>
 <p>Відзнаки вручила заступник начальника Одеської міської військової адміністрації Ольга Лозова. Подяки за особисту мужність, самовідданість і високий громадянський обов’язок, виявлені під час подолання наслідків однієї з наймасштабніших техногенних катастроф в історії людства, вагомий внесок у захист населення від радіаційної загрози та активну життєву позицію.</p>
 <p>Це знак вдячності людям, які ціною власного здоров’я та самовідданої праці стали на захист інших. Їхній подвиг назавжди залишиться прикладом мужності, відповідальності та справжньої сили духу.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6b95e7568716d9a08544.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/fa042d1cac94f08f7ad4.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/b2b07a32d006977a1aa8.jpg"/></p>
+
+
+
 <p>Джерело: <a href="https://t.me/od_mva/5581">Telegram-канал Одеської міської військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ad906c3739c497b1aee9.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ad906c3739c497b1aee9.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ad906c3739c497b1aee9.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6b95e7568716d9a08544.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/fa042d1cac94f08f7ad4.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/b2b07a32d006977a1aa8.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Побив та пограбував односельця: в Одеському районі поліцейські оперативно розшукали зловмисника та повернули потерпілому викрадене майно</title>
@@ -206,38 +199,33 @@
 <category>Одещина</category>
 <category>extraction:ok</category>
 <nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f9e3a9eef0cdb44e411c.jpg"/></p>
+<category>без фото</category>
+<description><![CDATA[
 <p>Із Закарпаття додому повернулися 95 дітей Одещини, учасники проєкту <strong>«Карпатська зміна»</strong>.</p>
 <p>За ці три тижні вони знайшли нових друзів, побачили засніжені Карпати, відпочили, набралися нових сил і привезли додому цілий багаж теплих спогадів.</p>
 <p>Діти настільки здружилися, що прощатися було непросто: обійми, сльози та обіцянки обов’язково зустрітися знову.</p>
 <p>А вдома на них уже чекали найрідніші. Зустріч із батьками була сповнена щасливих усмішок, міцних обіймів і сліз радості.</p>
 <p>Дякую Президенту України Володимиру Зеленському, Офісу Президента України, Міністерству соціальної політики, сім’ї та єдності України, а також нашим колегам із Закарпаття за підтримку, турботу та можливість подарувати дітям Одещини цей особливий час.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/66f6444eb995ed8b3135.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e153d9df3bce1466bc23.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f5c7f8e7dcf055d95b0f.jpg"/></p>
+
+
+
 
 <p>https://t.me/odeskaODA/23204</p>
 
 <p>Джерело: <a href="https://t.me/odeskaODA/23204">Telegram-канал начальника Одеської ОВА Олега Кіпера</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f9e3a9eef0cdb44e411c.jpg"/></p>
+<content:encoded><![CDATA[
 <p>Із Закарпаття додому повернулися 95 дітей Одещини, учасники проєкту <strong>«Карпатська зміна»</strong>.</p>
 <p>За ці три тижні вони знайшли нових друзів, побачили засніжені Карпати, відпочили, набралися нових сил і привезли додому цілий багаж теплих спогадів.</p>
 <p>Діти настільки здружилися, що прощатися було непросто: обійми, сльози та обіцянки обов’язково зустрітися знову.</p>
 <p>А вдома на них уже чекали найрідніші. Зустріч із батьками була сповнена щасливих усмішок, міцних обіймів і сліз радості.</p>
 <p>Дякую Президенту України Володимиру Зеленському, Офісу Президента України, Міністерству соціальної політики, сім’ї та єдності України, а також нашим колегам із Закарпаття за підтримку, турботу та можливість подарувати дітям Одещини цей особливий час.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/66f6444eb995ed8b3135.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e153d9df3bce1466bc23.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f5c7f8e7dcf055d95b0f.jpg"/></p>
+
+
+
 
 <p>https://t.me/odeskaODA/23204</p>
 
 <p>Джерело: <a href="https://t.me/odeskaODA/23204">Telegram-канал начальника Одеської ОВА Олега Кіпера</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f9e3a9eef0cdb44e411c.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f9e3a9eef0cdb44e411c.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f9e3a9eef0cdb44e411c.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/66f6444eb995ed8b3135.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e153d9df3bce1466bc23.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f5c7f8e7dcf055d95b0f.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>За підтримки Одеської міської військової адміністрації у партнерстві з ГО «Десяте квітня» та УВКБ ООН у межах Всеукраїнської програми ментального...</title>
