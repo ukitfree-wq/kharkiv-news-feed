@@ -10,10 +10,48 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 17:29:06 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 17:33:48 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Російський безпілотник убив військового з Харківщини</title>
+<link>https://2day.kh.ua/ua/kharkow/rosiyskyy-bezpilotnyk-ubyv-viyskovoho-z-kharkivshchyny</link>
+<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/rosiyskyy-bezpilotnyk-ubyv-viyskovoho-z-kharkivshchyny</guid>
+<pubDate>Wed, 16 Dec 2026 17:30:00 +0000</pubDate>
+<dc:creator>Харків Тудей</dc:creator>
+<source url="https://2day.kh.ua/ua/kharkow/rosiyskyy-bezpilotnyk-ubyv-viyskovoho-z-kharkivshchyny">Харків Тудей</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/38a1594363eae67d7c05.jpg"/></p>
+<div>
+<div> <div>
+<div><p><strong>На Харківщині провели в останню путь захисника з Ізюмської громади Олександра Добровольського.</strong><br/><br/>
+Олександр народився в селі Мілова, де минули його дитинство та юність. Тут він жив з родиною та працював до моменту мобілізації. На початку 2026 року Олександр Добровольський долучився до захисту України. Він виконував бойові завдання на Куп’янському напрямку. </p>
+<p>9 грудня 2026 року під час виконання бойового завдання в районі населеного пункту Гогине (Дворічанська громада Куп’янського району) Олександр отримав смертельні поранення.<br/><br/>
+"Жодні слова не здатні втамувати біль, а жодна втрата не може бути виправдана. Від імені всієї громади висловлюю щирі співчуття рідним і близьким Олександра. Розділяємо ваш біль і схиляємо голови перед пам’яттю нашого Захисника. Нехай вистачить сил пережити цю тяжку втрату", — <a href="https://t.me/vkarabanov/3311">розповіли</a> в Ізюмській МВА.</p>
+<p>В Олександра Добровольського залишились дружина та донька.</p>
+<p>Захисника поховали у селищі Донець Чугуївського району.</p></div>
+</div>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/38a1594363eae67d7c05.jpg"/></p>
+<div>
+<div> <div>
+<div><p><strong>На Харківщині провели в останню путь захисника з Ізюмської громади Олександра Добровольського.</strong><br/><br/>
+Олександр народився в селі Мілова, де минули його дитинство та юність. Тут він жив з родиною та працював до моменту мобілізації. На початку 2026 року Олександр Добровольський долучився до захисту України. Він виконував бойові завдання на Куп’янському напрямку. </p>
+<p>9 грудня 2026 року під час виконання бойового завдання в районі населеного пункту Гогине (Дворічанська громада Куп’янського району) Олександр отримав смертельні поранення.<br/><br/>
+"Жодні слова не здатні втамувати біль, а жодна втрата не може бути виправдана. Від імені всієї громади висловлюю щирі співчуття рідним і близьким Олександра. Розділяємо ваш біль і схиляємо голови перед пам’яттю нашого Захисника. Нехай вистачить сил пережити цю тяжку втрату", — <a href="https://t.me/vkarabanov/3311">розповіли</a> в Ізюмській МВА.</p>
+<p>В Олександра Добровольського залишились дружина та донька.</p>
+<p>Захисника поховали у селищі Донець Чугуївського району.</p></div>
+</div>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/38a1594363eae67d7c05.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/38a1594363eae67d7c05.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/38a1594363eae67d7c05.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>«Мій Харків» запустив нову карту тривог : що вона вміє і чим зручна</title>
 <link>https://mykharkov.info/news/mij-kharkiv-zapustyv-kartu-tryvoh-74911.html</link>
@@ -940,24 +978,6 @@
 <enclosure url="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Ракетами вдарили росіяни по Харкову вранці – Терехов</title>
-<link>https://objectiv.tv/uk/objectively/2026/12/16/raketami-vdarili-rosiyani-po-harkovu-vrantsi-terehov</link>
-<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/16/raketami-vdarili-rosiyani-po-harkovu-vrantsi-terehov</guid>
-<pubDate>Wed, 16 Dec 2026 06:37:22 +0000</pubDate>
-<dc:creator>МГ «Обʼєктив»</dc:creator>
-<source url="https://objectiv.tv/uk/objectively/2026/12/16/raketami-vdarili-rosiyani-po-harkovu-vrantsi-terehov">МГ «Обʼєктив»</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg"/></p>
-<div><p><em><span><span>Вранці 16 грудня в Харкові почали лунати вибухи. Мер Ігор Терехов підтвердив ракетні удари по місту. </span></span></em></p><p><span><span>Перші вибухи пролунали у Харкові близько 08:30. Незабаром міський голова написав, що ворог атакував обласний центр двома ракетами.</span></span></p><p><span><span>“Двома ракетами ворог щойно атакував Київський район”, – </span></span><a href="https://t.me/ihor_terekhov/5201"><span><span>уточнив</span></span></a><span><span> Терехов.</span></span></p><p><span><span>Наслідки “прильотів” ще встановлюють.</span></span></p><p><span><span>Зазначимо, до цього Повітряні сили ЗСУ інформували про швидкісні цілі на Харків. Моніторингові ТГ-канали повідомляють про нові ракети, що летять у бік міста. Новина доповнюватиметься.</span></span></p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg"/></p>
-<div><p><em><span><span>Вранці 16 грудня в Харкові почали лунати вибухи. Мер Ігор Терехов підтвердив ракетні удари по місту. </span></span></em></p><p><span><span>Перші вибухи пролунали у Харкові близько 08:30. Незабаром міський голова написав, що ворог атакував обласний центр двома ракетами.</span></span></p><p><span><span>“Двома ракетами ворог щойно атакував Київський район”, – </span></span><a href="https://t.me/ihor_terekhov/5201"><span><span>уточнив</span></span></a><span><span> Терехов.</span></span></p><p><span><span>Наслідки “прильотів” ще встановлюють.</span></span></p><p><span><span>Зазначимо, до цього Повітряні сили ЗСУ інформували про швидкісні цілі на Харків. Моніторингові ТГ-канали повідомляють про нові ракети, що летять у бік міста. Новина доповнюватиметься.</span></span></p></div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
