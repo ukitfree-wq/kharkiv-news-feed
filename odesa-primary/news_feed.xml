@@ -3,13 +3,14 @@
     xmlns:content="http://purl.org/rss/1.0/modules/content/"
     xmlns:media="http://search.yahoo.com/mrss/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:nf="https://ukitfree-wq.github.io/kharkiv-news-feed/ns"
     xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Одеса — першоджерела</title>
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:27:56 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:31:51 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -22,6 +23,7 @@
 <source url="https://t.me/odesaMVA/3906">Telegram-канал начальника Одеської міської військової адміністрації Сергія Лисака</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/09a5a9fecffe6234339e.jpg"/></p>
 <p>З повітряними тривогами, але без наслідків минула ця ніч для Одеси.</p>
 <p>Дякуємо Силам оборони за захист і за кожен новий ранок.</p>
