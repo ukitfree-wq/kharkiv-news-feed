@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 16:20:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 16:24:13 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -941,6 +941,38 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Пожежі на Харківщині: у Чугуївському районі під час гасіння вогню виявили тіло людини</title>
+<link>https://atn.ua/ukraine/pozhezhi-na-kharkivshchyni-u-chuhuivskomu-rajoni-pid-chas-hasinnia-vohniu-vyiavyly-tilo-liudyny-533764</link>
+<guid isPermaLink="true">https://atn.ua/ukraine/pozhezhi-na-kharkivshchyni-u-chuhuivskomu-rajoni-pid-chas-hasinnia-vohniu-vyiavyly-tilo-liudyny-533764</guid>
+<pubDate>Wed, 16 Dec 2026 05:47:35 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/ukraine/pozhezhi-na-kharkivshchyni-u-chuhuivskomu-rajoni-pid-chas-hasinnia-vohniu-vyiavyly-tilo-liudyny-533764">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_07-38-30.jpg"/></p>
+<div>
+<p>Протягом доби на Харківщині виникли дві побутові пожежі у житловому секторі, одна людина загинула.</p>
+<p>Про це <a href="https://t.me/DSNS_Kharkiv/27946">повідомляє</a> ГУ ДСНС в Харківській області.</p>
+<p>У селі Коробчине Чугуївського району горіла кімната житлового будинку на площі 20 кв. м. Під час гасіння пожежі рятувальники виявили тіло загиблої людини. </p>
+<p>У селі Бісквітне Харківського району горів житловий будинок на площі 70 кв. м.</p>
+<p>На Харківщині рятувальники ДСНС також залучалися до гасіння пожежі, спричиненої обстрілом у Харківському районі області.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_07-38-30.jpg"/></p>
+<div>
+<p>Протягом доби на Харківщині виникли дві побутові пожежі у житловому секторі, одна людина загинула.</p>
+<p>Про це <a href="https://t.me/DSNS_Kharkiv/27946">повідомляє</a> ГУ ДСНС в Харківській області.</p>
+<p>У селі Коробчине Чугуївського району горіла кімната житлового будинку на площі 20 кв. м. Під час гасіння пожежі рятувальники виявили тіло загиблої людини. </p>
+<p>У селі Бісквітне Харківського району горів житловий будинок на площі 70 кв. м.</p>
+<p>На Харківщині рятувальники ДСНС також залучалися до гасіння пожежі, спричиненої обстрілом у Харківському районі області.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_07-38-30.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_07-38-30.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_07-38-30.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
