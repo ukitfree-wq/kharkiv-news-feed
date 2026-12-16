@@ -153,7 +153,7 @@ def test_summary_text_quality(tmp_path):
     assert "уточнюємо" not in text.lower()
     assert "Їм наразі" not in text
     assert not any(re.search(r"(?:^|\. )[«\"]", p) for p in paras)
-    assert "Спочатку повідомлялося про влучання в Індустріальному районі" in text
+    assert "Спочатку повідомлялося" not in text  # clarification sentences are dropped from the fallback
     assert paras[1].startswith("Київський район") and paras[2].startswith("Немишлянський район") \
         and paras[3].startswith("Салтівський район")
     assert "постраждали щонайменше двоє людей" in paras[0] or "постраждали 2 людини" in paras[0]
@@ -340,3 +340,81 @@ def test_chronicle_drops_event_described_before_midnight():
 def test_strip_media_past_tense_lead():
     assert aw.strip_media_attribution("Як повідомляло Накипіло, зусилля були спрямовані на порятунок людей.") == \
         "Зусилля були спрямовані на порятунок людей."
+
+
+def test_fallback_cleanup_drops_repeats_and_parenthetical_attributions():
+    body = ("<p>Немишлянський район, близько 12:01. Мер Ігор Терехов повідомив, що обрушилися верхні поверхи, виникла пожежа. "
+            "Росіяни атакували Немишлянський район Харкова, влучання – у багатоповерхівку. "
+            "Спочатку повідомлялося про влучання в Індустріальному районі, згодом місце удару уточнили. "
+            "(повідомив Харківський міський голова Ігор Терехов; за даними Харківської міськради)</p>")
+    out = aw.clean_fallback_body(body, "kharkiv")
+    assert "Спочатку повідомлялося" not in out
+    assert "(повідомив" not in out
+    assert "Немишлянський район, близько 12:01." in out
+
+
+def test_chronicle_fallback_sentence_strips_fillers():
+    assert aw._chron_fallback_sentence("За попередньою інформацією, ворог завдав удару КАБ по Київському району.") == \
+        "Ворог завдав удару КАБ по Київському району."
+    assert aw._chron_fallback_sentence("Уранці 16 грудня російська армія завдала ударів по Київському району Харкова.") == \
+        "Російська армія завдала ударів по Київському району Харкова."
+
+
+
+def test_freeze_guard_reuses_published_summary_text(tmp_path):
+    wave = _long_wave("Удар по багатоповерхівці в Харкові: серед постраждалих – дитина",
+                      "У Немишлянському районі постраждали троє людей.")[:6]
+    emit = aw.summary_schedule(wave)[0][0]
+    now = emit + timedelta(minutes=20)
+    fresh = aw.summaries_for("kharkiv", "kharkiv-primary", [wave], now)
+    assert len(fresh) == 1
+    link = fresh[0]["canonical_url"]
+    frozen_body = "<p>Раніше опублікований текст підсумку, який уже забрав плагін.</p>"
+    d = tmp_path / "kharkiv-primary"
+    d.mkdir()
+    (d / "news_feed.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?><rss version="2.0" '
+        'xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item>'
+        "<title>Підсумок атаки: опублікований раніше</title><link>" + link + "</link>"
+        "<content:encoded>" + frozen_body.replace("<", "&lt;").replace(">", "&gt;") + "</content:encoded>"
+        "</item></channel></rss>", encoding="utf-8")
+    rows = aw.summaries_for("kharkiv", "kharkiv-primary", [wave], now, None, None, tmp_path)
+    assert len(rows) == 1
+    assert rows[0]["canonical_url"] == link
+    assert rows[0]["title"] == "Підсумок атаки: опублікований раніше"
+    assert rows[0]["content_html"] == frozen_body
+    assert rows[0].get("frozen")
+
+
+def test_small_wave_llm_min_length_is_800():
+    short = "<p>" + "Удар по Київському району Харкова. " * 26 + "</p>"
+    n = len(aw._plain(short).strip())
+    assert 800 <= n < 1200
+    assert not any(p.startswith("length") for p in aw.summary_postcheck(short, aw._plain(short), 800))
+    assert any(p.startswith("length") for p in aw.summary_postcheck(short, aw._plain(short)))
+
+
+def test_chronicle_fallback_first_sentence_and_date_fillers():
+    assert aw._chron_fallback_sentence(
+        "Вибух пролунав у Харкові близько 11:25. На цей раз росіяни атакували місто безпілотником."
+    ) == "Вибух пролунав у Харкові близько 11:25."
+    assert aw._chron_fallback_sentence(
+        "Росіяни атакували Харків вранці 16 грудня, загинула одна людина."
+    ) == "Росіяни атакували Харків, загинула одна людина."
+
+
+def test_fallback_dedupes_same_hit_same_building():
+    body = ("<p>Немишлянський район, близько 12:01. Обрушилися верхні поверхи, виникла пожежа. "
+            "Росіяни атакували Немишлянський район Харкова, влучання – у багатоповерхівку.</p>")
+    out = aw.clean_fallback_body(body, "kharkiv")
+    assert "влучання – у багатоповерхівку" not in out
+    assert "Обрушилися верхні поверхи" in out
+
+
+def test_brand_lines_summary_and_chronicle():
+    assert aw.brand_line({}, "kharkiv-primary") == "Зведення підготувала редакція «Першого Вільного»."
+    assert aw.brand_line({}, "kharkiv-primary", "chronicle") == "Хроніку подій підготувала редакція «Першого Вільного»."
+    assert aw.brand_line({}, "dnipro-primary") == "Зведення підготувала редакція «ДніпроБлогера»."
+    assert aw.brand_line({}, "dnipro-primary", "chronicle") == "Хроніку подій підготувала редакція «ДніпроБлогера»."
+    assert aw.brand_line({}, "odesa-primary") == "Зведення підготувала редакція «Таймс Одеса»."
+    assert aw.brand_line({}, "odesa-primary", "chronicle") == "Хроніку подій підготувала редакція «Таймс Одеса»."

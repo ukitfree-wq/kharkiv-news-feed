@@ -92,6 +92,8 @@ jobs:
 
       - name: Fetch, scrape, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -157,6 +159,8 @@ jobs:
 
       - name: Fetch channels, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -224,6 +228,8 @@ jobs:
 
       - name: Fetch channels, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -307,6 +313,7 @@ jobs:
         env:
           PROXY_048_URL: ${{ secrets.PROXY_048_URL }}
           PROXY_048_KEY: ${{ secrets.PROXY_048_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -371,6 +378,8 @@ jobs:
 
       - name: Fetch channels, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -448,6 +457,8 @@ jobs:
 
       - name: Fetch, scrape, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -510,6 +521,8 @@ jobs:
 
       - name: Fetch, scrape, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -572,6 +585,8 @@ jobs:
 
       - name: Fetch, scrape, filter, dedup, build feed
         working-directory: engine
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)

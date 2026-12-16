@@ -453,7 +453,7 @@ def _finish_row(row: dict, reports: list[dict], cfg: dict, region: str) -> dict:
         if not inner:
             continue
         cleaned.append("<p>" + prefix + html.escape(inner, quote=False) + tail + "</p>")
-    brand = brand_line(cfg, region)
+    brand = brand_line(cfg, region, row.get("synthetic") or "summary")
     if brand:
         cleaned.append(f"<p><em>{html.escape(brand)}</em></p>")
     row["content_html"] = "\n".join(cleaned)
@@ -473,8 +473,9 @@ def _finish_row(row: dict, reports: list[dict], cfg: dict, region: str) -> dict:
 _MIRROR = None  # set per run by main via set_mirror()
 
 BRAND_DEFAULT = {
-    "kharkiv": "Перший Вільний", "kharkiv-primary": "Перший Вільний",
-    "dnipro": "ДніпроБлогер", "dnipro-primary": "ДніпроБлогер",
+    # genitive form, as used after «редакція»
+    "kharkiv": "Першого Вільного", "kharkiv-primary": "Першого Вільного",
+    "dnipro": "ДніпроБлогера", "dnipro-primary": "ДніпроБлогера",
     "odesa": "Таймс Одеса", "odesa-primary": "Таймс Одеса",
 }
 
@@ -484,9 +485,12 @@ def set_mirror(mirror) -> None:
     _MIRROR = mirror
 
 
-def brand_line(cfg: dict, region: str) -> str:
+def brand_line(cfg: dict, region: str, kind: str = "summary") -> str:
     brand = ((cfg.get("wave_summary") or {}).get("brand") or BRAND_DEFAULT.get(region) or "").strip()
-    return f"Зведення підготувала редакція «{brand}»." if brand else ""
+    if not brand:
+        return ""
+    lead = "Хроніку подій підготувала редакція" if kind == "chronicle" else "Зведення підготувала редакція"
+    return f"{lead} «{brand}»."
 
 
 _AP = "['’ʼ" + chr(96) + "]"
@@ -1218,12 +1222,12 @@ def _places(text: str) -> set[str]:
     return {_place_stem(w) for w in _CAP_WORD_RE.findall(text or "") if _PLACE_SUFFIX.search(w)}
 
 
-def summary_postcheck(body: str, source: str) -> list[str]:
+def summary_postcheck(body: str, source: str, min_len: int = SUMMARY_MIN) -> list[str]:
     """Deterministic checks: numbers and place names must come from the input, length, no repeated sentences."""
     text = _plain(body)
     problems = []
     n = len(text.strip())
-    if not (SUMMARY_MIN <= n <= SUMMARY_MAX):
+    if not (min_len <= n <= SUMMARY_MAX):
         problems.append(f"length {n}")
     src_nums = _numbers(source)
     bad_nums = sorted(x for x in _numbers(text) if x not in src_nums and (x.lstrip("0") or "0") not in src_nums)
@@ -1250,7 +1254,7 @@ def summary_postcheck(body: str, source: str) -> list[str]:
 
 
 def _llm_summary(title: str, lead: str, facts: list[tuple[str, list[str]]], aftermath: list[str],
-                 source: str, cache_key: str) -> tuple[str, str] | None:
+                 source: str, cache_key: str, min_len: int = SUMMARY_MIN) -> tuple[str, str] | None:
     """Ask gpt-6.1-terra to compose the summary; return None when unavailable or post-check fails."""
     import os
 
@@ -1258,6 +1262,7 @@ def _llm_summary(title: str, lead: str, facts: list[tuple[str, list[str]]], afte
         return None
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
+        log.warning("wave summary: OPENAI_API_KEY is not set; using deterministic text")
         return None
     if cache_key in _LLM_CACHE:
         return _LLM_CACHE[cache_key]
@@ -1300,7 +1305,7 @@ def _llm_summary(title: str, lead: str, facts: list[tuple[str, list[str]]], afte
             new_title = lines[0].lstrip("# ").strip()
             paras = lines[1:]
             body = "\n".join(f"<p>{html.escape(x)}</p>" for x in paras)
-            problems = summary_postcheck(body, source + " " + lead + " " + title)
+            problems = summary_postcheck(body, source + " " + lead + " " + title, min_len)
             if new_title and not new_title.startswith("Підсумок"):
                 problems.append("title")
             if problems:
@@ -1311,6 +1316,106 @@ def _llm_summary(title: str, lead: str, facts: list[tuple[str, list[str]]], afte
         log.warning("wave summary: LLM unavailable (%s); using deterministic text", type(exc).__name__)
     _LLM_CACHE[cache_key] = result
     return result
+
+
+_CLARIFY_SENT_RE = re.compile(r"^\s*Спочатку\s+(?:повідомлял|повідомля)\w*", re.I)
+_PAREN_ATTR_RE = re.compile(r"\s*\((?=[^()]*(?:повідом|за\s+даними|передає|пише|інформує|уточн))[^()]*\)", re.I)
+_INLINE_ATTR_RE = re.compile(
+    r"(?:,\s*|\s+)(?:як\s+)?(?:повідоми(?:в|ла|ли)|повідомляє|повідомляють|уточни(?:в|ла|ли)|зазначи(?:в|ла|ли)|"
+    r"розпові(?:в|ла|ли)|написа(?:в|ла|ли)|за\s+словами|за\s+даними|за\s+інформацією)\s+[^,.]*"
+    r"(?:мер|голов|Терехов|Синєгубов|ОВА|ХОВА|рад[аи]|ДСНС|поліц|адміністрац|центр)\w*[^,.]*", re.I)
+
+
+_BUILDING_TYPES = (
+    ("highrise", r"багатоповерх|багатоквартирн|поверх"),
+    ("private", r"приватн\w*\s+(?:будин|осел)"),
+    ("enterprise", r"підприємств|промзон|промислов"),
+    ("kindergarten", r"дитсад|дошкільн"),
+    ("school", r"школ|навчальн\w*\s+заклад"),
+    ("hospital", r"лікарн|медичн\w*\s+заклад"),
+)
+
+
+def _fact_tags(t: str) -> set[str]:
+    tags = set()
+    for name, rx in (("hit", r"влуч|удар|атакув|вдари"), ("fire", r"пожеж|горит|горі|зайнял"),
+                     ("collapse", r"обвал|обруш|верхн\w*\s+поверх"), ("casualty", r"постражд|поранен|загин|загибл"),
+                     ("building", r"будин|багатоповерх|багатоквартир")):
+        if re.search(rx, t, re.I):
+            tags.add(name)
+    return tags
+
+
+def clean_fallback_body(body: str, family: str) -> str:
+    """Deterministic fallback without repetition: per district at most 3 distinct facts, no
+    clarification sentences, no parenthetical attributions, at most one short attribution per paragraph."""
+    out = []
+    for para in body.split("\n"):
+        m = re.match(r"^<p>(.*)</p>$", para, re.S)
+        if not m:
+            out.append(para)
+            continue
+        text = html.unescape(m.group(1))
+        text = _PAREN_ATTR_RE.sub("", text)
+        sents = _sentences(text)
+        head = ""
+        hm = re.match(r"^([^,]{3,30} район, близько \d\d:\d\d\.)\s*", text)
+        if hm:
+            head = hm.group(1)
+            rest = text[hm.end():]
+            sents = _sentences(rest)
+        kept: list[str] = []
+        attr_used = False
+        for x in sents:
+            x = x.strip()
+            if (not x or _CLARIFY_SENT_RE.search(x) or re.search(r"згодом\s+місце\s+удару\s+уточнили", x, re.I)
+                    or (head and kept and re.match(r"^\s*(?:за\s+)?уточнен\w*\s+інформац", x, re.I))):
+                continue
+            has_attr = bool(_INLINE_ATTR_RE.search(x))
+            core = _INLINE_ATTR_RE.sub("", x).strip()
+            if has_attr and attr_used:
+                x = core if core.endswith((".", "!", "?")) else core.rstrip(",;:") + "."
+                has_attr = False
+            if len(re.sub(r"\W", "", x)) < 12:
+                continue
+            dup = False
+            for y in kept:
+                if _tok_overlap(x, y) >= 0.5 or _loose_dup(x, y):
+                    dup = True
+                    break
+                tx, ty = _fact_tags(x), _fact_tags(y)
+                if tx and tx <= ty and not re.search(r"\d", x):
+                    dup = True
+                    break
+                if head and tx and ty and len(tx & ty) / len(tx | ty) >= 0.5 and _tok_overlap(x, y) >= 0.25:
+                    dup = True
+                    break
+                bx = {b for b, rx in _BUILDING_TYPES if re.search(rx, x, re.I)}
+                by = {b for b, rx in _BUILDING_TYPES if re.search(rx, y, re.I)}
+                if head and (bx & by or ("collapse" in ty and bx)) and not re.search(
+                        r"\d|постражд|поранен|загин|загибл|пожеж", x, re.I) \
+                        and not re.search(r"ще\s+один|ще\s+одне|повторн|знову|друг\w*\s+удар", x, re.I):
+                    dup = True  # same hit on the same kind of building, already described
+                    break
+                if head and tx and ty and "hit" in tx and "hit" in ty and not (tx - ty - {"hit", "building"}) \
+                        and not re.search(r"\d|пожеж|обвал|обруш|постражд|поранен|загин", x, re.I):
+                    dup = True
+                    break
+            if dup:
+                continue
+            if has_attr:
+                attr_used = True
+            kept.append(x)
+            if head and len(kept) >= 3:
+                break
+            if not head and len(kept) >= 4:
+                break
+        if not kept and not head:
+            continue
+        new = (head + " " if head else "") + " ".join(kept)
+        new = re.sub(r"\s{2,}", " ", new).strip()
+        out.append("<p>" + html.escape(new, quote=False) + "</p>")
+    return "\n".join(out)
 
 
 def build_summary(family: str, wave: list[dict], conn=None) -> tuple[str, str]:
@@ -1512,7 +1617,7 @@ def build_summary(family: str, wave: list[dict], conn=None) -> tuple[str, str]:
     title = f"Підсумок атаки: {wt} {verb} {place}"
     if facts:
         title += ": " + _join_uk(facts)
-    det_title, det_body = title, "\n".join(p_ for p_ in parts if p_)
+    det_title, det_body = title, clean_fallback_body("\n".join(p_ for p_ in parts if p_), family)
     facts: list[tuple[str, list[str]]] = []
     for d in order:
         xs = sorted([x for x in kept if x["district"] == d], key=lambda x: x["dt"])
@@ -1539,10 +1644,11 @@ def build_summary(family: str, wave: list[dict], conn=None) -> tuple[str, str]:
     cached = _cache_get(conn, stable_key)
     if cached:
         return cached
-    got = _llm_summary(det_title, _plain(parts[0]) if parts else "", facts, aft[:5], source, key)
+    min_len = 800 if len(facts) <= 2 else SUMMARY_MIN  # small waves are naturally shorter
+    got = _llm_summary(det_title, _plain(parts[0]) if parts else "", facts, aft[:5], source, key, min_len)
     if not got and key in _LLM_CACHE and _LLM_CACHE.get(key) is None:
         _LLM_CACHE.pop(key, None)  # one more attempt: LLM wording varies between calls
-        got = _llm_summary(det_title, _plain(parts[0]) if parts else "", facts, aft[:5], source, key)
+        got = _llm_summary(det_title, _plain(parts[0]) if parts else "", facts, aft[:5], source, key, min_len)
     if got:
         _cache_put(conn, stable_key, got[0], got[1])
         return got
@@ -1656,6 +1762,169 @@ _SRC_NAMES = {"харківської міськради": "Харківська
               "мг «об'єктив»": "Об'єктив", "слобідський край": "Слобідський край"}
 
 
+_CHRON_FILLER_RE = re.compile(
+    r"^(?:уранці|вранці|зранку|сьогодні|у\s+середу|увечері|ввечері)?\s*,?\s*(?:\d{1,2}\s+(?:" + "|".join(MONTHS_GEN) + r"))?\s*(?:року)?\s*,?\s*",
+    re.I)
+_CHRON_FILLER2_RE = re.compile(
+    r"^(?:за\s+попередньою\s+інформацією|за\s+попередніми\s+даними|попередньо|наразі|станом\s+на\s+зараз|на\s+жаль|"
+    r"за\s+даними\s+[^,]{3,60}|як\s+повідом\w+[^,]{0,60}|черговий|на\s+цей\s+раз)\s*[,:]?\s*", re.I)
+_CHRON_RECAP2_RE = re.compile(
+    r"загалом\s+(?:наразі\s+)?відомо|наразі\s+відомо\s+про\s+\d+|станом\s+на\s+\S+\s+відомо|перші\s+влучання\s+зафіксували|"
+    r"$^", re.I)
+
+
+def _chron_fallback_sentence(line: str) -> str:
+    """Deterministic chronicle line: the first sentence only, without date/lead-in fillers."""
+    # split also after a time like "11:25." (the generic splitter keeps "12. " style abbreviations together)
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[А-ЯІЇЄҐA-Z«\"])", " ".join(line.split())) if x.strip()]
+    t = sents[0] if sents else line.strip()
+    t = re.sub(r"^На\s+цей\s+раз\s+", "", t, flags=re.I)
+    months = "|".join(MONTHS_GEN)
+    for _ in range(3):
+        t2 = _CHRON_FILLER2_RE.sub("", t)
+        if t2 == t:
+            break
+        t = t2
+    # "вранці 16 грудня", "уранці", "увечері 16 грудня", "у середу, 16 грудня" anywhere in the sentence
+    t = re.sub(r"(,?\s+)(?:уранці|вранці|зранку|увечері|ввечері|сьогодні|у\s+(?:понеділок|вівторок|середу|четвер|п'ятницю|п’ятницю|суботу|неділю))"
+               r"(?:\s*,?\s*\d{1,2}\s+(?:" + months + r"))?(?=\s|[,.])", "", t, flags=re.I)
+    t = re.sub(r"^(?:уранці|вранці|зранку|увечері|ввечері|сьогодні|у\s+(?:понеділок|вівторок|середу|четвер|п'ятницю|п’ятницю|суботу|неділю))"
+               r"\s*,?\s*(?:\d{1,2}\s+(?:" + months + r")\s*,?\s*)?", "", t, flags=re.I)
+    t = re.sub(r"\s+,", ",", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    if t:
+        t = t[0].upper() + t[1:]
+    if t and t[-1] not in ".!?":
+        t += "."
+    return t
+
+
+def _chron_numbers(t: str) -> set[str]:
+    return {x.lstrip("0") or "0" for x in re.findall(r"\d+", t)}
+
+
+def _chron_llm_polish(lines: list[dict], family: str) -> list[str] | None:
+    """One batched gpt-6.1-terra call: rewrite each chronicle line as one concise sentence.
+    Returns polished sentences aligned with lines, or None. Per-line post-check falls back individually."""
+    import os
+    if os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("WAVE_LLM", "1") == "0":
+        return None
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key or not lines:
+        if not key:
+            log.warning("chronicle: OPENAI_API_KEY is not set; using deterministic lines")
+        return None
+    src = "\n".join(f"{i + 1}. {c['dt'].astimezone(KYIV).strftime('%H:%M')} — {c['line']}" for i, c in enumerate(lines))
+    prompt = (
+        "Ти редактор новин. Перепиши кожен рядок хроніки одним стислим реченням українською: що сталося, де, які наслідки. "
+        "Не додавай час на початку, не додавай джерело в дужках, нічого не вигадуй і не змінюй числа, час чи район. "
+        "Прибери вступні слова на кшталт «Уранці 16 грудня», «За попередньою інформацією». "
+        "Поверни рівно стільки рядків, скільки подано, у форматі «N. речення», без markdown.\n\n" + src
+    )
+    try:
+        import urllib.request
+        payload = json.dumps({"model": LLM_MODEL, "messages": [{"role": "user", "content": prompt}]}).encode()
+        req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=payload, method="POST",
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode())
+        out = (data["choices"][0]["message"]["content"] or "").strip()
+    except Exception as exc:
+        log.warning("chronicle: LLM unavailable (%s); using deterministic lines", type(exc).__name__)
+        return None
+    got: dict[int, str] = {}
+    for ln in out.split("\n"):
+        m = re.match(r"^\s*(\d+)[.)]\s*(.+)$", ln.strip())
+        if m:
+            got[int(m.group(1))] = m.group(2).strip()
+    res = []
+    for i, c in enumerate(lines):
+        cand = got.get(i + 1, "")
+        fb = _chron_fallback_sentence(c["line"])
+        ok = bool(cand) and len(_sentences(cand)) == 1 and len(cand) <= max(260, len(c["line"]))
+        if ok:
+            allowed = _chron_numbers(c["line"]) | {c["dt"].astimezone(KYIV).strftime("%H"), c["dt"].astimezone(KYIV).strftime("%M")}
+            if not _chron_numbers(cand) <= {a.lstrip("0") or "0" for a in allowed}:
+                ok = False
+            ds_src = set(_districts_in(c["line"], family))
+            ds_new = set(_districts_in(cand, family))
+            if not ds_new <= ds_src:
+                ok = False
+            if ds_src and not ds_new:
+                ok = False
+        if not ok and cand:
+            log.warning("chronicle: LLM line %d rejected; using deterministic sentence", i + 1)
+        res.append(cand if ok else fb)
+    return res
+
+
+def _chron_day_total(pool: list[dict], d0: datetime, start: datetime) -> str:
+    """Latest day totals (dead / injured) reported by officials today."""
+    best = None
+    for d in pool:
+        dt = _item_dt(d)
+        if dt is None or not (d0 <= dt.astimezone(KYIV) < start + CHRONICLE_KEEP):
+            continue
+        blob = (d.get("title") or "") + ". " + (d.get("content_text") or "")
+        for sen in _sentences(blob):
+            if not re.search(r"загалом|внаслідок\s+(?:російського\s+|ворожого\s+)?(?:обстріл|атак)|наразі\s+відомо|кількість\s+(?:постраждалих|загиблих)", sen, re.I):
+                continue
+            dead = inj = None
+            m = re.search(r"загин\w*\s+(\d+)|(\d+)\s+(?:\w+\s+)?(?:людей\s+)?загин", sen, re.I)
+            mw = re.search(r"загинул[ио]\s+(двоє|троє|четверо|п'ятеро|п’ятеро|шестеро|семеро)", sen, re.I)
+            if m:
+                dead = int(m.group(1) or m.group(2))
+            elif mw:
+                dead = {"двоє": 2, "троє": 3, "четверо": 4, "п'ятеро": 5, "п’ятеро": 5, "шестеро": 6, "семеро": 7}[mw.group(1).lower()]
+            elif re.search(r"загинул[аи]\s+(?:одна\s+)?(?:людина|жінка|чоловік)", sen, re.I):
+                dead = 1
+            else:
+                mw2 = re.search(r"\b(двоє|троє|четверо|п'ятеро|п’ятеро)\s+(?:людей\s+)?загин", sen, re.I)
+                if mw2:
+                    dead = {"двоє": 2, "троє": 3, "четверо": 4, "п'ятеро": 5, "п’ятеро": 5}[mw2.group(1).lower()]
+            m = re.search(r"(\d+)\s+(?:\w+\s+)?(?:дістал\w+\s+поранен|отримали\s+поранен|поранен|постраждал)", sen, re.I)
+            if m:
+                inj = int(m.group(1))
+            if dead is None and inj is None:
+                continue
+            child = bool(re.search(r"серед\s+них\s*[-–—]\s*дитин|серед\s+поранених\s*[-–—]?\s*дитин", sen, re.I))
+            if best is not None:
+                dead = dead if dead is not None else best[1]
+                if best[1] is not None and dead is not None:
+                    dead = max(dead, best[1])
+                inj = inj if inj is not None else best[2]
+                if best[2] is not None and inj is not None:
+                    inj = max(inj, best[2])
+                child = child or best[3]
+            if best is None or dt >= best[0]:
+                best = (dt, dead, inj, child)
+            else:
+                best = (best[0], dead, inj, child)
+    if not best:
+        return ""
+    _dt, dead, inj, child = best
+    parts = []
+    if dead:
+        coll = {2: "двоє", 3: "троє", 4: "четверо", 5: "п'ятеро", 6: "шестеро", 7: "семеро"}.get(dead)
+        parts.append("загинула одна людина" if dead == 1 else "загинули " + (coll + " людей" if coll else f"{dead} людей"))
+    if inj:
+        parts.append(f"{inj} {_people_word(inj)} дістали поранень" if inj > 1 else "одна людина дістала поранення")
+    if not parts:
+        return ""
+    t = "Підсумок дня: " + ", ".join(parts)
+    if child and inj:
+        t += ", серед них — дитина"
+    return t + "."
+
+
+def _people_word(n: int) -> str:
+    if n % 10 == 1 and n % 100 != 11:
+        return "людина"
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return "людини"
+    return "людей"
+
+
 def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cfg: dict | None = None) -> dict | None:
     loc = now.astimezone(KYIV)
     day = loc.date()
@@ -1698,7 +1967,8 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
     cands = []
     for r in reps:
         line = _chron_line(r)
-        if not line or _CHRON_DAYTOTAL_RE.search(line) or _CHRON_CLARIFY_RE.search(line) or _CHRON_CLARIFY_RE.search(r.get("title") or ""):
+        if (not line or _CHRON_DAYTOTAL_RE.search(line) or _CHRON_CLARIFY_RE.search(line) or _CHRON_CLARIFY_RE.search(r.get("title") or "")
+                or _CHRON_RECAP2_RE.search(line)):
             continue  # pure clarification: used only to correct districts
         rep_ref = r
         ds = _districts_in(line, family)
@@ -1786,16 +2056,24 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
     if not kept:
         return None
 
+    polished: dict[int, str] = {}
+
     def render(cs):
         body = [f"<p>Хроніка обстрілів та надзвичайних подій за {day.day} {MONTHS_GEN[day.month - 1]} (00:00–20:00).</p>"]
-        body += [f"<p><strong>{c['dt'].astimezone(KYIV).strftime('%H:%M')}</strong> — {html.escape(c['line'])}"
-                 + (f" <em>({html.escape(c['src'])})</em>" if c["src"] else "") + "</p>" for c in cs]
+        for c in cs:
+            line = polished.get(id(c)) or _chron_fallback_sentence(c["line"])
+            src = c["src"] if c["src"] and not _MEDIA_NAMES_RE.search(c["src"]) else ""
+            body.append(f"<p><strong>{c['dt'].astimezone(KYIV).strftime('%H:%M')}</strong> — {html.escape(line)}"
+                        + (f" <em>({html.escape(src)})</em>" if src else "") + "</p>")
+        total = _chron_day_total(pool, d0, start)
+        if total:
+            body.append(f"<p>{html.escape(total)}</p>")
         b = "\n".join(body)
         return b, " ".join(re.sub(r"<[^>]+>", " ", b).split())
 
     cs = kept
     b, text = render(cs)
-    if len(text) < 2600:
+    if False:
         for c in cs:
             if len(text) >= 2600:
                 break
@@ -1813,6 +2091,11 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
             drop.add(i)
             b, text = render([c for j, c in enumerate(cs) if j not in drop])
         cs = [c for j, c in enumerate(cs) if j not in drop]
+    got = _chron_llm_polish(cs, family)
+    if got:
+        for c, g in zip(cs, got):
+            polished[id(c)] = g
+        b, text = render(cs)
     title = f"Обстріли {CHRONICLE_REGION[region]} {day.day} {MONTHS_GEN[day.month - 1]}: хроніка дня"
     link = f"{SITE}/{region}/chronicle/{day.isoformat()}"
     row = _synthetic_row(title, link, start, b, text, "", "", "", 0, "high", "chronicle")
@@ -1935,13 +2218,39 @@ def wave_pool(local: list[dict], peer: list[dict]) -> list[dict]:
 SUMMARY_STALE = timedelta(hours=2)  # a summary older than this is not emitted again (sites' window)
 
 
+def _published_summaries(repo_root: Path | None, region: str) -> dict[str, dict]:
+    """Summary items already present in the published feed of this region, keyed by link.
+    An emitted summary keeps exactly its published text (sites may already have imported it)."""
+    out: dict[str, dict] = {}
+    if repo_root is None:
+        return out
+    path = Path(repo_root) / region / "news_feed.xml"
+    if not path.exists():
+        return out
+    try:
+        import xml.etree.ElementTree as ET
+        root = ET.parse(path).getroot()
+    except Exception:
+        return out
+    for it in root.iter("item"):
+        link = (it.findtext("link") or "").strip()
+        if "/summary" not in link:
+            continue
+        body = it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
+        enc = it.find("enclosure")
+        out[link] = {"title": it.findtext("title") or "", "body": body,
+                     "lead": enc.get("url") if enc is not None else ""}
+    return out
+
+
 def summaries_for(family: str, region: str, waves: list[list[dict]], now: datetime, conn=None,
-                  cfg: dict | None = None) -> list[dict]:
+                  cfg: dict | None = None, repo_root: Path | None = None) -> list[dict]:
     """One summary per wave. A second one only if, after the first, the wave gained a new district
     or a new casualty / death figure. Links: .../summary and, only then, .../summary-2."""
     rows = []
     if region not in SUMMARY_FEEDS:
         return rows
+    published = _published_summaries(repo_root, region)
     for w in waves:
         wid = wave_id_for(family, w)
         sched = summary_schedule(w)
@@ -1964,9 +2273,23 @@ def summaries_for(family: str, region: str, waves: list[list[dict]], now: dateti
         for emit_at, part, idx in chosen:
             if now < emit_at or now - emit_at > min(SUMMARY_KEEP, SUMMARY_STALE):
                 continue
+            link = f"{SITE}/wave/{wid}/summary" + ("" if idx == 1 else "-2")
+            prev = published.get(link)
+            if prev and prev["body"]:
+                text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", prev["body"])).split())
+                row = _synthetic_row(prev["title"], link, emit_at, prev["body"], text, prev["lead"], "", "", 0,
+                                     "high", "summary")
+                imgs = []
+                for u in ([prev["lead"]] if prev["lead"] else []) + re.findall(r'<img[^>]+src="([^"]+)"', prev["body"]):
+                    if u not in imgs:
+                        imgs.append(u)
+                row["images_json"] = json.dumps(imgs)
+                row["images"] = imgs
+                row["frozen"] = True
+                rows.append(row)
+                continue
             title, body = build_summary(family, part, conn)
             text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
-            link = f"{SITE}/wave/{wid}/summary" + ("" if idx == 1 else "-2")
             row = _synthetic_row(title, link, emit_at, body, text, "", "", "", 0, "high", "summary")
             rows.append(_finish_row(row, part, cfg or {}, region))
     return rows
@@ -1983,7 +2306,7 @@ def apply_waves_and_chronicle(conn, cfg: dict, repo_root: Path, rows: list, now:
     out = list(rows)
     pool = [d for d in wave_pool(local, peer) if _item_dt(d) <= now + timedelta(minutes=5)]
     waves = split_waves(dedupe_reports(pool))
-    front = summaries_for(family, region, waves, now, conn, cfg)
+    front = summaries_for(family, region, waves, now, conn, cfg, repo_root)
     if front:
         stats["wave_summaries"] = len(front)
     if region in CHRONICLE_FEEDS:
