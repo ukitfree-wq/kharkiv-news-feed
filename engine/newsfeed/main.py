@@ -1348,6 +1348,40 @@ def main(argv: list[str] | None = None) -> int:
                 stats["vc_restored_orphans"] = _restored
         except Exception as exc:  # never stop the feed
             log.error("orphan restore failed: %s", exc)
+    # Mirror copies (16.12.2026): when official channels post the same text, keep the primary
+    # source (OVA / its head / mayor / city council) rather than a district re-poster
+    # (newsfeed/source_preference.py). A promoted primary copy must pass the length rules.
+    if any((f.get("type") or "") == "telegram" for f in feeds):
+        try:
+            from newsfeed import source_preference as _sp
+            from newsfeed.min_length import (is_telegram_row as _is_tg, min_length_reason as _mlr,
+                                             row_min_chars as _rmc,
+                                             telegram_min_length_reason as _tmlr)
+
+            _region = str(cfg.get("region_id") or "").lower()
+            _min_body = int(output_cfg.get("min_body_chars") or 0) if output_cfg else 0
+            _tg_min = int(output_cfg.get("telegram_min_body_chars") or 0) if output_cfg else 0
+            _tg_by = channel_min_chars(feeds, _tg_min) if _tg_min > 0 else None
+
+            def _can_promote(p, _conn=conn):
+                full = _conn.execute("SELECT * FROM articles WHERE id = ?", (int(p["id"]),)).fetchone()
+                if full is None:
+                    return False
+                full = dict(full)
+                html, text = full.get("content_html") or "", full.get("content_text") or ""
+                title = full.get("title") or ""
+                if _min_body > 0 and _mlr(title, html, text, _min_body):
+                    return False
+                if _tg_min > 0 and _is_tg(full) and _tmlr(title, html, text, _rmc(full, _tg_min, _tg_by), _min_body):
+                    return False
+                return True
+
+            _mirror = _sp.prefer_primary_source(conn, _region, can_promote=_can_promote)
+            _mirror += _sp.drop_kupyansk_offtopic_mirrors(conn, _region)
+            if _mirror:
+                stats["mirror_reposter_dropped"] = len(_mirror)
+        except Exception as exc:  # never stop the feed
+            log.error("mirror source preference failed: %s", exc)
     rows = _candidates()
     # Stories stored before attachment scanning: scan the ones in the feed once.
     for _ in range(3):

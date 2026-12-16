@@ -89,7 +89,8 @@ def _hours(a, b) -> float | None:
     return abs((da - db).total_seconds()) / 3600.0
 
 
-def prefer_primary_source(conn, region: str, window_hours: float = MIRROR_WINDOW_HOURS) -> list[tuple]:
+def prefer_primary_source(conn, region: str, window_hours: float = MIRROR_WINDOW_HOURS,
+                          can_promote=None) -> list[tuple]:
     """Drop re-poster copies of posts that a primary source also posted.
 
     Returns [(id, source_url, primary_id)] of the copies left out."""
@@ -110,6 +111,10 @@ def prefer_primary_source(conn, region: str, window_hours: float = MIRROR_WINDOW
     for r in rows:
         by_title.setdefault(r["title_norm"], []).append(r)
     dropped = []
+
+    def promotable(p) -> bool:
+        return can_promote is None or bool(can_promote(p))
+
     for group in by_title.values():
         if len(group) < 2:
             continue
@@ -133,7 +138,8 @@ def prefer_primary_source(conn, region: str, window_hours: float = MIRROR_WINDOW
             p = near[0]
             if st in LIVE:
                 swap = (p["extraction_status"] or "").startswith("duplicate_") and \
-                    int(p["dup_of"] or 0) == int(m["id"]) and not int(p["ever_published"] or 0)
+                    int(p["dup_of"] or 0) == int(m["id"]) and not int(p["ever_published"] or 0) and \
+                    promotable(p)
                 conn.execute(
                     "UPDATE articles SET extraction_status = 'duplicate_title', skip_reason = ?, dup_of = ? "
                     "WHERE id = ?", (REASON, int(p["id"]), int(m["id"])))
@@ -154,6 +160,72 @@ def prefer_primary_source(conn, region: str, window_hours: float = MIRROR_WINDOW
             dropped.append((int(m["id"]), m["source_url"], int(p["id"])))
             log.info("mirror copy of %s left out (%s): %s", p["source_url"], m["source_url"],
                      (m["title"] or "")[:80])
+    if dropped:
+        conn.commit()
+    return dropped
+
+
+def _norm_text(t: str) -> str:
+    t = re.sub(r"джерело\s*:.*$", " ", t or "", flags=re.IGNORECASE | re.MULTILINE)
+    return " ".join(re.findall(r"\w+", t.lower().replace("’", "'")))
+
+
+def _near_identical(a: str, b: str) -> bool:
+    from difflib import SequenceMatcher
+
+    a, b = _norm_text(a), _norm_text(b)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    return SequenceMatcher(None, a, b).ratio() >= 0.92
+
+
+def drop_kupyansk_offtopic_mirrors(conn, region: str, window_hours: float = MIRROR_WINDOW_HOURS) -> list[tuple]:
+    """kupyansk_rva posts that are not about the Kupiansk district (e.g. strikes on Kharkiv city
+    districts) and whose text is near-identical to a post of a primary source (OVA / its head /
+    mayor / city council) within the window are left out as duplicates of that primary copy."""
+    region = (region or "").lower()
+    if region != "kharkiv-primary":
+        return []
+    rows = [dict(r) for r in conn.execute(
+        """
+        SELECT id, feed_id, source_url, title, title_norm, content_text, published_at,
+               extraction_status, skip_reason, dup_of, COALESCE(ever_published, 0) AS ever_published
+        FROM articles
+        WHERE datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)
+        """,
+        (f"-{int(LOOKBACK_HOURS * 60)} minutes",),
+    )]
+    primaries = [g for g in rows if source_rank(region, g["feed_id"]) == RANK_PRIMARY]
+    dropped = []
+    for m in rows:
+        if (m["feed_id"] or "") != KUPIANSK_RVA or (m["extraction_status"] or "") not in LIVE:
+            continue
+        text = f"{m['title'] or ''} {m['content_text'] or ''}"
+        if _KUPIANSK_RE.search(text):
+            continue  # about Kupiansk district: its own news
+        best = None
+        for p in primaries:
+            gap = _hours(p["published_at"], m["published_at"])
+            if gap is None or gap > window_hours:
+                continue
+            same_title = bool(m["title_norm"]) and p["title_norm"] == m["title_norm"]
+            if same_title or _near_identical(m["content_text"] or m["title"] or "",
+                                             p["content_text"] or p["title"] or ""):
+                key = (0 if (p["extraction_status"] or "") in LIVE else 1,
+                       0 if int(p["ever_published"] or 0) else 1, str(p["published_at"] or ""))
+                if best is None or key < best[0]:
+                    best = (key, p)
+        if best is None:
+            continue
+        p = best[1]
+        conn.execute(
+            "UPDATE articles SET extraction_status = 'duplicate_title', skip_reason = ?, dup_of = ? WHERE id = ?",
+            ("duplicate_title", int(p["id"]), int(m["id"])))
+        dropped.append((int(m["id"]), m["source_url"], int(p["id"])))
+        log.info("kupyansk_rva re-post of %s left out (%s): %s", p["source_url"], m["source_url"],
+                 (m["title"] or "")[:80])
     if dropped:
         conn.commit()
     return dropped
