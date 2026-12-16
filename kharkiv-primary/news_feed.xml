@@ -10,10 +10,26 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 10:01:49 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 10:05:30 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>В Індустріальному районі ще один ворожий «шахед» влучив у багатоповерховий будинок</title>
+<link>https://t.me/citykharkivua/99288</link>
+<guid isPermaLink="true">https://t.me/citykharkivua/99288</guid>
+<pubDate>Wed, 16 Dec 2026 10:01:51 +0000</pubDate>
+<dc:creator>Telegram-канал Харківської міської ради</dc:creator>
+<source url="https://t.me/citykharkivua/99288">Telegram-канал Харківської міської ради</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<category>без фото</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p>В Індустріальному районі ще один ворожий «шахед» влучив у багатоповерховий будинок. За попередньою інформацією, обвалилися горішні поверхи, пожежа.</p>
+<p>Джерело: <a href="https://t.me/citykharkivua/99288">Telegram-канал Харківської міської ради</a></p>]]></description>
+<content:encoded><![CDATA[<p>В Індустріальному районі ще один ворожий «шахед» влучив у багатоповерховий будинок. За попередньою інформацією, обвалилися горішні поверхи, пожежа.</p>
+<p>Джерело: <a href="https://t.me/citykharkivua/99288">Telegram-канал Харківської міської ради</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Харківщина розширює коло європейських партнерів</title>
 <link>https://t.me/oblrada_kh/16673</link>
