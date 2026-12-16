@@ -3,13 +3,14 @@
     xmlns:content="http://purl.org/rss/1.0/modules/content/"
     xmlns:media="http://search.yahoo.com/mrss/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:nf="https://ukitfree-wq.github.io/kharkiv-news-feed/ns"
     xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Харків — агреговані новини</title>
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:30:49 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:33:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -22,6 +23,7 @@
 <source url="https://dumka.media/ukr/war/1797403519-zsu-vidbili-p-yat-rosiyskih-atak-na-harkivshchini-de-trivali-boyi">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg"/></p>
 <div>
 <p>Минулої доби на Харківщині українські захисники відбили п'ять атак російських військ.</p>
@@ -49,6 +51,7 @@
 <source url="https://objectiv.tv/uk/objectively/2026/12/16/raketami-vdarili-rosiyani-po-harkovu-vrantsi-terehov">МГ «Обʼєктив»</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg"/></p>
 <div><p><em><span><span>Вранці 16 грудня в Харкові почали лунати вибухи. Мер Ігор Терехов підтвердив ракетні удари по місту. </span></span></em></p><p><span><span>Перші вибухи пролунали у Харкові близько 08:30. Незабаром міський голова написав, що ворог атакував обласний центр двома ракетами.</span></span></p><p><span><span>“Двома ракетами ворог щойно атакував Київський район”, – </span></span><a href="https://t.me/ihor_terekhov/5201"><span><span>уточнив</span></span></a><span><span> Терехов.</span></span></p><p><span><span>Наслідки “прильотів” ще встановлюють.</span></span></p><p><span><span>Зазначимо, до цього Повітряні сили ЗСУ інформували про швидкісні цілі на Харків. Моніторингові ТГ-канали повідомляють про нові ракети, що летять у бік міста. Новина доповнюватиметься.</span></span></p></div>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/8570ef8914d348b96718.jpg"/></p>
@@ -66,6 +69,7 @@
 <source url="https://atn.ua/ukraine/pozhezhi-na-kharkivshchyni-u-chuhuivskomu-rajoni-pid-chas-hasinnia-vohniu-vyiavyly-tilo-liudyny-533764">АТН</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_07-38-30.jpg"/></p>
 <div>
 <p>Протягом доби на Харківщині виникли дві побутові пожежі у житловому секторі, одна людина загинула.</p>
@@ -97,6 +101,7 @@
 <source url="https://objectiv.tv/uk/objectively/2026/12/16/isw-pivnich-harkivshhini-mozhut-zalishiti-soldati-rf-shhob-poyihati-do-kaliningrada">МГ «Обʼєктив»</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b93ceed42d77412dca54.png"/></p>
 <div><p><em><span><span>В Інституті вивчення війни (ISW) </span></span><a href="https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-15-2026/"><span><span>прокоментували</span></span></a><span><span> плани РФ щодо збільшення кількості військ у Калінінградській області. </span></span></em></p><p><span><span>Аналітики зазначили: після пресконференції російського диктатора Володимира Путіна, яку він провів 10 грудня, все частіше почали з’являтися повідомлення про передислокацію важких транспортних літаків до Калінінградської області.</span></span></p><p><span><span>“Головне управління військової розвідки України (ГУР) також повідомило, що російські військові мають намір створити в Калінінградській області загальновійськову армію чисельністю понад 40 тисяч військовослужбовців”, – передають експерти.</span></span></p><p><span><span>Однак “зайвих” або незадіяних 40 тисяч військових у РФ наразі немає. Тому, на думку аналітиків, щоб наростити сили в Калінінграді – Путіну доведеться вивести солдатів з України. Ймовірно, частина окупантів покинуть північ Сумської та Харківської областей, передбачають у ISW. Однак, поки що в Інституті вивчення війни не помітили подібних дій з боку ЗС РФ.</span></span></p><p><span><span>Тим часом Сотницький Козачок на півночі Харківщини звільнили ЗСУ. Про це </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/15/sotnitskij-kozachok-na-pivnochi-harkivshhini-zvilnili-zsu-deepstate/"><span><span>повідомляли</span></span></a><span><span> 15 грудня аналітики проєкту DeepState.</span></span></p></div>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b93ceed42d77412dca54.png"/></p>
@@ -114,6 +119,7 @@
 <source url="https://objectiv.tv/uk/objectively/2026/12/16/novini-harkova-16-grudnya-2026-roku-golovne-za-den">МГ «Обʼєктив»</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/f89d0b4fc7574cdef0f3.webp"/></p>
 <div><p><em><span><span>Основні новини доби – у хроніці МГ «Об’єктив»: як минула ніч.</span></span></em></p><h4><span><span>07:15</span></span></h4><h2><span><span>Вночі та вранці безпілотники кружляли над Харківщиною</span></span></h2><p><span><span>О 00:58 Повітряні сили ЗСУ </span></span><a href="https://t.me/kpszsu/105392"><span><span>написали</span></span></a><span><span> про ударний безпілотник, який летів на Харків із півночі.</span></span></p>
 
@@ -147,6 +153,7 @@
 <source url="https://objectiv.tv/uk/objectively/2026/12/15/vibuhi-znovu-u-harkovi-rosiyani-atakuyut-misto-bpla-i-kabami-15-grudnya">МГ «Обʼєктив»</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/b9bf3672c556ba6e395a.jpg"/></p>
 <div><p><em><span><span>Росіяни знову 15 грудня вдарили по Харкову БпЛА, і за кілька хвилин – КАБами.</span></span></em></p><p><span><span>У Харкові о 22:30 вдруге за день пролунав вибух.</span></span></p><p><span><span>“Зафіксовано удар ворожим дроном Салтівського району. Наслідки поразки уточнюємо”, – </span></span><a href="https://t.me/ihor_terekhov/5195"><span><span>повідомив</span></span></a><span><span> мер Ігор Терехов.</span></span></p><p><span><span>За пів години гримнуло знову. І Терехов </span></span><a href="https://t.me/ihor_terekhov/5196"><span><span>повідомив</span></span></a><span><span>, що росіяни вдарили бойовим дроном тепер уже по Київському району.</span></span></p><p><span><span>Однак о 23:15 пролунав новий, потужніший вибух.</span></span></p><p><span><span>“</span></span>Удар прийшовся у район житлової забудови. Є інформація про постраждалих – їхній стан та кількість уточнюється. <span data-source-revision="1"><span data-source-revision="1">Ворог завдав удару КАБами по Київському району міста. Можливі повторні удари – будьте обережні</span></span>“, — повідомив міський голова.</p>
 
@@ -172,6 +179,7 @@
 <source url="https://nakypilo.ua/novyny/okupanty-skynuly-aviabomby-na-kharkiv-shcho-vidomo">Накипіло</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://nakypilo.ua/wp-content/uploads/2024/02/alert1-1024x324.png"/></p>
 <div>
 <p>Увечері 15 грудня російський дрон <a href="https://t.me/ihor_terekhov/5197">атакував Харків, влучивши</a> у район житлової забудови в Київському районі. Згодом росіяни <a href="https://t.me/ihor_terekhov/5198">завдали</a> удару керованими авіабомбами, повідомив міський голова Ігор Терехов.</p>
@@ -195,6 +203,7 @@
 <source url="https://dumka.media/ukr/sport/1797321015-pobachennya-u-rizdvyanomu-londoni-yak-futbolist-iz-harkivshchini-proviv-vihidniy-iz-kohanoyu">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/i/m/image_146_512x290.jpg"/></p>
 <div>
 <p>Футболіст з Харківщини Михайло Мудрик, який продовжує відновлюватися після травми, провів вечір зі своєю дівчиною Джордин Джонс у Лондоні.</p>
@@ -256,6 +265,7 @@
 <source url="https://objectiv.tv/uk/objectively/2026/12/15/virok-vitsemeru-harkova-j-ale-u-bezplatnomu-proyizdi-pidsumki-15-grudnya">МГ «Обʼєктив»</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/edd97ae56246179d4bdc.webp"/></p>
 <div><div><div><p><em>Три роки умовно за смертельну ДТП – Шевченківський райсуд ухвалив вирок віцемеру Харкова Івану Кузнєцову. У ХОВА визначилися з безкоштовними маршрутами на Харківщині – передмістя поки платить. «Об’єктив» нагадує головні новини 15 грудня.</em></p><h2><a href="https://www.objectiv.tv/uk/objectively/2026/12/14/smertelna-dtp-za-uchastyu-vitse-mera-harkova-sud-pom-yakshiv-pokarannya/">Вирок віцемеру Харкова за смертельну ДТП</a></h2><p>Шевченківський райсуд дав Івану Кузнєцову три роки умовно, повідомляє ХАЦ. Нагадаємо, аварія сталася 28 травня. Кузнєцов не надав перевагу в русі мотоциклісту. Внаслідок зіткнення той загинув – помер у кареті «швидкої». Судді у вироку послалися на пом’якшувальні обставини, серед яких каяття Кузнєцова, його участь в обороні України, наявність бойових нагород і письмова позитивна характеристика від Терехова. Також віцемер добровільно відшкодував заподіяну матеріальну та моральну шкоду батькам загиблого. Прав Кузнєцова не позбавили, а автівку, на якій він скоїв ДТП, повернули.</p>
 
@@ -281,6 +291,7 @@
 <source url="https://dumka.media/ukr/sport/1797320441-vorotar-iz-harkivshchini-zalishivsya-bez-uvagi-zhurnalistiv-yak-mourinyu-pidtrimav-lunina">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/2/9/29540_1_large_512x290_1_512x290.jpg"/></p>
 <div>
 <p>Колишній український голкіпер Ігор Шуховцев висловився про виступ воротаря з Харківщини Андрія Луніна у матчі мадридського "Реала" проти "Барселони" у межах десятого туру чемпіонату Іспанії.<br/><br/>
@@ -318,6 +329,7 @@
 <source url="https://atn.ua/ukraine/rosiiany-atakuvaly-kharkiv-ta-oblast-p-iatero-postrazhdalykh-sered-nykh-desiatyrichna-divchynka-533757">АТН</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/frahment-bpla-1024x635.jpg"/></p>
 <div>
 <p>15 грудня внаслідок російських ударів по Харкову та області постраждали п’ятеро людей, серед яких десятирічна дівчинка. Пошкоджено житлові будинки, адміністративну будівлю та транспортні засоби.</p>
@@ -353,6 +365,7 @@
 <source url="https://mykharkov.info/news/harkiv-15-grudnya-udar-po-kyyivskomu-rajonu-bezoplatnyj-proyizd-18423.html">Мій Харків</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://mykharkov.info/wp-content/uploads/2026/08/4-1-1280x720.webp"/></p><div><figure><div></div></figure><p><strong>Дрон ударив по Київському району Харкова: постраждали двоє людей, серед них дитина.</strong></p><p><b>Удар по Київському району.</b> Про двох постраждалих повідомив Терехов. У 10-річної дитини гостра реакція на стрес.</p><p><b>Повернення з полону.</b> Додому повернувся 51 мешканець Харківщини. Загалом Україна повернула 500 військових.</p><div><a href="https://t.me/+4P9ChlVSQ9FiNDVi"> <span> <b>Повідомляємо про небезпеку - у Telegram.</b> <span>головне за день тут</span> </span> <span>Підписатись</span> </a></div><p><b>Безоплатний проїзд.</b> Програма <a href="https://mykharkov.info/news/na-harkivshhyni-zatverdyly-mehanizm-bezkoshtovnogo-proyizdu-programa-ohopyt-65-marshrutiv-oblasti-ta-transport-harkova-17676.html">«Державні маршрути підтримки» запрацювала</a> у чотирьох містах області, а в Дергачівській громаді 15 грудня її не запустили. В одному з міст перевізники відмовляються від безоплатного проїзду через брак грошей.</p><p><b>Фронт.</b> За даними DeepState, Сили оборони звільнили Сотницький Козачок. Водночас Трегубов повідомив, що росіяни після паузи активізували штурми.</p><div><a href="https://mykharkov.info/tag/golovni-novyny-harkova">#головні новини харкова</a> <a href="https://mykharkov.info/tag/dajdzhest">#дайджест</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="352557"><span>Корисно?</span></div></div></div>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://mykharkov.info/wp-content/uploads/2026/08/4-1-1280x720.webp"/></p><div><figure><div></div></figure><p><strong>Дрон ударив по Київському району Харкова: постраждали двоє людей, серед них дитина.</strong></p><p><b>Удар по Київському району.</b> Про двох постраждалих повідомив Терехов. У 10-річної дитини гостра реакція на стрес.</p><p><b>Повернення з полону.</b> Додому повернувся 51 мешканець Харківщини. Загалом Україна повернула 500 військових.</p><div><a href="https://t.me/+4P9ChlVSQ9FiNDVi"> <span> <b>Повідомляємо про небезпеку - у Telegram.</b> <span>головне за день тут</span> </span> <span>Підписатись</span> </a></div><p><b>Безоплатний проїзд.</b> Програма <a href="https://mykharkov.info/news/na-harkivshhyni-zatverdyly-mehanizm-bezkoshtovnogo-proyizdu-programa-ohopyt-65-marshrutiv-oblasti-ta-transport-harkova-17676.html">«Державні маршрути підтримки» запрацювала</a> у чотирьох містах області, а в Дергачівській громаді 15 грудня її не запустили. В одному з міст перевізники відмовляються від безоплатного проїзду через брак грошей.</p><p><b>Фронт.</b> За даними DeepState, Сили оборони звільнили Сотницький Козачок. Водночас Трегубов повідомив, що росіяни після паузи активізували штурми.</p><div><a href="https://mykharkov.info/tag/golovni-novyny-harkova">#головні новини харкова</a> <a href="https://mykharkov.info/tag/dajdzhest">#дайджест</a></div><div><div><span>Підсумувати:</span></div><div data-post-id="352557"><span>Корисно?</span></div></div></div>]]></content:encoded>
 <enclosure url="https://mykharkov.info/wp-content/uploads/2026/08/4-1-1280x720.webp" type="image/webp" length="0"/>
@@ -368,6 +381,7 @@
 <source url="https://nakypilo.ua/novyny/na-kharkivshchyni-deshevshaie-palne-naibilshe-dyzel">Накипіло</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://nakypilo.ua/wp-content/uploads/2024/07/dsc_6169.jpg"/></p>
 <div>
 <p>15 грудня середня ціна дизельного пального на Харківщині знизилася до 91,88 гривні за літр. Бензин і автогаз також подешевшали, свідчать <a href="https://index.minfin.com.ua/ua/markets/fuel/reg/harkovskaya/?utm_source=chatgpt.com">дані «Мінфіну»</a>, який <a href="https://index.minfin.com.ua/ua/markets/fuel/reg/harkovskaya/">посилається</a> на консалтингову групу «А-95».</p>
@@ -393,6 +407,7 @@
 <source url="https://atn.ua/ukraine/rosiiany-skynuly-chotyry-aviabomby-na-selo-na-kharkivshchyni-de-zalyshaiutsia-lyshe-p-iat-zhyteliv-533730">АТН</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/kab.jpg"/></p>
 <div>
 <p>15 грудня російська авіація завдала ударів чотирма керованими авіабомбами по селу Одноробівка Золочівської громади Харківської області. Обійшлося без постраждалих.</p>
@@ -424,6 +439,7 @@
 <source url="https://dumka.media/ukr/suspilstvo/1797321796-u-harkovi-hochut-zaprovaditi-tihu-godinu-ta-zaboroniti-guchniy-remont">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/e/_ekrana_2026_12_15_100123_512x290.jpg"/></p>
 <div>
 <p>У Харкові пропонують запровадити нові обмеження на шум у житлових будинках.</p>
@@ -483,6 +499,7 @@
 <source url="https://2day.kh.ua/ua/kharkow/pid-chas-poryatunku-pobratyma-zahynuv-artyleryst-iz-kharkivskoyi-oblasti">Харків Тудей</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/7a5b0753bcc35e68c34e.jpg"/></p>
 <div>
 <div> <div>
@@ -518,6 +535,7 @@
 <source url="https://slk.kh.ua/news/ekonomika/agrarii-harkivsini-otrimaut-do-4700-grn-za-gektar-zemli-z-fortifikaciami.html">Слобідський край</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/80/78/32bc7c19aa158c69a4723db2c4498b8a_w694h0.png"/></p><div>
 <div>
  Сільськогосподарські землі з фортифікаційними спорудами / Ілюстрація, створена за допомогою ШІ
@@ -553,6 +571,7 @@
 <source url="https://dumka.media/ukr/suspilstvo/1797320106-moroz-posilitsya-yakoyu-bude-pogoda-v-harkovi-u-seredu-16-grudnya">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/9/3/939121911_1104603_512x290.jpg"/></p>
 <div>
 <p>У середу, 16 грудня, у Харкові температура повітря опуститься до -8°, опадів не прогнозують.</p>
@@ -589,6 +608,7 @@
 <source url="https://dumka.media/ukr/war/1797350356-stalo-vidomo-kudi-vluchiv-rosiyskiy-dron-u-kiyivskomu-rayoni-harkova">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/_/____8682_512x290.jpg"/></p>
 <div>
 <p>У Київському районі Харкова російський БпЛА влучив у дерево неподалік проїзної частини.</p>
@@ -620,6 +640,7 @@
 <source url="https://slk.kh.ua/oblast-online/malinivka/ak-u-malinivskij-gromadi-zberigaut-kulturnij-prostir.html">Слобідський край</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/59/44/1ad698397143455596d8b9db0197b22e_w694h0.jpg"/></p><div>
 <div>
  Святкування Дня вишиванки
@@ -760,6 +781,7 @@
 <source url="https://dumka.media/ukr/war/1797349679-vnaslidok-udaru-po-harkovu-10-richna-ditina-zaznala-gostroyi-reaktsiyi-na-stres">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/1/_1__506_512x290.jpg"/></p>
 <div>
 <p>У Харкові внаслідок ворожої атаки 10-річна дитина зазнала гострої реакції на стрес.</p>
@@ -791,6 +813,7 @@
 <source url="https://slk.kh.ua/oblast-online/borova/ak-vizivae-borivska-gromada-miznarodna-dopomoga-ta-evakuacia-z-vijskovimi.html">Слобідський край</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/26/59/633acb77e4d047eb4844831fe8e63de2_w694h0.jpeg"/></p><div>
 <div>
  Борівську громаду постійно підтримують понад 10 міжнародних фондів / Фото: Борівська СВА
@@ -852,6 +875,7 @@
 <source url="https://infocity.kharkiv.ua/tv-proekty/nalahodyty-vlasne-vyrobnytstvo-betonu-kharkiv-rozhliadaie-mozhlyvosti-spivpratsi">&quot;Інфосіті&quot; - інформаційно-аналітичний портал</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/vlcsnap-2026-12-15-15h07m00s506-1110x624.png"/></p>
 
 <p>https://www.youtube.com/watch?v=MPmN8EbOiFA</p>
@@ -899,6 +923,7 @@
 <source url="https://dumka.media/ukr/war/1797347715-na-harkivshchini-rosiyan-vibili-z-sela-yake-perebuvalo-v-okupatsiyi-z-2024-roku-deep-state">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/_/____6894_512x290_2_512x290.jpg"/></p>
 <div>
 <p>На Харківщині бійці Сил оборони України деокупували село Сотницький Козачок на кордоні з росією.</p>
@@ -931,6 +956,7 @@
 <source url="https://2day.kh.ua/ua/kharkow/skilky-lyudey-ofitsiyno-pratsyuyut-na-kharkivshchyni">Харків Тудей</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/7268c43c6194572afec0.jpg"/></p>
 <div>
 <div> <div>
@@ -969,6 +995,7 @@
 <source url="https://dumka.media/ukr/sport/1797347210-harkivski-politseyski-pidkorili-kubok-ukrayini-z-girovogo-sportu">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/p/h/photo_2026_12_15_17_02_16_512x290.jpg"/></p>
 <div>
 <p>Представники поліції Харківщини вибороли призові місця на Кубку України з гирьового спорту.</p>
@@ -1018,6 +1045,7 @@
 <source url="https://dumka.media/ukr/war/1797346199-zahisniki-pokazali-yak-na-vovchanskomu-napryamku-vistezhili-avto-rosiyan-u-lisi">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/s/c/screenshot_2_317_512x290.jpg"/></p>
 <div>
 <p>На Вовчанському напрямку "літня" сітка під снігом не врятувала автомобіль росіян у лісі.</p>
@@ -1055,6 +1083,7 @@
 <source url="https://dumka.media/ukr/ekonomika/1797320493-eksport-harkivshchini-mayzhe-vdvichi-perevishchiv-import">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/k/_kordon_10_512x290.jpg"/></p>
 <div>
 <p>У листопаді 2026 року зовнішньоторговельний оборот Харківщини зріс майже на $19 млн порівняно з аналогічним місяцем минулого року.</p>
@@ -1092,6 +1121,7 @@
 <source url="https://slk.kh.ua/oblast-online/harkiv/zabrudnenna-povitra-v-harkovi-rezultati-zamiriv-7-12-grudna.html">Слобідський край</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png"/></p><div>
 <div>
  У Харкові виміряли рівень забруднення повітря / Фото: Слобідський край
@@ -1146,6 +1176,7 @@
 <source url="https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vidznachyly-peremozhtsiv-ta-pryzeriv-kubka-ukrainy-z-karate-foto">&quot;Інфосіті&quot; - інформаційно-аналітичний портал</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<figure><img alt="У Харкові відзначили переможців Кубка України з карате " src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946818101_18660242980061276_2667924652031436202_n-2048x1363.jpg"/></figure>
 <p>Сьогодні, 15 грудня, директор Департаменту у справах сім’ї, молоді та спорту Олександр Власенко відзначив переможців і призерів Кубка України з карате JKS 2026. Про це повідомляє <a href="https://izvestia.kharkov.ua/">Iнфосiтi</a>.</p>
 <p>На змаганнях харківські спортсмени вибороли 43 медалі та посіли ІІ загальнокомандне місце.</p>
