@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 11:11:04 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 11:16:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -874,43 +874,6 @@
 <enclosure url="https://www.slk.kh.ua/storage_cache/80/78/32bc7c19aa158c69a4723db2c4498b8a_w694h0.png" type="image/png" length="0"/>
 <media:thumbnail url="https://www.slk.kh.ua/storage_cache/80/78/32bc7c19aa158c69a4723db2c4498b8a_w694h0.png"/>
 <media:content url="https://www.slk.kh.ua/storage_cache/80/78/32bc7c19aa158c69a4723db2c4498b8a_w694h0.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Мороз посилиться: якою буде погода в Харкові у середу 16 грудня</title>
-<link>https://dumka.media/ukr/suspilstvo/1797320106-moroz-posilitsya-yakoyu-bude-pogoda-v-harkovi-u-seredu-16-grudnya</link>
-<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797320106-moroz-posilitsya-yakoyu-bude-pogoda-v-harkovi-u-seredu-16-grudnya</guid>
-<pubDate>Tue, 15 Dec 2026 16:00:00 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/suspilstvo/1797320106-moroz-posilitsya-yakoyu-bude-pogoda-v-harkovi-u-seredu-16-grudnya">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/9/3/939121911_1104603_512x290.jpg"/></p>
-<div>
-<p>У середу, 16 грудня, у Харкові температура повітря опуститься до -8°, опадів не прогнозують.</p>
-<p>Про це повідомляє портал "Синоптик", передає "Думка".</p>
-<p>За прогнозом синоптиків, протягом дня небо буде вкрите хмарами, але снігу не очікується.</p>
-<p>Вночі температура повітря буде близько -7°…-8°. Вдень триматиметься в районі -5°…-6°, а ввечері опуститься до -7°…-8°.</p>
-<p>Вітер вдень буде західного та південно-західного напрямку, зі швидкістю 0,3-0,5 м/с. Атмосферний тиск становитиме 755-758 мм рт. ст., вологість повітря - 86-90%.</p>
-<p>Сонце зійде о 7:27, а зайде о 15:33.</p>
-<p><strong>Народний прогноз погоди:</strong> Для цього дня є цікава прикмета: якщо сніг падає на талу землю, то людям важко буде жити, а на мерзлу – легше. Якщо цього дня вітер дме з півночі, то вважалось, що будуть великі морози.</p>
-<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/88_1.jpg"/></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/9/3/939121911_1104603_512x290.jpg"/></p>
-<div>
-<p>У середу, 16 грудня, у Харкові температура повітря опуститься до -8°, опадів не прогнозують.</p>
-<p>Про це повідомляє портал "Синоптик", передає "Думка".</p>
-<p>За прогнозом синоптиків, протягом дня небо буде вкрите хмарами, але снігу не очікується.</p>
-<p>Вночі температура повітря буде близько -7°…-8°. Вдень триматиметься в районі -5°…-6°, а ввечері опуститься до -7°…-8°.</p>
-<p>Вітер вдень буде західного та південно-західного напрямку, зі швидкістю 0,3-0,5 м/с. Атмосферний тиск становитиме 755-758 мм рт. ст., вологість повітря - 86-90%.</p>
-<p>Сонце зійде о 7:27, а зайде о 15:33.</p>
-<p><strong>Народний прогноз погоди:</strong> Для цього дня є цікава прикмета: якщо сніг падає на талу землю, то людям важко буде жити, а на мерзлу – легше. Якщо цього дня вітер дме з півночі, то вважалось, що будуть великі морози.</p>
-<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/88_1.jpg"/></p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/9/3/939121911_1104603_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/9/3/939121911_1104603_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/9/3/939121911_1104603_512x290.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://dumka.media/static/ckef/img/2026/12/88_1.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
