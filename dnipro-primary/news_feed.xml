@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 12:21:28 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 12:26:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -66,7 +66,8 @@
 <category>Самар</category>
 <category>extraction:ok</category>
 <nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/2c50bb80f7b37ee86ee4.jpg"/></p>
+<category>без фото</category>
+<description><![CDATA[
 <p>Познайомитися з народним мистецтвом та власноруч створити традиційний орнамент змогли учасники клубу «Життєсила» при Центрі життєстійкості Самара. Для людей поважного віку тут організували майстер-клас із Миколаївського розпису.</p>
 <p>Заняття провела Марія Гордієнко - народна майстриня Національної спілки майстрів народного мистецтва України та керівниця гуртка Миколаївського розпису. Свою творчість вона присвячує відродженню українських традицій, передаючи знання та майстерність під час гурткових занять і майстер-класів.</p>
 <p>Учасникам розповіли про історію розпису, його характерні елементи, правила побудови композиції та особливості техніки малювання. А для першого знайомства з мистецтвом обрали звичайні підставки під гаряче, які кожен зміг прикрасити власним орнаментом.</p>
@@ -78,7 +79,7 @@
 <p>https://t.me/samargromada/10553</p>
 
 <p>Джерело: <a href="https://t.me/samargromada/10553">Telegram-канал Самарівської міської територіальної громади</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/2c50bb80f7b37ee86ee4.jpg"/></p>
+<content:encoded><![CDATA[
 <p>Познайомитися з народним мистецтвом та власноруч створити традиційний орнамент змогли учасники клубу «Життєсила» при Центрі життєстійкості Самара. Для людей поважного віку тут організували майстер-клас із Миколаївського розпису.</p>
 <p>Заняття провела Марія Гордієнко - народна майстриня Національної спілки майстрів народного мистецтва України та керівниця гуртка Миколаївського розпису. Свою творчість вона присвячує відродженню українських традицій, передаючи знання та майстерність під час гурткових занять і майстер-класів.</p>
 <p>Учасникам розповіли про історію розпису, його характерні елементи, правила побудови композиції та особливості техніки малювання. А для першого знайомства з мистецтвом обрали звичайні підставки під гаряче, які кожен зміг прикрасити власним орнаментом.</p>
@@ -90,9 +91,6 @@
 <p>https://t.me/samargromada/10553</p>
 
 <p>Джерело: <a href="https://t.me/samargromada/10553">Telegram-канал Самарівської міської територіальної громади</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/2c50bb80f7b37ee86ee4.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/2c50bb80f7b37ee86ee4.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/2c50bb80f7b37ee86ee4.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Взимку засмічення каналізації може обернутися серйозною проблемою</title>
