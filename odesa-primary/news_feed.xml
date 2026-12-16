@@ -10,10 +10,32 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 08:29:40 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 08:34:23 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Поліцейські працюють на місці вибуху в Київському районі Одеси</title>
+<link>https://od.npu.gov.ua/news/politseiski-pratsiuut-na-mistsi-vybukhu-v-kyivskomu-raioni-odesy</link>
+<guid isPermaLink="true">https://od.npu.gov.ua/news/politseiski-pratsiuut-na-mistsi-vybukhu-v-kyivskomu-raioni-odesy</guid>
+<pubDate>Wed, 16 Dec 2026 08:32:00 +0000</pubDate>
+<dc:creator>Сайт ГУНП в Одеській області</dc:creator>
+<source url="https://od.npu.gov.ua/news/politseiski-pratsiuut-na-mistsi-vybukhu-v-kyivskomu-raioni-odesy">Сайт ГУНП в Одеській області</source>
+<category>Одещина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg"/></p><div>
+<p><strong>Наразі відомо, що постраждала одна людина.</strong></p><p>Повідомлення про вибух автомобіля BMW на Люстдорфській дорозі надійшло на спецлінію 102 сьогодні вранці.</p><p>За попередньою інформацією правоохоронців, унаслідок вибуху постраждав водій автомобіля. Йому надається медична допомога. </p><p>На місце події скеровано слідчо-оперативну групу територіального підрозділу поліції, криміналістів та співробітників вибухотехнічної служби. Триває встановлення всіх обставин. Правова кваліфікація події буде надана після зʼясування всіх обставин.</p><p><br/></p>
+
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg"/></p><div>
+<p><strong>Наразі відомо, що постраждала одна людина.</strong></p><p>Повідомлення про вибух автомобіля BMW на Люстдорфській дорозі надійшло на спецлінію 102 сьогодні вранці.</p><p>За попередньою інформацією правоохоронців, унаслідок вибуху постраждав водій автомобіля. Йому надається медична допомога. </p><p>На місце події скеровано слідчо-оперативну групу територіального підрозділу поліції, криміналістів та співробітників вибухотехнічної служби. Триває встановлення всіх обставин. Правова кваліфікація події буде надана після зʼясування всіх обставин.</p><p><br/></p>
+
+</div>]]></content:encoded>
+<enclosure url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg"/>
+<media:content url="https://npu.gov.ua/static-objects/npu/resources/resize/800_600_0_0_auto/img_73b8114afa45abe7a6ced2113f3fe5c8.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Хто захистить інтереси держави, якщо орган, відповідальний за їх захист, сам порушує закон?</title>
 <link>https://t.me/odesa_prokuratura/4506</link>
