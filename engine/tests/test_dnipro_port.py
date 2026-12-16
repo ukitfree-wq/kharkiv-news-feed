@@ -186,3 +186,21 @@ def test_police_shooter_posts_merge_within_channel():
 def test_dnipro_priority_sanity(title, expected):
     from newsfeed import volume_control as vc
     assert vc.priority_of(title, region_id="dnipro") == expected
+
+
+def test_shooter_cross_outlet_duplicate_is_merged_by_current_code():
+    """16.12: the pair was published at 08:38/09:22 Kyiv, before the Dnipro port (11:14); the
+    current semantic check merges it (strong_embedding), so no extra rule is needed."""
+    from newsfeed.semantic_dedup import score_pair, Idf
+    s = settings({"topic_enabled": True, "skip_same_source": True})
+    a = make_doc(1, "У Кам’янському районі завершилася спецоперація: підозрюваного у вбивстві ліквідували",
+                 "На Дніпропетровщині завершилася спеціальна поліцейська операція з розшуку чоловіка, якого підозрювали "
+                 "у вбивстві військовослужбовця та двох поліцейських. Поліцейські ліквідували його.",
+                 "2026-12-16 06:36:00", "kamenskoe-city")
+    b = make_doc(2, "Після вбивства військового та двох поліцейських стрільця ліквідували на Дніпропетровщині",
+                 "На Дніпропетровщині завершилася масштабна операція з пошуку озброєного чоловіка, якого підозрювали "
+                 "у вбивстві військовослужбовця та двох правоохоронців. Спецпризначенці ліквідували нападника.",
+                 "2026-12-16 07:15:56", "kr-informator")
+    a.emb = np.array([1.0, 0.0]); b.emb = np.array([0.9564, (1 - 0.9564 ** 2) ** 0.5])
+    r = score_pair(a, b, Idf([a, b]), s)
+    assert r["duplicate"], r

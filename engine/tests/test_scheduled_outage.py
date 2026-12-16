@@ -134,3 +134,24 @@ def test_backfill_marks_stored_schedule_rows():
     assert g.backfill_generic_topics(conn, rows) == 2
     st = {r[0]: (r[1], r[2]) for r in conn.execute("SELECT id, extraction_status, skip_reason FROM articles")}
     assert st == {1: ("not_news", SCHED), 2: ("not_news", SCHED), 3: ("ok", None)}
+
+
+@pytest.mark.parametrize("title", [
+    "До трьох періодів без світла: відключення ДТЕК і ЦЕК на 16 грудня для Кам’янського",
+    "Відключення ДТЕК на 17 грудня для Дніпра",
+    "Три періоди без світла: які черги будуть без електроенергії",
+])
+def test_periods_without_power_schedule_dropped(title):
+    from newsfeed.generic_topics import scheduled_outage_reason
+    assert scheduled_outage_reason(title) == "not_news:scheduled_outage"
+
+
+@pytest.mark.parametrize("title", [
+    "Аварійні відключення ДТЕК на 16 грудня для Кам’янського",
+    "ДТЕК: через атаку без світла залишилися 20 тисяч абонентів",
+    "Екстрені відключення світла у Дніпрі: ЦЕК повідомила про ГАВ",
+    "У Дніпрі після удару відновили електропостачання",
+])
+def test_emergency_power_news_kept_after_periods_rule(title):
+    from newsfeed.generic_topics import scheduled_outage_reason
+    assert scheduled_outage_reason(title) == ""

@@ -309,9 +309,25 @@ EMERGENCY_BODY_RE = re.compile(
     _I)
 
 
+# 16.12.2026: routine timetables worded without «графік» («До трьох періодів без світла:
+# відключення ДТЕК і ЦЕК на 16 грудня для Кам'янського», «які черги будуть без світла»).
+PERIODS_SCHEDULE_RE = re.compile(
+    r"(?:до\s+)?(?:\d+|двох|трьох|чотирьох|п['’ʼ]?яти|шести)\s+період\w*\s+без\s+(?:світла|електроенерг\w*|електрики)"
+    r"|(?:відключенн|вимкненн)\w*\s+(?:\S+\s+){0,2}?(?:дтек|цек|обленерго|yasno)\b(?:\s+(?:і|та|й)\s+(?:дтек|цек|обленерго|yasno)\b)?"
+    r"\s+(?:\S+\s+){0,2}?(?:на\s+)?(?:\d{1,2}\s+\w+|сьогодні|завтра)"
+    r"|(?:які|чий)\s+черг\w*\s+(?:\S+\s+){0,4}?без\s+(?:світла|електроенерг\w*)"
+    r"|черг\w*\s+(?:\S+\s+){0,3}?(?:будуть|буде|залишаться)\s+без\s+(?:світла|електроенерг\w*)",
+    _I)
+
+
 def scheduled_outage_reason(title: str, text: str = "", url: str = "") -> str:
     title = (title or "").strip()
     text = text or ""
+    if PERIODS_SCHEDULE_RE.search(title) and not (
+        EMERGENCY_TITLE_RE.search(title) or META_TITLE_RE.search(title) or DIGEST_TITLE_RE.search(title)
+        or re.search(r"поверн\w*\s+(?:світл|електро)|віднов\w*\s+(?:світл|електропостач)|атак|обстріл|удар", title, _I)
+    ):
+        return "not_news:scheduled_outage"
     if EMERGENCY_TITLE_RE.search(title) or META_TITLE_RE.search(title) or DIGEST_TITLE_RE.search(title):
         return ""
     if TITLE_SCHEDULE_RE.search(title):
