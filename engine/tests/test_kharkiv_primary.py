@@ -328,9 +328,10 @@ def test_end_to_end_with_mocked_channels(tmp_path, monkeypatch):
     parsed = feedparser.parse((tmp_path / "out" / "feed.xml").read_text(encoding="utf-8"))
     assert not parsed.bozo
     links = sorted(e.link for e in parsed.entries)
-    assert links == ["https://t.me/DSNS_Kharkiv/201", "https://t.me/DSNS_Kharkiv/202",
-                     "https://t.me/DSNS_Kharkiv/204"]
-    text_only = next(e for e in parsed.entries if e.link.endswith("/202"))
+    # 202 «Оперативна інформація станом на 07:00» is dropped since 16.12.2026
+    # (volume control: not_news:operational_info).
+    assert links == ["https://t.me/DSNS_Kharkiv/201", "https://t.me/DSNS_Kharkiv/204"]
+    text_only = next(e for e in parsed.entries if e.link.endswith("/204"))
     assert any(tag.term == "без фото" for tag in text_only.tags)
     conn = connect(tmp_path / "state.db")
     st = {r["source_url"].rsplit("/", 1)[1]: (r["extraction_status"], r["skip_reason"])

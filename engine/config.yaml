@@ -166,3 +166,17 @@ request:
 shared_cache:
   dir: data/source-cache
   owner: true
+
+# Volume control (newsfeed/volume_control.py), 16.12.2026: combined daily budget of the
+# Kharkiv media feed + Kharkiv primary feed (Kyiv day). high-priority items always pass;
+# mid passes while the day's count is below the pro-rated pace + mid_margin; low only
+# while below pace * low_pace_share. The peer's count comes from its fingerprint export.
+volume_control:
+  enabled: true
+  weekday_cap: 60
+  weekend_cap: 30
+  mid_margin: 2
+  low_pace_share: 0.6
+  pace_start_hour: 6
+  community_channel_cap: 2
+  peer_file: fp/kharkiv-primary.json

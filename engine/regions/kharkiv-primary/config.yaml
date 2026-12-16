@@ -140,3 +140,17 @@ request:
 forward_places:
   keywords_files: [title_keywords.txt]
   guards_files: [title_guards.txt]
+
+# Volume control (newsfeed/volume_control.py), 16.12.2026: see engine/config.yaml.
+# community_channel_cap: small community Telegram channels (all except uncapped_channels)
+# publish at most this many non-high items per Kyiv day.
+volume_control:
+  enabled: true
+  weekday_cap: 60
+  weekend_cap: 30
+  mid_margin: 2
+  low_pace_share: 0.6
+  pace_start_hour: 6
+  community_channel_cap: 2
+  uncapped_channels: [tg-terekhov, tg-kharkivoda, tg-synegubov, tg-police, tg-patrol, tg-dsns, tg-cityrada]
+  peer_file: fp/kharkiv.json

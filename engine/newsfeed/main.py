@@ -1270,6 +1270,15 @@ def main(argv: list[str] | None = None) -> int:
     if unlisted:
         stats["filtered_exclude"] = stats.get("filtered_exclude", 0) + unlisted
         log.info("exclusion rules: removed %d stored item(s) from output", unlisted)
+    # Volume control, Kharkiv feeds only (newsfeed/volume_control.py): bring back items
+    # held by the daily cap so they are reconsidered, then drop operational recaps,
+    # community PR posts and ALL-CAPS posts.
+    from newsfeed import volume_control as _vc
+    if str(cfg.get("region_id") or "").lower() in _vc.KH_REGIONS:
+        _vc.restore_held(conn)
+        _dropped = _vc.apply_drop_filters(conn, str(cfg.get("region_id") or ""))
+        if _dropped:
+            stats["vc_dropped"] = _dropped
     rows = _candidates()
     # Stories stored before attachment scanning: scan the ones in the feed once.
     for _ in range(3):
@@ -1417,6 +1426,14 @@ def main(argv: list[str] | None = None) -> int:
         if dropped:
             log.info("output freshness: %d item(s) left out of the feed: %s", sum(dropped.values()), dropped)
 
+    # Volume control: per-channel cap and daily priority budget (Kharkiv feeds only).
+    if str(cfg.get("region_id") or "").lower() in _vc.KH_REGIONS:
+        try:
+            rows, _vc_stats = _vc.apply_caps(conn, rows, cfg, ROOT.parent, datetime.now(timezone.utc), retention)
+            stats.update(_vc_stats)
+        except Exception as exc:  # never stop the feed
+            log.error("volume control failed: %s", exc)
+
     stats["feed_items"] = len(rows)
     stats["feed_ok"] = sum(1 for r in rows if r["extraction_status"] == "ok")
     stats["feed_not_ok"] = stats["feed_items"] - stats["feed_ok"]
@@ -1468,6 +1485,7 @@ def main(argv: list[str] | None = None) -> int:
         self_link=cfg.get("feed_self_link") or None,
         ttl_minutes=int(window.get("ttl_minutes") or 5),
         source_meta=source_meta,
+        with_priority=True,
     )
     write_feed(xml_text, paths["output_feed"], paths.get("extra_output_feed"))
     if mirror is not None:
@@ -1507,6 +1525,8 @@ def main(argv: list[str] | None = None) -> int:
                 conn, out if out.is_absolute() else ROOT / out, float(cd.get("export_hours") or cd.get("hours") or 48),
                 region=str(cfg.get("region_id") or ""),
             )
+            if str(cfg.get("region_id") or "").lower() in _vc.KH_REGIONS:
+                _vc.write_published_today(conn, out if out.is_absolute() else ROOT / out)
         except Exception as exc:
             log.error("cross-feed dedup export failed: %s", exc)
 

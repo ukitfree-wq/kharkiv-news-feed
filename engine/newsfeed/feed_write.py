@@ -30,6 +30,7 @@ ATOM_NS = "http://www.w3.org/2005/Atom"
 #   <nfs:source name="…" url="…" published="…"/>   the publisher whose copy is in the feed
 #   <nfs:also name="…" url="…" published="…"/>     other publishers dropped as duplicates
 SOURCES_NS = "https://ukitfree-wq.github.io/kharkiv-news-feed/ns/sources/1.0"
+PRIORITY_NS = "https://ukitfree-wq.github.io/kharkiv-news-feed/ns"
 
 
 def _rfc822(value: str | None) -> str:
@@ -138,6 +139,7 @@ def render_feed(
     self_link: str | None = None,
     ttl_minutes: int = 5,
     source_meta: dict[int, list[dict[str, str]]] | None = None,
+    with_priority: bool = False,
 ) -> str:
     """source_meta: None = classic feed; a dict (kept id -> also-reported list) adds nfs:* elements."""
     now = format_datetime(datetime.now(timezone.utc))
@@ -149,6 +151,7 @@ def render_feed(
         f'    xmlns:media="{MEDIA_NS}"',
         f'    xmlns:dc="{DC_NS}"',
         *([f'    xmlns:nfs="{SOURCES_NS}"'] if with_sources else []),
+        *([f'    xmlns:nf="{PRIORITY_NS}"'] if with_priority else []),
         f'    xmlns:atom="{ATOM_NS}">',
         "<channel>",
         f"<title>{_text(channel.get('title'))}</title>",
@@ -199,6 +202,12 @@ def render_feed(
         if not lead:
             # Only feeds with allow_imageless (primary sources) ever get here.
             lines.append("<category>без фото</category>")
+        if with_priority:
+            from newsfeed.volume_control import priority_of
+
+            lines.append(
+                f"<nf:priority>{priority_of(title, _plain_text_of(row))}</nf:priority>"
+            )
         if with_sources:
             rid = row["id"] if "id" in row.keys() else None
             lines.extend(_source_lines(row, source_meta.get(int(rid), []) if rid else []))
@@ -218,6 +227,13 @@ def render_feed(
     lines.append("</channel>")
     lines.append("</rss>")
     return "\n".join(lines) + "\n"
+
+
+def _plain_text_of(row) -> str:
+    try:
+        return row["content_text"] or ""
+    except (KeyError, IndexError, TypeError):
+        return ""
 
 
 def write_feed(xml_text: str, primary: str, extra: str | None = None) -> None:

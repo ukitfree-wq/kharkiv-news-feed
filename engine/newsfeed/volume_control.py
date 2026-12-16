@@ -1,0 +1,376 @@
+"""Volume control for the Kharkiv feeds (main + kharkiv-primary), 16.12.2026.
+
+Goal: ~60 posts/day on weekdays and ~30 on weekends across both Kharkiv feeds
+(competitors publish 20-50/day), without ever delaying or dropping breaking
+(high-priority) news.
+
+1. Drop filters (both Kharkiv feeds; the community rules only for Telegram items):
+   * not_news:operational_info - templated "Оперативна інформація ... станом на ..." recaps;
+   * not_news:community_pr     - service / PR posts of Telegram channels
+                                 (consultations, awards, invitations, thank-yous,
+                                 congratulations, commemorations);
+   * not_news:allcaps_post     - ALL-CAPS headline posts («УВАГА! ОГОЛОШЕННЯ», «ЗАПРОШУЄМО…»).
+   Emergency / attack / casualty / evacuation posts are always kept.
+2. Per-channel cap: small community Telegram channels at most N items per Kyiv day
+   (channel_cap:community). Top official channels are uncapped. High-priority posts
+   are never capped.
+3. Daily cap with priority (running budget): every item gets high / mid / low.
+   high always passes. mid passes while the combined count of both feeds for the Kyiv
+   day is below the pro-rated pace (+ margin). low passes only while well under pace.
+   Items held back are held_cap (skip_reason daily_cap:mid / daily_cap:low) and are
+   reconsidered on every run; they become terminal not_news / daily_cap_expired:*
+   once they can no longer enter the feed.
+4. priority_of feeds the <nf:priority> element of every RSS item.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+log = logging.getLogger(__name__)
+
+KH_REGIONS = {"kharkiv", "kharkiv-primary"}
+HELD_STATUS = "held_cap"
+KYIV = ZoneInfo("Europe/Kiev")
+_I = re.IGNORECASE
+
+DEFAULTS: dict[str, Any] = {
+    "enabled": True,
+    "weekday_cap": 60,
+    "weekend_cap": 30,
+    "mid_margin": 2,
+    "low_pace_share": 0.6,
+    "pace_start_hour": 6,
+    "community_channel_cap": 2,
+    "uncapped_channels": [
+        "tg-terekhov", "tg-kharkivoda", "tg-synegubov", "tg-police", "tg-patrol",
+        "tg-dsns", "tg-cityrada",
+    ],
+    "peer_file": "",
+}
+
+_ATTACK_RE = re.compile(
+    r"удар|вдари|обстріл|атак|атакув|дрон|бпла|безпілот|\bкаб(?:и|ів|ами|ах)?\b|ракет|приліт|прильот|влучан|вибух"
+    r"|шахед|фпв|fpv|бомб|скинул|ворог\w*\s+(?:\S+\s+){0,2}?(?:б.є|атакує|обстрілює|нищить)", _I)
+_CASUALTY_RE = re.compile(
+    r"загин|загибл|загибел|погиб|поранен|порани|травмован|постражд|жертв|\bтіло\b|труп|смерт|помер"
+    r"|місцеперебуванн\w*\s+.{0,30}(?:дит|діт|люд|особ)|розшуку\w*\s+.{0,30}(?:дит|діт)", _I)
+_DAMAGE_RE = re.compile(r"пошкодж|зруйнов|руйнув|знищен|понівеч|вигор", _I)
+_EMERGENCY_RE = re.compile(
+    r"пожеж|займанн|рятувальник|евакуац|евакуюв|евакуйов|надзвичайн|аварійн\w*\s+відключ|\bгав\b|\bсгав\b"
+    r"|без\s+світла|знеструмл|світла\s+не\s+буде|електропостачанн|зникл\w*\s+(?:безвісти|дит|хлоп|дівч)"
+    r"|без\s+води|водопостачанн|водогон|водопров|відключать\s+воду", _I)
+_CRIME_RE = re.compile(
+    r"підозр|затриман|затримал|вбивств|убив|вбив|\bсуд(?:итимуть|итиме|у|ом)?\b|засудж|вирок|шахрай|викрал|пограбув"
+    r"|розбій|наркот|хабар|зґвалт|згвалт|насильств|\bдтп\b|ножем|стріля|підірв|колаборант|привласни|фейков\w*\s+збір", _I)
+_DECISION_RE = re.compile(
+    r"(?:міськрад|міська\s+рада|облрад|обласна\s+рада|терехов|мер(?:ія)?\b|ова\b|уряд|кабмін)"
+    r".{0,80}(?:ухвали|затверди|вирішил|запровад|встанов|змінил|прийня|підвищ|знизи|скасув|дозволи|заборони)"
+    r"|(?:ухвали|затверди|запровад|скасув)\w*.{0,60}(?:міськрад|облрад|терехов|мерія|ова)"
+    r"|тариф|бюджет|безоплатн\w*\s+проїзд|безкоштовн\w*\s+проїзд|безплатн\w*\s+проїзд", _I)
+_COMMUNITY_PR_RE = re.compile(
+    r"^\s*запрошу|запрошу(?:ємо|є|ють)\b|консультац|нагород|грамот|подяк|дякує"
+    r"|вдячн|вітає|вітаємо|привіта|поздоров|^\s*шановн|з\s+нагоди|вшанову|вшануванн"
+    r"|тренінг|вебінар|майстер-клас", _I)
+_OPER_RE = re.compile(
+    r"оперативн\w*\s+(?:інформаці|зведенн|дані)|ситуація\s+в\s+.{0,60}?станом\s+на", _I)
+_UTILITY_RE = re.compile(
+    r"без\s+води|водопостачанн|водогон|водопров|електроенерг|електропостачанн|світл|опаленн|газопостачанн", _I)
+_ANNOUNCE_RE = re.compile(
+    r"запрошу|анонс|відбудеться|пройд[еу]|нагадує|нагадуємо|конкурс|графік\s+роботи|прийом\s+громадян"
+    r"|оголошенн|увага!|до\s+уваги", _I)
+
+
+def _g(row: Any, key: str, default: Any = "") -> Any:
+    try:
+        v = row[key]
+    except (KeyError, IndexError, TypeError):
+        v = row.get(key, default) if isinstance(row, dict) else default
+    return default if v is None else v
+
+
+def is_telegram(row: Any) -> bool:
+    url = str(_g(row, "canonical_url") or _g(row, "source_url") or "")
+    return "t.me/" in url or str(_g(row, "feed_id")).startswith("tg-")
+
+
+def is_all_caps(title: str) -> bool:
+    letters = [ch for ch in (title or "") if ch.isalpha()]
+    if len(letters) < 10:
+        return False
+    return sum(1 for ch in letters if ch.isupper()) / len(letters) >= 0.85
+
+
+def is_emergency(title: str, text: str = "") -> bool:
+    t = title or ""
+    return bool(_ATTACK_RE.search(t) or _CASUALTY_RE.search(t) or _EMERGENCY_RE.search(t))
+
+
+def priority_of(title: str, text: str = "") -> str:
+    """'high' | 'mid' | 'low' for an item."""
+    t = " ".join((title or "").split())
+    lead = " ".join((text or "").split())[:300]
+    if _CASUALTY_RE.search(t) or _ATTACK_RE.search(t) or _EMERGENCY_RE.search(t) or _CRIME_RE.search(t):
+        return "high"
+    if _DECISION_RE.search(t):
+        return "high"
+    if _ATTACK_RE.search(lead) and (_CASUALTY_RE.search(lead) or _DAMAGE_RE.search(lead)):
+        return "high"
+    if is_all_caps(t) or _ANNOUNCE_RE.search(t) or _COMMUNITY_PR_RE.search(t):
+        return "low"
+    return "mid"
+
+
+def drop_reason(row: Any, region_id: str) -> str:
+    """'' to keep, else a not_news:* skip reason."""
+    if (region_id or "").lower() not in KH_REGIONS:
+        return ""
+    title = " ".join(str(_g(row, "title")).split())
+    text = str(_g(row, "content_text"))
+    if _OPER_RE.search(title):
+        if _CASUALTY_RE.search(title) and not re.search(r"без\s+постраждал|немає\s+постраждал", title, _I):
+            return ""
+        return "not_news:operational_info"
+    if not is_telegram(row):
+        return ""
+    if is_emergency(title, text):
+        return ""
+    if is_all_caps(title):
+        return "not_news:allcaps_post"
+    if _COMMUNITY_PR_RE.search(title):
+        if _CRIME_RE.search(title) or _DECISION_RE.search(title):
+            return ""
+        # "Шановні споживачі! …" utility notices: keep when the post is about supply.
+        if _UTILITY_RE.search(title + " " + text[:300]):
+            return ""
+        return "not_news:community_pr"
+    return ""
+
+
+def _parse(ts: Any) -> datetime | None:
+    if not ts:
+        return None
+    s = str(ts).strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+def kyiv_day(ts: Any) -> str:
+    dt = _parse(ts)
+    return dt.astimezone(KYIV).strftime("%Y-%m-%d") if dt else ""
+
+
+def settings(cfg: dict) -> dict[str, Any]:
+    out = dict(DEFAULTS)
+    out.update(cfg.get("volume_control") or {})
+    return out
+
+
+def day_cap(vc: dict, day: datetime) -> int:
+    return int(vc["weekend_cap"] if day.weekday() >= 5 else vc["weekday_cap"])
+
+
+def pace(vc: dict, now_kyiv: datetime) -> float:
+    cap = day_cap(vc, now_kyiv)
+    start = float(vc.get("pace_start_hour", 6))
+    h = now_kyiv.hour + now_kyiv.minute / 60
+    frac = (h - start) / max(1.0, 24 - start)
+    frac = min(1.0, max(0.08, frac))
+    return cap * frac
+
+
+def _kh_rows(conn, where: str = "") -> list:
+    return conn.execute(
+        "SELECT id, feed_id, title, content_text, canonical_url, source_url, published_at, "
+        "extraction_status, skip_reason, COALESCE(ever_published, 0) AS ever_published "
+        "FROM articles WHERE datetime(published_at) >= datetime('now', '-3 days') " + where
+    ).fetchall()
+
+
+def apply_drop_filters(conn, region_id: str) -> int:
+    if (region_id or "").lower() not in KH_REGIONS:
+        return 0
+    changed = 0
+    for r in _kh_rows(conn, "AND extraction_status IN ('ok', 'partial', 'failed')"):
+        why = drop_reason(r, region_id)
+        if why:
+            conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = ? WHERE id = ?",
+                         (why, int(r["id"])))
+            changed += 1
+            log.info("volume control: %s left out: %s", why, str(r["title"])[:80])
+    if changed:
+        conn.commit()
+    return changed
+
+
+def restore_held(conn) -> int:
+    cur = conn.execute(
+        "UPDATE articles SET extraction_status = 'ok' WHERE extraction_status = ?", (HELD_STATUS,))
+    conn.commit()
+    return cur.rowcount
+
+
+def _peer_published_today(vc: dict, repo_root: Path, today: str) -> tuple[int, dict[str, int]]:
+    p = str(vc.get("peer_file") or "")
+    if not p:
+        return 0, {}
+    path = Path(p)
+    if not path.is_absolute():
+        path = repo_root / p
+    if not path.is_file():
+        return 0, {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        log.warning("volume control: unreadable peer file %s: %s", path, exc)
+        return 0, {}
+    pub = payload.get("published_today") or {}
+    if pub.get("day") != today:
+        return 0, {}
+    chans = {str(k): int(v) for k, v in (pub.get("channels") or {}).items()}
+    return int(pub.get("count") or 0), chans
+
+
+def own_published_today(conn, today: str) -> tuple[int, dict[str, int]]:
+    n = 0
+    chans: dict[str, int] = {}
+    for r in conn.execute(
+        "SELECT feed_id, published_at FROM articles WHERE COALESCE(ever_published, 0) = 1 "
+        "AND datetime(published_at) >= datetime('now', '-2 days')"
+    ):
+        if kyiv_day(r["published_at"]) == today:
+            n += 1
+            fid = str(r["feed_id"] or "")
+            chans[fid] = chans.get(fid, 0) + 1
+    return n, chans
+
+
+def write_published_today(conn, path: str | Path, now: datetime | None = None) -> None:
+    """Add today's published count (own feed) to this feed's fingerprint export."""
+    p = Path(path)
+    if not p.is_file():
+        return
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(KYIV).strftime("%Y-%m-%d")
+    n, chans = own_published_today(conn, today)
+    try:
+        payload = json.loads(p.read_text(encoding="utf-8"))
+        payload["published_today"] = {"day": today, "count": n, "channels": chans}
+        tmp = p.with_name(p.name + ".tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        tmp.replace(p)
+    except Exception as exc:
+        log.warning("volume control: could not add published_today to %s: %s", p, exc)
+
+
+def _still_exportable(row, region_id: str, now: datetime, retention: dict) -> bool:
+    if (region_id or "").lower() == "kharkiv-primary":
+        from newsfeed.primary_filter import output_freshness_reason
+
+        return not output_freshness_reason(
+            row["published_at"], now, KYIV,
+            max_age_minutes=retention.get("max_age_minutes"),
+            same_calendar_day=bool(retention.get("same_calendar_day")),
+        )
+    dt = _parse(row["published_at"])
+    return dt is None or dt >= now - timedelta(hours=30)
+
+
+def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, retention: dict) -> tuple[list, dict]:
+    """Filter output rows by the channel cap and the daily priority budget."""
+    region_id = str(cfg.get("region_id") or "")
+    vc = settings(cfg)
+    stats: dict[str, int] = {}
+    if region_id.lower() not in KH_REGIONS or not vc.get("enabled", True):
+        return rows, stats
+    today = now.astimezone(KYIV).strftime("%Y-%m-%d")
+    own_n, own_ch = own_published_today(conn, today)
+    peer_n, _peer_ch = _peer_published_today(vc, repo_root, today)
+    count = own_n + peer_n
+    p = pace(vc, now.astimezone(KYIV))
+    uncapped = set(vc.get("uncapped_channels") or [])
+    chan_cap = int(vc.get("community_channel_cap") or 0)
+    stats["vc_count_today"] = count
+    stats["vc_pace"] = round(p, 1)
+
+    def bump(k: str) -> None:
+        stats[k] = stats.get(k, 0) + 1
+
+    def hold(row, reason: str) -> None:
+        if _still_exportable(row, region_id, now, retention):
+            conn.execute("UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+                         (HELD_STATUS, reason, int(row["id"])))
+        else:
+            conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = ? WHERE id = ?",
+                         ("daily_cap_expired:" + reason.split(":", 1)[-1], int(row["id"])))
+
+    def clear_hold_reason(row) -> None:
+        if str(_g(row, "skip_reason")).startswith("daily_cap"):
+            conn.execute("UPDATE articles SET skip_reason = '' WHERE id = ?", (int(row["id"]),))
+
+    in_output = {int(r["id"]) for r in rows}
+    for r in _kh_rows(conn, "AND extraction_status IN ('ok', 'partial', 'failed') AND skip_reason LIKE 'daily_cap:%'"):
+        if int(r["id"]) not in in_output and not int(r["ever_published"]):
+            if kyiv_day(r["published_at"]) != today or not _still_exportable(r, region_id, now, retention):
+                conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = ? WHERE id = ?",
+                             ("daily_cap_expired:" + str(r["skip_reason"]).split(":", 1)[-1], int(r["id"])))
+
+    kept_ids: set[int] = set()
+    for row in sorted(rows, key=lambda r: str(_g(r, "published_at"))):
+        rid = int(row["id"])
+        title = str(_g(row, "title"))
+        pr = priority_of(title, str(_g(row, "content_text")))
+        held_before = str(_g(row, "skip_reason")).startswith("daily_cap")
+        if not int(_g(row, "ever_published", 0) or 0) and held_before and kyiv_day(_g(row, "published_at")) != today:
+            # Held on an earlier Kyiv day and never published: do not release it later.
+            conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = ? WHERE id = ?",
+                         ("daily_cap_expired:" + str(_g(row, "skip_reason")).split(":", 1)[-1], rid))
+            continue
+        if int(_g(row, "ever_published", 0) or 0) or kyiv_day(_g(row, "published_at")) != today:
+            kept_ids.add(rid)
+            clear_hold_reason(row)
+            continue
+        fid = str(_g(row, "feed_id"))
+        if pr == "high":
+            kept_ids.add(rid)
+            count += 1
+            own_ch[fid] = own_ch.get(fid, 0) + 1
+            clear_hold_reason(row)
+            continue
+        tg_small = region_id.lower() == "kharkiv-primary" and fid.startswith("tg-") and fid not in uncapped
+        if tg_small and chan_cap > 0 and own_ch.get(fid, 0) >= chan_cap:
+            conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = 'channel_cap:community' "
+                         "WHERE id = ?", (rid,))
+            bump("vc_channel_cap")
+            log.info("volume control: channel_cap:community (%s): %s", fid, title[:80])
+            continue
+        if pr == "mid":
+            ok = count < p + float(vc.get("mid_margin", 2))
+        else:
+            ok = count < p * float(vc.get("low_pace_share", 0.6))
+        if ok:
+            kept_ids.add(rid)
+            count += 1
+            own_ch[fid] = own_ch.get(fid, 0) + 1
+            clear_hold_reason(row)
+        else:
+            hold(row, "daily_cap:" + pr)
+            bump("vc_daily_cap_" + pr)
+            log.info("volume control: daily_cap:%s held (count %d, pace %.1f): %s", pr, count, p, title[:80])
+    # Restored held items that are not in this output list (e.g. outside the newest N)
+    # must not stay "ok", or they would be exported / marked published without a decision.
+    for r in _kh_rows(conn, "AND extraction_status IN ('ok', 'partial', 'failed') AND skip_reason LIKE 'daily_cap:%'"):
+        if int(r["id"]) not in kept_ids and not int(r["ever_published"]):
+            hold(r, str(r["skip_reason"]))
+    conn.commit()
+    return [row for row in rows if int(row["id"]) in kept_ids], stats
