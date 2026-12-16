@@ -70,7 +70,7 @@ dedup:
   semantic:
     enabled: true
     model_cache_dir: data/models
-    lookback_hours: 48
+    lookback_hours: 108
     max_hours_apart: 20
     emb_min: 0.86
     emb_strong: 0.955
@@ -104,6 +104,8 @@ dedup:
     cross_enabled: true
     # Same strike + same district + same victim age across the two Kharkiv feeds (victim_signature_match).
     victim_sig_enabled: true
+    # Late same-event rule: a non-breaking story republished by another source 1-4 days later (late_entity_match).
+    late_enabled: true
 
 feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml"
 
@@ -118,7 +120,8 @@ image_mirror:
 # One event is never in both this feed and the Kharkiv media feed (both go to
 # 1svobodnyi.kh.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
 cross_dedup:
-  hours: 48
+  # 108 h: peer stories up to the late same-event window (108 h) are compared.
+  hours: 108
   export_file: output/kharkiv-primary/fingerprints.json
   peers:
     - name: kharkiv

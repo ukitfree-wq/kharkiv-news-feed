@@ -811,6 +811,19 @@ DEFAULTS = {
     "victim_sig_enabled": False,
     "victim_sig_max_hours": 12,
     "victim_sig_emb_min": 0.90,
+    # Late same-event rule (late_entity_match): a non-breaking story (community event,
+    # announcement, official meeting) republished by another outlet / channel 1-4 days later.
+    # Beyond max_hours_apart, up to late_max_hours: very close meaning, shared words and
+    # >= late_min_shared shared rare names/numbers that make up >= late_min_jaccard of the
+    # union of both stories' rare facts. Strike / casualty / outage / weather / digest stories
+    # recur daily as different events and never use this rule. Off unless a region enables it.
+    "late_enabled": False,
+    "late_max_hours": 108,
+    "late_emb_min": 0.945,
+    "late_kw_min": 0.40,
+    "late_rare_df": 6,
+    "late_min_shared": 3,
+    "late_min_jaccard": 0.25,
 }
 
 
@@ -1030,6 +1043,60 @@ def victim_signature_match(a: "Doc", b: "Doc", s: dict, emb: float, hours: float
     return "victim_sig:" + ",".join(sorted(dist)) + "+" + ",".join(sorted(ages)) + "r"
 
 
+# Late same-event rule: stories whose events recur (strikes, casualties, fires, outages,
+# weather, daily digests, front-line reports) are excluded; only non-breaking stories qualify.
+LATE_RECURRING_RE = re.compile(
+    r"обстріл|удар|вдарил|атак|атакув|шахед|дрон|безпілот|ракет|\bкаб|бомб|вибух|прильот|влучан|"
+    r"поране|поранен|загин|загиб|постражд|пожеж|евакуа|фронт|напрямк|бойов|зсу\b|сили оборони|"
+    r"відключен|вимкнен|знеструм|графік|гпв|гав\b|електропостач|блекаут|погод|прогноз|"
+    r"синоптик|ожелед|снігопад|мороз|\bсніг|підсумк|головне за|головні новини|за добу|за ніч|хроніка|"
+    r"оперативна інформація|станом на|тривог|радіаційн|курс валют|вакансі",
+    re.IGNORECASE,
+)
+
+
+def _late_rare(doc_ents: set[str], idf: Idf, max_df: int) -> set[str]:
+    out = set()
+    for e in doc_ents:
+        if idf.df_ent.get(e, 0) > max_df:
+            continue
+        if e.startswith("#"):
+            v = e[1:]
+            digits = v.replace(".", "")
+            if re.fullmatch(r"(19|20)\d\d", v) or len(digits) >= 6 or len(digits) < 2:
+                continue
+        out.add(e)
+    return out
+
+
+def late_entity_match(a: Doc, b: Doc, idf: Idf, s: dict, emb: float, kw: float, hours: float | None) -> str:
+    """Same non-breaking story republished 1-4 days later by another source (see DEFAULTS late_*)."""
+    if not s.get("late_enabled") or hours is None:
+        return ""
+    if hours <= float(s["max_hours_apart"]) or hours > float(s["late_max_hours"]):
+        return ""
+    if emb < float(s["late_emb_min"]) or kw < float(s["late_kw_min"]):
+        return ""
+    for d in (a, b):
+        if LATE_RECURRING_RE.search(_norm(d.title or "")):
+            return ""
+        if TOPIC_SUMMARY_TITLE_RE.search(d.title or "") or TOPIC_TEMPLATE_RE.search(d.title or ""):
+            return ""
+    ta, tb = a.title or "", b.title or ""
+    na, nb = _title_numbers(ta), _title_numbers(tb)
+    if na and nb and not (na & nb):
+        return ""
+    max_df = int(s["late_rare_df"])
+    ra, rb = _late_rare(a.ents, idf, max_df), _late_rare(b.ents, idf, max_df)
+    shared = ra & rb
+    union = ra | rb
+    if len(shared) < int(s["late_min_shared"]) or not union:
+        return ""
+    if len(shared) / len(union) < float(s["late_min_jaccard"]):
+        return ""
+    return "late:" + ",".join(sorted(shared)[:5])
+
+
 def score_pair(a: Doc, b: Doc, idf: Idf, s: dict, story_idf: "Idf | None" = None, title_vec=None) -> dict:
     emb = float((a.emb * b.emb).sum()) if a.emb is not None and b.emb is not None else 0.0
     kw = tfidf_cos(a, b, idf)
@@ -1073,6 +1140,10 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict, story_idf: "Idf | None" = None
     if not rule and veto == "too_far_apart" and s.get("topic_enabled") and hours is not None and hours <= float(s["topic_max_hours"]):
         # Only the same-story rule reaches beyond max_hours_apart.
         rule = topic_story_match(a, b, story_idf or idf, s, emb, kw, hours, title_vec)
+        if rule:
+            veto = ""
+    if not rule and veto in ("", "too_far_apart") and s.get("late_enabled"):
+        rule = late_entity_match(a, b, story_idf or idf, s, emb, kw, hours)
         if rule:
             veto = ""
     if not veto and not rule:

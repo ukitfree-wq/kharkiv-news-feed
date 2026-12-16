@@ -71,7 +71,7 @@ dedup:
   semantic:
     enabled: true
     model_cache_dir: data/models
-    lookback_hours: 48
+    lookback_hours: 108
     max_hours_apart: 20
     emb_min: 0.86
     emb_strong: 0.955
@@ -109,6 +109,8 @@ dedup:
     cross_enabled: true
     # Same strike + same district + same victim age across the two Kharkiv feeds (victim_signature_match).
     victim_sig_enabled: true
+    # Late same-event rule: a non-breaking story republished by another source 1-4 days later (late_entity_match).
+    late_enabled: true
     # Train-delay notices: the delay bulletin and a single-train hold are one story for the site.
     topic_rules:
       - name: rail_delays
@@ -135,10 +137,11 @@ image_mirror:
 # One event is never in both this feed and the Kharkiv primary-sources feed (both go
 # to 1svobodnyi.kh.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
 cross_dedup:
-  hours: 48
+  hours: 108
   # Only the primary feed reads this export, and it takes posts at most 3 h old,
   # so 36 h of Kharkiv stories is plenty and keeps fp/kharkiv.json small.
-  export_hours: 36
+  # 108 h so the late same-event rule (up to 108 h) can compare with the peer feed.
+  export_hours: 108
   export_file: output/kharkiv-fingerprints.json
   peers:
     - name: kharkiv-primary

@@ -79,7 +79,7 @@ dedup:
   semantic:
     enabled: true
     model_cache_dir: data/models
-    lookback_hours: 48
+    lookback_hours: 108
     max_hours_apart: 20
     emb_min: 0.86
     emb_strong: 0.955
@@ -149,6 +149,8 @@ dedup:
     # Cross-feed rule (semantic_dedup.cross_match): the same event in both feeds of one site, told in
     # other words and up to 36 h apart. Kharkiv and Odesa feed pairs only.
     cross_enabled: true
+    # Late same-event rule: a non-breaking story republished by another source 1-4 days later (late_entity_match).
+    late_enabled: true
 
 feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml"
 
@@ -168,9 +170,10 @@ image_mirror:
 # One event is never in both this feed and the Odesa primary-sources feed (both go to
 # times.od.ua): whichever published it first wins. See newsfeed/cross_dedup.py.
 cross_dedup:
-  hours: 48
+  hours: 108
   # Only the primary feed reads this export, and it takes posts at most 3 h old.
-  export_hours: 36
+  # 108 h so the late same-event rule (up to 108 h) can compare with the peer feed.
+  export_hours: 108
   export_file: output/odesa-fingerprints.json
   peers:
     - name: odesa-primary
