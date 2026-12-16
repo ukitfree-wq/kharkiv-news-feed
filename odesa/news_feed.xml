@@ -3,13 +3,14 @@
     xmlns:content="http://purl.org/rss/1.0/modules/content/"
     xmlns:media="http://search.yahoo.com/mrss/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:nf="https://ukitfree-wq.github.io/kharkiv-news-feed/ns"
     xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Одеса та Одещина — агреговані новини</title>
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:29:09 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:33:25 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -22,6 +23,7 @@
 <source url="https://bdmr.gov.ua/news/401597-bilgorod-dnistrovska-molod-posiliuje-predstavnictvo-na-odeshhini">Білгород-Дністровська міська рада</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://storage.googleapis.com/svoi-upload/438/701368/dc8cf82c-2984-40da-86c2-e5ad977efd7f.jpg"/></p><div>
 
 <div>
@@ -96,6 +98,7 @@
 <source url="https://intent.press/news/crime/2026/para-z-odesi-viznala-provinu-u-pidpali-avtivok-na-zamovlennia-kuratora">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/13/4e/134e9f77b18b5b8be5e449dc1f8fef27.jpg"/></p>
 <div>
 <p>П’ять автомобілів, зокрема транспорт військової частини, спалили в Одесі двоє виконавців, які погодилися на пропозицію невідомого замовника. За виконання завдання їм пообіцяли 20 тисяч доларів. </p>
@@ -133,6 +136,7 @@
 <source url="https://on.od.ua/uk/2026/12/16/z-rosijskogo-polonu-povernulisya-19-zhiteliv-odeshhini-343294">Новости Одессы сегодня, лента последних новостей онлайн - Одесса News - Одесса News - это наиболее полная картина происходящего в Одессе, Украине, мире.</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://on.od.ua/wp-content/uploads/2026/12/photo_2026-12-15_18-43-29-Cropped.jpg"/></p>
 <div>
 <p><strong>19 хлопців з Одещини повернулися додому з російського полону 15 грудня. Попереду на них чекає відновлення та необхідна підтримка.</strong></p>
@@ -162,6 +166,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/na-odeschyni-dozvolyly-prodaty-rosijski-tovary-areshtovani-na-mytnyczi">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/tovary_yy.webp"/></p>
 <div>
 <p><strong>Ключові моменти:</strong></p>
@@ -229,6 +234,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/bezkoshtovnyj-proyizd-v-odesi-mozhut-pereglyanuty-scho-proponuyut-zaprovadyty-zamist-nogo">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2025/12/trolejbus-2-go-marshruta_result.webp"/></p>
 <div>
 <p><strong>Ключові моменти:</strong></p>
@@ -294,6 +300,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/odeskyj-gumor-suvora-ofisna-yalynka-ta-kohta-na-vsi-vypadky-zhyttya">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/novosty.webp"/></p><div>
 <p>І сьогодні в нас уся правда про романтичні вечори за графіком, сувора офісна ялинка, головна ознака дорослішання перед Новим роком та одне слово, яке замінює весь модний гардероб.</p>
 <p>Зізнавайтеся, до якого варіанту належите ви?</p>
@@ -351,6 +358,7 @@
 <source url="https://pushkinska.net/odessa/shho-gotuyut-na-rizdvo-v-odesi-7-tradyczijnyh-strav-odeskoyi-ta-bessarabskoyi-kuhni">Новини Одеси</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/imgonline-com-ua-resize-c8sqwtx8wrv.jpg"/></p>
 <div>
 <p><strong>Що готують на Різдво в Одесі</strong> та чим святковий стіл одеситів відрізняється від традицій інших регіонів України? На Одещині різдвяне меню поєднує українські, болгарські та молдовські кулінарні звичаї. Особливе місце посідає <strong>бессарабська кухня</strong>, відома ароматними спеціями, домашньою випічкою та оригінальними начинками. Багато місцевих родин досі зберігають старовинні рецепти, які передаються з покоління в покоління.</p>
@@ -412,6 +420,7 @@
 <source url="https://pushkinska.net/odessa/kurs-valyut-v-odesi-16-grudnya-2026-skilky-koshtuyut-dolar-yevro-ta-zlotyj-v-obminnykah">Новини Одеси</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/imgonline-com-ua-resize-gaqyxwvy7qozt.jpg"/></p>
 <div>
 <p>У середу, 16 грудня, українська гривня зміцнилася щодо основних іноземних валют за офіційним курсом НБУ. Найпомітніше подешевшав євро. Водночас <strong>курс валют в Одесі</strong> на готівковому ринку відрізняється від показників регулятора.</p>
@@ -481,6 +490,7 @@
 <source url="https://pushkinska.net/polytyka/obmin-polonenymy-15-i-16-grudnya-2026-shho-vidomo-pro-povernennya-vijskovyh-ta-kudy-zvertatysya-odesytam">Новини Одеси</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/imgonline-com-ua-resize-rzznidbqtvskirae.jpg"/></p>
 <div>
 <p><strong>Обмін полоненими</strong> 15 грудня 2026 року став рекордним за кількістю одночасно звільнених українських оборонців. Додому з російської неволі повернулися 500 захисників. Це перший етап 78-го комбінованого обміну військовополоненими. Відповідних домовленостей вдалося досягти під час переговорів в Абу-Дабі. Посередниками виступили США та Об’єднані Арабські Емірати, повідомили в <a href="https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084">Координаційному штабі</a>.</p>
@@ -526,6 +536,7 @@
 <source url="https://odessa-life.od.ua/uk/article-uk/oblychchya-ukrayinskyh-zahysnykiv-u-balti-vidkryly-vystavku-fotoreportera-borysa-buhmana">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/u-balti-vidkrylas-fotovystavka-borysa-buhmana-10_result.webp"/></p><div>
 <p>15 грудня у Балтському історичному музеї відкрили виставку «Шляхами Героїв» — документальний фотопроєкт одеського військового репортера Бориса Бухмана. Журналістка «Одеського життя» Любов Кузьменко побувала на відкритті експозиції та побачила світлини, на яких зафіксовані українські захисники, фронтові будні й наслідки російської агресії. Це роботи фотографа, який уже багато років виїжджає на місця обстрілів і до прифронтових громад, щоб зберегти для історії обличчя та долі людей воєнного часу.</p>
 <p><strong>Ключові моменти:</strong></p>
@@ -605,6 +616,7 @@
 <source url="https://odessa-life.od.ua/uk/article-uk/v-arczyzkij-gromadi-na-velyku-sczenu-vpershe-vyjshly-pershachky">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/bandurysty_result.webp"/></p><div>
 <p><strong>Ключові моменти:</strong></p>
 <ul>
@@ -687,6 +699,7 @@
 <source url="https://cpi.org.ua/analytics/byudzhet-2027-nedoosvoyeni-groshi-infoksu-j-posada">Центр публічних розслідувань</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cpi-media-bucket.s3.amazonaws.com/cache/f4/b2/f4b259b088087a11b46894a9505467fa.jpg"/></p>
 <div>
 <p>На 16 грудня заплановане чергове пленарне засідання Одеської міської ради. Між сесіями комісії зібралися 12 разів, а ще одне засідання призначили на ранок самої сесії. Протоколи опубліковані лише для трьох із дванадцяти проведених засідань. Чотири засідання оголосили в день проведення або за день до нього. Проєкти рішень на сесію з’являлися на сайті міськради з 3 по 11 грудня, хоча за загальним правилом закон вимагає оприлюднювати їх не пізніше ніж за 10 робочих днів до розгляду, тобто до 2 грудня.</p>
@@ -887,6 +900,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/vnochi-pidmorozyt-vden-vidpustyt-prognoz-pogody-v-odesi-na-16-grudnya">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/01/more_yuryj-bershadskyj.webp"/></p>
 <div>
 <p><strong>Ключові моменти:</strong></p>
@@ -936,6 +950,7 @@
 <source url="https://pushkinska.net/odessa/obigrivach-bezpeka-odesa">Новини Одеси</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/obigrivach-arkhivne-foto-1230x700.jpg"/></p>
 <div>
 <p>Увечері 14 грудня на Французькому бульварі в Одесі загорілася квартира на другому поверсі чотириповерхового будинку. Одна людина загинула, двоє врятованих постраждали. <strong>Попередня причина — аварійний режим роботи електричного обігрівача.</strong> Тобто прилад, який зараз стоїть майже в кожній одеській квартирі.</p>
@@ -1083,6 +1098,7 @@
 <source url="https://chis-chernomorsk.com.ua/2026/12/15/sportsmeny-chornomorska-zdobuly-nagorody-na-prestyzhnykh-zmaganniakh-iz-sambo.html">Чорноморська інформаційна служба</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>low</nf:priority>
 <description><![CDATA[<div>
 <img alt="Спортсмени Чорноморська здобули нагороди на престижних змаганнях із самбо" src="https://chis-chernomorsk.com.ua/uploads/posts/2026-12/923ca835-81c2-470d-b657-d794c1d7eb94.jpg"/>
 </div>
@@ -1144,6 +1160,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/v-odesi-prodovzhyly-termin-diyi-proyiznyh-na-tramvayi-ta-trolejbusy">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/tramvaj_odesmiskelektrotrans.webp"/></p>
 <div>
 <p><strong>Ключові моменти:</strong></p>
@@ -1191,6 +1208,7 @@
 <source url="https://odessa-life.od.ua/uk/article-uk/sami-perezhyly-okupacziyu-a-teper-dopomagayut-inshym-yak-rodyna-z-chornobayivky-volonteryt-na-odeschyni">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/volonterka-olena-kuzmenko-z-donkoyu_result.webp"/></p>
 <div>
 <p>У Любашівці на Одещині родина Кузьменків із херсонської Чорнобаївки не просто почала життя заново після окупації, а й взялася підтримувати тих, кому сьогодні найважче. Олена Кузьменко допомагає переселенцям, людям з інвалідністю та самотнім літнім людям, а також займається психологічною підтримкою дітей. Її чоловік Дмитро, підполковник ЗСУ та колишній командир батальйону тероборони, долучився до роботи з внутрішньо переміщеними особами. Журналіст «Одеського життя» Юрій Федорчук поспілкувався з подружжям і дізнався, як вони облаштувалися на новому місці та чим сьогодні живе їхня волонтерська справа.</p>
@@ -1264,6 +1282,7 @@
 <source url="https://intent.press/news/localgovernment/2026/v-odesi-oshtrafuvali-kolishnogo-deputata-vid-partii-shariia">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/12/54/125454d9e0dbb2f766d4fef6acea05fd.jpg"/></p>
 <div>
 <p>Колишнього депутата Одеської районної ради оштрафували на 850 гривень за декларації, які він подав із запізненням на кілька років. Чоловік пояснив, що просто забув про них.</p>
@@ -1301,6 +1320,7 @@
 <source url="https://bessarabiainform.com/2026/12/u-bolgradi-prydbaly-novyj-smittyevoz-za-ponad-4-miljony-gryven">Бессарабия ИНФОРМ</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2026/12/photo_2026-12-15_13-34-52-2-.jpg"/></p>
 <div>
 <p><em><strong>Автопарк КП «Горводоканал» Болградської міської ради поповнився новим сміттєвозом із заднім завантаженням. Спеціалізований автомобіль об’ємом кузова 10 кубометрів придбали за кошти бюджету громади. Його вартість склала 4 млн 115 тис. гривень. Про це з посиланням на Болградську міську раду повідомляє “Бессарабія INFORM».</strong></em></p>
@@ -1337,6 +1357,7 @@
 <source url="https://intent.press/news/localgovernment/2026/v-odesi-dvoie-kandidativ-vidmovilisia-ocholiti-upravlinnia-okhoroni-kulturnoi-spadshchini">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/a3/d7/a3d76d57fec80c7af8d44fd5b340fb76.jpg"/></p>
 <div>
 <p>В Одесі залишається вакантною посада керівника управління охорони культурної спадщини. Двом кандидатам пропонували очолити підрозділ, але вони відмовилися від роботи.</p>
@@ -1380,6 +1401,7 @@
 <source url="https://intent.press/news/localgovernment/2026/izmailskii-miskii-likarni-zatverdili-nagliadovu-radu">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/55/9c/559cdeb0ce63282ed838c4edf1a9b49b.jpg"/></p>
 <div>
 <p>В Ізмаїлі затвердили персональний склад наглядової ради комунального некомерційного підприємства "Ізмаїльська міська центральна лікарня". </p>
@@ -1421,6 +1443,7 @@
 <source url="https://bessarabiainform.com/2026/12/apelyatsijna-palata-vaks-sprostuvala-versiyu-pro-legitymnist-zasudzhenogo-mera-reni-igorya-plyehova">Бессарабия ИНФОРМ</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2026/12/ya-4.webp"/></p>
 <div>
 <p><em><strong>Офіційна відповідь Апеляційної палати Вищого антикорупційного суду (ВАКС) на інформаційний запит «Бессарабії INFORM» ставить під сумнів законність усіх рішень та розпоряджень, підписаних міським головою Рені Ігорем Плєховим після 16 листопада 2026 року. У суді вказали на норму закону, згідно з якою повноваження мера припинилися автоматично в момент оголошення рішення апеляції — попри те, що сам засуджений досі перебуває на свободі та продовжує керувати містом. Окрім того, «БІ» звернулися за коментарем до адвокатки Валерії Одинцової, керівниці АБ <a href="https://advocat-kharkiv.com.ua/">“Одинцава та партнери</a>“</strong><strong>,</strong></em></p>
@@ -1468,6 +1491,7 @@
 <source url="https://cpi.org.ua/news/ponad-340-miljoniv-na-osvitlennya-dorig-odeshini-r">Центр публічних розслідувань</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cpi-media-bucket.s3.amazonaws.com/cache/34/ed/34ede1a249633f034de041f7a92fd81f.jpg"/></p>
 <div>
 <p>Служба відновлення та розвитку інфраструктури в Одеській області провела закупівлю послуг з обслуговування зовнішнього освітлення, світлофорів та систем дорожнього метеоспостереження на автомобільних дорогах державного значення.</p>
@@ -1503,6 +1527,7 @@
 <source url="https://bessarabiainform.com/2026/12/suddya-z-bilgoroda-dnistrovskogo-poskarzhylasya-do-vrp-pro-pidrobleni-sudovi-rishennya">Бессарабия ИНФОРМ</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2019/08/5cb89dda97cd8.jpg"/></p>
 <div>
 <p><em><strong>До Білгород-Дністровського міськрайонного суду надійшли копії двох судових рішень, які нібито були ухвалені судом у 2020 та 2021 роках. Перевірка з’ясувала, що документи не відповідають справжнім судовим рішенням, а їхніх оригіналів у суді взагалі немає. Про підроблені документи у Вищу раду правосуддя повідомила голова Білгород-Дністровського міськрайонного суду Юлія Волкова, передає “Бессарабія INFORM” .</strong></em></p>
@@ -1542,6 +1567,7 @@
 <source url="https://odessa-life.od.ua/uk/article-uk/peredplata-na-gazetu-odeske-zhyttya-na-2026-rik-oformit-sobi-abo-yak-podarunok-blyzkym">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/11/1-pidpyska-na-odeske-zhyttya-u-2027-roczi-8.jpg"/></p><div>
 <p><strong>Ключові моменти:</strong></p>
 <ul>
@@ -1656,6 +1682,7 @@
 <source url="https://bessarabiainform.com/2026/12/v-izmayilskomu-rajoni-poperedzhayut-pro-pogirshennya-pogodnyh-umov">Бессарабия ИНФОРМ</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2026/12/2021-12-9-124212-1-large.jpg"/></p>
 <div>
 <p><em><strong>Сьогодні вночі та вранці 16 грудня в Ізмаїльському районі очікується погіршення погодних умов у вигляді ожеледиці. Про це із посиланням на оперативний штаб Ізмаїльської РДА повідомляє “Бессарабія INFORM”.</strong></em></p>
@@ -1683,6 +1710,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/odesa-vse-taky-bude-z-golovnoyu-yalynkoyu-yak-oformlyat-derevo-na-derybasivskij">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/elki-1.webp"/></p><div>
 <p><strong>Ключові моменти:</strong></p>
 <ul>
@@ -1730,6 +1758,7 @@
 <source url="https://intent.press/news/society/2026/na-odeshchini-ofitsiino-pratsiuiut-maizhe-500-tisiach-liudei">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/7e/22/7e222b03857d0a0b52e4df41a30eb565.jpg"/></p>
 <div>
 <p>У вересні 2026 року в Одеській області офіційно працювали 498 195 людей. За цим показником регіон увійшов до групи областей, де кількість офіційно працевлаштованих становить від 498 тисяч до 710 тисяч осіб.</p>
@@ -1770,6 +1799,7 @@
 <source url="https://bessarabiainform.com/2026/12/na-bolgradshhyni-cholovik-zlamav-kochergoyu-nogu-zyatyu-pislya-skargy-sestry-na-pobyttya-shho-vyrishyv-sud">Бессарабия ИНФОРМ</source>
 <category>Одещина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2023/11/sud.jpg"/></p>
 <div>
 <p><em><strong>Тарутинський районний суд виніс вирок уродженцю села Єлизаветівка, який вдарив іншого чоловіка металевою кочергою по нозі, внаслідок чого той отримав перелом. Реального ув’язнення обвинуваченому вдалося уникнути. Про це, посилаючись на матеріали справи, повідомляє «Бессарабія INFORМ». </strong></em></p>
@@ -1803,6 +1833,7 @@
 <source url="https://cpi.org.ua/news/deputata-odeskoyi-rajradi-oshtrafuvali-cherez-nedo">Центр публічних розслідувань</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cpi-media-bucket.s3.amazonaws.com/cache/3e/af/3eaf60a465ccdd5e733fcd913deaad6a.jpg"/></p>
 <div>
 <p>Приморський районний суд Одеси визнав депутата Одеської районної ради винним у поданні недостовірних відомостей у декларації за 2024 рік. Йому призначили штраф у 17 тисяч гривень.</p>
