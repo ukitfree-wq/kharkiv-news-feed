@@ -3075,9 +3075,25 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
                 c["src"], c["official"] = q, True
         if c.get("src"):
             c["src"] = nominative_label(c["src"])
-        if c.get("approx"):
-            # keep the day-part word but always pair it with the report time (no bare «Уранці»)
-            c["approx"] = c["approx"].lower() + ", " + c["dt"].astimezone(KYIV).strftime("%H:%M")
+        if c.get("approx") or (c.get("terror") and c["dt"].astimezone(KYIV).hour >= 10):  # use the earliest official report time of this event instead
+            times = [c["dt"]]
+            for m in [c.get("rep") or {}] + list((c.get("rep") or {}).get("_members", [])):
+                md = _item_dt(m)
+                if md is not None and _chron_is_official(m):
+                    times.append(md)
+            keys = [w[:6].lower() for w in re.findall(r"[А-ЯІЇЄҐ][а-яіїєґ'’-]+", c.get("line") or "")
+                    if len(w) >= 6 and w.lower() not in ("стався", "сталася", "сталося", "уранці", "вранці", "зранку", "удень", "вдень", "увечері", "ввечері")
+                    and not w.lower().startswith("постражд") and not re.search(_CHRON_REGION_WORDS_ALL, w, re.I)]
+            if keys:
+                for o in pool:
+                    od = _item_dt(o)
+                    if od is None or not _chron_is_official(o) or od.astimezone(KYIV).date() != c["dt"].astimezone(KYIV).date():
+                        continue
+                    blob = ((o.get("title") or "") + " " + (o.get("content_text") or "")).lower()
+                    if all(k in blob for k in keys) and "вибух" in blob:
+                        times.append(od)
+            c["dt"] = min(times)
+            c["approx"] = ""
 
     polished: dict[int, str] = {}
 
@@ -3549,12 +3565,13 @@ def nominative_label(src: str) -> str:
     return res
 
 
+_QUOTED_ROLE = (r"(?:начальник|начальниця|начальника|голова|голови|очільник|очільниця|секретар|секретаря|міський\s+голова|"
+                r"міського\s+голови|селищний\s+голова|заступник\s+начальника)")
 _QUOTED_OFFICIAL_RE = re.compile(
-    r"(?:повідомив|повідомила|повідомили|розповів|розповіла|зазначив|зазначила|за\s+словами|за\s+даними|як\s+зазначив|як\s+повідомив)\s+"
-    r"((?:(?:начальник|начальниця|голова|очільник|очільниця|секретар|міський\s+голова|селищний\s+голова|заступник\s+начальника)\s+)"
-    r"[А-ЯІЇЄҐ][\w'’-]+(?:\s+[\w'’-]+){0,4}?\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+"
-    r"|(?:посилаючись\s+на|з\s+посиланням\s+на)\s+((?:(?:начальник|начальниця|голова|очільник|секретар|міський\s+голова)\s+)"
-    r"[А-ЯІЇЄҐ][\w'’-]+(?:\s+[\w'’-]+){0,4}?\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+))", re.U)
+    r"(?:повідомив|повідомила|повідомили|розповів|розповіла|зазначив|зазначила|за\s+словами|за\s+даними|як\s+зазначив|як\s+повідомив|"
+    r"посилаючись\s+на|з\s+посиланням\s+на)\s+"
+    r"(" + _QUOTED_ROLE + r"\s+(?:правління\s+)?(?:[«\"][^«»\"]{2,40}[»\"]\s+)?(?:[А-ЯІЇЄҐ][\w'’-]+(?:\s+[\w'’«»\"-]+){0,4}?\s+)?"
+    r"[А-ЯІЇЄҐ][а-яіїєґ'’-]+\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+)", re.U)
 
 
 def _quoted_official(r: dict) -> str:
@@ -3563,7 +3580,7 @@ def _quoted_official(r: dict) -> str:
         blob = " ".join(((m.get("title") or "") + ". " + (m.get("content_text") or "")).split())
         mm = _QUOTED_OFFICIAL_RE.search(blob)
         if mm:
-            lab = (mm.group(1) or mm.group(2) or "").strip(" ,.")
+            lab = (mm.group(1) or "").strip(" ,.")
             lab = re.sub(r"\s+(?:передає|у|в)$", "", lab)
             if not media_mention(lab):
                 return nominative_label(lab)

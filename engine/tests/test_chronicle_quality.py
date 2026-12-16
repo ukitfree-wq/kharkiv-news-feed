@@ -81,3 +81,11 @@ def test_source_labels_are_nominative():
     }
     for src, want in cases.items():
         assert aw.nominative_label(src) == want, src
+
+
+def test_quoted_officials_ukrzaliznytsia_and_posylayuchys_na():
+    a = aw._quoted_official({"title": "", "content_text": "Про це повідомив голова правління «Укрзалізниці» Олександр Перцовський.", "_members": []})
+    b = aw._quoted_official({"title": "", "content_text": "Про це повідомляє видання, посилаючись на секретаря Білгород-Дністровської міської ради "
+                             "Олександра Скалозуба.", "_members": []})
+    assert a == "голова правління «Укрзалізниці» Олександр Перцовський"
+    assert b == "секретар Білгород-Дністровської міської ради Олександр Скалозуб"
