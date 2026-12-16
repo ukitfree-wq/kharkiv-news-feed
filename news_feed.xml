@@ -10,10 +10,44 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:04:34 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:08:33 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Харківщині поліцейські зняли підлітка із зовнішньої частини електрички «Балаклія – Харків»</title>
+<link>https://atn.ua/ukraine/na-kharkivshchyni-politsejski-znialy-pidlitka-iz-zovnishnoi-chastyny-elektrychky-balakliia-kharkiv-533797</link>
+<guid isPermaLink="true">https://atn.ua/ukraine/na-kharkivshchyni-politsejski-znialy-pidlitka-iz-zovnishnoi-chastyny-elektrychky-balakliia-kharkiv-533797</guid>
+<pubDate>Wed, 16 Dec 2026 09:06:51 +0000</pubDate>
+<dc:creator>АТН</dc:creator>
+<source url="https://atn.ua/ukraine/na-kharkivshchyni-politsejski-znialy-pidlitka-iz-zovnishnoi-chastyny-elektrychky-balakliia-kharkiv-533797">АТН</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_10-16-38.jpg"/></p>
+<div>
+<p>Поліція Харківщини зняла з рухомого електропоїзда дитину, яка займалася зачепінгом.</p>
+<p>Про це <a href="https://t.me/police_kh_region/61621">повідомляє</a> ГУНП в Харківській області.</p>
+<p>На Харківщині поліцейські посилюють профілактику небезпечних розваг на залізниці серед підлітків.</p>
+<p>11 грудня під час перевірки електропоїзда сполученням «Балаклія – Харків» поблизу станції Предвузлова правоохоронці виявили малолітнього хлопця, який їхав на зовнішній рухомій частині потяга. Поліцейські негайно припинили небезпечні дії підлітка та зняли його з рухомого складу, адже така поведінка становила безпосередню загрозу життю та здоров’ю дитини.</p>
+<p>Хлопця разом із матір’ю запросили до відділення поліції для з’ясування обставин події. З підлітком правоохоронці провели профілактичну бесіду, роз’яснили небезпеку подібних розваг та наголосили на необхідності дотримання правил поведінки на об’єктах залізничної інфраструктури.</p>
+<p>Щодо матері поліцейські склали адміністративний протокол за ч. 1 ст. 184 Кодексу України про адміністративні правопорушення за невиконання батьківських обов’язків щодо виховання дитини.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_10-16-38.jpg"/></p>
+<div>
+<p>Поліція Харківщини зняла з рухомого електропоїзда дитину, яка займалася зачепінгом.</p>
+<p>Про це <a href="https://t.me/police_kh_region/61621">повідомляє</a> ГУНП в Харківській області.</p>
+<p>На Харківщині поліцейські посилюють профілактику небезпечних розваг на залізниці серед підлітків.</p>
+<p>11 грудня під час перевірки електропоїзда сполученням «Балаклія – Харків» поблизу станції Предвузлова правоохоронці виявили малолітнього хлопця, який їхав на зовнішній рухомій частині потяга. Поліцейські негайно припинили небезпечні дії підлітка та зняли його з рухомого складу, адже така поведінка становила безпосередню загрозу життю та здоров’ю дитини.</p>
+<p>Хлопця разом із матір’ю запросили до відділення поліції для з’ясування обставин події. З підлітком правоохоронці провели профілактичну бесіду, роз’яснили небезпеку подібних розваг та наголосили на необхідності дотримання правил поведінки на об’єктах залізничної інфраструктури.</p>
+<p>Щодо матері поліцейські склали адміністративний протокол за ч. 1 ст. 184 Кодексу України про адміністративні правопорушення за невиконання батьківських обов’язків щодо виховання дитини.</p>
+<!-- AI CONTENT END 2 -->
+</div>]]></content:encoded>
+<enclosure url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_10-16-38.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_10-16-38.jpg"/>
+<media:content url="https://atn.ua/assets/uploads/2026/12/photo_2026-12-16_10-16-38.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Куп’янському районі залишаються близько 6400 людей: як триває евакуація</title>
 <link>https://slk.kh.ua/oblast-online/kupanskij-rajon/kupanskij-rajon-skilki-ludej-zalisautsa-ta-ak-trivae-evakuacia.html</link>
@@ -1162,44 +1196,6 @@
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_93.png" medium="image" type="image/png"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_95.png" medium="image" type="image/png"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_94.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Захисники показали, як на Вовчанському напрямку вистежили авто росіян у лісі</title>
-<link>https://dumka.media/ukr/war/1797346199-zahisniki-pokazali-yak-na-vovchanskomu-napryamku-vistezhili-avto-rosiyan-u-lisi</link>
-<guid isPermaLink="true">https://dumka.media/ukr/war/1797346199-zahisniki-pokazali-yak-na-vovchanskomu-napryamku-vistezhili-avto-rosiyan-u-lisi</guid>
-<pubDate>Tue, 15 Dec 2026 14:49:52 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/war/1797346199-zahisniki-pokazali-yak-na-vovchanskomu-napryamku-vistezhili-avto-rosiyan-u-lisi">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/s/c/screenshot_2_317_512x290.jpg"/></p>
-<div>
-<p>На Вовчанському напрямку "літня" сітка під снігом не врятувала автомобіль росіян у лісі.</p>
-<p>Як передає "Думка", відповідне відео оприлюднив Telegram-канал "Харківський напрямок".<br/><br/>
-За даними військових, в кіл-зоні на території бєлгородської області рф, південніше населеного пункту архангельське, зафіксували машину російських військових. Окупанти намагалися приховати її в лісі за допомогою маскувальної сітки.</p>
-<p>При цьому росіяни використали літню сітку, розраховуючи, що її присипле снігом і автівку все одно не помітять. Утім, задумати реалізоване не влалося і ворг таки зазнав втрат.</p>
-<div data-oembed-url="https://t.me/kharkivnapriamok/5642">
-<div>
-<div><a href="https://t.me/kharkivnapriamok/5642">https://t.me/kharkivnapriamok/5642</a></div>
-</div>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/s/c/screenshot_2_317_512x290.jpg"/></p>
-<div>
-<p>На Вовчанському напрямку "літня" сітка під снігом не врятувала автомобіль росіян у лісі.</p>
-<p>Як передає "Думка", відповідне відео оприлюднив Telegram-канал "Харківський напрямок".<br/><br/>
-За даними військових, в кіл-зоні на території бєлгородської області рф, південніше населеного пункту архангельське, зафіксували машину російських військових. Окупанти намагалися приховати її в лісі за допомогою маскувальної сітки.</p>
-<p>При цьому росіяни використали літню сітку, розраховуючи, що її присипле снігом і автівку все одно не помітять. Утім, задумати реалізоване не влалося і ворг таки зазнав втрат.</p>
-<div data-oembed-url="https://t.me/kharkivnapriamok/5642">
-<div>
-<div><a href="https://t.me/kharkivnapriamok/5642">https://t.me/kharkivnapriamok/5642</a></div>
-</div>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/s/c/screenshot_2_317_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/s/c/screenshot_2_317_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/s/c/screenshot_2_317_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
