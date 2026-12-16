@@ -117,7 +117,7 @@ jobs:
   # the Kharkiv media job waits for it (cross-feed dedup, see above).
   update-kharkiv-primary:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     env:
       TZ: UTC
       PYTHONUNBUFFERED: '1'
@@ -186,7 +186,7 @@ jobs:
   # the Odesa media job waits for it (cross-feed dedup, see above).
   update-odesa-primary:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     env:
       TZ: UTC
       PYTHONUNBUFFERED: '1'
@@ -336,7 +336,7 @@ jobs:
 
   update-dnipro-primary:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     env:
       TZ: UTC
       PYTHONUNBUFFERED: '1'

@@ -152,6 +152,14 @@ def _is_digest_item(row: Any, link: str) -> bool:
 
 
 
+def _is_frozen_row(row) -> bool:
+    """A chronicle kept exactly as published (attack_wave._frozen_chronicle): no image changes."""
+    try:
+        return bool(row["frozen"])
+    except Exception:
+        return False
+
+
 def _dedupe_near_images(lead, images, content_html):
     """Collapse near-identical photos (dHash) in the enclosure/media:content list and the body <img> tags."""
     try:
@@ -245,7 +253,8 @@ def render_feed(
         lead, images = _images_of(row)
         content_html = (row["content_html"] if "content_html" in row.keys() else "") or ""
         content_html, lead, images = sanitize_feed_html(content_html, base_url=link, lead_image=lead)
-        lead, images, content_html = _dedupe_near_images(lead, images, content_html)
+        if not _is_frozen_row(row):
+            lead, images, content_html = _dedupe_near_images(lead, images, content_html)
         if is_telegram_item(link):
             # Primary sources (Telegram): no outbound links / channel footers in the body
             # (newsfeed/primary_links.py). Done at render time, so stored rows are cleaned too.

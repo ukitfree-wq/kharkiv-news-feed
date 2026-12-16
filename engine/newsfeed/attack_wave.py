@@ -3484,7 +3484,9 @@ def apply_waves_and_chronicle(conn, cfg: dict, repo_root: Path, rows: list, now:
     if front:
         stats["wave_summaries"] = len(front)
     if region in CHRONICLE_FEEDS:
-        ch = chronicle_item(region, family, local + peer, now, cfg, conn)
+        ch = _frozen_chronicle(region, now, repo_root)
+        if ch is None:
+            ch = chronicle_item(region, family, local + peer, now, cfg, conn)
         if ch:
             front.append(ch)
             stats["chronicle_item"] = 1
@@ -3798,3 +3800,48 @@ def build_chronicle_article(region: str, family: str, day, cs: list[dict], pool:
     if result:
         _cache_put(conn, key, "chronicle-ai", result)
     return result
+
+
+# ------------------------------------------------------------------ keep an already published chronicle unchanged
+# 16.12: the 16 December chronicles were already imported by the sites, so they must stay exactly as published
+# (the AI article starts with the 17 December chronicle). Snapshot = the item as published before the AI commit.
+FROZEN_CHRONICLES = {("kharkiv-primary", "2026-12-16"), ("odesa-primary", "2026-12-16"), ("dnipro-primary", "2026-12-16")}
+
+
+def _frozen_chronicle(region: str, now: datetime, repo_root: Path | None = None) -> dict | None:
+    loc = now.astimezone(KYIV)
+    day = loc.date()
+    start = datetime(day.year, day.month, day.day, 20, 0, tzinfo=KYIV)
+    if loc < start:
+        if loc.hour < 2:
+            day = day - timedelta(days=1)
+            start = datetime(day.year, day.month, day.day, 20, 0, tzinfo=KYIV)
+        else:
+            return None
+    if loc >= start + CHRONICLE_KEEP or (region, day.isoformat()) not in FROZEN_CHRONICLES:
+        return None
+    import os
+    if os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("CHRONICLE_FROZEN_TEST"):
+        return None
+    # only where this chronicle is already in the region's published feed
+    try:
+        published = (Path(repo_root) / region / "news_feed.xml").read_text(encoding="utf-8") if repo_root else ""
+    except Exception:
+        return None
+    if f"/{region}/chronicle/{day.isoformat()}<" not in published:
+        return None
+    path = Path(__file__).resolve().parent / "frozen" / f"{region}-chronicle-{day.isoformat()}.json"
+    try:
+        snap = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        log.warning("frozen chronicle %s unavailable (%s)", path.name, type(exc).__name__)
+        return None
+    body = snap["description"]
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
+    row = _synthetic_row(snap["title"], snap["link"], start, body, text, snap.get("lead") or "", "", "", 0,
+                         "high", "chronicle")
+    imgs = list(snap.get("media") or [])
+    row["images_json"] = json.dumps(imgs)
+    row["images"] = imgs
+    row["frozen"] = True
+    return row
