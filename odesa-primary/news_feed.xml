@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 19:52:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 22:01:07 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -22,18 +22,20 @@
 <category>extraction:ok</category>
 <category>nf:digest</category>
 <nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>16 грудня на Одещині внаслідок атак та вибуху автомобіля були пошкоджені будинки й постраждали люди. За підсумком дня, який повідомила Одеська обласна прокуратура, поранень дістали 3 людини.</p>
-<p>Вранці у Київському районі Одеси поблизу житлового будинку на Люстдорфській дорозі вибухнув автомобіль. Постраждав водій, якому надають медичну допомогу. Служба кваліфікувала вибух як терористичний акт і відкрила кримінальне провадження.</p>
-<p>Близько 15:00 російські війська атакували Білгород-Дністровський реактивним «шахедом», повідомив секретар міської ради Олександр Скалозуб. За його даними, загиблих і постраждалих у місті не було. Комісія міської ради обстежує пошкоджене майно та фіксує збитки.</p>
-<p>О 15:40 Одеська міська військова адміністрація повідомила про атаку на Одесу, внаслідок якої був пошкоджений житловий будинок. Згодом начальник міської військової адміністрації Сергій Лисак повідомив, що внаслідок влучання по житловому сектору загорілося міжповерхове перекриття одного з будинків, а вибухова хвиля пошкодила близько 10 сусідніх. Постраждав 16-річний хлопець, йому надають медичну допомогу.</p>
-<p>Підсумок дня: на Одещині 3 людини дістали поранень, повідомила Одеська обласна прокуратура.</p>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>Хроніка обстрілів та надзвичайних подій за 16 грудня (00:00–20:00).</p>
+<p><strong>10:32</strong> — На Люстдорфській дорозі в Київському районі Одеси вибухнув автомобіль, постраждав водій; СБУ кваліфікувала вибух як теракт. <em>(СБУ в Одеській області)</em></p>
+<p><strong>15:40</strong> — Внаслідок ворожої атаки на Одесу пошкоджено житловий будинок. <em>(Одеська міська військова адміністрація)</em></p>
+<p><strong>17:09</strong> — Внаслідок ворожого влучання по житловому сектору Одеси загорілося міжповерхове перекриття одного з будинків. <em>(Одеська міська військова адміністрація)</em></p>
+<p><strong>17:52</strong> — Російські війська близько 15:00 атакували Білгород-Дністровський реактивним шахедом, унаслідок атаки на цивільну інфраструктуру Одеської області постраждали двоє людей. <em>(секретар Білгород-Дністровської міської ради Олександр Скалозуб)</em></p>
+<p>Підсумок дня: 3 людини дістали поранень.</p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1a2dd8b01f483ec131b5.jpg"/></p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>16 грудня на Одещині внаслідок атак та вибуху автомобіля були пошкоджені будинки й постраждали люди. За підсумком дня, який повідомила Одеська обласна прокуратура, поранень дістали 3 людини.</p>
-<p>Вранці у Київському районі Одеси поблизу житлового будинку на Люстдорфській дорозі вибухнув автомобіль. Постраждав водій, якому надають медичну допомогу. Служба кваліфікувала вибух як терористичний акт і відкрила кримінальне провадження.</p>
-<p>Близько 15:00 російські війська атакували Білгород-Дністровський реактивним «шахедом», повідомив секретар міської ради Олександр Скалозуб. За його даними, загиблих і постраждалих у місті не було. Комісія міської ради обстежує пошкоджене майно та фіксує збитки.</p>
-<p>О 15:40 Одеська міська військова адміністрація повідомила про атаку на Одесу, внаслідок якої був пошкоджений житловий будинок. Згодом начальник міської військової адміністрації Сергій Лисак повідомив, що внаслідок влучання по житловому сектору загорілося міжповерхове перекриття одного з будинків, а вибухова хвиля пошкодила близько 10 сусідніх. Постраждав 16-річний хлопець, йому надають медичну допомогу.</p>
-<p>Підсумок дня: на Одещині 3 людини дістали поранень, повідомила Одеська обласна прокуратура.</p>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>Хроніка обстрілів та надзвичайних подій за 16 грудня (00:00–20:00).</p>
+<p><strong>10:32</strong> — На Люстдорфській дорозі в Київському районі Одеси вибухнув автомобіль, постраждав водій; СБУ кваліфікувала вибух як теракт. <em>(СБУ в Одеській області)</em></p>
+<p><strong>15:40</strong> — Внаслідок ворожої атаки на Одесу пошкоджено житловий будинок. <em>(Одеська міська військова адміністрація)</em></p>
+<p><strong>17:09</strong> — Внаслідок ворожого влучання по житловому сектору Одеси загорілося міжповерхове перекриття одного з будинків. <em>(Одеська міська військова адміністрація)</em></p>
+<p><strong>17:52</strong> — Російські війська близько 15:00 атакували Білгород-Дністровський реактивним шахедом, унаслідок атаки на цивільну інфраструктуру Одеської області постраждали двоє людей. <em>(секретар Білгород-Дністровської міської ради Олександр Скалозуб)</em></p>
+<p>Підсумок дня: 3 людини дістали поранень.</p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1a2dd8b01f483ec131b5.jpg"/></p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/></p>]]></content:encoded>
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg" type="image/jpeg" length="0"/>
@@ -41,190 +43,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1a2dd8b01f483ec131b5.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>В Одеський пологовий будинок No 5 повертаються породіллі</title>
-<link>https://t.me/odesacityofficial/67702</link>
-<guid isPermaLink="true">https://t.me/odesacityofficial/67702</guid>
-<pubDate>Wed, 16 Dec 2026 18:26:03 +0000</pubDate>
-<dc:creator>Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</dc:creator>
-<source url="https://t.me/odesacityofficial/67702">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg"/></p>
-<p>28 березня 2026 року у верхній поверх медзакладу влучив ворожий БПЛА. Завдяки оперативним діям медичного персоналу ніхто не постраждав — усіх пацієнток та немовлят своєчасно перевели до укриття.</p>
-<p>До 15 серпня у будівлі завершили протиаварійні та стабілізаційні роботи. До 1 грудня провели поточний ремонт приміщень та привели матеріально-технічну базу у відповідність до вимог для надання медичної допомоги.</p>
-<p>Експертний висновок підтвердив безпечність умов для пацієнтів і персоналу та можливість експлуатації приміщень, які наразі використовуються для надання медичних послуг. Мікробіологічні та бактеріологічні дослідження також засвідчили готовність пологових залів і палат до прийому пацієнток.</p>
-<p>Наразі медзаклад пройшов усі необхідні перевірки та відновив надання повного спектра медичних послуг, які надавалися до ворожої атаки та вимушеного простою. Триває контрактування з Національною службою здоров’я України на 2027 рік.</p>
-<p>«Відновлення роботи пологового будинку № 5 є важливим для міста, адже це єдиний пологовий заклад в Одесі, обладнаний протирадіаційним укриттям, пристосованим для проведення оперативних втручань»,</p>
-<p>— зазначила директорка Департаменту охорони здоров’я Олена Колоденко.</p>
-<p>Джерело: <a href="https://t.me/odesacityofficial/67702">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg"/></p>
-<p>28 березня 2026 року у верхній поверх медзакладу влучив ворожий БПЛА. Завдяки оперативним діям медичного персоналу ніхто не постраждав — усіх пацієнток та немовлят своєчасно перевели до укриття.</p>
-<p>До 15 серпня у будівлі завершили протиаварійні та стабілізаційні роботи. До 1 грудня провели поточний ремонт приміщень та привели матеріально-технічну базу у відповідність до вимог для надання медичної допомоги.</p>
-<p>Експертний висновок підтвердив безпечність умов для пацієнтів і персоналу та можливість експлуатації приміщень, які наразі використовуються для надання медичних послуг. Мікробіологічні та бактеріологічні дослідження також засвідчили готовність пологових залів і палат до прийому пацієнток.</p>
-<p>Наразі медзаклад пройшов усі необхідні перевірки та відновив надання повного спектра медичних послуг, які надавалися до ворожої атаки та вимушеного простою. Триває контрактування з Національною службою здоров’я України на 2027 рік.</p>
-<p>«Відновлення роботи пологового будинку № 5 є важливим для міста, адже це єдиний пологовий заклад в Одесі, обладнаний протирадіаційним укриттям, пристосованим для проведення оперативних втручань»,</p>
-<p>— зазначила директорка Департаменту охорони здоров’я Олена Колоденко.</p>
-<p>Джерело: <a href="https://t.me/odesacityofficial/67702">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Одещина та міжнародні партнери: координуємо допомогу в зимовий період</title>
-<link>https://t.me/odesaoda/18260</link>
-<guid isPermaLink="true">https://t.me/odesaoda/18260</guid>
-<pubDate>Wed, 16 Dec 2026 17:50:58 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/odesaoda/18260">Telegram-канал Одеської обласної військової адміністрації</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6419324609dd958d822a.jpg"/></p>
-<p>16 грудня в Одесі відбулася Загальна координаційна нарада для Одеської області, організована Управлінням ООН з координації гуманітарних справ (УКГС ООН). У зустрічі взяли участь представники Одеської обласної державної (військової) адміністрації, Одеської міської військової адміністрації, Одеської міської ради, міжнародних партнерів, благодійників та волонтерів.</p>
-<p>Перший заступник начальника Одеської ОВА Олександр Харлов поінформував учасників про актуальні гуманітарні потреби регіону, безпекову ситуацію та пріоритети реагування в умовах воєнного стану, з акцентом на готовність до роботи в зимовий період. Також, підбили підсумки роботи у 2026 році.</p>
-<p>УКГС ООН відіграє ключову роль у гуманітарному реагуванні на Одещині: координує діяльність агенцій ООН в області, допомагає визначати пріоритетні потреби, об'єднує зусилля партнерів і сприяє тому, щоб допомога була цілеспрямованою та не дублювалася.</p>
-<p>Окремо слід відзначити внесок благодійних фондів та волонтерів. Саме вони одними з перших опиняються на місці після обстрілів, оперативно допомагають постраждалим, організовують підтримку людям, які залишилися без житла, світла чи тепла, і щодня допомагають громадам переживати зиму.</p>
-<p>Дякуємо міжнародним партнерам, агенціям ООН, благодійникам і волонтерам за послідовну підтримку та готовність долучатися до вирішення нагальних потреб.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/27416cc725bd201c508c.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f5bc9baf4012c2707e50.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/74fee906ce0e70e24266.jpg"/></p>
-
-<p>https://t.me/odesaoda/18260</p>
-
-<p>Джерело: <a href="https://t.me/odesaoda/18260">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6419324609dd958d822a.jpg"/></p>
-<p>16 грудня в Одесі відбулася Загальна координаційна нарада для Одеської області, організована Управлінням ООН з координації гуманітарних справ (УКГС ООН). У зустрічі взяли участь представники Одеської обласної державної (військової) адміністрації, Одеської міської військової адміністрації, Одеської міської ради, міжнародних партнерів, благодійників та волонтерів.</p>
-<p>Перший заступник начальника Одеської ОВА Олександр Харлов поінформував учасників про актуальні гуманітарні потреби регіону, безпекову ситуацію та пріоритети реагування в умовах воєнного стану, з акцентом на готовність до роботи в зимовий період. Також, підбили підсумки роботи у 2026 році.</p>
-<p>УКГС ООН відіграє ключову роль у гуманітарному реагуванні на Одещині: координує діяльність агенцій ООН в області, допомагає визначати пріоритетні потреби, об'єднує зусилля партнерів і сприяє тому, щоб допомога була цілеспрямованою та не дублювалася.</p>
-<p>Окремо слід відзначити внесок благодійних фондів та волонтерів. Саме вони одними з перших опиняються на місці після обстрілів, оперативно допомагають постраждалим, організовують підтримку людям, які залишилися без житла, світла чи тепла, і щодня допомагають громадам переживати зиму.</p>
-<p>Дякуємо міжнародним партнерам, агенціям ООН, благодійникам і волонтерам за послідовну підтримку та готовність долучатися до вирішення нагальних потреб.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/27416cc725bd201c508c.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f5bc9baf4012c2707e50.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/74fee906ce0e70e24266.jpg"/></p>
-
-<p>https://t.me/odesaoda/18260</p>
-
-<p>Джерело: <a href="https://t.me/odesaoda/18260">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6419324609dd958d822a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6419324609dd958d822a.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/6419324609dd958d822a.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/27416cc725bd201c508c.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f5bc9baf4012c2707e50.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/74fee906ce0e70e24266.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На сайтах ДТЕК Київських, Київських регіональних, Одеських та Дніпропетровських електромереж тривають технічні роботи</title>
-<link>https://t.me/dtek_ua/4959</link>
-<guid isPermaLink="true">https://t.me/dtek_ua/4959</guid>
-<pubDate>Wed, 16 Dec 2026 17:45:16 +0000</pubDate>
-<dc:creator>Telegram-канал ДТЕК</dc:creator>
-<source url="https://t.me/dtek_ua/4959">Telegram-канал ДТЕК</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><strong>Працюємо над тим, щоб сайт був більш стійким та надійним.</strong></p>
-<p>Перевірити графік відключень, передати покази й повідомити про відсутність світла можна в чат-ботах:</p>
-<p>ДТЕК Київські електромережі</p>
-<p>ДТЕК Київські регіональні електромережі</p>
-<p>ДТЕК Одеські електромережі</p>
-<p>ДТЕК Дніпровські електромережі</p>
-<p>Також графік для Києва (bit.ly/kyiv_graphik) та Дніпропетровщини (static.yasno.ua/dnipro/outages) можна перевірити на сайтах YASNO або в застосунку (bit.ly/yasno_mob) YASNO Mobile.</p>
-<p>Про відновлення роботи сервісів повідомимо окремо.</p>
-<p>Дякуємо за терпіння та розуміння!</p>
-<p>Джерело: <a href="https://t.me/dtek_ua/4959">Telegram-канал ДТЕК</a></p>]]></description>
-<content:encoded><![CDATA[<p><strong>Працюємо над тим, щоб сайт був більш стійким та надійним.</strong></p>
-<p>Перевірити графік відключень, передати покази й повідомити про відсутність світла можна в чат-ботах:</p>
-<p>ДТЕК Київські електромережі</p>
-<p>ДТЕК Київські регіональні електромережі</p>
-<p>ДТЕК Одеські електромережі</p>
-<p>ДТЕК Дніпровські електромережі</p>
-<p>Також графік для Києва (bit.ly/kyiv_graphik) та Дніпропетровщини (static.yasno.ua/dnipro/outages) можна перевірити на сайтах YASNO або в застосунку (bit.ly/yasno_mob) YASNO Mobile.</p>
-<p>Про відновлення роботи сервісів повідомимо окремо.</p>
-<p>Дякуємо за терпіння та розуміння!</p>
-<p>Джерело: <a href="https://t.me/dtek_ua/4959">Telegram-канал ДТЕК</a></p>]]></content:encoded>
-</item>
-<item>
-<title>Наші вдома!! У ході двох останніх обмінів з російського полону вдалося повернути додому 49 захисників з Одещини: 19 - учора та ще 30 — сьогодні</title>
-<link>https://t.me/odeskaODA/23237</link>
-<guid isPermaLink="true">https://t.me/odeskaODA/23237</guid>
-<pubDate>Wed, 16 Dec 2026 17:27:42 +0000</pubDate>
-<dc:creator>Telegram-канал начальника Одеської ОВА Олега Кіпера</dc:creator>
-<source url="https://t.me/odeskaODA/23237">Telegram-канал начальника Одеської ОВА Олега Кіпера</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/7eab429a84317e2c9aa9.jpg"/></p>
-<p>Наші вдома!!</p>
-<p>У ході двох останніх обмінів з російського полону вдалося повернути додому 49 захисників з Одещини: 19 - учора та ще 30 — сьогодні.</p>
-<p>Для кожної родини це довгоочікувана звістка, сповнена сліз радості, надії та віри. Позаду — важкі випробування, попереду — повернення до життя вдома.</p>
-<p>Серед звільнених — 8 мешканців Одеського району, 10 — Подільського, 6 — Білгород-Дністровського, по 3 — Болградського та Ізмаїльського районів, 1 — Роздільнянського,</p>
-<p>2 — Березівського району та 16 жителів міста Одеса.</p>
-<p>Значна частина наших Захисників перебувала в полоні ще з 2022 року. Серед звільнених - сержанти, солдати, офіцери. Наймолодшому визволеному бійцю 27 років.</p>
-<p>Дякую всім, хто докладає зусиль для повернення наших людей.</p>
-<p>Пам’ятаємо про кожного, хто досі перебуває в полоні. Продовжуємо боротися за всіх.</p>
-<p>Вітаємо вдома! Україна своїх не залишає!</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/dcbb3c6de4177e75a2e8.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/0ff8773c313f7b5d90f4.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8f02a8e142bdf41aa3e6.jpg"/></p>
-<p>Джерело: <a href="https://t.me/odeskaODA/23237">Telegram-канал начальника Одеської ОВА Олега Кіпера</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/7eab429a84317e2c9aa9.jpg"/></p>
-<p>Наші вдома!!</p>
-<p>У ході двох останніх обмінів з російського полону вдалося повернути додому 49 захисників з Одещини: 19 - учора та ще 30 — сьогодні.</p>
-<p>Для кожної родини це довгоочікувана звістка, сповнена сліз радості, надії та віри. Позаду — важкі випробування, попереду — повернення до життя вдома.</p>
-<p>Серед звільнених — 8 мешканців Одеського району, 10 — Подільського, 6 — Білгород-Дністровського, по 3 — Болградського та Ізмаїльського районів, 1 — Роздільнянського,</p>
-<p>2 — Березівського району та 16 жителів міста Одеса.</p>
-<p>Значна частина наших Захисників перебувала в полоні ще з 2022 року. Серед звільнених - сержанти, солдати, офіцери. Наймолодшому визволеному бійцю 27 років.</p>
-<p>Дякую всім, хто докладає зусиль для повернення наших людей.</p>
-<p>Пам’ятаємо про кожного, хто досі перебуває в полоні. Продовжуємо боротися за всіх.</p>
-<p>Вітаємо вдома! Україна своїх не залишає!</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/dcbb3c6de4177e75a2e8.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/0ff8773c313f7b5d90f4.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8f02a8e142bdf41aa3e6.jpg"/></p>
-<p>Джерело: <a href="https://t.me/odeskaODA/23237">Telegram-канал начальника Одеської ОВА Олега Кіпера</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/7eab429a84317e2c9aa9.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/7eab429a84317e2c9aa9.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/7eab429a84317e2c9aa9.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/dcbb3c6de4177e75a2e8.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/0ff8773c313f7b5d90f4.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8f02a8e142bdf41aa3e6.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Чергова ворожа атака на Одещину: постраждали троє людей, серед них – 16-річний хлопець</title>
-<link>https://t.me/odesa_prokuratura/4515</link>
-<guid isPermaLink="true">https://t.me/odesa_prokuratura/4515</guid>
-<pubDate>Wed, 16 Dec 2026 17:20:43 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної прокуратури</dc:creator>
-<source url="https://t.me/odesa_prokuratura/4515">Telegram-канал Одеської обласної прокуратури</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/></p>
-<p>За процесуального керівництва органів прокуратури Одеської області розпочато досудове розслідування за фактами вчинення воєнних злочинів (ч. 1 ст. 438 КК України).</p>
-<p>У середу, 16 грудня, збройні сили рф атакували ударними безпілотниками житлові масиви Одеси та області.</p>
-<p>Унаслідок ворожої атаки загалом постраждали троє цивільних людей: 70-річна жінка та 70-річний чоловік, а також 16-річний хлопець. Двоє травмованих у стані середньої тяжкості перебувають у лікарні. Потерпілій на місці надана медична допомога.</p>
-<p>Правоохоронці документують воєнні злочини.</p>
-<p>Досудове розслідування у кримінальному провадженні здійснюють УСБУ в Одеській області та територіальний підрозділ поліції.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/b6dc2ec4100c3eca45de.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8be253985557cd0371d9.jpg"/></p>
-<p>Джерело: <a href="https://t.me/odesa_prokuratura/4515">Telegram-канал Одеської обласної прокуратури</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/></p>
-<p>За процесуального керівництва органів прокуратури Одеської області розпочато досудове розслідування за фактами вчинення воєнних злочинів (ч. 1 ст. 438 КК України).</p>
-<p>У середу, 16 грудня, збройні сили рф атакували ударними безпілотниками житлові масиви Одеси та області.</p>
-<p>Унаслідок ворожої атаки загалом постраждали троє цивільних людей: 70-річна жінка та 70-річний чоловік, а також 16-річний хлопець. Двоє травмованих у стані середньої тяжкості перебувають у лікарні. Потерпілій на місці надана медична допомога.</p>
-<p>Правоохоронці документують воєнні злочини.</p>
-<p>Досудове розслідування у кримінальному провадженні здійснюють УСБУ в Одеській області та територіальний підрозділ поліції.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/b6dc2ec4100c3eca45de.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8be253985557cd0371d9.jpg"/></p>
-<p>Джерело: <a href="https://t.me/odesa_prokuratura/4515">Telegram-канал Одеської обласної прокуратури</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/b6dc2ec4100c3eca45de.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/8be253985557cd0371d9.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
