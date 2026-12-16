@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 11:32:33 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 11:36:13 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1487,36 +1487,6 @@
 <enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>До Кривого Рогу доправили Вифлеємській вогонь, вже розпочато...</title>
-<link>https://kryvyirih.dp.ua/do-krivogo-rogu-dopravili-vifleiemskij-vogon-vzhe-rozpochato</link>
-<guid isPermaLink="true">https://kryvyirih.dp.ua/do-krivogo-rogu-dopravili-vifleiemskij-vogon-vzhe-rozpochato</guid>
-<pubDate>Tue, 15 Dec 2026 23:21:43 +0000</pubDate>
-<dc:creator>Новости Кривого Рога</dc:creator>
-<source url="https://kryvyirih.dp.ua/do-krivogo-rogu-dopravili-vifleiemskij-vogon-vzhe-rozpochato">Новости Кривого Рога</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/do-krivogo-rogu-dopravili-vifleyemskij-vogon-vzhe-rozpochato-70b39d8.jpg"/></p><div>
-<p>Як повідомив «ПЛАСТ Кривий Ріг», Станиця Кривий Ріг почала марафон передачі Вифлеємського вогню миру</p>
-<p></p>
-<p>Це вогонь віри, любові й добра. Він має потрапити в кожну домівку та зігріти своїм теплом.</p>
-<p>Сьогодні першими його прийняли в Криворізькому державному педагогічному університеті (фото).</p>
-<p>Дякуємо пластунам за цю традицію і тепло.<br/>Нехай цього Різдва вогонь зігріє якнайбільше українських родин!</p>
-<p>Юлія ЛАПОЧКІНА,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/do-krivogo-rogu-dopravili-vifleyemskij-vogon-vzhe-rozpochato-70b39d8.jpg"/></p><div>
-<p>Як повідомив «ПЛАСТ Кривий Ріг», Станиця Кривий Ріг почала марафон передачі Вифлеємського вогню миру</p>
-<p></p>
-<p>Це вогонь віри, любові й добра. Він має потрапити в кожну домівку та зігріти своїм теплом.</p>
-<p>Сьогодні першими його прийняли в Криворізькому державному педагогічному університеті (фото).</p>
-<p>Дякуємо пластунам за цю традицію і тепло.<br/>Нехай цього Різдва вогонь зігріє якнайбільше українських родин!</p>
-<p>Юлія ЛАПОЧКІНА,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
-</div>]]></content:encoded>
-<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/do-krivogo-rogu-dopravili-vifleyemskij-vogon-vzhe-rozpochato-70b39d8.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/do-krivogo-rogu-dopravili-vifleyemskij-vogon-vzhe-rozpochato-70b39d8.jpg"/>
-<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/do-krivogo-rogu-dopravili-vifleyemskij-vogon-vzhe-rozpochato-70b39d8.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
