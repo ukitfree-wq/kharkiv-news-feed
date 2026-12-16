@@ -34,6 +34,10 @@ GREETING_RE = re.compile(
     r"|^\s*(?:з|із) днем\b|^\s*привітання\b|день заснування|день народження (?:бригади|частини|підрозділу)",
     _I,
 )
+_CAPTIVITY_RETURN_RE = re.compile(
+    r"з\s+полону|обмін\w*\s+(?:\S+\s+){0,2}?полон|полоненими|звільнен\w*\s+(?:\S+\s+){0,2}?з\s+полону",
+    _I,
+)
 COMMEMORATION_RE = re.compile(
     r"хвилин\w* мовчання|вшанува\w* пам['’ʼ]?ят|вшанували пам|день пам['’ʼ]?яті|річниц\w* (?:загибелі|смерті)"
     r"|світл\w* пам['’ʼ]?ят|вічна пам['’ʼ]?ять|в останню путь|провели в останню|вшануємо|згадаємо (?:всіх|українців|загиблих)"
@@ -429,7 +433,9 @@ def primary_skip_reason(title: str, text: str, n_images: int = 0, require_re: st
     if not body:
         return "too_short:0"
     if GREETING_RE.search(head):
-        return "not_news:greeting"
+        # «51 житель Харківщини повернувся додому з полону … Вітаємо наших людей вдома!» is news.
+        if not _CAPTIVITY_RETURN_RE.search(body[:400]):
+            return "not_news:greeting"
     if COMMEMORATION_RE.search(head):
         return "not_news:commemoration"
     if SELFPROMO_RE.search(body):

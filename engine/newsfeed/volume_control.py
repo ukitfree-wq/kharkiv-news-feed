@@ -86,6 +86,39 @@ _ANNOUNCE_RE = re.compile(
     r"|оголошенн|увага!|до\s+уваги", _I)
 
 
+# --- priority additions 16.12.2026 (competitor priority check 14-16.12) ---
+_EXCHANGE_RE = re.compile(
+    r"обмін\w*\s+(?:\S+\s+){0,2}?полон|полоненими|з\s+полону|у\s+полоні|повернен\w*\s+з\s+полону"
+    r"|поверну\w*\s+(?:\S+\s+){0,4}?(?:з\s+полону|додому\s+з\s+полону)|визвол\w*\s+(?:\S+\s+){0,3}?з\s+полону", _I)
+_LIBERATION_RE = re.compile(
+    r"звільн\w*\s+(?:\S+\s+){0,3}?(?:сел|село|селищ|населен|місто|міст[аеу]\b)|(?:сел[оаі]|селищ\w*|населен\w*\s+пункт\w*)\s+(?:\S+\s+){0,4}?звільн"
+    r"|деокупов|деокупув|вибили\s+(?:\S+\s+){0,2}?з\s+(?:села|селища|населеного)"
+    r"|(?:ворог|росіян\w*|окупант\w*|противник\w*)\s+(?:\S+\s+){0,2}?актив[іи]зув|актив[іи]зув\w*\s+(?:\S+\s+){0,3}?(?:на\s+фронт|штурм|наступ)"
+    r"|пожвавленн\w*\s+(?:\S+\s+){0,2}?(?:на\s+фронт|після\s+паузи)|перегруп\w*\s+сил", _I)
+_ACCIDENT_RE = re.compile(
+    r"(?:швидк\w*|ambulance)[^.]{0,50}?(?:вріза|протаран|зіткн|перекину|дтп|наїха)"
+    r"|(?:вріза|протаран|зіткн|наїха)\w*[^.]{0,40}?швидк"
+    r"|(?:дтп|аварі\w*|зіткнен\w*|зіткнул\w*)[^.]{0,60}?(?:загин|постражд|поранен|травмован|смерт)"
+    r"|(?:загин|постражд|поранен|травмован)\w*[^.]{0,60}?(?:\bдтп\b|автотрощ|зіткнен)", _I)
+_HEALTH_RE = re.compile(
+    r"\bсказ\b|\bсказу\b|скажен\w*\s+(?:лис|собак|тварин|кіт)|карантин|епідем|епідемічн|спалах\w*\s+(?:\S+\s+){0,2}?(?:хвороб|інфекц|кору|гепатит)"
+    r"|отруєн\w*\s+(?:\S+\s+){0,3}?(?:люд|діт|учнів)|масов\w*\s+отруєн", _I)
+_POWER_STATEMENT_RE = re.compile(
+    r"ситуаці\w*\s+(?:зі|із|з|щодо)\s+(?:\S+\s+){0,2}?(?:світл|електропостачанн|електроенерг|енергетик|опаленн)"
+    r"|(?:терехов|синєгубов|синегубов|\bова\b|мері\w*|обленерго)\b[^.]{0,80}?(?:ситуаці\w*[^.]{0,20}світл|світл\w*\s+(?:не\s+)?буде|графік\w*\s+відключ|відключен\w*\s+світл)"
+    r"|(?:опалювальн\w*\s+сезон|опаленн\w*)\s+(?:\S+\s+){0,3}?(?:почал|стартув|зрив|перенес|відключ)", _I)
+_CITY_DECISION_RE = re.compile(
+    r"(?:безкоштовн|безоплатн|безплатн)\w*\s+(?:\S+\s+){0,2}?(?:проїзд|перевезенн|транспорт|маршрут)"
+    r"|програм\w*\s+(?:\S+\s+){0,2}?громадського\s+транспорту|державні\s+маршрути\s+підтримки"
+    r"|(?:змін\w*|змінять|не\s+ходитимуть|не\s+курсуватимуть|перекри\w*|обмеж\w*\s+рух)\s+(?:\S+\s+){0,3}?(?:маршрут|рух\s+транспорт|тролейбус|трамва)"
+    r"|(?:тролейбус|трамва)\w*\s+(?:\S+\s+){0,3}?(?:змін\w*\s+маршрут|не\s+ходитимуть|не\s+курсуватимуть)", _I)
+_PRICE_RE = re.compile(
+    r"\bціни\b|\bцін\b|\bцінах\b|подорожч|подешевш|здоровч|тариф|вартіст\w*\s+(?:проїзду|комунал|опаленн)", _I)
+_CALM_DAY_RE = re.compile(r"\bдоба\b|\bдобу\b|минул\w*\s+(?:\S+\s+){0,2}?без|за\s+добу", _I)
+_NO_CASUALTY_RE = re.compile(
+    r"(?:без|немає|не\s+було)\s+(?:\S+\s+){0,1}?(?:постраждал|загибл|поранен|жертв)\w*|ніхто\s+не\s+(?:постраждав|поранен)", _I)
+
+
 def _g(row: Any, key: str, default: Any = "") -> Any:
     try:
         v = row[key]
@@ -111,15 +144,41 @@ def is_emergency(title: str, text: str = "") -> bool:
     return bool(_ATTACK_RE.search(t) or _CASUALTY_RE.search(t) or _EMERGENCY_RE.search(t))
 
 
+def _title_for_casualty(t: str) -> str:
+    """Drop negated casualty phrases («без постраждалих», «минула без жертв»)."""
+    return _NO_CASUALTY_RE.sub(" ", t)
+
+
+def is_cap_exempt(title: str, text: str = "") -> bool:
+    """Mid-priority items that the daily / channel caps must not hold: prices and tariffs."""
+    t = " ".join((title or "").split())
+    return priority_of(t, text) == "mid" and bool(_PRICE_RE.search(t))
+
+
 def priority_of(title: str, text: str = "") -> str:
     """'high' | 'mid' | 'low' for an item."""
     t = " ".join((title or "").split())
     lead = " ".join((text or "").split())[:300]
-    if _CASUALTY_RE.search(t) or _ATTACK_RE.search(t) or _EMERGENCY_RE.search(t) or _CRIME_RE.search(t):
+    tc = _title_for_casualty(t)
+    if _PRICE_RE.search(t) and not (_ATTACK_RE.search(t) or _CASUALTY_RE.search(tc)):
+        # Prices / tariffs: mid, but exempt from the caps (is_cap_exempt).
+        if is_all_caps(t):
+            return "low"
+        return "mid"
+    if _CASUALTY_RE.search(tc) or _EMERGENCY_RE.search(t) or _CRIME_RE.search(t):
+        return "high"
+    if _ATTACK_RE.search(t):
+        # calm-day recap with negated casualties -> not breaking
+        if _NO_CASUALTY_RE.search(t) and _CALM_DAY_RE.search(t) and not _DAMAGE_RE.search(t):
+            return "mid"
         return "high"
     if _DECISION_RE.search(t):
         return "high"
-    if _ATTACK_RE.search(lead) and (_CASUALTY_RE.search(lead) or _DAMAGE_RE.search(lead)):
+    if (_EXCHANGE_RE.search(t) or _LIBERATION_RE.search(t) or _ACCIDENT_RE.search(t)
+            or _HEALTH_RE.search(t) or _POWER_STATEMENT_RE.search(t) or _CITY_DECISION_RE.search(t)):
+        return "high"
+    lead_c = _title_for_casualty(lead)
+    if _ATTACK_RE.search(lead) and (_CASUALTY_RE.search(lead_c) or _DAMAGE_RE.search(lead)):
         return "high"
     if is_all_caps(t) or _ANNOUNCE_RE.search(t) or _COMMUNITY_PR_RE.search(t):
         return "low"
@@ -341,7 +400,7 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
             clear_hold_reason(row)
             continue
         fid = str(_g(row, "feed_id"))
-        if pr == "high":
+        if pr == "high" or is_cap_exempt(title, str(_g(row, "content_text"))):
             kept_ids.add(rid)
             count += 1
             own_ch[fid] = own_ch.get(fid, 0) + 1
