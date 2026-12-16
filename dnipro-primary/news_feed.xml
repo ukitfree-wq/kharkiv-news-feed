@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 18:29:34 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 18:34:49 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -47,7 +47,7 @@
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3ee450e0e0b42576f9fb.jpg"/></p><p>Хроніка обстрілів та надзвичайних подій за 16 грудня (00:00–20:00).</p>
 <p><strong>09:21</strong> — Унаслідок російського удару по залізничній інфраструктурі на Дніпропетровщині загинув помічник машиніста приміського електропоїзда.</p>
 <p><strong>15:51</strong> — Ворог атакував безпілотником Самарський район Дніпра. <em>(начальник Дніпропетровської ОВА Олександр Ганжа)</em></p>
-<p><strong>18:32</strong> — Місто від ранку зазнавало обстрілів дронами-камікадзе. <em>(міського голови Нікополя Олександра Саюка)</em></p>
+<p><strong>18:32</strong> — Від ранку місто обстрілювали дронами-камікадзе. <em>(міського голови Нікополя Олександра Саюка)</em></p>
 <p><strong>18:33</strong> — У всіх 15 громадах Криворізького району ситуація залишається стабільною та контрольованою. <em>(Криворізька районна військова адміністрація)</em></p>
 <p><strong>18:36</strong> — Унаслідок ворожих атак травмовано жінку 1965 року народження. <em>(Марганецької міська рада)</em></p>
 <p>Підсумок дня: загинула одна людина.</p>
@@ -56,7 +56,7 @@
 <content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3ee450e0e0b42576f9fb.jpg"/></p><p>Хроніка обстрілів та надзвичайних подій за 16 грудня (00:00–20:00).</p>
 <p><strong>09:21</strong> — Унаслідок російського удару по залізничній інфраструктурі на Дніпропетровщині загинув помічник машиніста приміського електропоїзда.</p>
 <p><strong>15:51</strong> — Ворог атакував безпілотником Самарський район Дніпра. <em>(начальник Дніпропетровської ОВА Олександр Ганжа)</em></p>
-<p><strong>18:32</strong> — Місто від ранку зазнавало обстрілів дронами-камікадзе. <em>(міського голови Нікополя Олександра Саюка)</em></p>
+<p><strong>18:32</strong> — Від ранку місто обстрілювали дронами-камікадзе. <em>(міського голови Нікополя Олександра Саюка)</em></p>
 <p><strong>18:33</strong> — У всіх 15 громадах Криворізького району ситуація залишається стабільною та контрольованою. <em>(Криворізька районна військова адміністрація)</em></p>
 <p><strong>18:36</strong> — Унаслідок ворожих атак травмовано жінку 1965 року народження. <em>(Марганецької міська рада)</em></p>
 <p>Підсумок дня: загинула одна людина.</p>
@@ -221,41 +221,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/60a58543d586c218dc77.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/60a58543d586c218dc77.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/60a58543d586c218dc77.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Вифлеємський вогонь миру прибув на Дніпропетровщину</title>
-<link>https://t.me/dnipropetrovskaODA/34056</link>
-<guid isPermaLink="true">https://t.me/dnipropetrovskaODA/34056</guid>
-<pubDate>Wed, 16 Dec 2026 15:28:59 +0000</pubDate>
-<dc:creator>Telegram-канал начальника Дніпропетровської ОВА Олександра Ганжі</dc:creator>
-<source url="https://t.me/dnipropetrovskaODA/34056">Telegram-канал начальника Дніпропетровської ОВА Олександра Ганжі</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/6c9f491ab56d0bcfe482.jpg"/></p>
-<p>Вифлеємський вогонь миру прибув на Дніпропетровщину.</p>
-<p>13 грудня міжнародна естафета пластунів привезла його з Відня до Львова. Вже 40-й рік поспіль ця традиція об’єднує людей і сповіщає про наближення Різдва.</p>
-<p>Тепер вогонь мандрує Україною. Дістався Дніпра й прямує далі на схід – до наших воїнів. З 2014 року Вифлеємський вогонь передають українським оборонцям. Для них це символ добра, надії та вдячності за захист.</p>
-<p>Нехай це світло принесе віру в Перемогу й тепло різдвяних свят кожному, хто його потребує.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ad188814ac124bfbbcc2.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/42c24f6f2be9c77169a3.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/dde9800443bc45359253.jpg"/></p>
-<p>Джерело: <a href="https://t.me/dnipropetrovskaODA/34056">Telegram-канал начальника Дніпропетровської ОВА Олександра Ганжі</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/6c9f491ab56d0bcfe482.jpg"/></p>
-<p>Вифлеємський вогонь миру прибув на Дніпропетровщину.</p>
-<p>13 грудня міжнародна естафета пластунів привезла його з Відня до Львова. Вже 40-й рік поспіль ця традиція об’єднує людей і сповіщає про наближення Різдва.</p>
-<p>Тепер вогонь мандрує Україною. Дістався Дніпра й прямує далі на схід – до наших воїнів. З 2014 року Вифлеємський вогонь передають українським оборонцям. Для них це символ добра, надії та вдячності за захист.</p>
-<p>Нехай це світло принесе віру в Перемогу й тепло різдвяних свят кожному, хто його потребує.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ad188814ac124bfbbcc2.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/42c24f6f2be9c77169a3.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/dde9800443bc45359253.jpg"/></p>
-<p>Джерело: <a href="https://t.me/dnipropetrovskaODA/34056">Telegram-канал начальника Дніпропетровської ОВА Олександра Ганжі</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/6c9f491ab56d0bcfe482.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/6c9f491ab56d0bcfe482.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/6c9f491ab56d0bcfe482.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ad188814ac124bfbbcc2.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/42c24f6f2be9c77169a3.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/dde9800443bc45359253.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
