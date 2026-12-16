@@ -1537,6 +1537,15 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:  # never stop the feed
             log.error("volume control failed: %s", exc)
 
+    # Attack-wave clustering (all regions) and the 20:00 daily chronicle (primary feeds).
+    try:
+        from newsfeed import attack_wave as _aw
+
+        rows, _aw_stats = _aw.apply_waves_and_chronicle(conn, cfg, ROOT.parent, rows, datetime.now(timezone.utc))
+        stats.update(_aw_stats)
+    except Exception as exc:  # never stop the feed
+        log.error("attack wave / chronicle failed: %s", exc)
+
     stats["feed_items"] = len(rows)
     stats["feed_ok"] = sum(1 for r in rows if r["extraction_status"] == "ok")
     stats["feed_not_ok"] = stats["feed_items"] - stats["feed_ok"]
@@ -1630,6 +1639,10 @@ def main(argv: list[str] | None = None) -> int:
             )
             if str(cfg.get("region_id") or "").lower() in _vc.KH_REGIONS:
                 _vc.write_published_today(conn, out if out.is_absolute() else ROOT / out)
+            # Incident rows (short held ones included) for the peer feed's attack waves / chronicle.
+            from newsfeed import attack_wave as _aw2
+
+            _aw2.add_incidents_to_export(conn, out if out.is_absolute() else ROOT / out)
         except Exception as exc:
             log.error("cross-feed dedup export failed: %s", exc)
 
