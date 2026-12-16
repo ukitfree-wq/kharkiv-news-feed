@@ -573,6 +573,36 @@ def _is_recap(title: str, reason: str = "") -> bool:
     return (reason or "") in RECAP_REASONS or is_recap_title(title or "")
 
 
+def _dt_utc(value):
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "").replace("T", " ")[:19])
+    except Exception:
+        return None
+    return dt.replace(tzinfo=timezone.utc)
+
+
+def _channel_min_chars_for(cfg: dict, repo_root: Path, tg_min: int) -> dict:
+    """feed_id -> per-channel Telegram minimum (feeds.yaml tg_min_chars)."""
+    try:
+        import yaml
+
+        from newsfeed.min_length import channel_min_chars
+
+        feeds_file = (cfg or {}).get("feeds_file") or "feeds.yaml"
+        path = Path(feeds_file)
+        if not path.is_absolute():
+            for base in (Path(__file__).resolve().parent.parent, repo_root, repo_root / "engine"):
+                if (base / path).exists():
+                    path = base / path
+                    break
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        feeds = data.get("feeds") if isinstance(data, dict) else data
+        return channel_min_chars(feeds or [], tg_min)
+    except Exception as exc:  # default threshold only
+        log.debug("per-channel Telegram minimum unavailable: %s", exc)
+        return {}
+
+
 def restore_orphaned_duplicates(conn, cfg: dict, repo_root: Path, now: datetime) -> int:
     """Duplicates whose canonical story was dropped (not_news / volume filters) and was
     never really published as a story become eligible again; the best one per group is
@@ -583,7 +613,8 @@ def restore_orphaned_duplicates(conn, cfg: dict, repo_root: Path, now: datetime)
     rows = conn.execute(
         """
         SELECT id, title, content_len, published_at, dup_of, skip_reason, extraction_status,
-               COALESCE(ever_published, 0) AS ever_published
+               COALESCE(ever_published, 0) AS ever_published, source_url, canonical_url, feed_id,
+               content_html, content_text
         FROM articles
         WHERE extraction_status LIKE 'duplicate_%'
           AND datetime(published_at) >= datetime('now', '-3 days')
@@ -655,9 +686,77 @@ def restore_orphaned_duplicates(conn, cfg: dict, repo_root: Path, now: datetime)
             continue
         key = (kind, int(c["id"]))
         groups.setdefault(key, []).append(d)
+    # 16.12.2026: a duplicate is restored only if it passes the minimum-length rules itself.
+    # The canonical copy of an ultra-short post is dropped as not_news:too_short after the
+    # length check; restoring its mirror copy here put that short post into the feed for one
+    # run (t.me/kupyansk_rva/51214, 108 chars; t.me/citykharkivua/99288, 147 chars).
+    out_cfg = (cfg or {}).get("output") or {}
+    min_body = int(out_cfg.get("min_body_chars") or 0)
+    tg_min = int(out_cfg.get("telegram_min_body_chars") or 0)
+    tg_by_feed = None
+    if tg_min > 0:
+        tg_by_feed = _channel_min_chars_for(cfg, repo_root, tg_min)
+    region = str((cfg or {}).get("region_id") or "").lower()
+
+    def passes_length(d) -> bool:
+        if min_body <= 0 and tg_min <= 0:
+            return True
+        from newsfeed.min_length import (body_length, is_telegram_row, min_length_reason,
+                                         row_min_chars, telegram_min_length_reason)
+        full = conn.execute("SELECT * FROM articles WHERE id = ?", (int(d["id"]),)).fetchone()
+        if full is None:
+            return False
+        full = dict(full)
+        html, text = full.get("content_html"), full.get("content_text")
+        if html is None and not text:
+            return int(full.get("content_len") or 0) >= max(min_body, 1)  # body pruned: raw length
+        html, text = html or "", text or ""
+        if min_body > 0 and min_length_reason(full.get("title") or "", html, text, min_body):
+            return False
+        if tg_min > 0 and is_telegram_row(full):
+            limit = row_min_chars(full, tg_min, tg_by_feed)
+            if telegram_min_length_reason(full.get("title") or "", html, text, limit, min_body):
+                return False
+        return True
+
+    def rank(d):
+        from newsfeed.source_preference import source_rank
+
+        return source_rank(region, d["feed_id"] or "")
+
+    # Only items that could still be output now (same freshness rule as the XML), so an old
+    # duplicate never comes back into the feed.
+    ret = (cfg or {}).get("feed_retention") or (cfg or {}).get("output") or {}
+    fr_minutes = ret.get("max_age_minutes")
+    fr_same_day = bool(ret.get("same_calendar_day"))
+    fr_days = ret.get("max_age_days")
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo(str((cfg or {}).get("default_timezone") or "Europe/Kiev"))
+
+    def is_fresh(d) -> bool:
+        from newsfeed.primary_filter import output_freshness_reason
+
+        pub = d["published_at"]
+        if fr_minutes or fr_same_day:
+            return not output_freshness_reason(pub, now, tz, max_age_minutes=fr_minutes,
+                                               same_calendar_day=fr_same_day)
+        if fr_days:
+            dt = _dt_utc(pub)
+            if dt is None:
+                return False
+            ref = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+            return dt >= ref - timedelta(days=float(fr_days))
+        return True
+
     restored = 0
     for key, members in groups.items():
-        best = max(members, key=lambda r: (int(r["content_len"] or 0), -int(r["id"])))
+        members = [m for m in members if is_fresh(m) and passes_length(m)]
+        if not members:
+            continue
+        # Prefer the primary source (OVA / its head / mayor / city council) over district
+        # re-posters, then the longest copy.
+        best = max(members, key=lambda r: (-rank(r), int(r["content_len"] or 0), -int(r["id"])))
         conn.execute(
             "UPDATE articles SET extraction_status = 'ok', skip_reason = '', dup_of = NULL WHERE id = ?",
             (int(best["id"]),))

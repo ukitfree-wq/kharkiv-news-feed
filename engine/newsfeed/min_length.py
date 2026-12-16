@@ -8,6 +8,12 @@ summaries are always kept.
 
 Used for every regional feed (media and primary), never for world. Re-applied to stored
 rows every run (``backfill_min_length`` in main.py), like the other filters.
+
+16.12.2026 (user decision): official attack / casualty / fire / evacuation reports need at
+least INCIDENT_MIN_CHARS (300) characters of body, more than the general floor
+output.min_body_chars (250). Shorter flashes are dropped and never restored by the orphan
+restore (see volume_control.restore_orphaned_duplicates), which had leaked e.g.
+t.me/kupyansk_rva/51214 (108 chars) and t.me/citykharkivua/99288 (147 chars) into the feed.
 """
 from __future__ import annotations
 
@@ -166,12 +172,28 @@ def is_operational_summary(title: str) -> bool:
     return bool(OPSUMMARY_RE.search(title or ""))
 
 
+# Official attack / casualty / fire / evacuation reports: at least 300 characters of body
+# (above the general output.min_body_chars of 250).
+INCIDENT_MIN_CHARS = 300
+
+
+def incident_floor(floor_chars: int) -> int:
+    """Floor for incident reports: INCIDENT_MIN_CHARS, never below the general floor."""
+    if floor_chars <= 0:
+        return 0
+    return max(int(floor_chars), INCIDENT_MIN_CHARS)
+
+
 def min_length_reason(title: str, content_html: str, content_text: str = "",
                       min_chars: int = MIN_BODY_CHARS) -> str:
     if is_operational_summary(title):
         return ""
-    n = body_length(content_html, content_text)
+    lines = body_lines(content_html, content_text)
+    n = len(" ".join(lines))
     if n >= min_chars:
+        fl = incident_floor(min_chars)
+        if fl and n < fl and is_incident_report(title, " ".join(lines)):
+            return f"{REASON_PREFIX}:{n}"
         return ""
     return f"{REASON_PREFIX}:{n}"
 
@@ -328,7 +350,7 @@ def telegram_min_length_reason(title: str, content_html: str, content_text: str 
     n = len(" ".join(lines))
     if n >= min_chars:
         return ""
-    if n >= max(floor_chars, 1) and is_incident_report(title, " ".join(lines)):
+    if n >= max(incident_floor(floor_chars), 1) and is_incident_report(title, " ".join(lines)):
         return ""
     if n >= max(floor_chars, 1) and is_service_notice(title, " ".join(lines)):
         return ""
@@ -422,3 +444,4 @@ def restore_telegram_min_length(conn, min_chars: int, floor_chars: int = 0, by_f
     if changed:
         conn.commit()
     return changed
+
