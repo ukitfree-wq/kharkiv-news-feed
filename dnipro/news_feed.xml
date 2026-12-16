@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 11:51:21 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 11:54:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1461,32 +1461,6 @@
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/kazkovij-svit-nini-danilchenko-u-krivomu-rozi-vidkrilasja-persha-personalna-vistavka-avtorskih-ljalok-1060ef4.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/kazkovij-svit-nini-danilchenko-u-krivomu-rozi-vidkrilasja-persha-personalna-vistavka-avtorskih-ljalok-cf9109e.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/kazkovij-svit-nini-danilchenko-u-krivomu-rozi-vidkrilasja-persha-personalna-vistavka-avtorskih-ljalok-1ec1611.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Кривому Розі водій без прав п’ять років відмовився проходити перевірку на алкоголь</title>
-<link>https://kryvyirih.dp.ua/u-krivomu-rozi-vodij-bez-prav-p-jat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol</link>
-<guid isPermaLink="true">https://kryvyirih.dp.ua/u-krivomu-rozi-vodij-bez-prav-p-jat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol</guid>
-<pubDate>Wed, 16 Dec 2026 00:21:42 +0000</pubDate>
-<dc:creator>Новости Кривого Рога</dc:creator>
-<source url="https://kryvyirih.dp.ua/u-krivomu-rozi-vodij-bez-prav-p-jat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol">Новости Кривого Рога</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg"/></p><div>
-<p> <b> </b></p>
-<p>  39-річний водій Honda не лише порушував правила дорожнього руху, а й проігнорував судову заборону на керування автомобілем. Ба більше, у патрульних виникла підозра, що чоловік нетверезий, однак від огляду він відмовився.</p>
-<p>Автомобіль зупинили на вулиці Лісового. Під час перевірки документів з’ясувалося, що водія позбавили права керувати транспортом на п’ять років за рішенням суду. Та заборона його не зупинила.</p>
-<p>За відмову від огляду на стан сп’яніння патрульні склали на чоловіка адміністративні матеріали за ч. 3 ст. 130 КУпАП. Через невиконання судового рішення на місце також викликали слідчих.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg"/></p><div>
-<p> <b> </b></p>
-<p>  39-річний водій Honda не лише порушував правила дорожнього руху, а й проігнорував судову заборону на керування автомобілем. Ба більше, у патрульних виникла підозра, що чоловік нетверезий, однак від огляду він відмовився.</p>
-<p>Автомобіль зупинили на вулиці Лісового. Під час перевірки документів з’ясувалося, що водія позбавили права керувати транспортом на п’ять років за рішенням суду. Та заборона його не зупинила.</p>
-<p>За відмову від огляду на стан сп’яніння патрульні склали на чоловіка адміністративні матеріали за ч. 3 ст. 130 КУпАП. Через невиконання судового рішення на місце також викликали слідчих.</p>
-</div>]]></content:encoded>
-<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg"/>
-<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-vodij-bez-prav-pjat-rokiv-vidmovivsja-prohoditi-perevirku-na-alkogol-ddac4cf.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
