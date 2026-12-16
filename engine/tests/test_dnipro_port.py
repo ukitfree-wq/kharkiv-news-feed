@@ -72,7 +72,7 @@ def test_workflow_has_dnipro_primary_job_before_media():
 
 def test_volume_control_regions():
     assert {"dnipro", "dnipro-primary"} <= vc.KH_REGIONS
-    assert "odesa" not in vc.KH_REGIONS and "lviv" not in vc.KH_REGIONS
+    assert "lviv" not in vc.KH_REGIONS  # Odesa joined the volume model 16.12.2026 (test_odesa_port.py)
     assert vc.is_primary_region("dnipro-primary") and not vc.is_primary_region("dnipro")
     row = {"title": "ЗАПРОШУЄМО НА ЗАХІД У ПАЛАЦІ КУЛЬТУРИ", "content_text": "", "feed_id": "tg-pavlohrad",
            "canonical_url": "https://t.me/pavlogradmrada/1"}

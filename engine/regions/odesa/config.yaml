@@ -151,6 +151,10 @@ dedup:
     cross_enabled: true
     # Late same-event rule: a non-breaking story republished by another source 1-4 days later (late_entity_match).
     late_enabled: true
+    # Same strike + same city district + same victim age across the two Odesa feeds (<= 12 h). 16.12.2026.
+    victim_sig_enabled: true
+    victim_districts: ["приморськ", "київськ", "хаджибейськ", "пересипськ", "малинівськ", "суворовськ",
+      "ізмаїльськ", "білгород-дністровськ", "болградськ", "березівськ", "подільськ", "роздільнянськ", "одеськ"]
 
 feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml"
 
@@ -186,3 +190,16 @@ paths:
 
 request:
   rss_timeout_seconds: 20
+
+# Volume model (newsfeed/volume_control.py), 16.12.2026, shared by the Odesa media + primary feeds
+# (both go to times.od.ua): ~60 posts a weekday / 30 a weekend day across both feeds; high-priority
+# items are never held. Priorities are calibrated for Odesa (volume_control.odesa_priority).
+volume_control:
+  enabled: true
+  weekday_cap: 60
+  weekend_cap: 30
+  mid_margin: 2
+  low_pace_share: 0.6
+  pace_start_hour: 6
+  community_channel_cap: 2
+  peer_file: fp/odesa-primary.json

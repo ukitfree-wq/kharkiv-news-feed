@@ -213,6 +213,15 @@ feeds:
     category: Одещина
     name: "Telegram-канал Маяківської сільської територіальної громади"
 
+  # Added 16.12.2026: Ізмаїльська районна (військова) адміністрація, verified live via t.me/s/izmailrda
+  # (title «Ізмаїльська РДА», ~1.1K subscribers, ~7 posts/day). Community-capped (volume_control).
+  - id: tg-izmail-rda
+    type: telegram
+    channel: izmailrda
+    url: https://t.me/s/izmailrda
+    category: Одещина
+    name: "Telegram-канал Ізмаїльської районної державної адміністрації"
+
   # ГУНП в Одеській області: the website has no RSS (/rss, /feed = 404); its /timeline
   # page loads the news list from the public JSON /api/timeline, read by
   # newsfeed/json_timeline.py (type: json_timeline). Article pages: sites.py profile

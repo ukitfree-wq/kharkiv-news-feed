@@ -104,6 +104,10 @@ dedup:
     cross_enabled: true
     # Late same-event rule: a non-breaking story republished by another source 1-4 days later (late_entity_match).
     late_enabled: true
+    # Same strike + same city district + same victim age across the two Odesa feeds (<= 12 h). 16.12.2026.
+    victim_sig_enabled: true
+    victim_districts: ["приморськ", "київськ", "хаджибейськ", "пересипськ", "малинівськ", "суворовськ",
+      "ізмаїльськ", "білгород-дністровськ", "болградськ", "березівськ", "подільськ", "роздільнянськ", "одеськ"]
 
 feed_self_link: "https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml"
 
@@ -138,3 +142,21 @@ request:
 forward_places:
   keywords_files: [regions/odesa/title_keywords.txt, regions/odesa-primary/title_keywords.txt]
   guards_files: [regions/odesa/title_guards.txt]
+
+# Volume model (newsfeed/volume_control.py), 16.12.2026, shared by the Odesa media + primary feeds
+# (both go to times.od.ua): ~60 posts a weekday / 30 a weekend day across both feeds; high-priority
+# items are never held. Priorities are calibrated for Odesa (volume_control.odesa_priority).
+volume_control:
+  enabled: true
+  weekday_cap: 60
+  weekend_cap: 30
+  mid_margin: 2
+  low_pace_share: 0.6
+  pace_start_hour: 6
+  community_channel_cap: 2
+  # Uncapped: top officials (ОВА, Кіпер, МВА, Лисак, міськрада, Коваль) and services / law enforcement /
+  # utilities. Community councils (Таїрове, Маяки, Ізмаїльська РДА) are capped at 2 non-high posts a day.
+  uncapped_channels: [tg-oda, tg-kiper, tg-omva-lysak, tg-omva, tg-cityrada, tg-koval, tg-patrol, tg-police-guard,
+    tg-prokuratura, tg-ssu-odesa, tg-pivden, tg-vodokanal, tg-gas, tg-dsns, tg-natpolice, tg-patrol-ua,
+    tg-guardpolice, tg-sbu, tg-pgo, tg-dtek, tg-ukrenergo, tg-uz]
+  peer_file: fp/odesa.json

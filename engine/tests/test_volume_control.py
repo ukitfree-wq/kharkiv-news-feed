@@ -69,7 +69,7 @@ def test_media_items_not_touched_by_community_rules():
     r = row("Зеленський нагородив колишнього головного тренера харківського «Металіста»",
             feed_id="dumka", url="https://dumka.media/x")
     assert vc.drop_reason(r, "kharkiv") == ""
-    assert vc.drop_reason(row("ЗАПРОШУЄМО НА РІЗДВЯНЕ СВЯТО ДО ПАЛАЦУ"), "odesa-primary") == ""
+    assert vc.drop_reason(row("ЗАПРОШУЄМО НА РІЗДВЯНЕ СВЯТО ДО ПАЛАЦУ"), "lviv") == ""
 
 
 # ---------------------------------------------------------------- priority

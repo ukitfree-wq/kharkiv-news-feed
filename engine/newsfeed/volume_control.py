@@ -35,7 +35,8 @@ from zoneinfo import ZoneInfo
 log = logging.getLogger(__name__)
 
 # Feed pairs (media + primary) under volume control. Dnipro added 16.12.2026 (same model as Kharkiv).
-KH_REGIONS = {"kharkiv", "kharkiv-primary", "dnipro", "dnipro-primary"}
+# Odesa added 16.12.2026 (same model; priority calibrated on Odesa competitors, see odesa_priority).
+KH_REGIONS = {"kharkiv", "kharkiv-primary", "dnipro", "dnipro-primary", "odesa", "odesa-primary"}
 
 
 def is_primary_region(region_id: str) -> bool:
@@ -63,7 +64,7 @@ _ATTACK_RE = re.compile(
     r"удар|вдари|обстріл|атак|атакув|дрон|бпла|безпілот|\bкаб(?:и|ів|ами|ах)?\b|ракет|приліт|прильот|влучан|вибух"
     r"|шахед|фпв|fpv|бомб|скинул|ворог\w*\s+(?:\S+\s+){0,2}?(?:б.є|атакує|обстрілює|нищить)", _I)
 _CASUALTY_RE = re.compile(
-    r"загин|загибл|загибел|погиб|поранен|порани|травмован|постражд|жертв|\bтіло\b|труп|смерт|помер"
+    r"загин|загибл|загибел|погиб|поранен|порани|травмован|постражд|жертв|\bтіло\b|труп|(?<!по)смерт|помер"
     r"|місцеперебуванн\w*\s+.{0,30}(?:дит|діт|люд|особ)|розшуку\w*\s+.{0,30}(?:дит|діт)"
     r"|поліг|полягл|поляже|на\s+щиті", _I)
 _DAMAGE_RE = re.compile(r"пошкодж|зруйнов|руйнув|знищен|понівеч|вигор", _I)
@@ -97,7 +98,7 @@ _ANNOUNCE_RE = re.compile(
 
 # --- priority additions 16.12.2026 (competitor priority check 14-16.12) ---
 _EXCHANGE_RE = re.compile(
-    r"обмін\w*\s+(?:\S+\s+){0,2}?полон|полоненими|з\s+полону|у\s+полоні|повернен\w*\s+з\s+полону"
+    r"обмін\w*\s+(?:\S+\s+){0,2}?полон|полоненими|з\s+(?:російськ\w+\s+|ворож\w+\s+)?полону|у\s+полоні|повернен\w*\s+з\s+полону"
     r"|поверну\w*\s+(?:\S+\s+){0,4}?(?:з\s+полону|додому\s+з\s+полону)|визвол\w*\s+(?:\S+\s+){0,3}?з\s+полону", _I)
 _LIBERATION_RE = re.compile(
     r"звільн\w*\s+(?:\S+\s+){0,3}?(?:сел|село|селищ|населен|місто|міст[аеу]\b)|(?:сел[оаі]|селищ\w*|населен\w*\s+пункт\w*)\s+(?:\S+\s+){0,4}?звільн"
@@ -132,9 +133,85 @@ _PRICE_RE = re.compile(
 _CALM_DAY_RE = re.compile(r"\bдоба\b|\bдобу\b|минул\w*\s+(?:\S+\s+){0,2}?без|за\s+добу", _I)
 # Mobilisation / ТЦК / reservation (бронювання) news: competitor priority.
 _MOBIL_RE = re.compile(
-    r"мобіліз|\bтцк\b|\bсп\b.{0,20}тцк|заброньован|бронюванн|бронюв|\bброн[іюяеї]\b|відстрочк\w*\s+від\s+мобіліз", _I)
+    r"(?<!де)мобіліз|\bтцк\b|\bсп\b.{0,20}тцк|заброньован|бронюванн|бронюв|\bброн[іюяеї]\b|відстрочк\w*\s+від\s+мобіліз", _I)
 _NO_CASUALTY_RE = re.compile(
     r"(?:без|немає|не\s+було)\s+(?:\S+\s+){0,1}?(?:постраждал|загибл|поранен|жертв)\w*|ніхто\s+не\s+(?:постраждав|поранен)", _I)
+
+
+# --- Front-line combat footage (16.12.2026, kharkiv-primary): «Окупанта, який … гуляв … Куп'янськом,
+# виявили оператори дронів». Military-unit videos of destroyed / spotted occupiers are mid, unless
+# they report civilian casualties, an evacuation or a strike on a settlement.
+_FRONT_FOOTAGE_RE = re.compile(
+    r"(?:оператор\w*\s+(?:\S+\s+){0,2}?(?:дрон|бпла|безпілот|ударн|fpv|фпв)|дронар\w*|пілот\w*\s+(?:\S+\s+)?(?:дрон|бпла|fpv|фпв)"
+    r"|прикордонник\w*|бійц\w*|десантник\w*|морпіх\w*|нацгвардійц\w*|штурмовик\w*\s+(?:\d+|бригад|полк)|сил\w*\s+оборони"
+    r"|угрупованн\w*|бригад\w*|підрозділ\w*)"
+    r"[^.!?]{0,100}?(?:знищ\w*|виявил\w*|уразил\w*|ліквідув\w*|відмінусув\w*|полюва\w*|приземлил\w*|спалил\w*|накрил\w*|розбил\w*|зупинил\w*|взял\w*\s+в\s+полон)"
+    r"|(?:окупант\w*|загарбник\w*|рашист\w*|\bорк\w*|ворож\w*\s+(?:піхот\w*|солдат\w*|штурмовик\w*|техні\w*|танк\w*|позиці\w*|бліндаж\w*))"
+    r"[^.!?]{0,100}?(?:виявил\w*|знищил\w*|знищен\w*|ліквідув\w*|уразил\w*|відмінусув\w*|спалил\w*|накрил\w*)", _I)
+_CIVILIAN_IMPACT_RE = re.compile(
+    r"цивільн|мирн\w*\s+(?:жител|мешкан|насел)|мешкан|\bжител|\bдіт|дитин|евакуац|евакуюв|евакуйов"
+    r"|(?:обстріл|удар|атак)\w*\s+(?:\S+\s+){0,2}?(?:міст|сел[оаі]|селищ|громад|житлов|будин|багатоповерх|лікарн|школ)"
+    r"|(?:загин|загибл|поранен|постражд|травмован)\w*\s+(?:\S+\s+){0,2}?(?:жінк|чоловік|люд|цивіл|пенсіонер)", _I)
+
+
+def is_front_footage(title: str, text: str = "") -> bool:
+    """A front-line combat-footage post without civilian impact (mid, not high)."""
+    t = " ".join((title or "").split())
+    if not _FRONT_FOOTAGE_RE.search(t):
+        return False
+    if _EXCHANGE_RE.search(t) or _LIBERATION_RE.search(t):
+        return False
+    lead = " ".join((text or "").split())[:300]
+    return not (_CIVILIAN_IMPACT_RE.search(t) or _CIVILIAN_IMPACT_RE.search(lead))
+
+
+# --- Odesa calibration (16.12.2026, competitor analysis 14-16.12: 048.ua, odessa-life, odessa.online,
+# on.od.ua, grad, usionline, Бессарабія INFORM, od-news, dumskaya, and ukr.net/news/odessa.html cluster
+# leaders). Odesa media lead with city politics and municipal decisions (council sessions, deputies,
+# Кіпер / Лисак decisions, transport passes, heating bills, ARMA sales of seized goods) and with
+# address-level outage notices; national SBU / police cases without an Odesa link, weekly recaps,
+# morning digests, explainers and award ceremonies are buried or skipped. Odesa feeds only.
+_OD_PLACE_RE = re.compile(
+    r"одес|одещин|ізмаїл|білгород|аккерман|чорноморськ|(?<!\w)южн(?:е|ого|ому|ий|ій)\b|(?<!\w)рені\b|ренійськ|болград"
+    r"|(?<!\w)кілі[ійяю]\b|кілійськ|арциз|татарбунар|подільськ|роздільн|березівськ|бессараб|заток|дуна[йюї]"
+    r"|біляїв|овідіопол|лиманськ|таїров|маяк|вилков|савран|балт[аиі]\b|ананьїв|саф.янів|сергіїв|фонтанськ"
+    r"|пересип|хаджибей|приморськ\w*\s+район|київськ\w*\s+район|малинівськ|суворовськ", _I)
+_OD_HIGH_RE = re.compile(
+    r"кіпер|лисак|\bомва\b|сесі\w*\s+(?:\S+\s+){0,2}?(?:міськ|облрад|обласн|ради)|скликали\s+на\s+сесі|депутат\w*"
+    r"|проїзн\w*\s+(?:\S+\s+){0,2}?(?:квит|діят|продовж)|продовжил\w*\s+(?:\S+\s+){0,3}?проїзн"
+    r"|(?:відключать|вимкнуть|відключат\w*|вимикатимуть|не\s+буде)\s+(?:\S+\s+){0,2}?(?:світл|вод|газ|тепл|опаленн)"
+    r"|(?:світл\w*|вод[аиу]|газ\w*|опаленн\w*)\s+(?:\S+\s+){0,3}?(?:відключать|вимкнуть|вимикатимуть|не\s+буде)"
+    r"|відсутн\w*\s+водопостачанн|\bарма\b|арештован\w*\s+(?:\S+\s+){0,3}?(?:товар|майн|нерухом|готел)"
+    r"|товар\w*[^.]{0,30}?арештован|не\s+платитимуть|перерахун\w*|укритт\w*|підпал\w*|визнал\w*\s+провину"
+    r"|(?:безкоштовн|безоплатн|безплатн)\w*\s+(?:\S+\s+){0,2}?\w*(?:транспорт|проїзд)"
+    r"|очолит\w*|відставк\w*|звільнил\w*\s+(?:\S+\s+){0,2}?з\s+посади|призначил\w*\s+(?:\S+\s+){0,2}?(?:директор|начальник|керівник)", _I)
+_OD_DIGEST_RE = re.compile(
+    r"головн\w*\s+(?:\S+\s+){0,2}?(?:на\s+ранок|за\s+день|за\s+тиждень|події)|що\s+відомо\s+на\s+ранок"
+    r"|хроніка\s+подій|\d+-й\s+день\s+війни", _I)
+_OD_WEEKLY_RE = re.compile(r"(?:упродовж|протягом|за)\s+минул\w+\s+тиж|минул\w+\s+тиж(?:день|ня|ні)|за\s+тиждень", _I)
+_OD_EXPLAINER_RE = re.compile(
+    r"у\s+яких\s+випадках|роз.ясненн|роз.ясню|як\s+перевірити|що\s+треба\s+знати|куди\s+звертатися|чи\s+можна", _I)
+_OD_CEREMONY_RE = re.compile(r"нагородил|нагороджен|відзначил\w*\s+(?!учнів)|вшанувал|почесн\w*\s+знак", _I)
+
+def odesa_priority(title: str, text: str, base: str) -> str:
+    """Odesa adjustment of the shared priority (see the calibration note above)."""
+    t = " ".join((title or "").split())
+    lead = " ".join((text or "").split())[:300]
+    casualty = bool(_CASUALTY_RE.search(_title_for_casualty(t)))
+    hard = bool(casualty or _EMERGENCY_RE.search(t) or (_ATTACK_RE.search(t) and _OD_PLACE_RE.search(t + " " + lead)))
+    if base == "high":
+        # Digests, weekly recaps, explainers and ceremonies are not leads (unless someone died / was hurt).
+        if not casualty and (_OD_DIGEST_RE.search(t) or _OD_WEEKLY_RE.search(t) or _OD_EXPLAINER_RE.search(t)
+                             or _OD_CEREMONY_RE.search(t)):
+            return "mid"
+        if not hard and not _OD_PLACE_RE.search(t + " " + lead) and not _OD_HIGH_RE.search(t):
+            # A national case (SBU, Нацполіція, ДТЕК) with no Odesa link: not a local lead.
+            return "mid"
+        return base
+    if _OD_HIGH_RE.search(t) and not (_OD_DIGEST_RE.search(t) or _OD_WEEKLY_RE.search(t)
+                                      or is_all_caps(t) or _COMMUNITY_PR_RE.search(t)):
+        return "high"
+    return base
 
 
 def _g(row: Any, key: str, default: Any = "") -> Any:
@@ -179,7 +256,7 @@ def _title_for_casualty(t: str) -> str:
 def is_cap_exempt(title: str, text: str = "") -> bool:
     """Mid-priority items that the daily / channel caps must not hold: prices and tariffs."""
     t = " ".join((title or "").split())
-    return priority_of(t, text) == "mid" and bool(_PRICE_RE.search(t))
+    return _base_priority(t, text) == "mid" and bool(_PRICE_RE.search(t))
 
 
 def _current_region() -> str:
@@ -196,7 +273,15 @@ def _current_region() -> str:
 
 
 def priority_of(title: str, text: str = "", region_id: str | None = None) -> str:
-    """'high' | 'mid' | 'low' for an item."""
+    """'high' | 'mid' | 'low' for an item. region_id: default the configured one."""
+    base = _base_priority(title, text, region_id)
+    rid = (region_id if region_id is not None else _current_region()).lower()
+    if rid.startswith("odesa"):
+        return odesa_priority(title, text, base)
+    return base
+
+
+def _base_priority(title: str, text: str = "", region_id: str | None = None) -> str:
     t = " ".join((title or "").split())
     lead = " ".join((text or "").split())[:300]
     tc = _title_for_casualty(t)
@@ -204,6 +289,8 @@ def priority_of(title: str, text: str = "", region_id: str | None = None) -> str
         # Prices / tariffs: mid, but exempt from the caps (is_cap_exempt).
         if is_all_caps(t):
             return "low"
+        return "mid"
+    if is_front_footage(t, text):
         return "mid"
     if _CASUALTY_RE.search(tc) or _EMERGENCY_RE.search(t) or _CRIME_RE.search(t):
         return "high"
@@ -430,7 +517,7 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
     for row in sorted(rows, key=lambda r: str(_g(r, "published_at"))):
         rid = int(row["id"])
         title = str(_g(row, "title"))
-        pr = priority_of(title, str(_g(row, "content_text")))
+        pr = priority_of(title, str(_g(row, "content_text")), region_id)
         held_before = str(_g(row, "skip_reason")).startswith("daily_cap")
         if not int(_g(row, "ever_published", 0) or 0) and held_before and kyiv_day(_g(row, "published_at")) != today:
             # Held on an earlier Kyiv day and never published: do not release it later.
