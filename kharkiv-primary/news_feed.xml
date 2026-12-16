@@ -10,26 +10,10 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 10:19:46 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 10:24:09 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
-<item>
-<title>У Київському районі зазнали поранень 56-річна жінка і 26-річний чоловік</title>
-<link>https://t.me/kharkivoda/33834</link>
-<guid isPermaLink="true">https://t.me/kharkivoda/33834</guid>
-<pubDate>Wed, 16 Dec 2026 10:18:20 +0000</pubDate>
-<dc:creator>Telegram-канал Харківської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/kharkivoda/33834">Telegram-канал Харківської обласної військової адміністрації</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p>Чоловіка ушпиталили з вибуховими пораненнями. Жінці надали медичну допомогу на місці.</p>
-<p>Джерело: <a href="https://t.me/kharkivoda/33834">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p>Чоловіка ушпиталили з вибуховими пораненнями. Жінці надали медичну допомогу на місці.</p>
-<p>Джерело: <a href="https://t.me/kharkivoda/33834">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></content:encoded>
-</item>
 <item>
 <title>Харківщина розширює коло європейських партнерів</title>
 <link>https://t.me/oblrada_kh/16673</link>
@@ -108,73 +92,6 @@
 <p>Водопостачання буде відновлено після завершення ремонтних робіт.</p>
 <p>Підприємство вибачається за тимчасові незручності.</p>
 <p>Джерело: <a href="https://t.me/chuhuiv_rada/16261">Telegram-канал Чугуївської міської ради</a></p>]]></content:encoded>
-</item>
-<item>
-<title>Російська армія атакувала Харків: четверо поранених, серед них діти</title>
-<link>https://t.me/prokuratura_kharkiv/31682</link>
-<guid isPermaLink="true">https://t.me/prokuratura_kharkiv/31682</guid>
-<pubDate>Wed, 16 Dec 2026 07:22:20 +0000</pubDate>
-<dc:creator>Telegram-канал Харківської обласної прокуратури</dc:creator>
-<source url="https://t.me/prokuratura_kharkiv/31682">Telegram-канал Харківської обласної прокуратури</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e5d9891108cbb7ad1a81.jpg"/></p>
-<p>За даними слідства, 15 грудня близько 23:00 російський безпілотник, попередньо типу «Молнія», влучив у балкон квартири на 10-му поверсі багатоповерхового житлового будинку в Київському районі Харкова. Пошкоджено скління прилеглих квартир. Поранення дістала 49-річна жінка.</p>
-<p>Орієнтовно о 23:25 збройні сили рф завдали авіаційних ударів по Київському району Харкова. Пошкоджено багатоквартирні будинки, автомобілі, гаражі. Отримали поранення 31-річна жінка, а також двоє дітей — 6-річний хлопчик та 12-річна дівчина.</p>
-<p>За процесуального керівництва прокурорів розпочато досудові розслідування за фактами воєнних злочинів (ч. 1 ст. 438 КК України).</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/2c2533d550773f79fa76.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/90bbbdc968de3f9b53ea.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/7bd1df3e1a93b3c95fff.jpg"/></p>
-<p>Джерело: <a href="https://t.me/prokuratura_kharkiv/31682">Telegram-канал Харківської обласної прокуратури</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e5d9891108cbb7ad1a81.jpg"/></p>
-<p>За даними слідства, 15 грудня близько 23:00 російський безпілотник, попередньо типу «Молнія», влучив у балкон квартири на 10-му поверсі багатоповерхового житлового будинку в Київському районі Харкова. Пошкоджено скління прилеглих квартир. Поранення дістала 49-річна жінка.</p>
-<p>Орієнтовно о 23:25 збройні сили рф завдали авіаційних ударів по Київському району Харкова. Пошкоджено багатоквартирні будинки, автомобілі, гаражі. Отримали поранення 31-річна жінка, а також двоє дітей — 6-річний хлопчик та 12-річна дівчина.</p>
-<p>За процесуального керівництва прокурорів розпочато досудові розслідування за фактами воєнних злочинів (ч. 1 ст. 438 КК України).</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/2c2533d550773f79fa76.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/90bbbdc968de3f9b53ea.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/7bd1df3e1a93b3c95fff.jpg"/></p>
-<p>Джерело: <a href="https://t.me/prokuratura_kharkiv/31682">Telegram-канал Харківської обласної прокуратури</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e5d9891108cbb7ad1a81.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e5d9891108cbb7ad1a81.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e5d9891108cbb7ad1a81.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/2c2533d550773f79fa76.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/90bbbdc968de3f9b53ea.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/7bd1df3e1a93b3c95fff.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Окупанта, який, не поспішаючи, гуляв собі зимовим Куп’янськом наче в себе вдома, виявили оператори дронів мотопіхотного батальйону 41 окремої...</title>
-<link>https://t.me/kupyansk_rva/51191</link>
-<guid isPermaLink="true">https://t.me/kupyansk_rva/51191</guid>
-<pubDate>Wed, 16 Dec 2026 07:20:25 +0000</pubDate>
-<dc:creator>Telegram-канал Куп&apos;янської районної військової адміністрації</dc:creator>
-<source url="https://t.me/kupyansk_rva/51191">Telegram-канал Куп&apos;янської районної військової адміністрації</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg"/></p>
-<p>Окупанта, який, не поспішаючи, гуляв собі зимовим Куп’янськом наче в себе вдома, виявили оператори дронів мотопіхотного батальйону 41 окремої механізованої бригади. Можливо, ворог вважав себе невидимим. Однак, наші дронарі довели зворотнє!</p>
-<p>А тим часом оператори дронів батальйону безпілотних систем нашої бригади сходили в гості відразу до двох ворожих щурячих нір. На вході до однієї з них окупанти навіть полишили зброю – на знак цілковитої впевненості у власній безпеці. Як наслідок – обидві схованки успішно уражені!</p>
-<p>Єдині.Свої. Приєднуйся до нас!</p>
-<p>Телефон рекрутингу до 41 окремої механізованої бригади: 098 701 08 98;</p>
-<p>Сайт рекрутингу до 41 окремої механізованої бригади: 41recruit.army</p>
-
-<p>https://t.me/kupyansk_rva/51191</p>
-
-<p>Джерело: <a href="https://t.me/kupyansk_rva/51191">Telegram-канал Куп'янської районної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg"/></p>
-<p>Окупанта, який, не поспішаючи, гуляв собі зимовим Куп’янськом наче в себе вдома, виявили оператори дронів мотопіхотного батальйону 41 окремої механізованої бригади. Можливо, ворог вважав себе невидимим. Однак, наші дронарі довели зворотнє!</p>
-<p>А тим часом оператори дронів батальйону безпілотних систем нашої бригади сходили в гості відразу до двох ворожих щурячих нір. На вході до однієї з них окупанти навіть полишили зброю – на знак цілковитої впевненості у власній безпеці. Як наслідок – обидві схованки успішно уражені!</p>
-<p>Єдині.Свої. Приєднуйся до нас!</p>
-<p>Телефон рекрутингу до 41 окремої механізованої бригади: 098 701 08 98;</p>
-<p>Сайт рекрутингу до 41 окремої механізованої бригади: 41recruit.army</p>
-
-<p>https://t.me/kupyansk_rva/51191</p>
-
-<p>Джерело: <a href="https://t.me/kupyansk_rva/51191">Telegram-канал Куп'янської районної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
