@@ -352,14 +352,81 @@ class ImageMirror:
                 shutil.copy2(src, dst)
             else:
                 missing += 1
+        # Files downloaded this run but not referenced by the output feed belong to
+        # items held back (daily cap, freshness) or otherwise left out. Keep them so
+        # publish.sh commits them: when such an item is released later, its stored
+        # mirrored URL then finds the file in public_dir. (Staging is emptied at the
+        # start of every run, so anything here was downloaded by this run.) Deleting
+        # them left released items pointing at /img/ files that were never committed
+        # (HTTP 404), e.g. odesa-primary od_patrolpolice/21407.
+        kept_unreferenced = 0
         for p in self.staging.iterdir():
-            if p.name not in wanted:
-                p.unlink()
+            if p.name not in wanted and p.is_file():
+                kept_unreferenced += 1
+        # Safety net: a referenced mirrored file that exists neither in staging nor
+        # on main must not be published as a dead link; drop it from the written feed.
+        gone = {
+            name for name in wanted
+            if not (self.staging / name).is_file() and not (self.public_dir / name).is_file()
+        }
+        dropped = self._drop_missing_from_written_feed(gone) if gone else 0
         log.info(
-            "image mirror: %d file(s) referenced by the feed, %d downloaded this run, %d kept original, %d missing",
-            len(wanted), self.downloaded, self.failed, missing,
+            "image mirror: %d file(s) referenced by the feed, %d downloaded this run, %d kept original, "
+            "%d missing, %d unreferenced kept for held items, %d dead reference(s) removed from the feed",
+            len(wanted), self.downloaded, self.failed, missing, kept_unreferenced, dropped,
         )
 
+    def _drop_missing_from_written_feed(self, gone: set[str]) -> int:
+        """Remove references to mirrored files in ``gone`` from the feed written next to staging."""
+        feed = self.staging.parent / "feed.xml"
+        if not feed.is_file() or not gone:
+            return 0
+        xml = feed.read_text(encoding="utf-8")
+        urls = {self.base_url + name for name in gone}
+        q = chr(34)
+
+        def attr_ref(tag_re: str, u: str) -> str:
+            return tag_re + r"[^>]*\b(?:src|url)=" + q + re.escape(u) + q + r"[^>]*/?>"
+
+        def fix_item(m: re.Match) -> str:
+            item = m.group(0)
+            if not any(u in item for u in urls):
+                return item
+            had_images = "<enclosure " in item or "<media:content " in item
+            for u in urls:
+                if u not in item:
+                    continue
+                item = re.sub(attr_ref(r"<img\b", u), "", item)
+                for tag in (r"\n?<enclosure\b", r"\n?<media:thumbnail\b", r"\n?<media:content\b"):
+                    item = re.sub(attr_ref(tag, u), "", item)
+            # wrappers left empty by a removed image
+            item = re.sub(r"<(p|figure|div)>(?:\s|<br\s*/?>)*</\1>", "", item)
+            if "<enclosure " not in item:
+                rest = re.search(r"<media:content\b[^>]*\burl=" + q + r"([^" + q + r"]+)" + q, item)
+                if rest is not None:
+                    url = rest.group(1)
+                    tm = re.search(r"\btype=" + q + r"([^" + q + r"]+)" + q, rest.group(0))
+                    typ = tm.group(1) if tm else "image/jpeg"
+                    anchor = item.find("<media:content ")
+                    ins = (f'<enclosure url="{url}" type="{typ}" length="0"/>\n'
+                           f'<media:thumbnail url="{url}"/>\n')
+                    item = item[:anchor] + ins + item[anchor:]
+                elif had_images and "<category>без фото</category>" not in item:
+                    pos = item.find("<description>")
+                    if pos > 0:
+                        item = item[:pos] + "<category>без фото</category>\n" + item[pos:]
+            return item
+
+        new_xml = re.sub(r"<item>.*?</item>", fix_item, xml, flags=re.S)
+        if new_xml != xml:
+            tmp = feed.with_name(feed.name + ".mirror.tmp")
+            tmp.write_text(new_xml, encoding="utf-8")
+            tmp.replace(feed)
+        log.warning(
+            "image mirror: %d mirrored file(s) referenced by the feed are not published; removed dead links: %s",
+            len(gone), ", ".join(sorted(gone)),
+        )
+        return len(gone)
 
 def _urls_in(html: str) -> list[str]:
     return re.findall(r'https?://[^\s"\'<>]+', html or "")

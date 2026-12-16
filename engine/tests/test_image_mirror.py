@@ -335,3 +335,64 @@ def test_dnipro_mirrors_adm_dp_gov_ua_other_regions_do_not():
         hosts = [h.lower() for h in (cfg.get("image_mirror") or {}).get("hosts") or []]
         assert "adm.dp.gov.ua" not in hosts, rel
 
+
+
+def _feed_item(link, imgs):
+    body = "".join(f'<p><img alt="" src="{u}"/></p>' for u in imgs) + "<p>text</p>"
+    lines = ["<item>", f"<link>{link}</link>", "<category>extraction:ok</category>"]
+    if not imgs:
+        lines.append("<category>без фото</category>")
+    lines += [f"<description><![CDATA[{body}]]></description>", f"<content:encoded><![CDATA[{body}]]></content:encoded>"]
+    if imgs:
+        lines += [f'<enclosure url="{imgs[0]}" type="image/jpeg" length="0"/>', f'<media:thumbnail url="{imgs[0]}"/>']
+    lines += [f'<media:content url="{u}" medium="image" type="image/jpeg"/>' for u in imgs]
+    lines.append("</item>")
+    return "\n".join(lines)
+
+
+def test_held_item_images_are_kept_for_later_release(tmp_path):
+    """An image mirrored for an item held back this run must stay staged so it is committed."""
+    a = "https://cdn4.suspilne.media/images/held.jpg"
+    m, _ = _mirror(tmp_path, {a: _Resp(200, "image/jpeg", b"HELD")})
+    item = {"canonical_url": "https://t.me/x/1", "content_html": f'<p><img src="{a}"/></p>', "lead_image": a, "images": [a]}
+    m.apply(item)
+    held_name = item["lead_image"].rsplit("/", 1)[1]
+    # the item is held by the daily cap: the output feed does not reference it
+    m.finalize([{"content_html": "<p>other</p>", "lead_image": "", "images_json": "[]"}])
+    assert (tmp_path / "stage" / held_name).read_bytes() == b"HELD"
+
+
+def test_finalize_drops_dead_mirrored_links_from_written_feed(tmp_path):
+    base = "https://x.github.io/f/img/"
+    dead = base + "a" * 20 + ".jpg"
+    dead2 = base + "b" * 20 + ".jpg"
+    live = base + "c" * 20 + ".jpg"
+    m, _ = _mirror(tmp_path, {})
+    (tmp_path / "pub").mkdir()
+    (tmp_path / "pub" / ("c" * 20 + ".jpg")).write_bytes(b"LIVE")
+    feed = tmp_path / "feed.xml"
+    feed.write_text(
+        "<rss><channel>\n" + _feed_item("https://t.me/od_patrolpolice/21407", [dead]) + "\n"
+        + _feed_item("https://t.me/x/2", [dead2, live]) + "\n"
+        + _feed_item("https://t.me/x/3", [live]) + "\n</channel></rss>\n",
+        encoding="utf-8",
+    )
+    rows = [
+        {"content_html": f'<img src="{dead}"/>', "lead_image": dead, "images_json": "[]"},
+        {"content_html": f'<img src="{dead2}"/><img src="{live}"/>', "lead_image": dead2, "images_json": "[]"},
+        {"content_html": f'<img src="{live}"/>', "lead_image": live, "images_json": "[]"},
+    ]
+    m.finalize(rows)
+    out = feed.read_text(encoding="utf-8")
+    assert dead not in out and dead2 not in out
+    items = out.split("<item>")[1:]
+    first = items[0]
+    assert "<img" not in first and "<p></p>" not in first
+    assert "<enclosure" not in first and "media:" not in first
+    assert "<category>без фото</category>" in first
+    second = items[1]
+    assert live in second and f'<enclosure url="{live}"' in second and f'<media:thumbnail url="{live}"' in second
+    assert "без фото" not in second
+    assert items[2].count(live) == 5
+    import xml.etree.ElementTree as ET
+    ET.fromstring(out.replace("<rss>", '<rss xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">'))
