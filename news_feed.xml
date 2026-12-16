@@ -10,10 +10,47 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:50:10 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:54:19 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Зник безвісти під час бойового завдання: на Харківщині попрощаються із загиблим воїном</title>
+<link>https://dumka.media/ukr/war/1797407333-znik-bezvisti-pid-chas-boyovogo-zavdannya-na-harkivshchini-poproshchayutsya-iz-zagiblim-voyinom</link>
+<guid isPermaLink="true">https://dumka.media/ukr/war/1797407333-znik-bezvisti-pid-chas-boyovogo-zavdannya-na-harkivshchini-poproshchayutsya-iz-zagiblim-voyinom</guid>
+<pubDate>Wed, 16 Dec 2026 07:48:54 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/war/1797407333-znik-bezvisti-pid-chas-boyovogo-zavdannya-na-harkivshchini-poproshchayutsya-iz-zagiblim-voyinom">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/e/_ekrana_2025_03_26_150910_512x290_4_512x290_14_512x290_1_512x290.jpg"/></p>
+<div>
+<p>Стало відомо про загибель військовослужбовця Євгенія Бока із Золочівської громади Харківської області.</p>
+<p>Про це повідомили в телеграм-каналі "Зоря" із посиланням на Золочівську сільську раду, передає "Думка".<br/><br/>
+За даними місцевої влади, воїн зник безвісти під час виконання бойового завдання на Куп’янщині.</p>
+<p>Бок народився 21 червня 1997 року в селі Довжик.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/photo_5265062346902675980_y.jpg"/><br/><br/>
+Навчався у Довжанській школі, згодом закінчив Харківський фаховий коледж з ремонту та налагодження в'язального і трикотажного обладнання. Працював на ткацькій фабриці в Харкові.<br/><br/>
+Займався силовими видами спорту та спортивними танцями. У березні 2026 року воїна призвали на військову службу за мобілізацією.<br/><br/>
+2 листопада 2026 року військовий зник безвісти під час виконання бойового завдання поблизу села Іващине Куп’янського району. Згодом стало відомо про його загибель.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/e/_ekrana_2025_03_26_150910_512x290_4_512x290_14_512x290_1_512x290.jpg"/></p>
+<div>
+<p>Стало відомо про загибель військовослужбовця Євгенія Бока із Золочівської громади Харківської області.</p>
+<p>Про це повідомили в телеграм-каналі "Зоря" із посиланням на Золочівську сільську раду, передає "Думка".<br/><br/>
+За даними місцевої влади, воїн зник безвісти під час виконання бойового завдання на Куп’янщині.</p>
+<p>Бок народився 21 червня 1997 року в селі Довжик.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/photo_5265062346902675980_y.jpg"/><br/><br/>
+Навчався у Довжанській школі, згодом закінчив Харківський фаховий коледж з ремонту та налагодження в'язального і трикотажного обладнання. Працював на ткацькій фабриці в Харкові.<br/><br/>
+Займався силовими видами спорту та спортивними танцями. У березні 2026 року воїна призвали на військову службу за мобілізацією.<br/><br/>
+2 листопада 2026 року військовий зник безвісти під час виконання бойового завдання поблизу села Іващине Куп’янського району. Згодом стало відомо про його загибель.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/e/_ekrana_2025_03_26_150910_512x290_4_512x290_14_512x290_1_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/e/_ekrana_2025_03_26_150910_512x290_4_512x290_14_512x290_1_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/e/_ekrana_2025_03_26_150910_512x290_4_512x290_14_512x290_1_512x290.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/photo_5265062346902675980_y.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>На Харківщині та Дніпропетровщині росіяни атакували чотири потяги: загинув залізничник</title>
 <link>https://dumka.media/ukr/suspilstvo/1797406885-na-harkivshchini-ta-dnipropetrovshchini-rosiyani-atakuvali-chotiri-potyagi-zaginuv-zaliznichnik</link>
@@ -1145,61 +1182,6 @@
 <enclosure url="https://dumka.media/static/img/_/k/_kordon_10_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/_/k/_kordon_10_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/_/k/_kordon_10_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Чим дихав Харків протягом тижня: які забруднювачі виявили в повітрі</title>
-<link>https://slk.kh.ua/oblast-online/harkiv/zabrudnenna-povitra-v-harkovi-rezultati-zamiriv-7-12-grudna.html</link>
-<guid isPermaLink="true">https://slk.kh.ua/oblast-online/harkiv/zabrudnenna-povitra-v-harkovi-rezultati-zamiriv-7-12-grudna.html</guid>
-<pubDate>Tue, 15 Dec 2026 14:42:00 +0000</pubDate>
-<dc:creator>Слобідський край</dc:creator>
-<source url="https://slk.kh.ua/oblast-online/harkiv/zabrudnenna-povitra-v-harkovi-rezultati-zamiriv-7-12-grudna.html">Слобідський край</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png"/></p><div>
-<div>
- У Харкові виміряли рівень забруднення повітря / Фото: Слобідський край
-<div><p><em>З 7 по 12 грудня в Харкові не зафіксували перевищень допустимих середньодобових концентрацій забруднювальних речовин.</em></p></div>
-<p>Про це повідомляє медіа «Слобідський край» з <a href="https://t.me/HRCGM/8004">посиланням</a> на Гідрометеорологічний центр Харківської та Луганської областей.</p>
-<p>Фахівці відстежували дев'ять забруднювальних речовин. Найближчими до гранично допустимої концентрації (ГДК) були показники:</p>
-<ul>
-<li>фенолу — 0,7–0,9 ГДК;</li>
-<li>діоксиду азоту — 0,7–0,8 ГДК;</li>
-<li>формальдегіду — 0,6–0,8 ГДК.</li>
-</ul>
-<p>Найвищі показники фенолу зафіксували 9 та 11 грудня — його концентрація сягала 90 % від допустимої норми.</p>
-<p>Найпомітніше змінювалася концентрація сажі. Якщо 7 грудня вона становила 0,6 ГДК, то 9 та 10 грудня знизилася до 0,2 ГДК, а 12 грудня знову зросла до 0,6 ГДК.</p>
-<p><img alt="Стан повітря у Харкові 7 - 12 грудня" src="https://www.slk.kh.ua/content/2026/12/15/photo_2026-12-15_13-57-18-1797344389.jpg"/></p>
-<p><em>Якість повітря в Харкові: які речовини наблизилися до граничної норми / Інфографіка: Офіційний канал ГМЦ Харків-Луганськ</em></p>
-<p>Концентрація оксиду вуглецю протягом усіх шести днів залишалася незмінною — 0,4 ГДК. Найнижчі показники мав аміак — 0,1–0,2 ГДК.</p>
-<p>Нагадаємо, <a href="https://www.slk.kh.ua/news/suspilstvo/morozi-do-18-c-na-harkivsini-koli-ocikuvati-poteplinna.html">у Харківській області найближчими днями очікується суттєве похолодання</a>. Уночі 16 та 17 грудня температура повітря місцями знижуватиметься до −18 °C.</p>
-<p><em>Дякуємо, що прочитали цей матеріал. Приєднуйтесь до читацької спільноти<a href="https://www.slk.kh.ua/community.html"> «Слобідського краю»</a>.</em></p>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png"/></p><div>
-<div>
- У Харкові виміряли рівень забруднення повітря / Фото: Слобідський край
-<div><p><em>З 7 по 12 грудня в Харкові не зафіксували перевищень допустимих середньодобових концентрацій забруднювальних речовин.</em></p></div>
-<p>Про це повідомляє медіа «Слобідський край» з <a href="https://t.me/HRCGM/8004">посиланням</a> на Гідрометеорологічний центр Харківської та Луганської областей.</p>
-<p>Фахівці відстежували дев'ять забруднювальних речовин. Найближчими до гранично допустимої концентрації (ГДК) були показники:</p>
-<ul>
-<li>фенолу — 0,7–0,9 ГДК;</li>
-<li>діоксиду азоту — 0,7–0,8 ГДК;</li>
-<li>формальдегіду — 0,6–0,8 ГДК.</li>
-</ul>
-<p>Найвищі показники фенолу зафіксували 9 та 11 грудня — його концентрація сягала 90 % від допустимої норми.</p>
-<p>Найпомітніше змінювалася концентрація сажі. Якщо 7 грудня вона становила 0,6 ГДК, то 9 та 10 грудня знизилася до 0,2 ГДК, а 12 грудня знову зросла до 0,6 ГДК.</p>
-<p><img alt="Стан повітря у Харкові 7 - 12 грудня" src="https://www.slk.kh.ua/content/2026/12/15/photo_2026-12-15_13-57-18-1797344389.jpg"/></p>
-<p><em>Якість повітря в Харкові: які речовини наблизилися до граничної норми / Інфографіка: Офіційний канал ГМЦ Харків-Луганськ</em></p>
-<p>Концентрація оксиду вуглецю протягом усіх шести днів залишалася незмінною — 0,4 ГДК. Найнижчі показники мав аміак — 0,1–0,2 ГДК.</p>
-<p>Нагадаємо, <a href="https://www.slk.kh.ua/news/suspilstvo/morozi-do-18-c-na-harkivsini-koli-ocikuvati-poteplinna.html">у Харківській області найближчими днями очікується суттєве похолодання</a>. Уночі 16 та 17 грудня температура повітря місцями знижуватиметься до −18 °C.</p>
-<p><em>Дякуємо, що прочитали цей матеріал. Приєднуйтесь до читацької спільноти<a href="https://www.slk.kh.ua/community.html"> «Слобідського краю»</a>.</em></p>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png" type="image/png" length="0"/>
-<media:thumbnail url="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png" medium="image" type="image/png"/>
-<media:content url="https://www.slk.kh.ua/content/2026/12/15/photo_2026-12-15_13-57-18-1797344389.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
