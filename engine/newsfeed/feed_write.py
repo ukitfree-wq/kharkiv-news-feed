@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import logging
+import re
 import shutil
 from datetime import datetime, timezone
 from email.utils import format_datetime
@@ -133,6 +134,23 @@ def _source_lines(row: Any, also: list[dict[str, str]]) -> list[str]:
     return out
 
 
+def _is_digest_item(row: Any, link: str) -> bool:
+    """Synthetic wave summary (.../wave/<id>/summary[-N]) or daily chronicle (.../<feed>/chronicle/<date>)."""
+    try:
+        kind = row["synthetic"] if "synthetic" in row.keys() else ""
+    except Exception:
+        kind = ""
+    if kind in ("summary", "chronicle"):
+        return True
+    link = link or ""
+    if not link.startswith("https://ukitfree-wq.github.io/kharkiv-news-feed/"):
+        return False
+    parts = link.rstrip("/").split("/")
+    if len(parts) >= 2 and parts[-2] == "chronicle":
+        return True
+    return "/wave/" in link and re.fullmatch(r"summary(-\d+)?", parts[-1]) is not None
+
+
 def render_feed(
     channel: dict[str, str],
     items: list[Any],
@@ -202,6 +220,11 @@ def render_feed(
         if not lead:
             # Only feeds with allow_imageless (primary sources) ever get here.
             lines.append("<category>без фото</category>")
+        if _is_digest_item(row, link):
+            # Wave summaries and the daily chronicle are digests: the plugin skips its
+            # cross-post duplicate check for items marked nf:digest (a digest overlaps
+            # the single news items it collects by design).
+            lines.append("<category>nf:digest</category>")
         if with_priority:
             from newsfeed.volume_control import priority_of
 
