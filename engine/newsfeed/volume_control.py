@@ -454,6 +454,10 @@ def write_published_today(conn, path: str | Path, now: datetime | None = None) -
     try:
         payload = json.loads(p.read_text(encoding="utf-8"))
         payload["published_today"] = {"day": today, "count": n, "channels": chans}
+        if _RUN_STATE.get("last_emit"):
+            payload["last_emit"] = _RUN_STATE["last_emit"]
+        if _RUN_STATE.get("last_dead_air_release"):
+            payload["last_dead_air_release"] = _RUN_STATE["last_dead_air_release"]
         tmp = p.with_name(p.name + ".tmp")
         tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         tmp.replace(p)
@@ -514,6 +518,7 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
                              ("daily_cap_expired:" + str(r["skip_reason"]).split(":", 1)[-1], int(r["id"])))
 
     kept_ids: set[int] = set()
+    held_mid: list = []
     for row in sorted(rows, key=lambda r: str(_g(r, "published_at"))):
         rid = int(row["id"])
         title = str(_g(row, "title"))
@@ -553,8 +558,21 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
             clear_hold_reason(row)
         else:
             hold(row, "daily_cap:" + pr)
+            if pr == "mid":
+                held_mid.append(row)
             bump("vc_daily_cap_" + pr)
             log.info("volume control: daily_cap:%s held (count %d, pace %.1f): %s", pr, count, p, title[:80])
+    try:
+        rel, state = _dead_air_release(conn, rows, kept_ids, held_mid, region_id, vc, repo_root, now)
+        _RUN_STATE.clear()
+        _RUN_STATE.update({k: v for k, v in state.items() if v})
+        if rel is not None:
+            kept_ids.add(int(rel["id"]))
+            conn.execute("UPDATE articles SET extraction_status = 'ok', skip_reason = '' WHERE id = ?", (int(rel["id"]),))
+            stats["vc_dead_air_release"] = 1
+            log.info("volume control: dead-air release of held daily_cap:mid: %s", str(_g(rel, "title"))[:80])
+    except Exception as exc:  # never stop the feed
+        log.error("dead-air release failed: %s", exc)
     # Restored held items that are not in this output list (e.g. outside the newest N)
     # must not stay "ok", or they would be exported / marked published without a decision.
     for r in _kh_rows(conn, "AND extraction_status IN ('ok', 'partial', 'failed') AND skip_reason LIKE 'daily_cap:%'"):
@@ -768,3 +786,104 @@ def restore_orphaned_duplicates(conn, cfg: dict, repo_root: Path, now: datetime)
     if restored:
         conn.commit()
     return restored
+
+
+# ------------------------------------------------------------------ dead-air release
+# 16.12.2026: if neither feed of a pair (media + primary) has emitted a new item for
+# 20 minutes, release the best held daily_cap:mid item of this feed. At most one
+# release per 20 minutes per pair (the release time is shared through fp/*.json).
+DEAD_AIR = timedelta(minutes=20)
+_RUN_STATE: dict[str, Any] = {}
+_FEED_XML = {
+    "kharkiv": "news_feed.xml",
+    "kharkiv-primary": "kharkiv-primary/news_feed.xml",
+    "odesa": "odesa/news_feed.xml",
+    "odesa-primary": "odesa-primary/news_feed.xml",
+    "dnipro": "dnipro/news_feed.xml",
+    "dnipro-primary": "dnipro-primary/news_feed.xml",
+}
+
+
+def _iso_utc(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+
+
+def _read_json(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    except Exception:
+        return {}
+
+
+def _feed_last_build(repo_root: Path, region_id: str) -> datetime | None:
+    """Bootstrap only: newest <pubDate> in the previously published feed of this region."""
+    rel = _FEED_XML.get(region_id)
+    if not rel:
+        return None
+    path = repo_root / rel
+    if not path.is_file():
+        return None
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return None
+    best = None
+    from email.utils import parsedate_to_datetime
+
+    for m in re.finditer(r"<pubDate>([^<]+)</pubDate>", text):
+        try:
+            d = parsedate_to_datetime(m.group(1).strip())
+        except Exception:
+            continue
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        best = d if best is None or d > best else best
+    return best
+
+
+def _peer_region(region_id: str) -> str:
+    r = region_id.lower()
+    return r[: -len("-primary")] if r.endswith("-primary") else r + "-primary"
+
+
+def _last_emit_of(payload: dict, repo_root: Path, region_id: str) -> datetime | None:
+    d = _parse(payload.get("last_emit"))
+    if d:
+        return d
+    return _feed_last_build(repo_root, region_id)
+
+
+def _dead_air_release(conn, rows, kept_ids, held_mid: list, region_id: str, vc: dict,
+                      repo_root: Path, now: datetime) -> tuple[Any, dict]:
+    """Return (row to release or None, state to persist)."""
+    now = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    own_prev = _read_json(repo_root / "fp" / f"{region_id}.json")
+    peer_file = str(vc.get("peer_file") or "") or f"fp/{_peer_region(region_id)}.json"
+    pp = Path(peer_file)
+    if not pp.is_absolute():
+        pp = repo_root / pp
+    peer_prev = _read_json(pp)
+    prev_emit = _parse(own_prev.get("last_emit"))
+    new_now = any(int(r["id"]) in kept_ids and not int(_g(r, "ever_published", 0) or 0) for r in rows)
+    state = {
+        "last_emit": _iso_utc(now) if new_now else (own_prev.get("last_emit") or (prev_emit and _iso_utc(prev_emit))),
+        "last_dead_air_release": own_prev.get("last_dead_air_release"),
+    }
+    if not state["last_emit"]:
+        boot = _feed_last_build(repo_root, region_id)
+        state["last_emit"] = _iso_utc(boot) if boot else None
+    if new_now or not held_mid:
+        return None, state
+    own_emit = _parse(state["last_emit"])
+    peer_emit = _last_emit_of(peer_prev, repo_root, _peer_region(region_id))
+    for d in (own_emit, peer_emit):
+        if d is not None and now - d < DEAD_AIR:
+            return None, state
+    releases = [_parse(x) for x in (own_prev.get("last_dead_air_release"), peer_prev.get("last_dead_air_release"))]
+    releases = [d for d in releases if d]
+    if releases and now - max(releases) < DEAD_AIR:
+        return None, state
+    best = sorted(held_mid, key=lambda r: (str(_g(r, "published_at")), int(_g(r, "content_len", 0) or 0)), reverse=True)[0]
+    state["last_emit"] = _iso_utc(now)
+    state["last_dead_air_release"] = _iso_utc(now)
+    return best, state
