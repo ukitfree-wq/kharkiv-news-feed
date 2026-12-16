@@ -102,3 +102,26 @@ def test_state_roundtrip_limits_next_release(tmp_path):
     assert 2 not in {r["id"] for r in kept}
     kept, st = run(conn, tmp_path, NOW + timedelta(minutes=21))
     assert 2 in {r["id"] for r in kept}
+
+
+
+def test_release_prefers_freshest_and_expires_older_than_3_5h(tmp_path):
+    conn = setup(tmp_path, 35, 60)
+    # NOW = 11:05 UTC. id 5 is 4 h old -> expired; id 1 (10:41) is the freshest good one.
+    add(conn, 5, "Стара новина про благоустрій міста", "grad", "2026-12-16 07:00:00")
+    conn.execute("UPDATE articles SET extraction_status = 'held_cap', skip_reason = 'daily_cap:mid' WHERE id = 5")
+    conn.commit()
+    kept, st = run(conn, tmp_path)
+    ids = {r["id"] for r in kept}
+    assert 1 in ids and 5 not in ids
+    assert tuple(conn.execute("SELECT extraction_status, skip_reason FROM articles WHERE id = 5").fetchone()) == (
+        ("not_news", "daily_cap_expired:mid"))
+
+
+def test_no_release_when_only_old_held_items(tmp_path):
+    conn = setup(tmp_path, 35, 60)
+    conn.execute("UPDATE articles SET published_at = '2026-12-16 06:30:00' WHERE id IN (1, 2, 3)")
+    conn.commit()
+    kept, st = run(conn, tmp_path)
+    assert not ({1, 2, 3} & {r["id"] for r in kept})
+    assert "vc_dead_air_release" not in st

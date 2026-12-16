@@ -562,6 +562,14 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
                 held_mid.append(row)
             bump("vc_daily_cap_" + pr)
             log.info("volume control: daily_cap:%s held (count %d, pace %.1f): %s", pr, count, p, title[:80])
+    # Held items older than 3.5 h can no longer be accepted by the sites: expire them.
+    now_utc = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    for r in _kh_rows(conn, "AND skip_reason LIKE 'daily_cap:%' AND extraction_status IN ('ok', 'partial', 'failed', 'held_cap')"):
+        if not int(r["ever_published"]) and int(r["id"]) not in kept_ids and _older_than_release_age(r, now_utc):
+            conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = ? WHERE id = ?",
+                         ("daily_cap_expired:" + str(r["skip_reason"]).split(":", 1)[-1], int(r["id"])))
+            held_mid = [h for h in held_mid if int(h["id"]) != int(r["id"])]
+            stats["vc_dead_air_expired"] = stats.get("vc_dead_air_expired", 0) + 1
     try:
         rel, state = _dead_air_release(conn, rows, kept_ids, held_mid, region_id, vc, repo_root, now)
         _RUN_STATE.clear()
@@ -793,6 +801,13 @@ def restore_orphaned_duplicates(conn, cfg: dict, repo_root: Path, now: datetime)
 # 20 minutes, release the best held daily_cap:mid item of this feed. At most one
 # release per 20 minutes per pair (the release time is shared through fp/*.json).
 DEAD_AIR = timedelta(minutes=20)
+# Sites accept items up to 4 h old: a held item older than 3.5 h is never released.
+RELEASE_MAX_AGE = timedelta(hours=3.5)
+
+
+def _older_than_release_age(row, now: datetime) -> bool:
+    dt = _parse(_g(row, "published_at"))
+    return dt is not None and now - dt > RELEASE_MAX_AGE
 _RUN_STATE: dict[str, Any] = {}
 _FEED_XML = {
     "kharkiv": "news_feed.xml",
@@ -883,7 +898,10 @@ def _dead_air_release(conn, rows, kept_ids, held_mid: list, region_id: str, vc: 
     releases = [d for d in releases if d]
     if releases and now - max(releases) < DEAD_AIR:
         return None, state
-    best = sorted(held_mid, key=lambda r: (str(_g(r, "published_at")), int(_g(r, "content_len", 0) or 0)), reverse=True)[0]
+    fresh = [r for r in held_mid if not _older_than_release_age(r, now)]
+    if not fresh:
+        return None, state
+    best = sorted(fresh, key=lambda r: (str(_g(r, "published_at")), int(_g(r, "content_len", 0) or 0)), reverse=True)[0]
     state["last_emit"] = _iso_utc(now)
     state["last_dead_air_release"] = _iso_utc(now)
     return best, state
