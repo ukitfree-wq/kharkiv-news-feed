@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:26:12 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:29:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -305,7 +305,7 @@
 <source url="https://kamenskoe.city/news/view/kogo-navchatimut-u-koledzhah-kamyanskogo-uryad-zminiv-pravila-formuvannya-byudzhetnih-mists">KAMENSKOE.CITY</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<nf:priority>high</nf:priority>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/qeobwrutdyrtbnvzqdmypmkdbw01oyvj.jpg"/></p>
 <div><p><span>Уряд змінив підхід до формування бюджетних місць у професійних коледжах: тепер кількість студентів, яких навчатимуть за кошти місцевих бюджетів, залежатиме від потреб регіонального ринку праці. Для Кам’янського це означає, що під час планування набору мають враховувати, яких саме фахівців потребують місцеві підприємства, а також чи знаходять випускники роботу після навчання.</span></p>
 <p>Новий механізм <a href="https://t.me/Koretskyi_official/1489">Кабінет Міністрів ухвалив 15 грудня. </a>Пропозиції щодо кілстуденькості місць формуватимуть наглядові ради закладів професійної освіти. До уваги братимуть потребу області у кваліфікованих працівниках, результати попередньої вступної кампанії та показники <a href="https://kamenskoe.city/search?tag=працевлаштування+випускників">працевлаштування випускників</a>.</p>
@@ -371,7 +371,7 @@
 <source url="https://kryvyirih.dp.ua/u-krivomu-rozi-avtobus-8-timchasovo-zminiv-marshrut-dvi-zupinki-ne-pracjuvatimut">Новости Кривого Рога</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<nf:priority>high</nf:priority>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-avtobus-8-timchasovo-zminiv-marshrut-dvi-zupinki-ne-pracjuvatimut-e65611f.jpg"/></p><div>
 <p> <b> </b></p>
 <p>  У Кривому Розі через термінові ремонтні роботи на дорозі по вулиці Володимира Зінченка (колишній Бикова) змінили схему руху автобуса №8.</p>
@@ -503,7 +503,7 @@
 <source url="https://kryvyirih.dp.ua/stanislav-jaskevich-z-krivogo-rogu-polig-v-boju-na-donechchini">Новости Кривого Рога</source>
 <category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/stanislav-jaskevich-z-krivogo-rogu-polig-v-boju-na-donechchini-24a33ad.jpg"/></p><div>
 <p>Станіслав ЯСКЕВИЧ на щиті повернувся до Кривого Рогу, останній бій Герой прийняв на Донеччині</p>
 <p></p>
@@ -1806,7 +1806,7 @@
 <source url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">Дніпро Інфо</source>
 <category>Дніпро</category>
 <category>extraction:ok</category>
-<nf:priority>high</nf:priority>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/15/1367cedd-a69d-4608-8f0d-f38235bffe72.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-igreni-u-dnipri-pislya-smerti-gospodarya-zalishilisya-blizko-50-kiz-chim-zavershilasya-istoriya">
 <figure>
 
