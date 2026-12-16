@@ -32,7 +32,8 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-from newsfeed.primary_filter import dsns_stub_reason, forward_skip_reason, kharkiv_routine_reason, primary_skip_reason
+from newsfeed.primary_filter import (dsns_stub_reason, forward_skip_reason, generic_psa_reason,
+                                      kharkiv_routine_reason, primary_skip_reason)
 
 log = logging.getLogger(__name__)
 
@@ -352,6 +353,10 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
         # Kharkiv primary only: routine official posts (daily recaps, greetings, protocol,
         # events, police PR) are trimmed (newsfeed/primary_filter.kharkiv_routine_reason).
         skip = kharkiv_routine_reason(title, content_text)
+    if not skip:
+        # Kharkiv / Odesa / Dnipro primary: generic national PSAs copied without Telegram's
+        # "forwarded from" label (izyumrda/62504) leave as not_news:generic_psa.
+        skip = generic_psa_reason(title, content_text)
 
     extracted = {
         "canonical_url": post_url,

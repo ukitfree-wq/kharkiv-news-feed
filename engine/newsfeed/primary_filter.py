@@ -607,6 +607,9 @@ def backfill_primary_value(conn, rows) -> int:
         if not reason:
             reason = kharkiv_routine_reason(title, text)
         if not reason:
+            # Stored rows too: generic national PSAs without a local signal (16.12.2026).
+            reason = generic_psa_reason(title, text)
+        if not reason:
             continue
         update_article(conn, int(r["id"]), {"extraction_status": NOT_NEWS_STATUS, "skip_reason": reason})
         changed += 1
@@ -790,3 +793,79 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
         return "not_news:kh_feature"
     return ""
 
+
+
+# ---------------------------------------------------------------------------
+# Generic national PSAs in the official-channel feeds (16.12.2026).
+# t.me/izyumrda/62504 «Тонкий лід — не місце для розваг!» is a national DSNS ice-safety
+# poster copied by the Izium district administration without Telegram's "forwarded from"
+# marker, so the forward rule (forward:no_region_signal) never saw it; the identical forward
+# t.me/izyum_official/51008 was dropped. A post of the Kharkiv / Odesa / Dnipro primary feeds
+# is dropped as not_news:generic_psa when it carries no local signal anywhere in the text
+# (a place / institution / demonym of the region, a local official, a local community) and is
+# generic advice / awareness material. Incidents, crime reports and service notices are never
+# dropped.
+# ---------------------------------------------------------------------------
+GENERIC_PSA_REGIONS = {"kharkiv-primary", "odesa-primary", "dnipro-primary"}
+
+_PSA_MARKER_RE = re.compile(
+    r"дснс\s+україни\s+(?:розповіда|нагаду|радить|заклика|поясню|рекоменду|попереджа)\w*"
+    r"|за\s+матеріалами\s+(?:дснс|мвс|нацполіц|міністерств)\w*"
+    r"|поясніть\s+дітям|проговор\w*\s+з\s+дітьми|обговоріть\s+(?:\w+\s+){0,2}з\s+дітьми|нагадайте\s+(?:їм|дітям)"
+    r"|пам[!'’ʼ]?ятайте|пам['’ʼ]?ятка\b"
+    r"|bezpeka\.dsns\.gov\.ua|простір\s+безпеки\s+для\s+дітей|національн\w*\s+(?:веб)?платформ\w*"
+    r"|не\s+місце\s+для\s+(?:розваг|ігор|прогулянок)"
+    r"|як\s+(?:діяти|поводитис|правильно)\w*|що\s+робити,?\s+(?:якщо|коли|після)"
+    r"|правил\w*\s+(?:\w+\s+){0,2}?(?:безпек|поведінк)|основні\s+правила|головні\s+правила|простих\s+правил|дотриманн\w*\s+(?:\w+\s+){0,2}правил"
+    r"|нагадуємо|нагадує\b|застеріга\w*|будьте\s+(?:обережн|пильн|уважн)\w*|порад\w*\b"
+    r"|не\s+(?:виходьте|виходь|заходьте|підходьте|торкайтеся|ризикуйте)\b",
+    _I,
+)
+# Incidents, crime reports, rescues and service notices are news even without a place name.
+_PSA_KEEP_RE = re.compile(
+    r"загин|загибл|поранен|постражда|травмован|пошкоджен(?!\w*\s+(?:шкір|слизов))|зруйнован|влучан|приліт|прильот"
+    r"|обстріл\w*\s+(?:по|міст|громад)|внаслідок\s+(?:ворож|обстріл|атак|удар|російськ)|пожеж|займанн"
+    r"|евакуюв|евакуйов|евакуац|розмінув|знешкод|вибух|врятув|врятован|врятувал|потону|провалив\w*\s+під\s+лід"
+    r"|підозр(?:а|у|и|ою)\b|повідом\w*\s+про\s+підозр|затрим|вбивств|суд(?:итимуть|итиме)|засудж|вирок|дтп|автопригод|розшук"
+    r"|протокол|правопоруш|порушник|виявил\w*\s+(?:\w+\s+){0,3}воді"
+    r"|рейс|розклад\w*\s+руху"
+    r"|припинен\w*\s+(?:електро|водо|газо|тепло)|тимчасов\w*\s+(?:припинен|відсутн|не\s+буде)|відключенн\w*\s+(?:електро|світл|вод)"
+    r"|без\s+(?:світла|води|газу|тепла|опалення)|не\s+буде\s+(?:світла|води|газу|електро)|аварійн\w*\s+(?:ситуац|відключ|ремонт)",
+    _I,
+)
+# Local officials and local self-reference that the place lists may not contain.
+_PSA_LOCAL_OFFICIALS = {
+    "kharkiv": r"синєгубов\w*|терехов\w*|гололобов\w*|харківськ\w*\s+ова|начальник\w*\s+харківськ",
+    "odesa": r"лисак\w*|одеськ\w*\s+ова",
+    "dnipro": r"лисак\w*|філатов\w*|дніпропетровськ\w*\s+ова",
+}
+_PSA_LOCAL_COMMUNITY_RE = re.compile(
+    r"(?:наш\w*|місцев\w*)\s+громад\w*|\w+\s+громади\b|громадо\b|шановн\w*\s+(?:мешканц|громад)\w*"
+    r"|мешканц\w*\s+(?:наш\w*\s+)?громад\w*|жителі\w*\s+громад\w*",
+    _I,
+)
+
+
+def generic_psa_reason(title: str, text: str, region_id: str | None = None) -> str:
+    """'' to keep, else 'not_news:generic_psa' for a generic national PSA with no local signal."""
+    from newsfeed.generic_topics import _region_id, region_family
+    from newsfeed.region_scope import has_own_signal
+
+    rid = (region_id or _region_id() or "").lower()
+    if rid not in GENERIC_PSA_REGIONS:
+        return ""
+    if not (title or text):
+        return ""
+    full = f"{title or ''}\n{text or ''}"
+    if not _PSA_MARKER_RE.search(full):
+        return ""
+    if _PSA_KEEP_RE.search(full):
+        return ""
+    if has_own_signal(full, rid):
+        return ""
+    off = _PSA_LOCAL_OFFICIALS.get(region_family(rid))
+    if off and re.search(rf"(?<!\w)(?:{off})", full, _I):
+        return ""
+    if _PSA_LOCAL_COMMUNITY_RE.search(full):
+        return ""
+    return "not_news:generic_psa"
