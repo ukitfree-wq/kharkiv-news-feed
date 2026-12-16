@@ -2864,7 +2864,7 @@ def _chron_lines_injured_total(lines: list[dict]) -> str:
 
 
 
-def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cfg: dict | None = None) -> dict | None:
+def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cfg: dict | None = None, conn=None) -> dict | None:
     loc = now.astimezone(KYIV)
     day = loc.date()
     start = datetime(day.year, day.month, day.day, 20, 0, tzinfo=KYIV)
@@ -3143,6 +3143,9 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
         for c, g in zip(cs, got):
             polished[id(c)] = g
         b, text = render(cs)
+    article = build_chronicle_article(region, family, day, cs, pool, d0, start, text, conn)
+    if article:
+        b = article
     title = f"Обстріли {CHRONICLE_REGION[region]} {day.day} {MONTHS_GEN[day.month - 1]}: хроніка дня"
     link = f"{SITE}/{region}/chronicle/{day.isoformat()}"
     row = _synthetic_row(title, link, start, b, text, "", "", "", 0, "high", "chronicle")
@@ -3481,7 +3484,7 @@ def apply_waves_and_chronicle(conn, cfg: dict, repo_root: Path, rows: list, now:
     if front:
         stats["wave_summaries"] = len(front)
     if region in CHRONICLE_FEEDS:
-        ch = chronicle_item(region, family, local + peer, now, cfg)
+        ch = chronicle_item(region, family, local + peer, now, cfg, conn)
         if ch:
             front.append(ch)
             stats["chronicle_item"] = 1
@@ -3593,3 +3596,205 @@ def _quoted_official(r: dict) -> str:
             if not media_mention(lab):
                 return nominative_label(lab)
     return ""
+
+
+# ------------------------------------------------------------------ AI chronicle article (gpt-6.1-terra)
+CHRONICLE_AI_MIN, CHRONICLE_AI_MAX = 1500, 3500
+_CHRON_AI_MEM: dict[str, str | None] = {}
+_CHRON_CITY = {"kharkiv": ("Харкові", "Харківщини"), "odesa": ("Одесі", "Одещини"), "dnipro": ("Дніпрі", "Дніпропетровщини")}
+
+
+def _chron_group(c: dict, family: str) -> str:
+    if c.get("district"):
+        return f"{c['district']} район"
+    line = c.get("line") or ""
+    m = re.search(r"([А-ЯІЇЄҐ][\w'’-]+(?:ської|цької|зької))\s+(?:міської\s+|селищної\s+)?(?:територіальної\s+)?громад", line)
+    if m:
+        return m.group(0)
+    caps = [w for w in re.findall(r"[А-ЯІЇЄҐ][а-яіїєґ'’-]+(?:-[А-ЯІЇЄҐ][а-яіїєґ'’-]+)?", line)
+            if not re.search(r"^(?:Російськ|Ворож|Унаслідок|Внаслідок|Сьогодні|Близько|Орієнтовно|Ще|Також|Починаючи|Honda|Уранці)$", w)]
+    return caps[0] if caps else "область"
+
+
+def _chron_ai_facts(cs: list[dict], family: str) -> tuple[str, list[str]]:
+    lines = []
+    for c in cs:
+        t = c["dt"].astimezone(KYIV).strftime("%H:%M")
+        line = _chron_fallback_sentence(c["line"])
+        longer = _chron_line(c["rep"], two=True)
+        if longer and len(longer) > len(c["line"]):
+            line = line + " | " + _chron_fallback_sentence(longer)
+        src = c.get("src") or ""
+        if src and _MEDIA_NAMES_RE.search(src):
+            src = ""
+        rep = c.get("rep") or {}
+        extra = " ".join(((m.get("content_text") or "")[:600]) for m in [rep] + list(rep.get("_members", []))[:3])
+        extra = strip_media_attribution(" ".join(extra.split()))[:700]
+        lines.append(f"- {t} | місце/група: {_chron_group(c, family)} | {strip_media_attribution(line)}"
+                     + (f" | джерело: {src}" if src else " | джерело: офіційне не названо")
+                     + (f"\n  деталі: {extra}" if extra else ""))
+    return "\n".join(lines), lines
+
+
+def _chron_totals_text(pool: list[dict], d0: datetime, start: datetime, family: str, cs: list[dict]) -> tuple[str, dict]:
+    tot = chronicle_totals(pool, d0, start, family)
+    line = _chron_day_total(pool, d0, start, family) or _chron_lines_death_total(cs) or _chron_lines_injured_total(cs)
+    return line, tot
+
+
+def chronicle_ai_postcheck(body: str, source: str, totals_line: str, tot: dict, n_events: int) -> list[str]:
+    text = _plain(body).strip()
+    problems = []
+    paras = [p.strip() for p in re.split(r"\n+", text) if p.strip()]
+    n = len(text)
+    min_len = CHRONICLE_AI_MIN if n_events >= 6 else (800 if n_events >= 3 else 450)
+    if not (min_len <= n <= CHRONICLE_AI_MAX + 300):
+        problems.append(f"length {n}")
+    src_nums = _numbers(source)
+    bad = sorted(x for x in _numbers(text) if x not in src_nums and (x.lstrip("0") or "0") not in src_nums)
+    if bad:
+        problems.append("numbers not in input: " + ", ".join(bad))
+    # clock times must come from the input
+    src_times = set(re.findall(r"\b\d{1,2}[:.]\d{2}\b", source))
+    src_hm = {(int(a), int(b)) for a, b in (re.split(r"[:.]", t) for t in src_times)}
+    for m in re.finditer(r"\b(?:о|об|близько|орієнтовно\s+о|приблизно\s+о)\s+(\d{1,2})[:.](\d{2})\b", text):
+        if (int(m.group(1)), int(m.group(2))) not in src_hm:
+            problems.append("invented time: " + m.group(0))
+    for m in re.finditer(r"\b\d{1,2}:\d{2}\b", text):
+        a, b_ = m.group(0).split(":")
+        if (int(a), int(b_)) not in src_hm:
+            problems.append("invented time: " + m.group(0))
+    # the closing «Підсумок дня» restates the lead totals by design: compare body paragraphs only
+    body_paras = paras[:-1] if paras and paras[-1].startswith("Підсумок дня") else paras
+    sents = [x for p in body_paras for x in _sentences(p)]
+    for i, a in enumerate(sents):
+        for b2 in sents[i + 1:]:
+            if len(a) > 30 and (_norm(a) == _norm(b2) or _tok_overlap(a, b2) >= 0.85):
+                problems.append("repeated sentence: " + a[:60])
+                break
+    if re.search(r"[<>]|\*\*|^#", text):
+        problems.append("markup")
+    mm = media_mention(text)
+    if mm:
+        problems.append("media name: " + mm)
+    if re.search(r"підготувала|передає\s+«", text, re.I):
+        problems.append("sign-off")
+    if not paras or not paras[-1].startswith("Підсумок дня"):
+        problems.append("no closing Підсумок дня")
+    if len(paras) < 3:
+        problems.append("too few paragraphs")
+    # lead and closing must carry the official totals
+    inj, dead = tot.get("inj"), tot.get("dead")
+    if inj is None and dead is None:
+        m = re.search(r"(\d+)\s+люд", totals_line or "")
+    lead = paras[0] if paras else ""
+    tail = paras[-1] if paras else ""
+    for label, val in (("injured", inj), ("dead", dead)):
+        if val:
+            for where, p in (("lead", lead), ("summary", tail)):
+                nums = {int(x) for x in re.findall(r"\d+", p)}
+                words = p.lower()
+                word_ok = {1: "одн", 2: "дво", 3: "тро", 4: "четвер"}.get(val)
+                if val not in nums and not (word_ok and word_ok in words):
+                    problems.append(f"{where} missing {label} {val}")
+    if tot.get("child", 0) >= 2:
+        cw = {2: "дво", 3: "тро", 4: "четвер"}.get(tot["child"], str(tot["child"]))
+        if cw not in lead.lower():
+            problems.append("lead missing children count")
+    return problems
+
+
+def _chron_ai_call(prompt: str) -> str | None:
+    import os
+    import urllib.request
+
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        return None
+    payload = json.dumps({"model": LLM_MODEL, "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=payload, method="POST",
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode())
+    return (data["choices"][0]["message"]["content"] or "").strip()
+
+
+def build_chronicle_article(region: str, family: str, day, cs: list[dict], pool: list[dict], d0: datetime,
+                            start: datetime, template_text: str, conn=None) -> str | None:
+    """AI news article for the daily chronicle, or None (caller keeps the line-list template)."""
+    import os
+
+    if os.environ.get("CHRONICLE_AI", "1") == "0":
+        return None
+    if os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("CHRONICLE_AI_TEST"):
+        return None
+    totals_line, tot = _chron_totals_text(pool, d0, start, family, cs)
+    facts, _ = _chron_ai_facts(cs, family)
+    source = facts + " " + template_text + " " + totals_line + " " + " ".join(
+        (c.get("src") or "") for c in cs)
+    key = "chronicle-ai:" + region + ":" + day.isoformat() + ":" + hashlib.sha1(source.encode()).hexdigest()[:16]
+    if key in _CHRON_AI_MEM:
+        return _CHRON_AI_MEM[key]
+    cached = _cache_get(conn, key)
+    if cached and cached[1]:
+        _CHRON_AI_MEM[key] = cached[1]
+        return cached[1]
+    if not os.environ.get("OPENAI_API_KEY"):
+        log.warning("chronicle AI: OPENAI_API_KEY is not set; using line-list template")
+        return None
+    city, obl = _CHRON_CITY.get(family, ("місті", "області"))
+    scope = ""
+    if tot.get("inj"):
+        scope = f"у {city}" if tot.get("scope") == "city" else (f"на {obl}" if tot.get("scope") == "oblast" else "")
+    child = tot.get("child") or 0
+    totals_desc = totals_line or "офіційних підсумкових цифр немає"
+    prompt_base = (
+        "Ти редактор новин. Напиши українською мовою цілісну новину-хроніку обстрілів за день "
+        f"({day.day} {MONTHS_GEN[day.month - 1]}, з 00:00 до 20:00) лише з наведених фактів.\n"
+        "Структура:\n"
+        "1. Перший абзац — лід: головний підсумок дня і офіційні цифри загиблих і поранених ТОЧНО як у блоці «ПІДСУМОК», "
+        "із зазначенням, хто їх повідомив, якщо джерело вказане.\n"
+        "2. Далі — хронологічні абзаци, згруповані за районом міста / громадою / населеним пунктом (сусідні за часом події "
+        "одного місця можна об'єднати в один абзац; порядок — за часом першої події абзацу). Час подавай природно "
+        "(«о 08:31», «близько 14:30»), лише той, що є у фактах. Кожну подію, де вказано офіційне джерело, атрибутуй "
+        "за посадою та ім'ям у правильному відмінку («повідомив міський голова …», «за даними начальника ОВА …», «повідомила поліція …»). "
+        "Якщо джерело «офіційне не названо», подавай факт без атрибуції.\n"
+        "3. Останній абзац починається словами «Підсумок дня:» і повторює ті самі офіційні підсумкові цифри, що й лід.\n"
+        "Вимоги:\n"
+        "- Пиши лише про атаки/обстріли та їхні наслідки з переліку подій. Не додавай попереджень про рух дронів, заяв про загальну ситуацію.\n"
+        "- Ранні проміжні цифри постраждалих (наприклад «відомо про 6 постраждалих») можна згадати лише як проміжні; підсумковими є цифри з блоку «ПІДСУМОК».\n"
+        "- Нічого не вигадуй: жодних нових чисел, часу, місць, імен чи наслідків.\n"
+        "- НЕ називай жодних медіа, видань, сайтів чи телеканалів. Без підпису редакції, без markdown, без заголовка.\n"
+        f"- Обсяг: від {CHRONICLE_AI_MIN if len(cs) >= 6 else 800} до {CHRONICLE_AI_MAX} символів.\n"
+        "Поверни лише абзаци, розділені порожнім рядком.\n\n"
+        f"ПІДСУМОК (офіційні підсумкові цифри): {totals_desc}"
+        + (f" (поранених — {tot['inj']}{', ' + scope if scope else ''}{'; серед поранених дітей: ' + str(child) if child else ''})" if tot.get("inj") else "")
+        + (f" (загиблих — {tot['dead']})" if tot.get("dead") else "")
+        + (f"; підсумок повідомили: поранені — {tot.get('inj_src') or '—'}, загиблі — {tot.get('dead_src') or '—'}" if (tot.get("inj") or tot.get("dead")) else "")
+        + "\n\nПОДІЇ (час публікації | місце | подія | джерело):\n" + facts
+    )
+    result = None
+    feedback = ""
+    for attempt in range(3):
+        try:
+            out = _chron_ai_call(prompt_base + feedback)
+        except Exception as exc:
+            log.warning("chronicle AI: LLM unavailable (%s)", type(exc).__name__)
+            break
+        if not out:
+            break
+        paras = [x.strip() for x in out.split("\n") if x.strip()]
+        paras = [re.sub(r"^#+\s*", "", p).replace("**", "") for p in paras]
+        body = "\n".join(f"<p>{html.escape(p, quote=False)}</p>" for p in paras)
+        if attempt == 2 and media_mention(_plain(body)):
+            body = _strip_media_body(body)
+        problems = chronicle_ai_postcheck(body, source, totals_line, tot, len(cs))
+        if not problems:
+            result = body
+            break
+        log.warning("chronicle AI: attempt %d rejected (%s)", attempt + 1, "; ".join(problems)[:300])
+        feedback = "\n\nПопередня спроба мала такі недоліки, виправ їх: " + "; ".join(problems)[:500]
+    _CHRON_AI_MEM[key] = result
+    if result:
+        _cache_put(conn, key, "chronicle-ai", result)
+    return result
