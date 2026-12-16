@@ -151,6 +151,58 @@ def _is_digest_item(row: Any, link: str) -> bool:
     return "/wave/" in link and re.fullmatch(r"summary(-\d+)?", parts[-1]) is not None
 
 
+
+def _dedupe_near_images(lead, images, content_html):
+    """Collapse near-identical photos (dHash) in the enclosure/media:content list and the body <img> tags."""
+    try:
+        from newsfeed import image_dedup
+    except Exception:
+        return lead, images, content_html
+    body_imgs = [html.unescape(m) for m in re.findall(r"<img[^>]+src=[\"']([^\"']+)[\"']", content_html or "")]
+    order = ([lead] if lead else []) + list(images) + body_imgs
+    kept = image_dedup.dedupe_images(order)
+    kept_set = set(kept)
+    repl = {}
+    for u in order:
+        if u in kept_set or u in repl:
+            continue
+        fu = image_dedup.fingerprint(u)
+        if not fu:
+            continue
+        for k in kept:
+            fk = image_dedup.fingerprint(k)
+            if fk and image_dedup.hamming(fk[0], fu[0]) <= image_dedup.DHASH_THRESHOLD:
+                repl[u] = k
+                break
+    if not repl:
+        return lead, images, content_html
+    new_images = []
+    for u in ([lead] if lead else []) + list(images):
+        v = repl.get(u, u)
+        if v not in new_images:
+            new_images.append(v)
+    new_lead = repl.get(lead, lead) if lead else (new_images[0] if new_images else "")
+
+    def fix(m):
+        src = html.unescape(m.group(2))
+        if src in repl:
+            return m.group(1) + html.escape(repl[src], quote=True) + m.group(3)
+        return m.group(0)
+
+    body = re.sub(r"(<img[^>]+src=[\"'])([^\"']+)([\"'])", fix, content_html or "")
+    seen = set()
+
+    def drop_dup(m):
+        src = html.unescape(re.search(r"src=[\"']([^\"']+)[\"']", m.group(0)).group(1))
+        if src in seen:
+            return ""
+        seen.add(src)
+        return m.group(0)
+
+    body = re.sub(r"<p>\s*<img[^>]*>\s*</p>|<img[^>]*>", drop_dup, body)
+    return new_lead, new_images, body
+
+
 def render_feed(
     channel: dict[str, str],
     items: list[Any],
@@ -193,6 +245,7 @@ def render_feed(
         lead, images = _images_of(row)
         content_html = (row["content_html"] if "content_html" in row.keys() else "") or ""
         content_html, lead, images = sanitize_feed_html(content_html, base_url=link, lead_image=lead)
+        lead, images, content_html = _dedupe_near_images(lead, images, content_html)
         if is_telegram_item(link):
             # Primary sources (Telegram): no outbound links / channel footers in the body
             # (newsfeed/primary_links.py). Done at render time, so stored rows are cleaned too.

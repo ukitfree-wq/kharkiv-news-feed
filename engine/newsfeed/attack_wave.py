@@ -481,6 +481,13 @@ BRAND_DEFAULT = {
 def set_mirror(mirror) -> None:
     global _MIRROR
     _MIRROR = mirror
+    try:
+        from newsfeed import image_dedup
+
+        if mirror is not None:
+            image_dedup.set_roots([Path(mirror.staging), Path(mirror.public_dir)])
+    except Exception:
+        pass
 
 
 _SIGNOFF_RE = re.compile(r"\s*<p>\s*(?:<em>)?\s*(?:Зведення|Хроніку(?:\s+подій)?)\s+підготувала\s+редакція\b.*?</p>", re.S | re.I)
@@ -748,14 +755,15 @@ def _mirror_images(reports: list[dict], limit: int = 3) -> list[str]:
         return (y, mo) < (now.year, now.month) or "alert" in u.lower() or "logo" in u.lower()
     fresh = [u for u in urls if not _stale(u)]
     urls = fresh + [u for u in urls if _stale(u)] if len(fresh) >= 1 else []
-    out: list[str] = []
+    from newsfeed import image_dedup
+
+    mirrored_all: list[str] = []
     for u in urls:
-        if len(out) >= limit:
-            break
         mirrored = _mirror_one(u)
-        if mirrored and mirrored not in out:
-            out.append(mirrored)
-    return out
+        if mirrored and mirrored not in mirrored_all:
+            mirrored_all.append(mirrored)
+    # collapse near-identical photos (same picture re-encoded by different channels), largest version kept
+    return image_dedup.dedupe_images(mirrored_all)[:limit]
 
 
 def _mirror_one(u: str) -> str:
