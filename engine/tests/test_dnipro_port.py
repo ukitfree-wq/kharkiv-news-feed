@@ -173,3 +173,16 @@ def test_police_shooter_posts_merge_within_channel():
     r = score_pair(a, b, Idf([a, b]), settings({"topic_enabled": True, "skip_same_source": True}), title_vec=tv)
     assert not r["duplicate"]
 
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("Яких фахівців навчатимуть за бюджет у коледжах Кам’янського: рішення уряду", "mid"),
+    ("У Кривому Розі автобус No8 тимчасово змінив маршрут: дві зупинки не працюватимуть", "mid"),
+    ("На Ігрені у Дніпрі після смерті господаря залишилися близько 50 кіз: чим завершилася історія", "mid"),
+    ("Станіслав ЯСКЕВИЧ з Кривого Рогу поліг в бою на Донеччині", "high"),
+    ("Майже 40 маршрутів без оплати: який транспорт у Дніпрі став безкоштовним", "high"),
+    ("Міськрада ухвалила бюджет на 2027 рік", "high"),
+])
+def test_dnipro_priority_sanity(title, expected):
+    from newsfeed import volume_control as vc
+    assert vc.priority_of(title, region_id="dnipro") == expected

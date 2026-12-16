@@ -64,7 +64,8 @@ _ATTACK_RE = re.compile(
     r"|шахед|фпв|fpv|бомб|скинул|ворог\w*\s+(?:\S+\s+){0,2}?(?:б.є|атакує|обстрілює|нищить)", _I)
 _CASUALTY_RE = re.compile(
     r"загин|загибл|загибел|погиб|поранен|порани|травмован|постражд|жертв|\bтіло\b|труп|смерт|помер"
-    r"|місцеперебуванн\w*\s+.{0,30}(?:дит|діт|люд|особ)|розшуку\w*\s+.{0,30}(?:дит|діт)", _I)
+    r"|місцеперебуванн\w*\s+.{0,30}(?:дит|діт|люд|особ)|розшуку\w*\s+.{0,30}(?:дит|діт)"
+    r"|поліг|полягл|поляже|на\s+щиті", _I)
 _DAMAGE_RE = re.compile(r"пошкодж|зруйнов|руйнув|знищен|понівеч|вигор", _I)
 _EMERGENCY_RE = re.compile(
     r"пожеж|займанн|рятувальник|евакуац|евакуюв|евакуйов|надзвичайн|аварійн\w*\s+відключ|\bгав\b|\bсгав\b"
@@ -80,7 +81,7 @@ _DECISION_RE = re.compile(
     r"(?:міськрад|міська\s+рада|облрад|обласна\s+рада|терехов|філатов|ганж[аіу]|вілкул|білоусов|мер(?:ія)?\b|ова\b|мва\b|уряд|кабмін)"
     r".{0,80}(?:ухвали|затверди|вирішил|запровад|встанов|змінил|прийня|підвищ|знизи|скасув|дозволи|заборони)"
     r"|(?:ухвали|затверди|запровад|скасув)\w*.{0,60}(?:міськрад|облрад|терехов|філатов|ганж[аіу]|вілкул|мерія|ова)"
-    r"|тариф|бюджет|безоплатн\w*\s+проїзд|безкоштовн\w*\s+проїзд|безплатн\w*\s+проїзд", _I)
+    r"|тариф|(?<!за\s)(?<!рахунок\s)(?<!кошти\s)(?<!коштів\s)(?<!коштом\s)(?<!місцевих\s)(?<!місцевого\s)бюджет(?!н\w*\s+місц)|безоплатн\w*\s+проїзд|безкоштовн\w*\s+проїзд|безплатн\w*\s+проїзд", _I)
 _COMMUNITY_PR_RE = re.compile(
     r"^\s*запрошу|запрошу(?:ємо|є|ють)\b|консультац|нагород|грамот|подяк|дякує"
     r"|вдячн|вітає|вітаємо|привіта|поздоров|^\s*шановн|з\s+нагоди|вшанову|вшануванн"
@@ -118,9 +119,14 @@ _POWER_STATEMENT_RE = re.compile(
 _CITY_DECISION_RE = re.compile(
     r"(?:безкоштовн|безоплатн|безплатн)\w*\s+(?:\S+\s+){0,2}?(?:проїзд|перевезенн|транспорт|маршрут)"
     r"|проїзд\w*\s+(?:\S+\s+){0,10}?(?:стає|буде|стане|зроблять)\s+(?:безкоштовн|безоплатн|безплатн)"
+    r"|(?:проїзд|транспорт|маршрут)\w*\s+(?:\S+\s+){0,6}?(?:став|стали|стане|стануть|буде|будуть)\s+(?:безкоштовн|безоплатн|безплатн)"
+    r"|(?:маршрут|транспорт)\w*\s+(?:\S+\s+){0,3}?без\s+оплати|без\s+оплати\s+(?:\S+\s+){0,3}?(?:проїзд|маршрут|транспорт)"
     r"|програм\w*\s+(?:\S+\s+){0,2}?громадського\s+транспорту|державні\s+маршрути\s+підтримки"
-    r"|(?:змін\w*|змінять|не\s+ходитимуть|не\s+курсуватимуть|перекри\w*|обмеж\w*\s+рух)\s+(?:\S+\s+){0,3}?(?:маршрут|рух\s+транспорт|тролейбус|трамва)"
     r"|(?:тролейбус|трамва)\w*\s+(?:\S+\s+){0,3}?(?:змін\w*\s+маршрут|не\s+ходитимуть|не\s+курсуватимуть)", _I)
+# Route changes: high in Kharkiv; in Dnipro a minor route change is mid (16.12.2026).
+_ROUTE_CHANGE_RE = re.compile(
+    r"(?:змін\w*|змінять|не\s+ходитимуть|не\s+курсуватимуть|перекри\w*|обмеж\w*\s+рух)\s+(?:\S+\s+){0,3}?(?:маршрут|рух\s+транспорт|тролейбус|трамва)", _I)
+ROUTE_CHANGE_MID_REGIONS = {"dnipro", "dnipro-primary"}
 _PRICE_RE = re.compile(
     r"\bціни\b|\bцін\b|\bцінах\b|подорожч|подешевш|здоровч|тариф|вартіст\w*\s+(?:проїзду|комунал|опаленн)", _I)
 _CALM_DAY_RE = re.compile(r"\bдоба\b|\bдобу\b|минул\w*\s+(?:\S+\s+){0,2}?без|за\s+добу", _I)
@@ -156,9 +162,18 @@ def is_emergency(title: str, text: str = "") -> bool:
     return bool(_ATTACK_RE.search(t) or _CASUALTY_RE.search(t) or _EMERGENCY_RE.search(t))
 
 
+# Human death / owner death in animal stories («після смерті господаря залишилися … 50 кіз»):
+# «смерт» counts only when it is not a death of an animal's owner followed by animals.
+_OWNER_DEATH_RE = re.compile(
+    r"смерт\w*\s+(?:\S+\s+){0,2}?(?:господар|власник|хазя)\w*(?=.*(?:кіз|коз|собак|кот|тварин|кошен|цуцен|коней|коня))", _I)
+
+
 def _title_for_casualty(t: str) -> str:
     """Drop negated casualty phrases («без постраждалих», «минула без жертв»)."""
-    return _NO_CASUALTY_RE.sub(" ", t)
+    t = _NO_CASUALTY_RE.sub(" ", t)
+    if _OWNER_DEATH_RE.search(t) and not re.search(r"загин|поранен|постражд|жертв|\bтіло\b|труп", t, _I):
+        t = re.sub(r"смерт\w*", " ", t, flags=_I)
+    return t
 
 
 def is_cap_exempt(title: str, text: str = "") -> bool:
@@ -167,7 +182,20 @@ def is_cap_exempt(title: str, text: str = "") -> bool:
     return priority_of(t, text) == "mid" and bool(_PRICE_RE.search(t))
 
 
-def priority_of(title: str, text: str = "") -> str:
+def _current_region() -> str:
+    try:
+        from newsfeed.config import load_config
+
+        cfg = load_config()
+        rid = str(cfg.get("region_id") or "")
+        if not rid and "regions/" not in str(cfg.get("feeds_file") or ""):
+            rid = "kharkiv"
+        return rid
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def priority_of(title: str, text: str = "", region_id: str | None = None) -> str:
     """'high' | 'mid' | 'low' for an item."""
     t = " ".join((title or "").split())
     lead = " ".join((text or "").split())[:300]
@@ -188,6 +216,7 @@ def priority_of(title: str, text: str = "") -> str:
         return "high"
     if (_EXCHANGE_RE.search(t) or _LIBERATION_RE.search(t) or _ACCIDENT_RE.search(t)
             or _HEALTH_RE.search(t) or _POWER_STATEMENT_RE.search(t) or _CITY_DECISION_RE.search(t)
+            or (_ROUTE_CHANGE_RE.search(t) and (region_id or _current_region()).lower() not in ROUTE_CHANGE_MID_REGIONS)
             or _MOBIL_RE.search(t)):
         return "high"
     lead_c = _title_for_casualty(lead)
