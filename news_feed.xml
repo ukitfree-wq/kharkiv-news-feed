@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 18:10:39 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 18:16:09 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -950,34 +950,6 @@
 <enclosure url="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>ЗСУ відбили п&apos;ять російських атак на Харківщині: де тривали бої</title>
-<link>https://dumka.media/ukr/war/1797403519-zsu-vidbili-p-yat-rosiyskih-atak-na-harkivshchini-de-trivali-boyi</link>
-<guid isPermaLink="true">https://dumka.media/ukr/war/1797403519-zsu-vidbili-p-yat-rosiyskih-atak-na-harkivshchini-de-trivali-boyi</guid>
-<pubDate>Wed, 16 Dec 2026 06:45:19 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/war/1797403519-zsu-vidbili-p-yat-rosiyskih-atak-na-harkivshchini-de-trivali-boyi">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg"/></p>
-<div>
-<p>Минулої доби на Харківщині українські захисники відбили п'ять атак російських військ.</p>
-<p>Про це станом на 8:00 середи, 16 грудня, повідомляє Генеральний штаб Збройних сил України, передає "Думка".</p>
-<p>За даними Генштабу, на Південно-Слобожанському напрямку російські війська намагалися просунутися в бік Малої Вовчої, Красного Яру, Черняків та Колодязного. Українські підрозділи відбили всі чотири атаки.</p>
-<p>На Куп’янському напрямку окупанти здійснили одну атаку в районі Глушківки.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg"/></p>
-<div>
-<p>Минулої доби на Харківщині українські захисники відбили п'ять атак російських військ.</p>
-<p>Про це станом на 8:00 середи, 16 грудня, повідомляє Генеральний штаб Збройних сил України, передає "Думка".</p>
-<p>За даними Генштабу, на Південно-Слобожанському напрямку російські війська намагалися просунутися в бік Малої Вовчої, Красного Яру, Черняків та Колодязного. Українські підрозділи відбили всі чотири атаки.</p>
-<p>На Куп’янському напрямку окупанти здійснили одну атаку в районі Глушківки.</p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/6/c/6cd3785d_c9ed_41a6_8f45_ca26b6fb04b4_512x290_2_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
