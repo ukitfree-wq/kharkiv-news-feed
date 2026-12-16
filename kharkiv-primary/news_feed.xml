@@ -3,13 +3,14 @@
     xmlns:content="http://purl.org/rss/1.0/modules/content/"
     xmlns:media="http://search.yahoo.com/mrss/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:nf="https://ukitfree-wq.github.io/kharkiv-news-feed/ns"
     xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Харків — першоджерела</title>
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:28:52 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:32:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -22,6 +23,7 @@
 <source url="https://t.me/prokuratura_kharkiv/31682">Telegram-канал Харківської обласної прокуратури</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e5d9891108cbb7ad1a81.jpg"/></p>
 <p>За даними слідства, 15 грудня близько 23:00 російський безпілотник, попередньо типу «Молнія», влучив у балкон квартири на 10-му поверсі багатоповерхового житлового будинку в Київському районі Харкова. Пошкоджено скління прилеглих квартир. Поранення дістала 49-річна жінка.</p>
 <p>Орієнтовно о 23:25 збройні сили рф завдали авіаційних ударів по Київському району Харкова. Пошкоджено багатоквартирні будинки, автомобілі, гаражі. Отримали поранення 31-річна жінка, а також двоє дітей — 6-річний хлопчик та 12-річна дівчина.</p>
@@ -54,6 +56,7 @@
 <source url="https://t.me/kupyansk_rva/51191">Telegram-канал Куп&apos;янської районної військової адміністрації</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg"/></p>
 <p>Окупанта, який, не поспішаючи, гуляв собі зимовим Куп’янськом наче в себе вдома, виявили оператори дронів мотопіхотного батальйону 41 окремої механізованої бригади. Можливо, ворог вважав себе невидимим. Однак, наші дронарі довели зворотнє!</p>
 <p>А тим часом оператори дронів батальйону безпілотних систем нашої бригади сходили в гості відразу до двох ворожих щурячих нір. На вході до однієї з них окупанти навіть полишили зброю – на знак цілковитої впевненості у власній безпеці. Як наслідок – обидві схованки успішно уражені!</p>
@@ -87,6 +90,7 @@
 <source url="https://t.me/balakleyamer/42403">Telegram-канал Балаклійської міської військової адміністрації</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/2d00ad60eafcb386bb53.jpg"/></p>
 <p>частково центр міста Балаклія;</p>
 <p>с. Петрівське;</p>
