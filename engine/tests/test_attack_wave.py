@@ -411,10 +411,50 @@ def test_fallback_dedupes_same_hit_same_building():
     assert "Обрушилися верхні поверхи" in out
 
 
-def test_brand_lines_summary_and_chronicle():
-    assert aw.brand_line({}, "kharkiv-primary") == "Зведення підготувала редакція «Першого Вільного»."
-    assert aw.brand_line({}, "kharkiv-primary", "chronicle") == "Хроніку подій підготувала редакція «Першого Вільного»."
-    assert aw.brand_line({}, "dnipro-primary") == "Зведення підготувала редакція «ДніпроБлогера»."
-    assert aw.brand_line({}, "dnipro-primary", "chronicle") == "Хроніку подій підготувала редакція «ДніпроБлогера»."
-    assert aw.brand_line({}, "odesa-primary") == "Зведення підготувала редакція «Таймс Одеса»."
-    assert aw.brand_line({}, "odesa-primary", "chronicle") == "Хроніку подій підготувала редакція «Таймс Одеса»."
+def test_no_signoff_in_summary_or_chronicle_rows():
+    # user decision 16.12: no «… підготувала редакція …» lines; frozen texts lose them too
+    body = "<p>Текст зведення.</p>\n<p><em>Зведення підготувала редакція «Першого Вільного».</em></p>"
+    assert aw.strip_signoff(body) == "<p>Текст зведення.</p>"
+    chron = "<p>Рядок.</p>\n<p><em>Хроніку подій підготувала редакція «Таймс Одеса».</em></p>"
+    assert "підготувала" not in aw.strip_signoff(chron)
+    for region, kind in (("kharkiv-primary", "summary"), ("dnipro-primary", "chronicle"), ("odesa-primary", "chronicle")):
+        row = {"content_html": "<p>Текст.</p>", "title": "Підсумок", "synthetic": kind}
+        out = aw._finish_row(dict(row), [], {}, region)
+        assert "підготувала редакція" not in out["content_html"]
+    assert aw._cas_numbers("Згодом начальник Харківської ОВА Олег Синєгубов повідомив, що постраждала 40-річна жінка.") == (None, None)
+    assert aw._cas_numbers("На жаль, троє людей загинули.") == (None, 3)
+    assert aw._cas_numbers("Відомо про трьох загиблих людей.") == (None, 3)
+    assert aw._cas_numbers("Загалом наразі відомо про 23 постраждалих внаслідок ворожого обстрілу Харкова.") == (23, None)
+    assert aw._cas_numbers("Усім пораненим надається необхідна медична допомога.") == (None, None)
+    assert aw._cas_numbers("Внаслідок серії російських ударів по Харкову та Харківському району 16 грудня загинули двоє людей, ще 23 постраждали.") == (23, 2)
+
+
+def test_lead_counts_match_totals_check():
+    lead = "16.12.2026 з 14:01 до 15:58 російські війська атакували Харків. За останніми даними, загинули 3 людини, постраждали 23 людей та виникли пожежі."
+    assert aw._lead_counts(lead) == (23, 3)
+    body = "<p>" + lead + "</p>\n<p>" + "Рятувальники працювали на місцях влучань у Харкові та ліквідовували наслідки ударів. " * 12 + "</p>"
+    assert not any(p.startswith("lead ") for p in aw.summary_postcheck(body, lead, 100, (23, 3)))
+    bad = body.replace("постраждали 23 людей", "постраждали 40 людей")
+    assert any(p.startswith("lead injured") for p in aw.summary_postcheck(bad, bad, 100, (23, 3)))
+
+
+def test_media_strip_inline_and_clauses():
+    f = aw.strip_media_attribution
+    assert "Думк" not in f("О 08:37 видання Думка повідомило, що, за попередніми даними, зранку російська армія атакувала район.")
+    assert "KHARKIV" not in f("За офіційною інформацією, яку навело видання KHARKIV Today, удар був у районі житлової забудови.")
+    assert f("За даними «Думки», рятувальники працювали на місці.") == "Рятувальники працювали на місці."
+    assert f("Як повідомляє медіа «Ґвара Медіа», є поранені.") == "Є поранені."
+    assert f("За даними 24 каналу, удар був.") == "Удар був."
+    assert "Ґвара" not in f("Ґвара Медіа повідомила про пожежу.")
+    assert f("За даними ДСНС, пожежу загасили.") == "За даними ДСНС, пожежу загасили."
+    assert aw.media_mention("О 09:06 видання також повідомило, що удар повторився.")
+    body = "<p>О 08:37 видання Думка повідомило, що удар був.</p>"
+    assert any(p.startswith("media name") for p in aw.summary_postcheck(body, "удар був", 1))
+
+
+def test_media_strip_suspilne_city_and_pro_tse():
+    f = aw.strip_media_attribution
+    assert f("Суспільне Харків повідомляє, що удар припав на промислову зону.") == "Удар припав на промислову зону."
+    assert f("За даними Суспільного Харкова, постраждали двоє.") == "Постраждали двоє."
+    assert f("Про це повідомляє Укрінформ.") == ""
+    assert f("Рятувальники працюють на місці. Про це повідомляє Укрінформ.") == "Рятувальники працюють на місці."
