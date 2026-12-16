@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 15:44:29 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 15:49:10 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1061,6 +1061,36 @@
 <enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-avtobus-8-timchasovo-zminiv-marshrut-dvi-zupinki-ne-pracjuvatimut-e65611f.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-avtobus-8-timchasovo-zminiv-marshrut-dvi-zupinki-ne-pracjuvatimut-e65611f.jpg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-avtobus-8-timchasovo-zminiv-marshrut-dvi-zupinki-ne-pracjuvatimut-e65611f.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Кривому Розі з водойми дістали утоплену автівку Chevrolet із тілом водія в салоні</title>
+<link>https://kr.informator.ua/2026/12/16/u-kryvomu-rozi-z-vodojmy-distaly-utoplenu-avtivku-chevrolet-iz-tilom-vodiya-v-saloni</link>
+<guid isPermaLink="true">https://kr.informator.ua/2026/12/16/u-kryvomu-rozi-z-vodojmy-distaly-utoplenu-avtivku-chevrolet-iz-tilom-vodiya-v-saloni</guid>
+<pubDate>Wed, 16 Dec 2026 07:54:33 +0000</pubDate>
+<dc:creator>Інформатор Кривий Ріг</dc:creator>
+<source url="https://kr.informator.ua/2026/12/16/u-kryvomu-rozi-z-vodojmy-distaly-utoplenu-avtivku-chevrolet-iz-tilom-vodiya-v-saloni">Інформатор Кривий Ріг</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8865.jpeg"/></p>
+<div>
+<p><strong>В Інгулецькому районі виявили автомобіль у водоймі. Щоб дістати автівку, на місце прибули рятувальники. На жаль, всередині виявили загиблого чоловіка.</strong></p>
+<p>Про це повідомляє Інформатор із посиланням на рятувальників Кривого Рогу.</p>
+<p>В районі ПівдГЗК у водоймі виявили автомобіль Chevrolet Aveo, всередині якого перебував загиблий чоловік. Машину за допомогою лебідки витягнули на берег рятувальники, які працювали у гідрокостюмах.</p>
+<p>Після цього фахівці розбили заднє ліве вікно автомобіля, дістали тіло чоловіка 1962 року народження та передали його працівникам Національної поліції.</p>
+<p>Обставини загибелі чоловіка наразі невідомі.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8865.jpeg"/></p>
+<div>
+<p><strong>В Інгулецькому районі виявили автомобіль у водоймі. Щоб дістати автівку, на місце прибули рятувальники. На жаль, всередині виявили загиблого чоловіка.</strong></p>
+<p>Про це повідомляє Інформатор із посиланням на рятувальників Кривого Рогу.</p>
+<p>В районі ПівдГЗК у водоймі виявили автомобіль Chevrolet Aveo, всередині якого перебував загиблий чоловік. Машину за допомогою лебідки витягнули на берег рятувальники, які працювали у гідрокостюмах.</p>
+<p>Після цього фахівці розбили заднє ліве вікно автомобіля, дістали тіло чоловіка 1962 року народження та передали його працівникам Національної поліції.</p>
+<p>Обставини загибелі чоловіка наразі невідомі.</p>
+</div>]]></content:encoded>
+<enclosure url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8865.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8865.jpeg"/>
+<media:content url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8865.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
