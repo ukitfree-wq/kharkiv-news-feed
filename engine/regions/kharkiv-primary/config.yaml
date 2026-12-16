@@ -153,4 +153,7 @@ volume_control:
   pace_start_hour: 6
   community_channel_cap: 2
   uncapped_channels: [tg-terekhov, tg-kharkivoda, tg-synegubov, tg-police, tg-patrol, tg-dsns, tg-cityrada]
+  # 16.12.2026: ALL-CAPS headlines are dropped only for community channels (spam / announcements).
+  # Official channels: an ALL-CAPS headline is not a reason to drop; the other filters decide.
+  community_channels: [tg-zolochiv]
   peer_file: fp/kharkiv.json

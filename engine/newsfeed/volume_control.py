@@ -314,6 +314,43 @@ def _base_priority(title: str, text: str = "", region_id: str | None = None) -> 
     return "mid"
 
 
+# 16.12.2026: official channels often write real news with an ALL-CAPS headline
+# (t.me/valkygromada/12389, a hromada confirming the death of a soldier missing for three years).
+# For official channels the ALL-CAPS headline alone no longer drops the post: the headline is
+# read case-insensitively by the other filters, which decide. The drop stays for community
+# channels (volume_control.community_channels) and for rows without a channel id.
+_COMMUNITY_CHANNELS: dict[str, set[str]] = {}
+
+
+def community_channels(region_id: str) -> set[str]:
+    rid = (region_id or "").lower()
+    if rid not in _COMMUNITY_CHANNELS:
+        ids: set[str] = set()
+        try:
+            from newsfeed.config import load_config
+
+            cfg = load_config()
+            if str(cfg.get("region_id") or "").lower() == rid:
+                ids = {str(x) for x in (settings(cfg).get("community_channels") or [])}
+                for f in cfg.get("feeds") or []:
+                    if isinstance(f, dict) and f.get("community"):
+                        ids.add(str(f.get("id")))
+        except Exception as exc:  # config unavailable: keep the old behaviour
+            log.warning("community channel list unavailable: %s", exc)
+            ids = set()
+        _COMMUNITY_CHANNELS[rid] = ids
+    return _COMMUNITY_CHANNELS[rid]
+
+
+def allcaps_drop_applies(row: Any, region_id: str) -> bool:
+    if (region_id or "").lower() != "kharkiv-primary":
+        return True
+    fid = str(_g(row, "feed_id") or "")
+    if not fid:
+        return True
+    return fid in community_channels(region_id)
+
+
 def drop_reason(row: Any, region_id: str) -> str:
     """'' to keep, else a not_news:* skip reason."""
     if (region_id or "").lower() not in KH_REGIONS:
@@ -328,7 +365,7 @@ def drop_reason(row: Any, region_id: str) -> str:
         return ""
     if is_emergency(title, text):
         return ""
-    if is_all_caps(title):
+    if is_all_caps(title) and allcaps_drop_applies(row, region_id):
         return "not_news:allcaps_post"
     if _COMMUNITY_PR_RE.search(title):
         if _CRIME_RE.search(title) or _DECISION_RE.search(title):

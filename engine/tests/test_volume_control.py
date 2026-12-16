@@ -49,8 +49,19 @@ def test_community_pr_dropped(title):
     "ЗАПРОШУЄМО НА РІЗДВЯНО-НОВОРІЧНЕ СВЯТО!",
     "ХАРКІВСЬКІ СИНХРОНІСТКИ — ТРИУМФАТОРКИ КОМАНДНОГО ЧЕМПІОНАТУ УКРАЇНИ!",
 ])
-def test_allcaps_dropped(title):
-    assert vc.drop_reason(row(title), "kharkiv-primary") == "not_news:allcaps_post"
+def test_allcaps_dropped(title, monkeypatch):
+    # 16.12.2026: the ALL-CAPS drop stays for community channels only.
+    monkeypatch.setitem(vc._COMMUNITY_CHANNELS, "kharkiv-primary", {"tg-zolochiv"})
+    assert vc.drop_reason(row(title, feed_id="tg-zolochiv"), "kharkiv-primary") == "not_news:allcaps_post"
+
+
+@pytest.mark.parametrize("title", [
+    "УВАГА! ОГОЛОШЕННЯ",
+    "ЗАПРОШУЄМО НА РІЗДВЯНО-НОВОРІЧНЕ СВЯТО!",
+])
+def test_allcaps_official_channel_not_dropped_by_caps(title, monkeypatch):
+    monkeypatch.setitem(vc._COMMUNITY_CHANNELS, "kharkiv-primary", {"tg-zolochiv"})
+    assert vc.drop_reason(row(title, feed_id="tg-valky"), "kharkiv-primary") != "not_news:allcaps_post"
 
 
 @pytest.mark.parametrize("title", [

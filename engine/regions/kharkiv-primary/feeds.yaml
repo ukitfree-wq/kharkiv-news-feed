@@ -336,3 +336,28 @@ feeds:
     url: https://t.me/s/MykolaBaksheev
     category: Харківщина
     name: "Telegram-канал Златопільського міського голови Миколи Бакшеєва"
+
+  # --- Added 16.12.2026: hromada channels missing from the list. On 16.12 dumka.media was
+  #     first with the Valky confirmed-death post (t.me/valkygromada/12389, 17:02) and the
+  #     Zolochiv FPV strike on cars (t.me/ZOLOCHIVSHCHINA/39672, 17:22). Read via the public
+  #     t.me/s preview (HTTP 200). Community filters and the community channel cap apply;
+  #     attack / incident reports stay exempt and high priority is never capped.
+  #     Checked and not added: @kr_kut_selischna (Krasnokutsk council, inactive since 02.2026),
+  #     @shevselrada (inactive since 04.2022), @sakhnovshchyna (inactive since 03.2022),
+  #     @zmrada (Zmiiv council: sport / protocol posts only), @kolomakradalive (protocol / snow),
+  #     @visochanskaselrada (advent calendars, announcements), @pivdennomiskatg (outage lists,
+  #     announcements), @stsaltiv_ukraine (minute of silence, announcements). ---
+  - id: tg-valky
+    type: telegram
+    channel: valkygromada
+    url: https://t.me/s/valkygromada
+    category: Харківщина
+    name: "Telegram-канал Валківської міської ради"
+
+  - id: tg-zolochiv
+    type: telegram
+    channel: ZOLOCHIVSHCHINA
+    url: https://t.me/s/ZOLOCHIVSHCHINA
+    category: Харківщина
+    name: "Telegram-канал «Золочівщина» (новини Золочівської громади)"
+    community: true  # community channel (not an official council channel): ALL-CAPS headline drop applies
