@@ -46,7 +46,8 @@ def test_filtered_stub_is_not_exported_for_cross_feed_dedup(tmp_path):
     stub = FIX["P1702"]
     _add(db, "https://t.me/DSNS_Kharkiv/27936", stub["title"], stub["text"], status="ok")
     fp = tmp_path / "fp.json"
-    assert len(_export(db, fp)["items"]) == 1
+    # operational recaps are never cross-feed anchors (2026-12-16)
+    assert len(_export(db, fp)["items"]) == 0
     # filtered before it was ever published
     db.execute("UPDATE articles SET extraction_status='not_news', skip_reason='not_news:dsns_stub'")
     db.commit()

@@ -115,6 +115,9 @@ _CITY_DECISION_RE = re.compile(
 _PRICE_RE = re.compile(
     r"\bціни\b|\bцін\b|\bцінах\b|подорожч|подешевш|здоровч|тариф|вартіст\w*\s+(?:проїзду|комунал|опаленн)", _I)
 _CALM_DAY_RE = re.compile(r"\bдоба\b|\bдобу\b|минул\w*\s+(?:\S+\s+){0,2}?без|за\s+добу", _I)
+# Mobilisation / ТЦК / reservation (бронювання) news: competitor priority.
+_MOBIL_RE = re.compile(
+    r"мобіліз|\bтцк\b|\bсп\b.{0,20}тцк|заброньован|бронюванн|бронюв|\bброн[іюяеї]\b|відстрочк\w*\s+від\s+мобіліз", _I)
 _NO_CASUALTY_RE = re.compile(
     r"(?:без|немає|не\s+було)\s+(?:\S+\s+){0,1}?(?:постраждал|загибл|поранен|жертв)\w*|ніхто\s+не\s+(?:постраждав|поранен)", _I)
 
@@ -175,7 +178,8 @@ def priority_of(title: str, text: str = "") -> str:
     if _DECISION_RE.search(t):
         return "high"
     if (_EXCHANGE_RE.search(t) or _LIBERATION_RE.search(t) or _ACCIDENT_RE.search(t)
-            or _HEALTH_RE.search(t) or _POWER_STATEMENT_RE.search(t) or _CITY_DECISION_RE.search(t)):
+            or _HEALTH_RE.search(t) or _POWER_STATEMENT_RE.search(t) or _CITY_DECISION_RE.search(t)
+            or _MOBIL_RE.search(t)):
         return "high"
     lead_c = _title_for_casualty(lead)
     if _ATTACK_RE.search(lead) and (_CASUALTY_RE.search(lead_c) or _DAMAGE_RE.search(lead)):
@@ -433,3 +437,110 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
             hold(r, str(r["skip_reason"]))
     conn.commit()
     return [row for row in rows if int(row["id"]) in kept_ids], stats
+
+
+_PEER_OF_RE = re.compile(r"of=peer:([\w-]+):(\d+)")
+
+
+def _is_recap(title: str, reason: str = "") -> bool:
+    from newsfeed.cross_dedup import RECAP_REASONS, is_recap_title
+
+    return (reason or "") in RECAP_REASONS or is_recap_title(title or "")
+
+
+def restore_orphaned_duplicates(conn, cfg: dict, repo_root: Path, now: datetime) -> int:
+    """Duplicates whose canonical story was dropped (not_news / volume filters) and was
+    never really published as a story become eligible again; the best one per group is
+    restored to ok. Duplicates of stories that did go out are never republished."""
+    from newsfeed.cross_dedup import peer_dropped
+
+    dropped_peers = peer_dropped(cfg, repo_root)
+    rows = conn.execute(
+        """
+        SELECT id, title, content_len, published_at, dup_of, skip_reason, extraction_status,
+               COALESCE(ever_published, 0) AS ever_published
+        FROM articles
+        WHERE extraction_status LIKE 'duplicate_%'
+          AND datetime(published_at) >= datetime('now', '-3 days')
+        """
+    ).fetchall()
+    by_id = {}
+
+    def local(i):
+        if i not in by_id:
+            by_id[i] = conn.execute(
+                "SELECT id, title, dup_of, skip_reason, extraction_status, COALESCE(ever_published, 0) AS ever_published "
+                "FROM articles WHERE id = ?", (int(i),)).fetchone()
+        return by_id[i]
+
+    def target_of(r):
+        if r["dup_of"]:
+            return ("local", int(r["dup_of"]))
+        sr = r["skip_reason"] or ""
+        m = _PEER_OF_RE.search(sr)
+        if m:
+            return ("peer", m.group(1), int(m.group(2)))
+        m2 = re.search(r"of=(\d+)", sr)
+        if m2:
+            return ("local", int(m2.group(1)))
+        return None
+
+    groups: dict = {}
+    for d in rows:
+        if int(d["ever_published"] or 0):
+            continue
+        cur = target_of(d)
+        seen = set()
+        canon = None
+        while cur is not None and len(seen) < 8:
+            if cur[0] == "peer":
+                e = dropped_peers.get((cur[1], cur[2]))
+                canon = ("peer", e)
+                break
+            if cur[1] in seen:
+                break
+            seen.add(cur[1])
+            c = local(cur[1])
+            if c is None:
+                break
+            st = c["extraction_status"] or ""
+            if st.startswith("duplicate_"):
+                nxt = target_of(c)
+                if nxt is None:
+                    canon = ("local", c)
+                    break
+                cur = nxt
+                continue
+            canon = ("local", c)
+            break
+        if canon is None:
+            continue
+        kind, c = canon
+        if c is None:
+            continue
+        status = (c["status"] if kind == "peer" else c["extraction_status"]) or ""
+        reason = (c["skip_reason"] or "")
+        title = c["title"] or ""
+        if status != "not_news":
+            continue
+        recap = _is_recap(title, reason)
+        if int(c["ever_published"] or 0) and not recap:
+            continue  # the canonical story did go out
+        if _is_recap(d["title"] or ""):
+            continue
+        key = (kind, int(c["id"]))
+        groups.setdefault(key, []).append(d)
+    restored = 0
+    for key, members in groups.items():
+        best = max(members, key=lambda r: (int(r["content_len"] or 0), -int(r["id"])))
+        conn.execute(
+            "UPDATE articles SET extraction_status = 'ok', skip_reason = '', dup_of = NULL WHERE id = ?",
+            (int(best["id"]),))
+        restored += 1
+        for m in members:
+            if int(m["id"]) != int(best["id"]):
+                conn.execute("UPDATE articles SET dup_of = ? WHERE id = ?", (int(best["id"]), int(m["id"])))
+        log.info("volume control: restored orphaned duplicate %s: %s", best["id"], str(best["title"])[:80])
+    if restored:
+        conn.commit()
+    return restored

@@ -175,6 +175,52 @@ def _title_markers(title: str) -> tuple[set, set]:
     return times, places
 
 
+
+LATE_TITLE_DUP_HOURS = 48
+LATE_TITLE_DUP_RATIO = 55
+# Recurring templated headlines (daily front counts, ГПВ / outage schedules, digests,
+# recaps) repeat days apart with different details; they stay title duplicates.
+_RECURRING_TITLE_RE = re.compile(
+    r"за\s+добу|напрямк|напрямку|відбил\w*|боєзіткнен|бойов\w*\s+зіткнен|штурм|атак\w*\s+росі|"
+    r"гпв|погодинн|графік\w*\s+(?:\S+\s+){0,2}?(?:відключен|вимкнен)|відключен\w*\s+(?:світла|електроенерг)|"
+    r"аварійн\w*\s+відключен|підсумк|оперативн\w*\s+інформац|ситуаці\w*\s+(?:на|в)\s+харківщин|"
+    r"прогноз\s+погод|погод\w*\s+(?:на|у|в)\s",
+    re.I,
+)
+
+
+def _late_title_veto(item: dict, other: dict, a_norm: str, b_norm: str) -> bool:
+    """True when a title match must not count: the two items are more than 48 h apart and
+    the titles are only loosely alike (fuzz.ratio < 55), e.g. «Із прифронтової Харківщини
+    евакуювали трьох левенят» vs «"Білі янголи" евакуювали трьох маломобільних жителів
+    прифронтової громади Харківщини» 11 days earlier. Recurring templates are exempt."""
+    from rapidfuzz import fuzz
+
+    ta = _parse_ts(item.get("published_at"))
+    tb = _parse_ts(other.get("published_at"))
+    if ta is None or tb is None:
+        return False
+    if abs((ta - tb).total_seconds()) <= LATE_TITLE_DUP_HOURS * 3600:
+        return False
+    if fuzz.ratio(a_norm or "", b_norm or "") >= LATE_TITLE_DUP_RATIO:
+        return False
+    for t in (item.get("title") or "", other.get("title") or ""):
+        if _RECURRING_TITLE_RE.search(t):
+            return False
+    return True
+
+
+def _parse_ts(v):
+    from datetime import datetime as _dt
+
+    if not v:
+        return None
+    try:
+        d = _dt.fromisoformat(str(v).replace("Z", "+00:00")[:19])
+    except ValueError:
+        return None
+    return d.replace(tzinfo=None)
+
 def _choose_existing_match(item: dict, recent: list[dict], title_th: int, content_th: float):
     """Return (existing, reason) if this item is a near-duplicate of one already kept."""
     uh = item.get("url_hash") or ""
@@ -197,6 +243,8 @@ def _choose_existing_match(item: dict, recent: list[dict], title_th: int, conten
             if item_times and other_times and item_times.isdisjoint(other_times):
                 continue
             if item_places and other_places and item_places.isdisjoint(other_places):
+                continue
+            if _late_title_veto(item, other, tnorm, other.get("title_norm") or ""):
                 continue
             return other, "duplicate_title"
     fp = item.get("minhash") or []
@@ -252,6 +300,18 @@ def _persist_fields(item: dict, started: str) -> dict:
         "dup_of": item.get("dup_of") or None,
     }
 
+
+
+def _desc_region_hit(it: dict, keyword_index) -> str | None:
+    """Region keyword found in the RSS description (in memory only, never stored), used
+    only when the title itself has none: e.g. Status Quo «РФ скинула 4 КАБи на село, де
+    залишилося 5 жителів» whose description names Одноробівка Золочівської громади.
+    Later not_news rules (routine ГПВ schedules etc.) still apply to the stored story."""
+    desc = it.get("rss_description") or ""
+    if not desc or getattr(keyword_index, "match_all", False):
+        return None
+    hit = title_match(desc, keyword_index)
+    return f"desc:{hit}" if hit else None
 
 def backfill_attachment_scan(conn, rows: list[dict], extract_cfg: dict, limit: int = 40) -> int:
     """Scan feed stories that have no attachments_json yet; retag attachment-only ones.
@@ -673,7 +733,7 @@ def main(argv: list[str] | None = None) -> int:
     near: list[tuple[str, list[str]]] = []
     for it in items:
         title = it.get("title") or it.get("raw_title") or ""
-        hit = title_match(title, keyword_index)
+        hit = title_match(title, keyword_index) or _desc_region_hit(it, keyword_index)
         if hit:
             matched_titles.append(title)
         else:
@@ -709,7 +769,7 @@ def main(argv: list[str] | None = None) -> int:
             insert_article(conn, _persist_fields(it, started))
             log.info("filter (%s): %s", excl, title[:100])
             continue
-        if title_match(title, keyword_index):
+        if title_match(title, keyword_index) or _desc_region_hit(it, keyword_index):
             if item_url_allowed(url, profile_for(url)):
                 still_new.append(it)
                 continue
@@ -854,7 +914,8 @@ def main(argv: list[str] | None = None) -> int:
     content_th = float(dedup_cfg["content_similarity_threshold"])
     lookback_days = int(dedup_cfg.get("lookback_days") or 14)
     # Compare against ALL previously added unique stories (not just the output window).
-    recent = [_row_as_item(r) for r in recent_for_dedup(conn, lookback_days)]
+    recent = [_row_as_item(r) for r in recent_for_dedup(conn, lookback_days)
+              if not cross_dedup.is_recap_row(r)]
     # Cross-feed dedup (newsfeed/cross_dedup.py): stories the peer feed already
     # published are references too, so the same event is never in both feeds.
     peers: list[dict] = []
@@ -864,6 +925,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:  # never fail the feed on the peer file
             log.warning("cross-feed dedup disabled for this run: %s", exc)
             peers = []
+        peers = [p for p in peers if not cross_dedup.is_recap_title(p.get("title") or "")]
         recent.extend(peers)
     stats["cross_dedup_references"] = len(peers)
     failure_counts: dict[str, int] = {}
@@ -961,6 +1023,7 @@ def main(argv: list[str] | None = None) -> int:
                 lookback_hours=float(sem_cfg.get("lookback_hours") or 48),
                 idf_days=lookback_days,
             )
+            ref_rows = [r for r in ref_rows if not cross_dedup.is_recap_row(r)]
             semantic = SemanticDeduper(sem_cfg, ROOT)
             story_rows = semantic_story_corpus(conn, idf_days=lookback_days) if sem_cfg.get("topic_enabled") else None
             semantic.load_reference(ref_rows, idf_rows, story_rows)
@@ -1279,6 +1342,12 @@ def main(argv: list[str] | None = None) -> int:
         _dropped = _vc.apply_drop_filters(conn, str(cfg.get("region_id") or ""))
         if _dropped:
             stats["vc_dropped"] = _dropped
+        try:
+            _restored = _vc.restore_orphaned_duplicates(conn, cfg, ROOT.parent, datetime.now(timezone.utc))
+            if _restored:
+                stats["vc_restored_orphans"] = _restored
+        except Exception as exc:  # never stop the feed
+            log.error("orphan restore failed: %s", exc)
     rows = _candidates()
     # Stories stored before attachment scanning: scan the ones in the feed once.
     for _ in range(3):

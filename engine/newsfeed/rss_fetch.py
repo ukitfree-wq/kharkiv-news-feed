@@ -276,6 +276,16 @@ def _exclude_re(expr):
         return None
 
 
+
+def _entry_description(entry) -> str:
+    raw = entry.get("summary") or entry.get("description") or ""
+    if not raw:
+        return ""
+    import html as _html
+    text = re.sub(r"<[^>]+>", " ", str(raw))
+    return " ".join(_html.unescape(text).split())[:600]
+
+
 def _collect(parsed, feed: dict[str, Any], url: str, items: list, seen_links: set) -> int:
     feed_id = feed.get("id") or url
     feed_title = (parsed.feed.get("title") or feed.get("name") or "").strip()
@@ -317,6 +327,9 @@ def _collect(parsed, feed: dict[str, Any], url: str, items: list, seen_links: se
                 "feed_published_raw": raw_pub,
                 # Kept only as a short teaser / fallback description — never as full text.
                 "summary": "",
+                # RSS description, kept in memory only (never stored): the region keyword
+                # check also looks at it when the title alone has no regional keyword.
+                "rss_description": _entry_description(entry),
             }
         )
         count += 1

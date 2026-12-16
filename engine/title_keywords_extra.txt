@@ -9,3 +9,5 @@
 козачій лопані
 козачу лопань
 козачою лопанню
+# Kharkiv mayor (titles without a place name, e.g. tariff compensation)
+терехов*

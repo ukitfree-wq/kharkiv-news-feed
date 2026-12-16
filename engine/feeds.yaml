@@ -21,6 +21,8 @@ feeds:
   - id: 2day
     url: https://2day.kh.ua/ua/feed
     enabled: true
+    # 2day RSS is sometimes delayed 30-80 min; dedup still removes repeats.
+    intake_minutes: 120
     category: Харків
     name: Kharkiv Today
 

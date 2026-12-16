@@ -41,7 +41,8 @@ def test_no_region_fetches_suspilne(monkeypatch):
         assert feeds, cfg_path
         assert not [f for f in feeds if "suspilne" in (f.get("url") or "") or "suspilne" in (f.get("id") or "")], cfg_path
         assert not [f for f in feeds if f.get("shared_cache")], cfg_path
-        assert intake_windows(feeds, int(cfg.get("max_age_minutes") or 30)) == {}, cfg_path
+        want = {"2day": 120} if cfg_path == "config.yaml" else {}  # 2day RSS is delayed up to ~80 min
+        assert intake_windows(feeds, int(cfg.get("max_age_minutes") or 30)) == want, cfg_path
 
 
 def test_late_item_is_fresh_only_inside_its_own_window():

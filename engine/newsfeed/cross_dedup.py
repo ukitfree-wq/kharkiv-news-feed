@@ -27,6 +27,7 @@ Config (region config, optional):
 from __future__ import annotations
 
 import json
+import re
 import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -35,6 +36,48 @@ from newsfeed.dedup import minhash_from_str, normalize_title, title_hash
 from newsfeed.dates import parse_datetime
 
 log = logging.getLogger(__name__)
+
+RECAP_REASONS = {"not_news:operational_info", "not_news:kh_daily_recap"}
+_RECAP_TITLE_RE = re.compile(
+    r"оперативн\w*\s+(?:інформаці|зведенн|дані)|ситуація\s+в\s+.{0,60}?станом\s+на", re.I)
+
+
+def is_recap_title(title: str) -> bool:
+    return bool(_RECAP_TITLE_RE.search(" ".join((title or "").split())))
+
+
+def is_recap_row(row) -> bool:
+    try:
+        reason = row["skip_reason"] or ""
+    except Exception:
+        reason = ""
+    try:
+        title = row["title"] or ""
+    except Exception:
+        title = ""
+    return reason in RECAP_REASONS or is_recap_title(title)
+
+
+def peer_dropped(cfg: dict, repo_root: Path) -> dict:
+    """{(peer name, id): dropped entry} from the peers' fingerprint files."""
+    cd = cfg.get("cross_dedup") or {}
+    out: dict = {}
+    for peer in cd.get("peers") or []:
+        name = str(peer.get("name") or "peer")
+        p = Path(peer.get("file") or "")
+        if not p.is_absolute():
+            p = repo_root / p
+        if not p.is_file():
+            continue
+        try:
+            payload = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for e in payload.get("dropped") or []:
+            if isinstance(e, dict) and e.get("id") is not None:
+                out[(name, int(e["id"]))] = e
+    return out
+
 
 TEXT_CHARS = 1200  # lead for the semantic check; minhash covers the full text
 PEER_PREFIX = "peer:"
@@ -118,9 +161,11 @@ def export_fingerprints(conn, path: str | Path, hours: float = 48, region: str =
     rows = conn.execute(
         """
         SELECT id, feed_id, title, title_norm, url_hash, canonical_url, publisher,
-               published_at, minhash, content_text, content_len
+               published_at, minhash, content_text, content_len, extraction_status, skip_reason,
+               COALESCE(ever_published, 0) AS ever_published
         FROM articles
-        WHERE (extraction_status IN ('ok', 'partial', 'failed') OR COALESCE(ever_published, 0) = 1)
+        WHERE (extraction_status IN ('ok', 'partial', 'failed', 'held_cap', 'not_news')
+               OR COALESCE(ever_published, 0) = 1)
           AND COALESCE(skip_reason, '') != 'not_news:dsns_stub'
           AND datetime(COALESCE(published_at, fetched_at)) >= datetime('now', ?)
         ORDER BY id
@@ -128,7 +173,26 @@ def export_fingerprints(conn, path: str | Path, hours: float = 48, region: str =
         (f"-{int(float(hours) * 60)} minutes",),
     ).fetchall()
     items = []
+    dropped = []
     for r in rows:
+        status = r["extraction_status"] or ""
+        reason = r["skip_reason"] or ""
+        recap = is_recap_title(r["title"] or "") or reason in RECAP_REASONS
+        published = int(r["ever_published"] or 0)
+        if recap or (status not in ("ok", "partial", "failed") and not published):
+            # Recaps never anchor dedup for standalone stories. Items dropped (not_news /
+            # volume filters) or held and never published are not anchors either, but are
+            # listed so the peer feed can restore duplicates orphaned behind them.
+            # A story that did go out stays an anchor even if reclassified later.
+            dropped.append({
+                "id": int(r["id"]),
+                "title": r["title"] or "",
+                "status": status,
+                "skip_reason": reason,
+                "ever_published": int(r["ever_published"] or 0),
+                "recap": recap,
+            })
+            continue
         items.append({
             "id": int(r["id"]),
             "feed_id": r["feed_id"] or "",
@@ -143,7 +207,7 @@ def export_fingerprints(conn, path: str | Path, hours: float = 48, region: str =
             "content_len": int(r["content_len"] or 0),
         })
     # No timestamp in the file: it only changes (and is only committed) when the set changes.
-    payload = {"region": region, "hours": hours, "items": items}
+    payload = {"region": region, "hours": hours, "items": items, "dropped": dropped}
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_name(p.name + ".tmp")
