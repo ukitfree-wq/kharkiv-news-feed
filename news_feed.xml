@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:58:11 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 08:02:20 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -994,7 +994,7 @@
 <source url="https://dumka.media/ukr/war/1797347715-na-harkivshchini-rosiyan-vibili-z-sela-yake-perebuvalo-v-okupatsiyi-z-2024-roku-deep-state">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/_/____6894_512x290_2_512x290.jpg"/></p>
 <div>
 <p>На Харківщині бійці Сил оборони України деокупували село Сотницький Козачок на кордоні з росією.</p>
