@@ -845,3 +845,27 @@ def also_reported(conn: sqlite3.Connection, article_ids: list[int]) -> dict[int,
             continue
         bucket.append({"name": name, "url": url, "published_at": r["published_at"] or ""})
     return out
+
+
+def apply_sq_wrong_body_rescan(conn: sqlite3.Connection) -> int:
+    """Drop stored Status Quo rows whose body is another article's sidebar card."""
+    from newsfeed.sq_body import WRONG_BODY_REASON, WRONG_BODY_STATUS, sq_wrong_body_reason
+
+    rows = conn.execute(
+        """
+        SELECT id, title, content_text, content_html, canonical_url, source_url
+        FROM articles
+        WHERE extraction_status IN ('ok', 'partial', 'failed')
+          AND content_html IS NOT NULL
+          AND (source_url LIKE '%sq.com.ua%' OR canonical_url LIKE '%sq.com.ua%')
+        """
+    ).fetchall()
+    removed = 0
+    for row in rows:
+        if sq_wrong_body_reason(dict(row)):
+            conn.execute(
+                "UPDATE articles SET extraction_status = ?, skip_reason = ? WHERE id = ?",
+                (WRONG_BODY_STATUS, WRONG_BODY_REASON, row["id"]),
+            )
+            removed += 1
+    return removed

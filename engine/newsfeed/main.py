@@ -83,6 +83,7 @@ from newsfeed.store import (
     apply_imageless_purge,
     apply_advertorial_rescan,
     apply_empty_article_rescan,
+    apply_sq_wrong_body_rescan,
     chrome_body_refresh_pending,
     EXTRACT_REV_CHROME_BODY,
     mark_extract_rev,
@@ -1296,6 +1297,11 @@ def main(argv: list[str] | None = None) -> int:
         stats["purged_empty_article"] += emptied
         conn.commit()
         log.info("empty-article rescan: removed %d already-stored item(s)", emptied)
+        rows = _candidates()
+    sq_wrong = apply_sq_wrong_body_rescan(conn)
+    if sq_wrong:
+        conn.commit()
+        log.info("sq wrong-body rescan: removed %d stored item(s)", sq_wrong)
         rows = _candidates()
     refreshed = backfill_chrome_body_images(conn, rows, extract_cfg)
     if refreshed:

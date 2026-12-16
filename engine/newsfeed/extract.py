@@ -24,6 +24,7 @@ from newsfeed import proxy as relay
 from newsfeed.sites import profile_for
 from newsfeed.feed_html import is_tiny_ukrinform_thumb, prepare_iframes, resolve_embed_src
 from newsfeed.empty_article import empty_article_reason, is_in_chrome_container
+from newsfeed.sq_body import is_sq_url, sq_wrong_body_reason
 from newsfeed.lead_image import is_chrome_image
 
 log = logging.getLogger(__name__)
@@ -859,8 +860,14 @@ def extract_article(
             body = BeautifulSoup(f"<div>{api_html}</div>", "lxml").div
     if body is None:
         body = _pick_body(soup, profile)
+    if body is None and is_sq_url(final_url):
+        # SQ: the article's own body, even when it is a short live-chronicle line.
+        body = soup.select_one("sq-news #news-body") or soup.select_one("sq-news .article-body")
     if body is None:
         body = soup.find("article") or soup.find("main") or soup.body
+        if body is not None and is_sq_url(final_url) and body.find_parent("sq-small-article") is not None:
+            # First <article> on an SQ page is a sidebar card ("Вибір редакції").
+            body = soup.select_one("sq-news article") or soup.find("main") or soup.body
 
     if body is not None:
         if profile.get("strip_comments"):
@@ -1022,6 +1029,10 @@ def extract_article(
     if empty_reason:
         result["extraction_status"] = "empty_article"
         result["skip_reason"] = empty_reason
+    wrong_reason = sq_wrong_body_reason(result)
+    if wrong_reason:
+        result["extraction_status"] = "empty_article"
+        result["skip_reason"] = wrong_reason
     return result
 
 
