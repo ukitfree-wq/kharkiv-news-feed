@@ -10,25 +10,25 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 10:15:45 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 10:19:46 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
 <item>
-<title>Ще один «шахед» атакував багатоповерховий житловий будинок у Салтівському районі</title>
-<link>https://t.me/citykharkivua/99291</link>
-<guid isPermaLink="true">https://t.me/citykharkivua/99291</guid>
-<pubDate>Wed, 16 Dec 2026 10:14:55 +0000</pubDate>
-<dc:creator>Telegram-канал Харківської міської ради</dc:creator>
-<source url="https://t.me/citykharkivua/99291">Telegram-канал Харківської міської ради</source>
-<category>Харків</category>
+<title>У Київському районі зазнали поранень 56-річна жінка і 26-річний чоловік</title>
+<link>https://t.me/kharkivoda/33834</link>
+<guid isPermaLink="true">https://t.me/kharkivoda/33834</guid>
+<pubDate>Wed, 16 Dec 2026 10:18:20 +0000</pubDate>
+<dc:creator>Telegram-канал Харківської обласної військової адміністрації</dc:creator>
+<source url="https://t.me/kharkivoda/33834">Telegram-канал Харківської обласної військової адміністрації</source>
+<category>Харківщина</category>
 <category>extraction:ok</category>
 <category>без фото</category>
 <nf:priority>high</nf:priority>
-<description><![CDATA[<p>Ще один «шахед» атакував багатоповерховий житловий будинок у Салтівському районі. На місці пожежа.</p>
-<p>Джерело: <a href="https://t.me/citykharkivua/99291">Telegram-канал Харківської міської ради</a></p>]]></description>
-<content:encoded><![CDATA[<p>Ще один «шахед» атакував багатоповерховий житловий будинок у Салтівському районі. На місці пожежа.</p>
-<p>Джерело: <a href="https://t.me/citykharkivua/99291">Telegram-канал Харківської міської ради</a></p>]]></content:encoded>
+<description><![CDATA[<p>Чоловіка ушпиталили з вибуховими пораненнями. Жінці надали медичну допомогу на місці.</p>
+<p>Джерело: <a href="https://t.me/kharkivoda/33834">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></description>
+<content:encoded><![CDATA[<p>Чоловіка ушпиталили з вибуховими пораненнями. Жінці надали медичну допомогу на місці.</p>
+<p>Джерело: <a href="https://t.me/kharkivoda/33834">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></content:encoded>
 </item>
 <item>
 <title>Харківщина розширює коло європейських партнерів</title>
