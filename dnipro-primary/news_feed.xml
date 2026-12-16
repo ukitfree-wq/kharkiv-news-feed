@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 10:51:38 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 10:55:17 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -85,36 +85,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/264240122c3d2daad155.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/264240122c3d2daad155.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/264240122c3d2daad155.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Для проведення робіт на прохання обслуговуючої організації тимчасово припинено водопостачання за адресою вулиця Космічна, 21</title>
-<link>https://t.me/Dniprovodokanal_Dnipro/10629</link>
-<guid isPermaLink="true">https://t.me/Dniprovodokanal_Dnipro/10629</guid>
-<pubDate>Wed, 16 Dec 2026 07:52:43 +0000</pubDate>
-<dc:creator>Telegram-канал КП «Дніпроводоканал»</dc:creator>
-<source url="https://t.me/Dniprovodokanal_Dnipro/10629">Telegram-канал КП «Дніпроводоканал»</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/fdda76811e4530e8118a.jpg"/></p>
-<p>Для проведення робіт на прохання обслуговуючої організації тимчасово припинено водопостачання за адресою вулиця Космічна, 21.</p>
-<p>Без води залишилися мешканці:</p>
-<p>вул. Сокільська;</p>
-<p>вул. Всесвіту;</p>
-<p>вул. Космічна, 13–21.</p>
-<p>Після завершення робіт водопостачання відновлять. Просимо мешканців поставитися до тимчасових незручностей із розумінням.</p>
-<p>Джерело: <a href="https://t.me/Dniprovodokanal_Dnipro/10629">Telegram-канал КП «Дніпроводоканал»</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/fdda76811e4530e8118a.jpg"/></p>
-<p>Для проведення робіт на прохання обслуговуючої організації тимчасово припинено водопостачання за адресою вулиця Космічна, 21.</p>
-<p>Без води залишилися мешканці:</p>
-<p>вул. Сокільська;</p>
-<p>вул. Всесвіту;</p>
-<p>вул. Космічна, 13–21.</p>
-<p>Після завершення робіт водопостачання відновлять. Просимо мешканців поставитися до тимчасових незручностей із розумінням.</p>
-<p>Джерело: <a href="https://t.me/Dniprovodokanal_Dnipro/10629">Telegram-канал КП «Дніпроводоканал»</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/fdda76811e4530e8118a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/fdda76811e4530e8118a.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/fdda76811e4530e8118a.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
