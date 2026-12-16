@@ -2323,7 +2323,132 @@ def _chron_lines_death_total(lines: list[dict]) -> str:
     return "Підсумок дня: " + ("загинула одна людина" if dead == 1 else "загинули " + (coll + " людей" if coll else f"{dead} людей")) + "."
 
 
-def _chron_day_total(pool: list[dict], d0: datetime, start: datetime) -> str:
+# ---- inserted before _chron_day_total ----
+_CHRON_DT_CUM_RE = re.compile(
+    r"загалом|наразі\s+відомо|станом\s+на|на\s+цю\s+хвилину|вже\s+відомо|кількість\s+(?:постраждалих|загиблих|поранених)|"
+    r"внаслідок\s+(?:сьогоднішніх\s+|ворожих\s+|російських\s+|масованих\s+)*(?:обстрілів|атак|ударів)\b|"
+    r"унаслідок\s+(?:сьогоднішніх\s+|ворожих\s+|російських\s+|масованих\s+)*(?:обстрілів|атак|ударів)\b|"
+    r"через\s+(?:ворожі\s+|російські\s+)?(?:обстріли|атаки|удари)\b|"
+    r"(?:поранень|поранення)\b[^.]{0,80}?\b(?:отримали|зазнали|дістали)\s+(?:щонайменше\s+)?\d+",
+    re.I)
+_CHRON_DT_PLACE_RE = {
+    "kharkiv": (r"\b(?:в|у)\s+харкові\b|\bхаркова\b(?!\s+та)|\bпо\s+місту\b|\bрайони\s+міста\b", r"харківщин|област"),
+    "odesa": (r"\b(?:в|у)\s+одесі\b|\bодеси\b", r"одещин|област"),
+    "dnipro": (r"\b(?:в|у)\s+дніпрі\b|\bдніпра\b(?!етровщ)", r"дніпропетровщин|област"),
+}
+_CHRON_INJ_EXTRA_RE = re.compile(
+    r"(?:поранень|травм)\b[^.]{0,60}?\b(?:отримали|зазнали|дістали)\s+(?:щонайменше\s+)?(\d+|двоє|троє|четверо)\s+(?:людей|осіб|людини)", re.I)
+_CHRON_CHILD_WORDS = {"двоє": 2, "двох": 2, "троє": 3, "трьох": 3, "четверо": 4, "п'ятеро": 5, "одна": 1, "одну": 1, "один": 1}
+
+
+def _chron_children(sen: str, blob: str) -> int:
+    low = (sen or "").lower().replace("’", "'")
+    m = re.search(r"серед\s+(?:них|яких|поранених|постраждалих)\s*[-–—,]*\s*(\d+|двоє|двох|троє|трьох|четверо|п'ятеро)\s+(?:\w+\s+){0,1}?діт",
+                  low)
+    if m:
+        return _numval(m.group(1)) or _CHRON_CHILD_WORDS.get(m.group(1), 0)
+    if re.search(r"серед\s+(?:них|яких|поранених|постраждалих)\s*[-–—]\s*(?:одна\s+)?дитин|серед\s+них\s*[-–—,]?\s*\d*\s*діт|зокрема\s+(?:\w+\s+){0,2}діт|зокрема\s+дитин",
+                 low):
+        return 1
+    return 0
+
+
+def _chron_scope(text: str, family: str) -> str:
+    city, obl = _CHRON_DT_PLACE_RE.get(family, (r"$^", r"$^"))
+    t = text or ""
+    if re.search(city, t, re.I):
+        return "city"
+    if re.search(obl, t, re.I):
+        return "oblast"
+    return ""
+
+
+def _chron_total_records(pool: list[dict], d0: datetime, start: datetime, family: str) -> list[dict]:
+    """Official cumulative day-total statements (dead / injured) made today, with source tier and scope."""
+    recs = []
+    for d in pool:
+        dt = _item_dt(d)
+        if dt is None or not (d0 <= dt.astimezone(KYIV) < start + CHRONICLE_KEEP):
+            continue
+        blob = (d.get("title") or "") + ". " + (d.get("content_text") or "")
+        if re.search(r"минулої\s+доби|протягом\s+доби|за\s+добу", blob, re.I):
+            continue
+        if _CHRON_PREV_EVENING_RE.search(blob):
+            continue
+        if _chron_counts_prev_evening_death(pool, blob, dt):
+            continue
+        head_ = (d.get("title") or "") + " " + " ".join(_sentences(d.get("content_text") or "")[:3])
+        own_ = _CHRON_REGION_WORDS.get(family)
+        if own_ and not re.search(own_, head_, re.I):
+            continue  # national channels: only statements that name this region
+        if not _chron_is_official(d) or not _chron_region_ok(d, family):
+            continue  # official channels of this region only (peer/media copies may be other regions)
+        tier = _cas_tier(d, blob)
+        if tier is None or tier != int(tier):
+            continue  # official statements only
+        loc_ = dt.astimezone(KYIV)
+        prev_day = (loc_.date() - timedelta(days=1))
+        if re.search(r"\b" + str(prev_day.day) + r"\s+(?:" + MONTHS_GEN[prev_day.month - 1] + r")\b", (d.get("title") or ""), re.I):
+            continue  # a recap of the previous day
+        title = d.get("title") or ""
+        bg = False
+        sents_ = _sentences(blob)
+        for si_, sen in enumerate(sents_):
+            if _BACKGROUND_RE.search(sen):
+                bg = True
+            if bg or _CAS_EARLIER_RE.search(sen):
+                continue
+            if not (_CHRON_DT_CUM_RE.search(sen) or _CHRON_DT_CUM_RE.search(title)):
+                continue
+            inj, dead = _cas_numbers(sen)
+            if inj is None:
+                m_ = _CHRON_INJ_EXTRA_RE.search(sen)
+                if m_:
+                    inj = _numval(m_.group(1))
+            if inj is None and dead is None:
+                continue
+            cum = bool(_CUMUL_RE.search(sen) or _CUMUL_RE.search(title) or _CHRON_DT_CUM_RE.search(sen))
+            if _districts_in(sen, family) and not re.search(r"загалом|наразі\s+відомо|станом\s+на", sen, re.I):
+                continue  # per-district figure, not a day total
+            if _CHRON_OTHER_REGION_RE.search(sen) and not re.search(_CHRON_REGION_WORDS.get(family, r"$^"), sen, re.I):
+                continue
+            child_n = _chron_children(sen, blob)
+            if not child_n and si_ + 1 < len(sents_) and re.match(r"\s*серед\s+(?:них|яких)", sents_[si_ + 1], re.I):
+                child_n = _chron_children(sen + " " + sents_[si_ + 1], blob) or (1 if re.search(r"дитин|діт", sents_[si_ + 1], re.I) else 0)
+            recs.append({"dt": dt.astimezone(KYIV), "tier": tier, "inj": inj, "dead": dead, "cum": cum,
+                         "child": child_n, "scope": _chron_scope(sen, family) or _chron_scope(title, family),
+                         "src": _chron_src({"_members": [d]}, family), "sen": sen})
+    return recs
+
+
+def _chron_pick_total(recs: list[dict], metric: str) -> dict | None:
+    """Latest official cumulative statement of the metric; a later statement of a lower-priority
+    official source replaces an older one only when it does not lower the figure (casualty counts
+    only grow during the day)."""
+    xs = [r for r in recs if r[metric] is not None]
+    if not xs:
+        return None
+    top = [r for r in xs if r["tier"] < 1]
+    chosen = max(top, key=lambda r: r["dt"]) if top else None
+    for r in sorted(xs, key=lambda r: r["dt"]):
+        if chosen is None:
+            chosen = r
+        elif r["dt"] > chosen["dt"] and r[metric] >= chosen[metric] and (r["tier"] < 1 or r["cum"]):
+            chosen = r
+    return chosen
+
+
+def chronicle_totals(pool: list[dict], d0: datetime, start: datetime, family: str) -> dict:
+    recs = _chron_total_records(pool, d0, start, family)
+    ri = _chron_pick_total(recs, "inj")
+    rd = _chron_pick_total(recs, "dead")
+    return {"inj": ri["inj"] if ri else None, "dead": rd["dead"] if rd else None,
+            "child": (ri or {}).get("child", 0), "inj_src": (ri or {}).get("src", ""),
+            "dead_src": (rd or {}).get("src", ""), "scope": (ri or {}).get("scope", ""),
+            "inj_sen": (ri or {}).get("sen", ""), "recs": recs}
+
+
+def _chron_day_total(pool: list[dict], d0: datetime, start: datetime, family: str = "") -> str:
     """Latest day totals (dead / injured) reported by officials today."""
     best = None
     for d in pool:
@@ -2364,6 +2489,13 @@ def _chron_day_total(pool: list[dict], d0: datetime, start: datetime) -> str:
                 best = (dt, dead, inj, child)
             else:
                 best = (best[0], dead, inj, child)
+    tot = chronicle_totals(pool, d0, start, family) if family else None
+    if tot is not None and (tot["inj"] or tot["dead"]):
+        best = (None, tot["dead"], tot["inj"], False)
+        child_n = tot["child"]
+        approx = "щонайменше " if "щонайменше" in (tot["inj_sen"] or "").lower() else ""
+    else:
+        child_n, approx = 0, ""
     if not best:
         return ""
     _dt, dead, inj, child = best
@@ -2372,11 +2504,14 @@ def _chron_day_total(pool: list[dict], d0: datetime, start: datetime) -> str:
         coll = {2: "двоє", 3: "троє", 4: "четверо", 5: "п'ятеро", 6: "шестеро", 7: "семеро"}.get(dead)
         parts.append("загинула одна людина" if dead == 1 else "загинули " + (coll + " людей" if coll else f"{dead} людей"))
     if inj:
-        parts.append(f"{inj} {_people_word(inj)} дістали поранень" if inj > 1 else "одна людина дістала поранення")
+        parts.append(f"{approx}{inj} {_people_word(inj)} дістали поранень" if inj > 1 else "одна людина дістала поранення")
     if not parts:
         return ""
     t = "Підсумок дня: " + ", ".join(parts)
-    if child and inj:
+    if inj and child_n >= 2:
+        cw = {2: "двоє", 3: "троє", 4: "четверо"}.get(child_n, str(child_n))
+        t += f", серед них — {cw} дітей" if child_n < 5 else f", серед них — {child_n} дітей"
+    elif inj and (child or child_n == 1):
         t += ", серед них — дитина"
     return t + "."
 
@@ -2598,6 +2733,129 @@ _CHRON_AFTERMATH_RE = re.compile(r"^\s*наслідки\s+(?:російськ|в
 _CHRON_NIGHT_SUMMARY_RE = re.compile(r"цієї\s+ночі|уночі\s+та\s+вранці|вночі\s+та\s+вранці|ніч\s+та\s+ранок", re.I)
 
 
+
+_CHRON_QUOTED_LABEL_RE = re.compile(r"голова|очільник|секретар|начальник|СВА|громад|Укрзалізниц|мер\b", re.I)
+_CHRON_AI_SKIP_RE = re.compile(
+    r"безпеков\w*\s+ситуац|ситуаці\w*\s+(?:\w+\s+){0,3}?(?:залишається|є)\s+(?:стабільною|контрольованою)|"
+    r"розповів\s+про\s+(?:\w+\s+){0,2}ситуац|про\s+ситуацію\s+в\s+регіоні|"
+    r"(?:шахед|бпла|дрон\w*|безпілотник\w*|ракет\w*)[\s«»]*\s*(?:\w+\s+){0,3}?(?:рухався|рухається|рухаються|рухався|летить|летять|прямує|прямують)|"
+    r"(?:зафіксувал|фіксують|зафіксовано)\w*\s+(?:\w+\s+){0,4}?(?:біля|у\s+напрямку|в\s+напрямку)|"
+    r"(?:у|в)\s+напрямку\s+[А-ЯІЇЄҐ]",
+    re.I)
+
+
+def _chron_ai_skip(c: dict) -> bool:
+    """Not an attack event: general statements, movement/launch warnings, pure casualty recaps."""
+    line = c.get("line") or ""
+    title = (c.get("rep") or {}).get("title") or ""
+    blob = line + " " + title
+    if _CHRON_AI_SKIP_RE.search(blob) and not re.search(r"влучи|влучан|поцілив|приліт|вибух", line, re.I):
+        return True
+    if re.search(r"ситуаці\w*\s+(?:\w+\s+){0,3}?залишається|безпеков\w*\s+ситуац", blob, re.I):
+        return True
+    # day-total casualty recap without its own strike (figures go to «Підсумок дня»)
+    if (c.get("injured") or c.get("dead")) and not _CHRON_STRIKE_RE.search(line) and re.search(
+            r"щонайменше|загалом|наразі\s+відомо|поранень\s+та\s+гострої\s+реакції|обстріл\w*\s+(?:\w+\s+){0,2}?(?:є|зазнали)", line, re.I):
+        return True
+    return False
+
+
+_CHRON_REGION_WORDS_ALL = r"харк|одес|дніпр|дніпропетров|одещин|харківщин"
+
+
+def _quoted_official_same_event(c: dict) -> str:
+    rep = c.get("rep") or {}
+    line = (c.get("line") or "").lower()
+    keys = [w[:6].lower() for w in re.findall(r"[А-ЯІЇЄҐ][а-яіїєґ'’-]+", c.get("line") or "")
+            if len(w) >= 5 and not re.search(_CHRON_REGION_WORDS_ALL, w, re.I)]
+    members = [rep] + list(rep.get("_members", []))
+    good = []
+    for m in members:
+        blob = ((m.get("title") or "") + " " + (m.get("content_text") or "")).lower()
+        if not keys or sum(1 for k in keys if k in blob) >= min(2, len(keys)):
+            good.append(m)
+    for m in good:
+        q = _quoted_official({"title": m.get("title"), "content_text": m.get("content_text"), "_members": []})
+        if q:
+            return q
+    return ""
+
+
+_CHRON_KEY_STOP = re.compile(
+    r"^(?:російськ|ворож|україн|област|район|унаслідок|внаслідок|сьогодні|близько|уранці|вранці|удень|увечері|ввечері|загалом|"
+    r"попередньо|також|окрім|водночас|окупант|армія|військ|противник|після|через|відомо|наразі|пошкодж|постражд)", re.I)
+
+
+def _chron_event_keys(line: str) -> list[str]:
+    """Distinctive words of an event line: capitalised place names and long content words."""
+    out = []
+    for w in re.findall(r"[А-ЯІЇЄҐа-яіїєґ'’-]{6,}", line or ""):
+        if _CHRON_KEY_STOP.search(w) or re.search(_CHRON_REGION_WORDS_ALL, w, re.I):
+            continue
+        if w[:6].lower() not in [x[:6].lower() for x in out]:
+            out.append(w)
+    caps = [w for w in out if w[:1].isupper()]
+    return caps or out
+
+
+def _quote_near_event(c: dict, blob: str, keys: list[str]) -> bool:
+    """The sentence naming the official (or the one just before it) must mention the event's distinctive place."""
+    sents = _sentences(blob)
+    for i, sen in enumerate(sents):
+        if not _QUOTED_OFFICIAL_RE.search(sen):
+            continue
+        ctx = " ".join(sents[max(0, i - 2): i + 1]).lower()
+        if sum(1 for k in keys if k[:6].lower() in ctx) >= min(2, len(keys)) or \
+                (len(keys) >= 1 and any(k[:6].lower() in ctx for k in keys) and _tok_overlap(c.get("line") or "", ctx) >= 0.2):
+            return True
+    return False
+
+
+def _quoted_official_in_pool(c: dict, pool: list[dict]) -> str:
+    """Look for a media report of the same event that names the official source."""
+    line = c.get("line") or ""
+    keys = _chron_event_keys(line)
+    if not keys:
+        return ""
+    best = None
+    for o in pool:
+        odt = _item_dt(o)
+        if odt is None or abs((odt - c["dt"]).total_seconds()) > 6 * 3600:
+            continue
+        blob = " ".join(((o.get("title") or "") + ". " + (o.get("content_text") or "")).split())
+        low = blob.lower()
+        hits = sum(1 for k in keys if k[:6].lower() in low)
+        if hits < min(2, len(keys)):
+            continue
+        if _tok_overlap(line, blob) < 0.3:
+            continue
+        if not _quote_near_event(c, blob, keys):
+            continue
+        q = _quoted_official({"title": o.get("title"), "content_text": o.get("content_text"), "_members": []})
+        if q and (best is None or hits > best[0]):
+            best = (hits, q)
+    return best[1] if best else ""
+
+
+def _chron_lines_injured_total(lines: list[dict]) -> str:
+    """No official day total: count injured stated by the listed events; always returns a summary line."""
+    inj = 0
+    for c in lines:
+        best = 0
+        for sen in _sentences(c.get("line") or ""):
+            if re.search(r"постраждал|поранен|травмов", sen, re.I):
+                n, _d = _cas_numbers(sen)
+                if n:
+                    best = max(best, n)
+                elif re.search(r"постражда(?:в|ла)\b|травмовано\s+(?:жінку|чоловіка)|поранено\s+(?:жінку|чоловіка)", sen, re.I):
+                    best = max(best, 1)
+        inj += best
+    if inj:
+        return f"Підсумок дня: {inj} {_people_word(inj)} дістали поранень." if inj > 1 else "Підсумок дня: одна людина дістала поранення."
+    return "Підсумок дня: інформації про постраждалих від сьогоднішніх атак офіційно не надходило."
+
+
+
 def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cfg: dict | None = None) -> dict | None:
     loc = now.astimezone(KYIV)
     day = loc.date()
@@ -2805,16 +3063,32 @@ def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cf
     if not kept:
         return None
 
+    # Quality pass (16.12 evening): only attack events, official source where one exists, nominative labels,
+    # clock time instead of «Уранці».
+    kept = [c for c in kept if not _chron_ai_skip(c)]
+    if not kept:
+        return None
+    for c in kept:
+        if not c.get("src"):
+            q = _quoted_official_same_event(c) or _quoted_official_in_pool(c, pool)
+            if q:
+                c["src"], c["official"] = q, True
+        if c.get("src"):
+            c["src"] = nominative_label(c["src"])
+        if c.get("approx"):
+            # keep the day-part word but always pair it with the report time (no bare «Уранці»)
+            c["approx"] = c["approx"].lower() + ", " + c["dt"].astimezone(KYIV).strftime("%H:%M")
+
     polished: dict[int, str] = {}
 
     def render(cs):
         body = [f"<p>Хроніка обстрілів та надзвичайних подій за {day.day} {MONTHS_GEN[day.month - 1]} (00:00–20:00).</p>"]
         for c in cs:
             line = polished.get(id(c)) or _chron_fallback_sentence(c["line"])
-            src = c["src"] if c["src"] and not _MEDIA_NAMES_RE.search(c["src"]) and _CHRON_OFFICIAL_LABEL_RE.search(c["src"]) else ""
+            src = c["src"] if c["src"] and not _MEDIA_NAMES_RE.search(c["src"]) and (_CHRON_OFFICIAL_LABEL_RE.search(c["src"]) or _CHRON_QUOTED_LABEL_RE.search(c["src"])) else ""
             body.append(f"<p><strong>{c.get('approx') or c['dt'].astimezone(KYIV).strftime('%H:%M')}</strong> — {html.escape(line)}"
                         + (f" <em>({html.escape(src)})</em>" if src else "") + "</p>")
-        total = _chron_day_total(pool, d0, start) or _chron_lines_death_total(cs)
+        total = _chron_day_total(pool, d0, start, family) or _chron_lines_death_total(cs) or _chron_lines_injured_total(cs)
         if total:
             body.append(f"<p>{html.escape(total)}</p>")
         b = "\n".join(body)
@@ -3188,3 +3462,109 @@ def apply_waves_and_chronicle(conn, cfg: dict, repo_root: Path, rows: list, now:
             front.append(ch)
             stats["chronicle_item"] = 1
     return front + out, stats
+
+
+# ------------------------------------------------------------------ chronicle source labels (nominative) + quoted officials
+_GEN_ADJ = [("цької", "цька"), ("ської", "ська"), ("зької", "зька"), ("цького", "цький"), ("ського", "ський"),
+            ("зького", "зький")]
+_GEN_NOUN = {"голови": "голова", "начальника": "начальник", "начальниці": "начальниця", "мера": "мер", "секретаря": "секретар",
+             "очільника": "очільник", "очільниці": "очільниця", "заступника": "заступник", "керівника": "керівник",
+             "речника": "речник", "речниці": "речниця", "міністра": "міністр", "прокурора": "прокурор", "голови": "голова"}
+
+
+def _nom_adj(w: str) -> str:
+    lw = w.lower()
+    for g, n in _GEN_ADJ:
+        if lw.endswith(g):
+            return w[: len(w) - len(g)] + n
+    return w
+
+
+def _nom_first_name(w: str) -> str:
+    if w in ("Ігоря",):
+        return "Ігор"
+    if w == "Петра":
+        return "Петро"
+    if w.endswith("а") and len(w) > 3 and not w.endswith(("ика", "лла", "ола")):
+        return w[:-1]
+    if re.search(r"ія$", w):
+        return w[:-1] + "й"
+    if re.search(r"(?:ола|дра|тра|сла|йла|ила|іла|ела)$", w) and w != "Микола":
+        return w[:-1]
+    if re.search(r"(?:ря|ля|ня)$", w):
+        return w[:-1] + "ь"
+    return w
+
+
+def _nom_surname(w: str) -> str:
+    if re.search(r"(?:ова|ева|єва|іна|ина|ська|цька|зька)$", w):
+        return w[:-1]
+    if re.search(r"енка$", w):
+        return w[:-1] + "о"
+    if re.search(r"(?:юка|ука|чука|ака|яка|ика|ка|ла|ша|ча|ха|ба|да|га|за|ма|на|ра|са|та|фа)$", w):
+        return w[:-1]
+    if w.endswith("ря"):
+        return w[:-1]
+    if re.search(r"[бвгджзклмнпрстфхцчшщ]я$", w):
+        return w[:-1] + "ь"
+    if re.search(r"ого$", w):
+        return w[:-3] + "ий"
+    return w
+
+
+def nominative_label(src: str) -> str:
+    """Source label in the nominative case («міського голови Нікополя Олександра Саюка» ->
+    «міський голова Нікополя Олександр Саюк»)."""
+    s0 = (src or "").strip()
+    # «начальник <institution in genitive> Name» keeps the genitive institution
+    s = s0 if re.match(r"^(?:начальник|начальниця|заступник|керівник)\w*\s", s0, re.I) else _nominative_src(s0)
+    s = re.sub(r"^(?:повідомляє|повідомив|повідомила|за даними)\s+", "", s)
+    if not s:
+        return s
+    m = re.match(r"^(.+?(?:ої|ого))\s+(міська\s+рада|селищна\s+рада|сільська\s+рада|районна\s+рада|ОВА|РВА|МВА|СВА)$", s, re.I)
+    if m:
+        s = _nom_adj(m.group(1)) + " " + m.group(2)
+    s = re.sub(r"^(\S+?)ої\s+ОВА$", r"а ОВА", s)
+    words = s.split()
+    role_at = None
+    for k, w in enumerate(words):
+        if w.lower() in _GEN_NOUN:
+            role_at = k
+            break
+    if role_at is not None:
+        for k in range(role_at):
+            words[k] = _nom_adj(words[k])
+        words[role_at] = _GEN_NOUN[words[role_at].lower()]
+        tail = words[role_at + 1:]
+        caps = [k for k, w in enumerate(tail) if w[:1].isupper()]
+        if len(caps) >= 2:
+            a, b = caps[-2], caps[-1]
+            if b == a + 1:
+                tail[a] = _nom_first_name(tail[a])
+                tail[b] = _nom_surname(tail[b])
+        words[role_at + 1:] = tail
+    res = " ".join(words)
+    if s0[:1].isupper():
+        res = res[:1].upper() + res[1:]
+    return res
+
+
+_QUOTED_OFFICIAL_RE = re.compile(
+    r"(?:повідомив|повідомила|повідомили|розповів|розповіла|зазначив|зазначила|за\s+словами|за\s+даними|як\s+зазначив|як\s+повідомив)\s+"
+    r"((?:(?:начальник|начальниця|голова|очільник|очільниця|секретар|міський\s+голова|селищний\s+голова|заступник\s+начальника)\s+)"
+    r"[А-ЯІЇЄҐ][\w'’-]+(?:\s+[\w'’-]+){0,4}?\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+"
+    r"|(?:посилаючись\s+на|з\s+посиланням\s+на)\s+((?:(?:начальник|начальниця|голова|очільник|секретар|міський\s+голова)\s+)"
+    r"[А-ЯІЇЄҐ][\w'’-]+(?:\s+[\w'’-]+){0,4}?\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+\s+[А-ЯІЇЄҐ][а-яіїєґ'’-]+))", re.U)
+
+
+def _quoted_official(r: dict) -> str:
+    """Official named as the source inside a media report («про це повідомив голова … Олександр …»)."""
+    for m in [r] + list(r.get("_members", [])):
+        blob = " ".join(((m.get("title") or "") + ". " + (m.get("content_text") or "")).split())
+        mm = _QUOTED_OFFICIAL_RE.search(blob)
+        if mm:
+            lab = (mm.group(1) or mm.group(2) or "").strip(" ,.")
+            lab = re.sub(r"\s+(?:передає|у|в)$", "", lab)
+            if not media_mention(lab):
+                return nominative_label(lab)
+    return ""
