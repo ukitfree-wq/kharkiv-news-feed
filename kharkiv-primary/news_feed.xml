@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:32:18 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:35:29 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -135,7 +135,7 @@
 <source url="https://t.me/kupyansk_rva/51191">Telegram-канал Куп&apos;янської районної військової адміністрації</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
-<nf:priority>high</nf:priority>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/cfca514440b738b75015.jpg"/></p>
 <p>Окупанта, який, не поспішаючи, гуляв собі зимовим Куп’янськом наче в себе вдома, виявили оператори дронів мотопіхотного батальйону 41 окремої механізованої бригади. Можливо, ворог вважав себе невидимим. Однак, наші дронарі довели зворотнє!</p>
 <p>А тим часом оператори дронів батальйону безпілотних систем нашої бригади сходили в гості відразу до двох ворожих щурячих нір. На вході до однієї з них окупанти навіть полишили зброю – на знак цілковитої впевненості у власній безпеці. Як наслідок – обидві схованки успішно уражені!</p>
