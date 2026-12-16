@@ -10,10 +10,44 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 07:43:23 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:46:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Харківщині та Дніпропетровщині росіяни атакували чотири потяги: загинув залізничник</title>
+<link>https://dumka.media/ukr/suspilstvo/1797406885-na-harkivshchini-ta-dnipropetrovshchini-rosiyani-atakuvali-chotiri-potyagi-zaginuv-zaliznichnik</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797406885-na-harkivshchini-ta-dnipropetrovshchini-rosiyani-atakuvali-chotiri-potyagi-zaginuv-zaliznichnik</guid>
+<pubDate>Wed, 16 Dec 2026 07:41:23 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1797406885-na-harkivshchini-ta-dnipropetrovshchini-rosiyani-atakuvali-chotiri-potyagi-zaginuv-zaliznichnik">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg"/></p>
+<div>
+<p>У ніч проти 16 грудня російські війська атакували залізничну інфраструктуру Харківської та Дніпропетровської областей, під удар потрапили електровоз і три електропоїзди.</p>
+<p>Про це повідомив голова правління Укрзалізниці Олександр Перцовський, передає "Думка".</p>
+<p>За його даними, у ніч проти 16 грудня російські війська атакували чотири одиниці залізничного рухомого складу на Харківщині та Дніпропетровщині. Унаслідок одного з ударів загинув помічник машиніста приміського електропоїзда.</p>
+<p>За одну ніч ворог уразив електровоз та три електропоїзди. Залізничні бригади заздалегідь отримували попередження про загрозу поблизу та евакуювалися.</p>
+<p>Однак помічник машиніста одного з електропоїздів на Придніпровській залізниці залишився в кабіні під час удару. Він загинув.</p>
+<p>Наразі в Укрзалізниці вивчають усі обставини трагедії.</p>
+<p>Перцовський наголосив, що приміські поїзди, попри цивільне призначення, стали постійною мішенню російських атак. Також він закликав залізничників і пасажирів дотримуватися правил безпеки.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg"/></p>
+<div>
+<p>У ніч проти 16 грудня російські війська атакували залізничну інфраструктуру Харківської та Дніпропетровської областей, під удар потрапили електровоз і три електропоїзди.</p>
+<p>Про це повідомив голова правління Укрзалізниці Олександр Перцовський, передає "Думка".</p>
+<p>За його даними, у ніч проти 16 грудня російські війська атакували чотири одиниці залізничного рухомого складу на Харківщині та Дніпропетровщині. Унаслідок одного з ударів загинув помічник машиніста приміського електропоїзда.</p>
+<p>За одну ніч ворог уразив електровоз та три електропоїзди. Залізничні бригади заздалегідь отримували попередження про загрозу поблизу та евакуювалися.</p>
+<p>Однак помічник машиніста одного з електропоїздів на Придніпровській залізниці залишився в кабіні під час удару. Він загинув.</p>
+<p>Наразі в Укрзалізниці вивчають усі обставини трагедії.</p>
+<p>Перцовський наголосив, що приміські поїзди, попри цивільне призначення, стали постійною мішенню російських атак. Також він закликав залізничників і пасажирів дотримуватися правил безпеки.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/o/_obstril_zaliznitsi_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>ЗСУ відбили п&apos;ять російських атак на Харківщині: де тривали бої</title>
 <link>https://dumka.media/ukr/war/1797403519-zsu-vidbili-p-yat-rosiyskih-atak-na-harkivshchini-de-trivali-boyi</link>
@@ -1166,90 +1200,6 @@
 <media:thumbnail url="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png"/>
 <media:content url="https://www.slk.kh.ua/storage_cache/36/72/62d7beb54474893b04128c74fe55d522_w694h0.png" medium="image" type="image/png"/>
 <media:content url="https://www.slk.kh.ua/content/2026/12/15/photo_2026-12-15_13-57-18-1797344389.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Харкові відзначили переможців та призерів Кубка України з карате (фото)</title>
-<link>https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vidznachyly-peremozhtsiv-ta-pryzeriv-kubka-ukrainy-z-karate-foto</link>
-<guid isPermaLink="true">https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vidznachyly-peremozhtsiv-ta-pryzeriv-kubka-ukrainy-z-karate-foto</guid>
-<pubDate>Tue, 15 Dec 2026 13:44:00 +0000</pubDate>
-<dc:creator>&quot;Інфосіті&quot; - інформаційно-аналітичний портал</dc:creator>
-<source url="https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vidznachyly-peremozhtsiv-ta-pryzeriv-kubka-ukrainy-z-karate-foto">&quot;Інфосіті&quot; - інформаційно-аналітичний портал</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<figure><img alt="У Харкові відзначили переможців Кубка України з карате " src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946818101_18660242980061276_2667924652031436202_n-2048x1363.jpg"/></figure>
-<p>Сьогодні, 15 грудня, директор Департаменту у справах сім’ї, молоді та спорту Олександр Власенко відзначив переможців і призерів Кубка України з карате JKS 2026. Про це повідомляє <a href="https://izvestia.kharkov.ua/">Iнфосiтi</a>.</p>
-<p>На змаганнях харківські спортсмени вибороли 43 медалі та посіли ІІ загальнокомандне місце.</p>
-<p>За дорученням Харківського міського голови Ігоря Терехова спортсменам вручили Подяки Департаменту у справах сім’ї, молоді та спорту.</p>
-<p>Тренерський склад збірної команди Харківської області:</p>
-<ul>
-<li>Мазалов Сергій;</li>
-<li>Андронов Костянтин;</li>
-<li>Філоненко Михайло;</li>
-<li>Косенко Дар’я.</li>
-</ul>
-<figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320017_18660242944061276_9162965956205655127_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/952555866_18660242467061276_4952506246905032067_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946640480_18660242479061276_7296986231583905771_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320415_18660242563061276_4734412120173466845_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320044_18660242548061276_332411177211521946_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/954437423_18660242524061276_4321027775486175535_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320751_18660242641061276_4517055156897681599_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946875636_18660242650061276_5735258638117186086_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/958107565_18660242776061276_4601828584862506202_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/958107247_18660242806061276_7106864883998313065_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320220_18660242827061276_3513853223710375609_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966321868_18660242878061276_7912853091863462653_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966321374_18660242905061276_4968828002105661577_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946875638_18660242920061276_7933166728991030170_n-scaled.jpg"/></figure>
-</figure>
-<p><strong>ОСТАННІ НОВИНИ</strong></p>]]></description>
-<content:encoded><![CDATA[<figure><img alt="У Харкові відзначили переможців Кубка України з карате " src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946818101_18660242980061276_2667924652031436202_n-2048x1363.jpg"/></figure>
-<p>Сьогодні, 15 грудня, директор Департаменту у справах сім’ї, молоді та спорту Олександр Власенко відзначив переможців і призерів Кубка України з карате JKS 2026. Про це повідомляє <a href="https://izvestia.kharkov.ua/">Iнфосiтi</a>.</p>
-<p>На змаганнях харківські спортсмени вибороли 43 медалі та посіли ІІ загальнокомандне місце.</p>
-<p>За дорученням Харківського міського голови Ігоря Терехова спортсменам вручили Подяки Департаменту у справах сім’ї, молоді та спорту.</p>
-<p>Тренерський склад збірної команди Харківської області:</p>
-<ul>
-<li>Мазалов Сергій;</li>
-<li>Андронов Костянтин;</li>
-<li>Філоненко Михайло;</li>
-<li>Косенко Дар’я.</li>
-</ul>
-<figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320017_18660242944061276_9162965956205655127_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/952555866_18660242467061276_4952506246905032067_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946640480_18660242479061276_7296986231583905771_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320415_18660242563061276_4734412120173466845_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320044_18660242548061276_332411177211521946_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/954437423_18660242524061276_4321027775486175535_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320751_18660242641061276_4517055156897681599_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946875636_18660242650061276_5735258638117186086_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/958107565_18660242776061276_4601828584862506202_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/958107247_18660242806061276_7106864883998313065_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320220_18660242827061276_3513853223710375609_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966321868_18660242878061276_7912853091863462653_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966321374_18660242905061276_4968828002105661577_n-scaled.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946875638_18660242920061276_7933166728991030170_n-scaled.jpg"/></figure>
-</figure>
-<p><strong>ОСТАННІ НОВИНИ</strong></p>]]></content:encoded>
-<enclosure url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946818101_18660242980061276_2667924652031436202_n-2048x1363.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946818101_18660242980061276_2667924652031436202_n-2048x1363.jpg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946818101_18660242980061276_2667924652031436202_n-2048x1363.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320017_18660242944061276_9162965956205655127_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/952555866_18660242467061276_4952506246905032067_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946640480_18660242479061276_7296986231583905771_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320415_18660242563061276_4734412120173466845_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320044_18660242548061276_332411177211521946_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/954437423_18660242524061276_4321027775486175535_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320751_18660242641061276_4517055156897681599_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946875636_18660242650061276_5735258638117186086_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/958107565_18660242776061276_4601828584862506202_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/958107247_18660242806061276_7106864883998313065_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966320220_18660242827061276_3513853223710375609_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966321868_18660242878061276_7912853091863462653_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/966321374_18660242905061276_4968828002105661577_n-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/946875638_18660242920061276_7933166728991030170_n-scaled.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
