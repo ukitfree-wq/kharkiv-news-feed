@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 18:29:59 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 18:35:14 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -23,16 +23,16 @@
 <category>nf:digest</category>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>Хроніка обстрілів та надзвичайних подій за 16 грудня (00:00–20:00).</p>
-<p><strong>Уранці</strong> — На Люстдорфській дорозі в Київському районі Одеси вранці вибухнув автомобіль, постраждав водій, а СБУ кваліфікувала вибух як теракт. <em>(СБУ в Одеській області)</em></p>
+<p><strong>Уранці</strong> — У Київському районі Одеси на Люстдорфській дорозі вранці вибухнув автомобіль, постраждав водій, а СБУ кваліфікувала вибух як теракт. <em>(СБУ в Одеській області)</em></p>
 <p><strong>15:40</strong> — Внаслідок ворожої атаки на Одесу пошкоджено житловий будинок. <em>(Одеська міська військова адміністрація)</em></p>
-<p><strong>17:09</strong> — Внаслідок ворожого влучання в житловому секторі Одеси загорілося міжповерхове перекриття будинку. <em>(Одеська міська військова адміністрація)</em></p>
+<p><strong>17:09</strong> — Внаслідок ворожого влучання по житловому сектору Одеси загорілося міжповерхове перекриття одного з будинків. <em>(Одеська міська військова адміністрація)</em></p>
 <p><strong>17:52</strong> — Російські війська близько 15:00 атакували Білгород-Дністровський реактивним шахедом, унаслідок атаки на цивільну інфраструктуру Одеської області постраждали двоє людей.</p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1a2dd8b01f483ec131b5.jpg"/></p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/></p>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg"/></p><p>Хроніка обстрілів та надзвичайних подій за 16 грудня (00:00–20:00).</p>
-<p><strong>Уранці</strong> — На Люстдорфській дорозі в Київському районі Одеси вранці вибухнув автомобіль, постраждав водій, а СБУ кваліфікувала вибух як теракт. <em>(СБУ в Одеській області)</em></p>
+<p><strong>Уранці</strong> — У Київському районі Одеси на Люстдорфській дорозі вранці вибухнув автомобіль, постраждав водій, а СБУ кваліфікувала вибух як теракт. <em>(СБУ в Одеській області)</em></p>
 <p><strong>15:40</strong> — Внаслідок ворожої атаки на Одесу пошкоджено житловий будинок. <em>(Одеська міська військова адміністрація)</em></p>
-<p><strong>17:09</strong> — Внаслідок ворожого влучання в житловому секторі Одеси загорілося міжповерхове перекриття будинку. <em>(Одеська міська військова адміністрація)</em></p>
+<p><strong>17:09</strong> — Внаслідок ворожого влучання по житловому сектору Одеси загорілося міжповерхове перекриття одного з будинків. <em>(Одеська міська військова адміністрація)</em></p>
 <p><strong>17:52</strong> — Російські війська близько 15:00 атакували Білгород-Дністровський реактивним шахедом, унаслідок атаки на цивільну інфраструктуру Одеської області постраждали двоє людей.</p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1a2dd8b01f483ec131b5.jpg"/></p>
 <p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg"/></p>]]></content:encoded>
@@ -41,6 +41,36 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/14bff7d44f1cb7a24cc7.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1a2dd8b01f483ec131b5.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f3632a265eb2cf2ed31a.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>В Одеський пологовий будинок No 5 повертаються породіллі</title>
+<link>https://t.me/odesacityofficial/67702</link>
+<guid isPermaLink="true">https://t.me/odesacityofficial/67702</guid>
+<pubDate>Wed, 16 Dec 2026 18:26:03 +0000</pubDate>
+<dc:creator>Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</dc:creator>
+<source url="https://t.me/odesacityofficial/67702">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</source>
+<category>Одеса</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg"/></p>
+<p>28 березня 2026 року у верхній поверх медзакладу влучив ворожий БПЛА. Завдяки оперативним діям медичного персоналу ніхто не постраждав — усіх пацієнток та немовлят своєчасно перевели до укриття.</p>
+<p>До 15 серпня у будівлі завершили протиаварійні та стабілізаційні роботи. До 1 грудня провели поточний ремонт приміщень та привели матеріально-технічну базу у відповідність до вимог для надання медичної допомоги.</p>
+<p>Експертний висновок підтвердив безпечність умов для пацієнтів і персоналу та можливість експлуатації приміщень, які наразі використовуються для надання медичних послуг. Мікробіологічні та бактеріологічні дослідження також засвідчили готовність пологових залів і палат до прийому пацієнток.</p>
+<p>Наразі медзаклад пройшов усі необхідні перевірки та відновив надання повного спектра медичних послуг, які надавалися до ворожої атаки та вимушеного простою. Триває контрактування з Національною службою здоров’я України на 2027 рік.</p>
+<p>«Відновлення роботи пологового будинку № 5 є важливим для міста, адже це єдиний пологовий заклад в Одесі, обладнаний протирадіаційним укриттям, пристосованим для проведення оперативних втручань»,</p>
+<p>— зазначила директорка Департаменту охорони здоров’я Олена Колоденко.</p>
+<p>Джерело: <a href="https://t.me/odesacityofficial/67702">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg"/></p>
+<p>28 березня 2026 року у верхній поверх медзакладу влучив ворожий БПЛА. Завдяки оперативним діям медичного персоналу ніхто не постраждав — усіх пацієнток та немовлят своєчасно перевели до укриття.</p>
+<p>До 15 серпня у будівлі завершили протиаварійні та стабілізаційні роботи. До 1 грудня провели поточний ремонт приміщень та привели матеріально-технічну базу у відповідність до вимог для надання медичної допомоги.</p>
+<p>Експертний висновок підтвердив безпечність умов для пацієнтів і персоналу та можливість експлуатації приміщень, які наразі використовуються для надання медичних послуг. Мікробіологічні та бактеріологічні дослідження також засвідчили готовність пологових залів і палат до прийому пацієнток.</p>
+<p>Наразі медзаклад пройшов усі необхідні перевірки та відновив надання повного спектра медичних послуг, які надавалися до ворожої атаки та вимушеного простою. Триває контрактування з Національною службою здоров’я України на 2027 рік.</p>
+<p>«Відновлення роботи пологового будинку № 5 є важливим для міста, адже це єдиний пологовий заклад в Одесі, обладнаний протирадіаційним укриттям, пристосованим для проведення оперативних втручань»,</p>
+<p>— зазначила директорка Департаменту охорони здоров’я Олена Колоденко.</p>
+<p>Джерело: <a href="https://t.me/odesacityofficial/67702">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/407ae61b2dd814373e2c.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Одещина та міжнародні партнери: координуємо допомогу в зимовий період</title>
@@ -202,41 +232,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/f86cea54be344f1871f4.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/57b552e39c60730bc9ee.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/4cad2c2d9b9e460029cc.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Молодіжний конгрес Одещини визначив пріоритети роботи на 2027 рік</title>
-<link>https://t.me/odesaoda/18223</link>
-<guid isPermaLink="true">https://t.me/odesaoda/18223</guid>
-<pubDate>Wed, 16 Dec 2026 15:31:13 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/odesaoda/18223">Telegram-канал Одеської обласної військової адміністрації</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/bb03e39ab232572d2b08.jpg"/></p>
-<p>16 грудня під головуванням Ірини Монастирук відбулося засідання Молодіжного конгресу Одещини.</p>
-<p>Делегати розглянули план роботи на наступний рік, обговорили механізми його реалізації та перспективи міжрегіонального співробітництва.</p>
-<p>Серед пріоритетних напрямів — залучення молоді до ухвалення управлінських рішень, розвиток молодіжної інфраструктури, підтримка підприємництва та волонтерства, захист прав та інтересів молодих людей.</p>
-<p>Окрему увагу приділили посиленню взаємодії з територіальними громадами та забезпеченню рівних можливостей для самореалізації молоді Одещини.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/826ba9e4004e49890825.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/40585da4455a876a24a6.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/fb83cb4ad2d0c815e077.jpg"/></p>
-<p>Джерело: <a href="https://t.me/odesaoda/18223">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/bb03e39ab232572d2b08.jpg"/></p>
-<p>16 грудня під головуванням Ірини Монастирук відбулося засідання Молодіжного конгресу Одещини.</p>
-<p>Делегати розглянули план роботи на наступний рік, обговорили механізми його реалізації та перспективи міжрегіонального співробітництва.</p>
-<p>Серед пріоритетних напрямів — залучення молоді до ухвалення управлінських рішень, розвиток молодіжної інфраструктури, підтримка підприємництва та волонтерства, захист прав та інтересів молодих людей.</p>
-<p>Окрему увагу приділили посиленню взаємодії з територіальними громадами та забезпеченню рівних можливостей для самореалізації молоді Одещини.</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/826ba9e4004e49890825.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/40585da4455a876a24a6.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/fb83cb4ad2d0c815e077.jpg"/></p>
-<p>Джерело: <a href="https://t.me/odesaoda/18223">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/bb03e39ab232572d2b08.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/bb03e39ab232572d2b08.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/bb03e39ab232572d2b08.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/826ba9e4004e49890825.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/40585da4455a876a24a6.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/fb83cb4ad2d0c815e077.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
