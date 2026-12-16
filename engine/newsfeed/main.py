@@ -1550,7 +1550,9 @@ def main(argv: list[str] | None = None) -> int:
     stats["feed_ok"] = sum(1 for r in rows if r["extraction_status"] == "ok")
     stats["feed_not_ok"] = stats["feed_items"] - stats["feed_ok"]
 
-    dup_pairs = scan_feed_duplicates(rows, title_th, content_th)
+    # Synthetic wave summaries / chronicle (attack_wave.py) are not stored rows: skip them here.
+    dup_pairs = scan_feed_duplicates([r for r in rows if not (isinstance(r, dict) and r.get("synthetic"))],
+                                     title_th, content_th)
     stats["feed_near_duplicates"] = len(dup_pairs)
     if dup_pairs:
         log.warning("feed self-check: %d near-duplicate pair(s) still in the output feed:", len(dup_pairs))
