@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:33:07 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:37:03 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -353,7 +353,7 @@
 <source url="https://intent.press/onlines/localgovernment/2026/veterani-ta-kriza-u-zakupivliakh-odeska-miska-rada-zibralasia-na-sesiiu">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/60/8a/608aea0d64657b66ca571abb64bb64f0.jpg"/></p>
 <div>
 <p>Депутатів Одеської міської ради скликали на сесію 16 грудня для розгляду 221 питання порядку денного, але експерти передбачають, що головні дискусії можуть виникнути через питання яке у порядок денний не увійшло.</p>
@@ -476,7 +476,7 @@
 <source url="https://intent.press/news/crime/2026/para-z-odesi-viznala-provinu-u-pidpali-avtivok-na-zamovlennia-kuratora">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/13/4e/134e9f77b18b5b8be5e449dc1f8fef27.jpg"/></p>
 <div>
 <p>П’ять автомобілів, зокрема транспорт військової частини, спалили в Одесі двоє виконавців, які погодилися на пропозицію невідомого замовника. За виконання завдання їм пообіцяли 20 тисяч доларів. </p>
@@ -514,7 +514,7 @@
 <source url="https://on.od.ua/uk/2026/12/16/z-rosijskogo-polonu-povernulisya-19-zhiteliv-odeshhini-343294">Новости Одессы сегодня, лента последних новостей онлайн - Одесса News - Одесса News - это наиболее полная картина происходящего в Одессе, Украине, мире.</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://on.od.ua/wp-content/uploads/2026/12/photo_2026-12-15_18-43-29-Cropped.jpg"/></p>
 <div>
 <p><strong>19 хлопців з Одещини повернулися додому з російського полону 15 грудня. Попереду на них чекає відновлення та необхідна підтримка.</strong></p>
@@ -544,7 +544,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/na-odeschyni-dozvolyly-prodaty-rosijski-tovary-areshtovani-na-mytnyczi">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/tovary_yy.webp"/></p>
 <div>
 <p><strong>Ключові моменти:</strong></p>
@@ -868,7 +868,7 @@
 <source url="https://pushkinska.net/polytyka/obmin-polonenymy-15-i-16-grudnya-2026-shho-vidomo-pro-povernennya-vijskovyh-ta-kudy-zvertatysya-odesytam">Новини Одеси</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>high</nf:priority>
+<nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/imgonline-com-ua-resize-rzznidbqtvskirae.jpg"/></p>
 <div>
 <p><strong>Обмін полоненими</strong> 15 грудня 2026 року став рекордним за кількістю одночасно звільнених українських оборонців. Додому з російської неволі повернулися 500 захисників. Це перший етап 78-го комбінованого обміну військовополоненими. Відповідних домовленостей вдалося досягти під час переговорів в Абу-Дабі. Посередниками виступили США та Об’єднані Арабські Емірати, повідомили в <a href="https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084">Координаційному штабі</a>.</p>
@@ -1538,7 +1538,7 @@
 <source url="https://odessa-life.od.ua/uk/news-uk/v-odesi-prodovzhyly-termin-diyi-proyiznyh-na-tramvayi-ta-trolejbusy">Одеське Життя</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://odessa-life.od.ua/wp-content/uploads/2026/12/tramvaj_odesmiskelektrotrans.webp"/></p>
 <div>
 <p><strong>Ключові моменти:</strong></p>
@@ -1660,7 +1660,7 @@
 <source url="https://intent.press/news/localgovernment/2026/v-odesi-oshtrafuvali-kolishnogo-deputata-vid-partii-shariia">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/12/54/125454d9e0dbb2f766d4fef6acea05fd.jpg"/></p>
 <div>
 <p>Колишнього депутата Одеської районної ради оштрафували на 850 гривень за декларації, які він подав із запізненням на кілька років. Чоловік пояснив, що просто забув про них.</p>
@@ -1735,7 +1735,7 @@
 <source url="https://intent.press/news/localgovernment/2026/v-odesi-dvoie-kandidativ-vidmovilisia-ocholiti-upravlinnia-okhoroni-kulturnoi-spadshchini">Інтент</source>
 <category>Одеса</category>
 <category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
+<nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://cdn.intent.press/cache/a3/d7/a3d76d57fec80c7af8d44fd5b340fb76.jpg"/></p>
 <div>
 <p>В Одесі залишається вакантною посада керівника управління охорони культурної спадщини. Двом кандидатам пропонували очолити підрозділ, але вони відмовилися від роботи.</p>
