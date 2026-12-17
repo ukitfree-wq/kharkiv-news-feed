@@ -10,10 +10,52 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 10:08:27 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 10:12:26 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Харківщині російський удар пошкодив дитсадок: подробиці</title>
+<link>https://dumka.media/ukr/suspilstvo/1797501942-na-harkivshchini-rosiyskiy-udar-poshkodiv-ditsadok-podrobitsi</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797501942-na-harkivshchini-rosiyskiy-udar-poshkodiv-ditsadok-podrobitsi</guid>
+<pubDate>Thu, 17 Dec 2026 10:05:41 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1797501942-na-harkivshchini-rosiyskiy-udar-poshkodiv-ditsadok-podrobitsi">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/z/_zolocheva_5_512x290.jpg"/></p>
+<div>
+<p>У Черкаській Лозовій Малоданилівської громади внаслідок влучання поблизу дитсадка вибило майже всі вікна, пошкодило огорожу та фасад будівлі.</p>
+<p>Про це повідомив Малоданилівський селищний голова Олександр Гололобов, передає "Думка".</p>
+<p>За даними Гололобова, у селі Черкаська Лозова Малоданилівської громади на Харківщині внаслідок російського удару пошкоджено дитячий садок. У будівлі вибило практично всі вікна, також зруйновано огорожу та частково пошкоджено фасад.</p>
+<div data-oembed-url="https://t.me/AlexsAlexs_G/2450">
+<div>
+<div><a href="https://t.me/AlexsAlexs_G/2450">https://t.me/AlexsAlexs_G/2450</a></div>
+</div>
+</div>
+<p>Влучання поблизу закладу дошкільної освіти зафіксували напередодні ввечері. Вибухова хвиля також пошкодила вікна в кількох багатоквартирних будинках та прилеглому приватному секторі.</p>
+<p>Крім того, протягом вечора в Черкаській Лозовій фіксували FPV-дрон, а за межами населених пунктів громади лунали вибухи.</p>
+<p>За інформацією громади, обійшлося без постраждалих.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/z/_zolocheva_5_512x290.jpg"/></p>
+<div>
+<p>У Черкаській Лозовій Малоданилівської громади внаслідок влучання поблизу дитсадка вибило майже всі вікна, пошкодило огорожу та фасад будівлі.</p>
+<p>Про це повідомив Малоданилівський селищний голова Олександр Гололобов, передає "Думка".</p>
+<p>За даними Гололобова, у селі Черкаська Лозова Малоданилівської громади на Харківщині внаслідок російського удару пошкоджено дитячий садок. У будівлі вибило практично всі вікна, також зруйновано огорожу та частково пошкоджено фасад.</p>
+<div data-oembed-url="https://t.me/AlexsAlexs_G/2450">
+<div>
+<div><a href="https://t.me/AlexsAlexs_G/2450">https://t.me/AlexsAlexs_G/2450</a></div>
+</div>
+</div>
+<p>Влучання поблизу закладу дошкільної освіти зафіксували напередодні ввечері. Вибухова хвиля також пошкодила вікна в кількох багатоквартирних будинках та прилеглому приватному секторі.</p>
+<p>Крім того, протягом вечора в Черкаській Лозовій фіксували FPV-дрон, а за межами населених пунктів громади лунали вибухи.</p>
+<p>За інформацією громади, обійшлося без постраждалих.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/z/_zolocheva_5_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/z/_zolocheva_5_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/z/_zolocheva_5_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У боях на Харківщині загинув 52-річний солдат із Чернігівської області</title>
 <link>https://dumka.media/ukr/war/1797500929-u-boyah-na-harkivshchini-zaginuv-52-richniy-soldat-iz-chernigivskoyi-oblasti</link>
@@ -774,57 +816,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>&quot;Порада дня&quot;: співак із Харківщини висміяв скандал із Барських у Threads</title>
-<link>https://dumka.media/ukr/suspilstvo/1797332142-porada-dnya-spivak-iz-harkivshchini-vismiyav-skandal-iz-barskih-u-threads</link>
-<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797332142-porada-dnya-spivak-iz-harkivshchini-vismiyav-skandal-iz-barskih-u-threads</guid>
-<pubDate>Wed, 16 Dec 2026 18:12:43 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/suspilstvo/1797332142-porada-dnya-spivak-iz-harkivshchini-vismiyav-skandal-iz-barskih-u-threads">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/a/d/ad1baa9_512x290_1_512x290.jpg"/></p>
-<div>
-<p>Співак із Харківщини Пивоваров відреагував на скандал із Максом Барських.</p>
-<p>Про це повідомили в <a href="https://tsn.ua/glamur/maks-barskykh-nazvav-sebe-britni-i-publichno-obrazyv-fanatku-u-skandal-vtrutyvsia-pyvovarov-3242267.html">ТСН</a>, передає "Думка”.<br/><br/>
-За даними ЗМІ, співак Артем Пивоваров долучився до обговорення конфлікту Макса Барських із фанаткою через запізнення концерту в Києві.</p>
-<p>Як розповіла одна з користувачок у Threads, концерт розпочався майже на дві години пізніше, ніж було зазначено у квитках.<br/><br/>
-За її словами, невдовзі після початку шоу оголосили повітряну тривогу, через яку виступ довелося перервати.</p>
-<p><img alt="Допис фанатки Макса Барських  /  Threads" src="https://img.tsn.ua/cached/881/tsn-2814a636/thumbs/608xX/9e/28/6b4269eb28970ec0d4b858a02e38289e.jpg"/><br/><br/>
-У відповідь на скаргу Барських різко звернувся до фанатки та порадив їй відвідувати концерти Пивоварова.<br/><br/>
-"П**дуйте слухати Пивоварова! І йдіть на концерти. Вас ніхто не тягне до мене йти… Розвонялись" - написав співак.</p>
-<p><img alt="Макс Барських — підтримка від юзерів /  Threads" src="https://img.tsn.ua/cached/852/tsn-2814a636/thumbs/608xX/09/32/8f9becf2a47c0ff4169a657ac2dc3209.jpg"/><br/><br/>
-Після того як Барських порадив невдоволеній шанувальниці слухати Пивоварова, артист із Харківщини опублікував у Threads мем із цією фразою.<br/><br/>
-"Порада дня. Тим паче, що тут є що послухати", - підписав він допис і додав посилання на свою музику.<br/><br/>
-Барських відреагував на публікацію колеги емодзі з поцілунком.</p>
-<p><img alt="Допис Артема Пивоварова і відповідь Макса Барських /  Threads" src="https://img.tsn.ua/cached/883/tsn-2814a636/thumbs/608xX/ca/66/3a976ae11a872904cb68a72e3cd966ca.jpg"/></p>
-<p><strong>Довідка</strong>. Артем Пивоваров народився 28 червня 1991 року у Вовчанську. Український співак, автор пісень, продюсер. Виконує авторську музику в стилі попу нової хвилі. У 12-річному віці вступив до музичної школи на клас гітари, покинув навчання, музичної освіти не має. Після 9 класів вступив до Вовчанського медичного коледжу, далі навчався у Національній академії міського господарства в Харкові.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/a/d/ad1baa9_512x290_1_512x290.jpg"/></p>
-<div>
-<p>Співак із Харківщини Пивоваров відреагував на скандал із Максом Барських.</p>
-<p>Про це повідомили в <a href="https://tsn.ua/glamur/maks-barskykh-nazvav-sebe-britni-i-publichno-obrazyv-fanatku-u-skandal-vtrutyvsia-pyvovarov-3242267.html">ТСН</a>, передає "Думка”.<br/><br/>
-За даними ЗМІ, співак Артем Пивоваров долучився до обговорення конфлікту Макса Барських із фанаткою через запізнення концерту в Києві.</p>
-<p>Як розповіла одна з користувачок у Threads, концерт розпочався майже на дві години пізніше, ніж було зазначено у квитках.<br/><br/>
-За її словами, невдовзі після початку шоу оголосили повітряну тривогу, через яку виступ довелося перервати.</p>
-<p><img alt="Допис фанатки Макса Барських  /  Threads" src="https://img.tsn.ua/cached/881/tsn-2814a636/thumbs/608xX/9e/28/6b4269eb28970ec0d4b858a02e38289e.jpg"/><br/><br/>
-У відповідь на скаргу Барських різко звернувся до фанатки та порадив їй відвідувати концерти Пивоварова.<br/><br/>
-"П**дуйте слухати Пивоварова! І йдіть на концерти. Вас ніхто не тягне до мене йти… Розвонялись" - написав співак.</p>
-<p><img alt="Макс Барських — підтримка від юзерів /  Threads" src="https://img.tsn.ua/cached/852/tsn-2814a636/thumbs/608xX/09/32/8f9becf2a47c0ff4169a657ac2dc3209.jpg"/><br/><br/>
-Після того як Барських порадив невдоволеній шанувальниці слухати Пивоварова, артист із Харківщини опублікував у Threads мем із цією фразою.<br/><br/>
-"Порада дня. Тим паче, що тут є що послухати", - підписав він допис і додав посилання на свою музику.<br/><br/>
-Барських відреагував на публікацію колеги емодзі з поцілунком.</p>
-<p><img alt="Допис Артема Пивоварова і відповідь Макса Барських /  Threads" src="https://img.tsn.ua/cached/883/tsn-2814a636/thumbs/608xX/ca/66/3a976ae11a872904cb68a72e3cd966ca.jpg"/></p>
-<p><strong>Довідка</strong>. Артем Пивоваров народився 28 червня 1991 року у Вовчанську. Український співак, автор пісень, продюсер. Виконує авторську музику в стилі попу нової хвилі. У 12-річному віці вступив до музичної школи на клас гітари, покинув навчання, музичної освіти не має. Після 9 класів вступив до Вовчанського медичного коледжу, далі навчався у Національній академії міського господарства в Харкові.</p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/a/d/ad1baa9_512x290_1_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/a/d/ad1baa9_512x290_1_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/a/d/ad1baa9_512x290_1_512x290.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://img.tsn.ua/cached/881/tsn-2814a636/thumbs/608xX/9e/28/6b4269eb28970ec0d4b858a02e38289e.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://img.tsn.ua/cached/852/tsn-2814a636/thumbs/608xX/09/32/8f9becf2a47c0ff4169a657ac2dc3209.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://img.tsn.ua/cached/883/tsn-2814a636/thumbs/608xX/ca/66/3a976ae11a872904cb68a72e3cd966ca.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
