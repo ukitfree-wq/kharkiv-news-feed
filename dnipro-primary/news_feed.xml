@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:27:42 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:31:29 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -33,6 +33,30 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/144cca7b3f7a968de699.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/b473026d8980c941ea74.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e8fc7dd89c483769802e.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Через проведення аварійно-ремонтних робіт тимчасово припинено водопостачання за адресами</title>
+<link>https://t.me/samargromada/10554</link>
+<guid isPermaLink="true">https://t.me/samargromada/10554</guid>
+<pubDate>Thu, 17 Dec 2026 06:28:10 +0000</pubDate>
+<dc:creator>Telegram-канал Самарівської міської територіальної громади</dc:creator>
+<source url="https://t.me/samargromada/10554">Telegram-канал Самарівської міської територіальної громади</source>
+<category>Самар</category>
+<category>extraction:ok</category>
+<category>без фото</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p>Через проведення аварійно-ремонтних робіт тимчасово припинено водопостачання за адресами:</p>
+<p><strong>вул. Дмитра Яворницького, 4, 6</strong></p>
+<p><strong>пров. Козацький</strong>.</p>
+<p>Водопостачання буде відновлено сьогодні, 17 грудня 2026 року, одразу після завершення аварійно-ремонтних робіт.</p>
+<p>ТОВ "Комсіті" перепрошує за тимчасові незручності та дякує за розуміння.</p>
+<p>Джерело: <a href="https://t.me/samargromada/10554">Telegram-канал Самарівської міської територіальної громади</a></p>]]></description>
+<content:encoded><![CDATA[<p>Через проведення аварійно-ремонтних робіт тимчасово припинено водопостачання за адресами:</p>
+<p><strong>вул. Дмитра Яворницького, 4, 6</strong></p>
+<p><strong>пров. Козацький</strong>.</p>
+<p>Водопостачання буде відновлено сьогодні, 17 грудня 2026 року, одразу після завершення аварійно-ремонтних робіт.</p>
+<p>ТОВ "Комсіті" перепрошує за тимчасові незручності та дякує за розуміння.</p>
+<p>Джерело: <a href="https://t.me/samargromada/10554">Telegram-канал Самарівської міської територіальної громади</a></p>]]></content:encoded>
 </item>
 <item>
 <title>17.12.2026 р. Неспокійна ніч для Марганецької громади</title>
