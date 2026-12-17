@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 09:00:18 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 09:03:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -74,30 +74,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/c600de03178736647509.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/c600de03178736647509.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/c600de03178736647509.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Календар каже: ще працювати й працювати, а внутрішній стан вимагає мандаринів і марафон новорічних комедій</title>
-<link>https://t.me/odesaoda/18299</link>
-<guid isPermaLink="true">https://t.me/odesaoda/18299</guid>
-<pubDate>Thu, 17 Dec 2026 08:06:18 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/odesaoda/18299">Telegram-канал Одеської обласної військової адміністрації</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ce99d95d5f546d51d084.jpg"/></p>
-<p>Календар каже: ще працювати й працювати, а внутрішній стан вимагає мандаринів і марафон новорічних комедій.</p>
-<p>Ти як? Кінець року вміє виснажувати, тому не відкладайте відпочинок та святкові радощі.</p>
-<p><strong>ℹ</strong> Супровід розробки та впровадження Всеукраїнської програми ментального здоровʼя Ти як? – ініціативи першої леді Олена Зеленська - здійснює Координаційний центр КМУ / Mental Health UA за експертної підтримки ВООЗ World Health Organization (WHO).</p>
-<p>Джерело: <a href="https://t.me/odesaoda/18299">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ce99d95d5f546d51d084.jpg"/></p>
-<p>Календар каже: ще працювати й працювати, а внутрішній стан вимагає мандаринів і марафон новорічних комедій.</p>
-<p>Ти як? Кінець року вміє виснажувати, тому не відкладайте відпочинок та святкові радощі.</p>
-<p><strong>ℹ</strong> Супровід розробки та впровадження Всеукраїнської програми ментального здоровʼя Ти як? – ініціативи першої леді Олена Зеленська - здійснює Координаційний центр КМУ / Mental Health UA за експертної підтримки ВООЗ World Health Organization (WHO).</p>
-<p>Джерело: <a href="https://t.me/odesaoda/18299">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ce99d95d5f546d51d084.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ce99d95d5f546d51d084.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ce99d95d5f546d51d084.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Безпека людей і підтримка Сил оборони — серед головних пріоритетів Одеси</title>
