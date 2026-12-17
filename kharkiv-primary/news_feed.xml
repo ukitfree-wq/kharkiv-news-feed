@@ -10,10 +10,38 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 10:01:57 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 10:06:02 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Харківщині поліцейські затримали чоловіка за підозрою у спричиненні тяжких тілесних ушкоджень</title>
+<link>https://t.me/police_kh_region/61656</link>
+<guid isPermaLink="true">https://t.me/police_kh_region/61656</guid>
+<pubDate>Thu, 17 Dec 2026 10:01:01 +0000</pubDate>
+<dc:creator>Telegram-канал ГУНП в Харківській області</dc:creator>
+<source url="https://t.me/police_kh_region/61656">Telegram-канал ГУНП в Харківській області</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/61af0757e6390091997f.jpg"/></p>
+<p><strong>Подія сталося 13 грудня в Чугуївському районі.</strong></p>
+<p>Між потерпілим та 50-річним уродженцем Сумської області, який перебував у стані алкогольного сп’яніння, виник конфлікт. Під час сварки чоловік схопив ніж та завдав опоненту трьох ударів, спричинивши йому тілесні ушкодження. Потерпілого госпіталізували до одного з медичних закладів міста Харкова, де йому надали медичну допомогу.</p>
+<p>Слідчі відділу поліції № 2 Чугуївського РУП повідомили чоловіку про підозру за ч. 1 ст. 121 (умисне тяжке тілесне ушкодження) Кримінального кодексу України. Санкція статті передбачає покарання у вигляді позбавлення волі на строк від п’яти до восьми років.</p>
+<p>Поліцейські затримали фігуранта в порядку статті 208 КПК України.</p>
+<p>Зміївський районний суд обрав підозрюваному запобіжний захід у вигляді тримання під вартою строком на 60 діб.</p>
+<p>Джерело: <a href="https://t.me/police_kh_region/61656">Telegram-канал ГУНП в Харківській області</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/61af0757e6390091997f.jpg"/></p>
+<p><strong>Подія сталося 13 грудня в Чугуївському районі.</strong></p>
+<p>Між потерпілим та 50-річним уродженцем Сумської області, який перебував у стані алкогольного сп’яніння, виник конфлікт. Під час сварки чоловік схопив ніж та завдав опоненту трьох ударів, спричинивши йому тілесні ушкодження. Потерпілого госпіталізували до одного з медичних закладів міста Харкова, де йому надали медичну допомогу.</p>
+<p>Слідчі відділу поліції № 2 Чугуївського РУП повідомили чоловіку про підозру за ч. 1 ст. 121 (умисне тяжке тілесне ушкодження) Кримінального кодексу України. Санкція статті передбачає покарання у вигляді позбавлення волі на строк від п’яти до восьми років.</p>
+<p>Поліцейські затримали фігуранта в порядку статті 208 КПК України.</p>
+<p>Зміївський районний суд обрав підозрюваному запобіжний захід у вигляді тримання під вартою строком на 60 діб.</p>
+<p>Джерело: <a href="https://t.me/police_kh_region/61656">Telegram-канал ГУНП в Харківській області</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/61af0757e6390091997f.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/61af0757e6390091997f.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/61af0757e6390091997f.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Харкові триває ліквідація наслідків ворожих обстрілів</title>
 <link>https://t.me/synegubov/28743</link>
