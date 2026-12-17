@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 09:54:44 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 09:59:12 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1407,36 +1407,6 @@
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/torguvali-falsifikatom-za-gotivku-u-krivomu-rozi-sudili-vlasnikiv-troh-nelegalnih-zapravok-5c1b068.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/torguvali-falsifikatom-za-gotivku-u-krivomu-rozi-sudili-vlasnikiv-troh-nelegalnih-zapravok-c3b1a8b.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/torguvali-falsifikatom-za-gotivku-u-krivomu-rozi-sudili-vlasnikiv-troh-nelegalnih-zapravok-f932938.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Ворожий дрон прицільно атакував цивільне авто на Криворіжжі: всередині були люди</title>
-<link>https://kr.informator.ua/2026/12/16/vorozhyj-dron-prytsilno-atakuvav-tsyvilne-avto-na-kryvorizhzhi-vseredyni-buly-lyudy</link>
-<guid isPermaLink="true">https://kr.informator.ua/2026/12/16/vorozhyj-dron-prytsilno-atakuvav-tsyvilne-avto-na-kryvorizhzhi-vseredyni-buly-lyudy</guid>
-<pubDate>Wed, 16 Dec 2026 21:18:35 +0000</pubDate>
-<dc:creator>Інформатор Кривий Ріг</dc:creator>
-<source url="https://kr.informator.ua/2026/12/16/vorozhyj-dron-prytsilno-atakuvav-tsyvilne-avto-na-kryvorizhzhi-vseredyni-buly-lyudy">Інформатор Кривий Ріг</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8952.jpeg"/></p>
-<div>
-<p><strong>15 грудня росіяни атакували Зеленодольськ. <a href="https://inf.im/mfK1K">Ворог поцілив в автівку</a>. В момент удару в салоні перебували двоє чоловіків.</strong></p>
-<p>Як повідомляє <a href="https://inf.im/mfK1K">Інформатор</a> із посиланням на <a href="https://t.me/gunpvdp/39111">поліцію Дніпропетровської області</a>, після атаки двоє чоловіків 32 та 36 років. Вони опинилися заблокованими в салоні понівеченої автівки.</p>
-<p>В одного з постраждалих була сильна кровотеча з ноги. Поліцейські і рятувальники, які першими прибули на місце атаки наклали турнікет, щоб зупинити крововтрату та не допустити критичних наслідків травми.</p>
-<p>Після цього правоохоронці доправили обох чоловіків службовим автомобілем до найближчої лікарні. Там постраждалим надали необхідну медичну допомогу.</p>
-<p><strong>Олена Шевченко</strong></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8952.jpeg"/></p>
-<div>
-<p><strong>15 грудня росіяни атакували Зеленодольськ. <a href="https://inf.im/mfK1K">Ворог поцілив в автівку</a>. В момент удару в салоні перебували двоє чоловіків.</strong></p>
-<p>Як повідомляє <a href="https://inf.im/mfK1K">Інформатор</a> із посиланням на <a href="https://t.me/gunpvdp/39111">поліцію Дніпропетровської області</a>, після атаки двоє чоловіків 32 та 36 років. Вони опинилися заблокованими в салоні понівеченої автівки.</p>
-<p>В одного з постраждалих була сильна кровотеча з ноги. Поліцейські і рятувальники, які першими прибули на місце атаки наклали турнікет, щоб зупинити крововтрату та не допустити критичних наслідків травми.</p>
-<p>Після цього правоохоронці доправили обох чоловіків службовим автомобілем до найближчої лікарні. Там постраждалим надали необхідну медичну допомогу.</p>
-<p><strong>Олена Шевченко</strong></p>
-</div>]]></content:encoded>
-<enclosure url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8952.jpeg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8952.jpeg"/>
-<media:content url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_8952.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
