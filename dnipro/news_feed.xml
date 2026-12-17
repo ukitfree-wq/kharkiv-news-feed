@@ -10,10 +10,38 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:48:44 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:52:10 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Безпекова ситуація у Кам’янському на ранок 17 грудня</title>
+<link>https://sobitie.com.ua/voyna/bezpekova-sytuacziya-u-kamyanskomu-na-ranok-17-grudnya-2-448365</link>
+<guid isPermaLink="true">https://sobitie.com.ua/voyna/bezpekova-sytuacziya-u-kamyanskomu-na-ranok-17-grudnya-2-448365</guid>
+<pubDate>Thu, 17 Dec 2026 06:43:57 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/voyna/bezpekova-sytuacziya-u-kamyanskomu-na-ranok-17-grudnya-2-448365">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-7.jpg"/></p>
+<div>
+<p>У Кам’янському ніч минула без надзвичайних подій. Про це в ранковому зверненні 17 грудня <a href="https://t.me/belousov_andrei/17234">повідомив</a> міський голова Андрій Білоусов.</p>
+<p><em>«Доброго ранку, Кам‘янське!</em></p>
+<p><em>Ніч у місті минула спокійно.</em></p>
+<p><em>Дякуємо оборонцям та кожному, хто працює на благо громади. Тихого дня!» –</em> написав Андрій Білоусов.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-7.jpg"/></p>
+<div>
+<p>У Кам’янському ніч минула без надзвичайних подій. Про це в ранковому зверненні 17 грудня <a href="https://t.me/belousov_andrei/17234">повідомив</a> міський голова Андрій Білоусов.</p>
+<p><em>«Доброго ранку, Кам‘янське!</em></p>
+<p><em>Ніч у місті минула спокійно.</em></p>
+<p><em>Дякуємо оборонцям та кожному, хто працює на благо громади. Тихого дня!» –</em> написав Андрій Білоусов.</p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-7.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/sytuaczyya-kamenskoe-ukra-kopyya-7.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>З полону повернувся мешканець Кривого Рогу Максим Тріпачев</title>
 <link>https://kr.informator.ua/2026/12/17/z-polonu-povernuvsya-meshkanets-kryvogo-rogu-maksym-tripachev</link>
