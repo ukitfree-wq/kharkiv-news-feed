@@ -357,6 +357,12 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
         # Kharkiv / Odesa / Dnipro primary: generic national PSAs copied without Telegram's
         # "forwarded from" label (izyumrda/62504) leave as not_news:generic_psa.
         skip = generic_psa_reason(title, content_text)
+    if not skip:
+        # Kharkiv / Odesa / Dnipro primary: national «Ти як?» mental-health PSA cards
+        # posted without a local angle (odesaoda/18299, 17.12.2026).
+        from newsfeed.generic_topics import mental_health_psa_reason
+
+        skip = mental_health_psa_reason(title, content_text)
 
     extracted = {
         "canonical_url": post_url,

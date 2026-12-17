@@ -363,7 +363,8 @@ def backfill_generic_topics(conn, rows) -> int:
                   or multi_region_reason_safe(title, text) or legal_explainer_reason(title, text)
                   or origin_only_reason(title, text)
                   or national_results_reason(title, text)
-                  or national_decision_reason(title, text))
+                  or national_decision_reason(title, text)
+                  or mental_health_psa_reason(title, text))
         if not reason:
             continue
         update_article(conn, int(r["id"]), {"extraction_status": "not_news", "skip_reason": reason})
@@ -577,3 +578,58 @@ def national_decision_reason(title: str, text: str = "", region_id: str | None =
     if has_region_signal(title, "", region_id) or has_region_signal(first, "", region_id):
         return ""
     return "not_news:national_decision"
+
+
+# ---------------------------------------------------------------------------
+# National «Ти як?» mental-health PSA cards (17.12.2026).
+# t.me/odesaoda/18299 «Календар каже: ще працювати й працювати, а внутрішній стан вимагає
+# мандаринів…» is a seasonal wellness card of the all-Ukrainian mental health programme
+# «Ти як?» (first lady's initiative, Coordination Centre of the Cabinet / Mental Health UA),
+# posted by the Odesa OVA as its own post (no forward label), with 441 chars of body, above
+# the channel's 400-char Telegram minimum. The Odesa OVA's own channel name in the
+# «Джерело:» line is not a local signal. Dropped (not_news:mental_health_psa) in the Kharkiv,
+# Odesa and Dnipro feeds (media and primary) when the post carries the campaign branding and
+# no place / institution / official of the feed's region. Local events held under the
+# programme (e.g. t.me/od_mva/5577, a training supported by the Odesa MVA) name the region
+# and stay. Lviv is exempt, like the other generic-non-local rules.
+# ---------------------------------------------------------------------------
+MENTAL_PSA_FAMILIES = {"kharkiv", "odesa", "dnipro"}
+
+_MH_BRAND_RE = re.compile(
+    r"mental\s*health\s*ua"
+    r"|супровід\s+розробк\w*\s+та\s+впровадженн\w*\s+всеукраїнськ\w*\s+програм\w*\s+ментальн\w*\s+здоров"
+    r"|всеукраїнськ\w*\s+програм\w*\s+ментальн\w*\s+здоров[\u02bc'’`]?\w*\s*[«\"“]?\s*ти\s+як"
+    r"|(?:^|[\n.!?…]\s*)ти\s+як\s*[?？]",
+    _I | re.MULTILINE,
+)
+_MH_SOURCE_LINE_RE = re.compile(r"(?:^|\s)джерело\s*:.*$", _I | re.MULTILINE)
+_MH_LOCAL_OFFICIALS = {
+    "kharkiv": r"синєгубов\w*|терехов\w*|гололобов\w*",
+    "odesa": r"кіпер\w*|лисак\w*",
+    "dnipro": r"ганж\w*|філатов\w*|вілкул\w*|лукашук\w*",
+}
+
+
+def mental_health_psa_reason(title: str, text: str, region_id: str | None = None) -> str:
+    """'' to keep, else 'not_news:mental_health_psa' for a generic national «Ти як?» PSA card."""
+    from newsfeed.region_scope import has_own_signal
+
+    # The Lviv and world configs have no region_id and fall back to "kharkiv": tell them
+    # apart by their config path.
+    cfg_path = os.environ.get("NEWSFEED_CONFIG", "").replace("\\", "/").lower()
+    if "regions/lviv/" in cfg_path or "regions/world/" in cfg_path:
+        return ""
+    rid = (region_id or _region_id() or "").lower()
+    fam = region_family(rid)
+    if fam not in MENTAL_PSA_FAMILIES:
+        return ""
+    full = f"{title or ''}\n{text or ''}"
+    if not _MH_BRAND_RE.search(full):
+        return ""
+    body = _MH_SOURCE_LINE_RE.sub(" ", full)
+    if has_own_signal(body, rid) or has_region_signal(title or "", body, rid):
+        return ""
+    off = _MH_LOCAL_OFFICIALS.get(fam)
+    if off and re.search(rf"(?<!\w)(?:{off})", body, _I):
+        return ""
+    return "not_news:mental_health_psa"
