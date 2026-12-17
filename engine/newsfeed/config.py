@@ -124,6 +124,13 @@ def _normalize_feed(entry: Any, index: int) -> dict[str, Any] | None:
         # Optional per-channel Telegram minimum cleaned-text length (newsfeed/min_length.py),
         # e.g. 400 for the top official channels while the feed default stays 550.
         **({"tg_min_chars": int(entry["tg_min_chars"])} if entry.get("tg_min_chars") else {}),
+        # Optional: HTML category pages read instead of the RSS when the RSS fails
+        # (newsfeed/html_listing.py), e.g. pushkinska.net whose feeds answer HTTP 500.
+        **(
+            {"html_fallback_urls": [str(u) for u in entry["html_fallback_urls"] if u]}
+            if isinstance(entry.get("html_fallback_urls"), list) and entry.get("html_fallback_urls")
+            else {}
+        ),
     }
 
 

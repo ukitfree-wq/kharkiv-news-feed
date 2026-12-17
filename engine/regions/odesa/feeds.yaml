@@ -5,6 +5,17 @@ feeds:
   - id: pushkinska
     url: https://pushkinska.net/feed/
     enabled: true
+    # Since the site redesign (12.2026) the RSS, WP REST API and sitemaps answer
+    # HTTP 500 ("Database Error"); while that lasts, read these HTML category pages
+    # (newsfeed/html_listing.py). Listing card dates are wrong, so the publish time
+    # comes from the article page. Ignored as soon as the RSS works again.
+    html_fallback_urls:
+      - https://pushkinska.net/odessa/
+      - https://pushkinska.net/polytyka/
+      - https://pushkinska.net/sport/
+      - https://pushkinska.net/raznoe/
+      - https://pushkinska.net/finance/
+      - https://pushkinska.net/kultura-ta-mystecztvo/
     category: Одеса
     name: Пушкінська
 

@@ -167,6 +167,7 @@ def fetch_feeds(
             log.error("failed to fetch feed %s (%s): %s", feed_id, url, exc)
             upsert_feed_meta(conn, url, feed_id=feed_id, last_status=0, last_error=str(exc))
             stats["feeds_failed"] += 1
+            _html_fallback(feed, session, timeout, conn, items, seen_links, stats)
             continue
 
         if resp.status_code == 304:
@@ -178,14 +179,16 @@ def fetch_feeds(
             log.error("feed %s HTTP %s (%s)", feed_id, resp.status_code, url)
             upsert_feed_meta(conn, url, feed_id=feed_id, last_status=resp.status_code, last_error=f"http:{resp.status_code}")
             stats["feeds_failed"] += 1
-            continue
+            if _html_fallback(feed, session, timeout, conn, items, seen_links, stats):
+                continue
 
         parsed = feedparser.parse(resp.content)
         if getattr(parsed, "bozo", False) and not parsed.entries:
             log.error("failed to parse feed %s: %s", feed_id, getattr(parsed, "bozo_exception", ""))
             upsert_feed_meta(conn, url, feed_id=feed_id, last_status=resp.status_code, last_error="parse_error")
             stats["feeds_failed"] += 1
-            continue
+            if _html_fallback(feed, session, timeout, conn, items, seen_links, stats):
+                continue
 
         upsert_feed_meta(
             conn,
@@ -203,6 +206,36 @@ def fetch_feeds(
         stats["items"] += count
 
     return items, stats
+
+
+def _html_fallback(feed, session, timeout, conn, items, seen_links, stats) -> bool:
+    """RSS failed: read the feed's HTML listing pages (html_fallback_urls) instead.
+
+    Returns True when at least one listing page was read (the source counts as ok,
+    even if every listed post was already seen)."""
+    if not feed.get("html_fallback_urls"):
+        return False
+    from newsfeed.html_listing import fetch_html_listing_fallback
+
+    try:
+        read_ok, got = fetch_html_listing_fallback(feed, session, timeout, conn)
+    except Exception as exc:  # noqa: BLE001
+        log.error("html_listing fallback %s failed: %s", feed.get("id"), exc)
+        return False
+    if not read_ok:
+        return False
+    added = 0
+    for it in got:
+        if it["source_url"] in seen_links:
+            continue
+        seen_links.add(it["source_url"])
+        items.append(it)
+        added += 1
+    stats["feeds_failed"] -= 1
+    stats["feeds_ok"] += 1
+    stats["items"] += added
+    log.info("feed %s: RSS failed, HTML listing fallback gave %d new items", feed.get("id"), added)
+    return True
 
 
 def _shared_feed_content(feed, session, conn, shared, timeout, stats) -> bytes | None:
