@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 08:05:21 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 08:09:34 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -94,6 +94,52 @@
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_102.png" medium="image" type="image/png"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_101.png" medium="image" type="image/png"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_103.png" medium="image" type="image/png"/>
+</item>
+<item>
+<title>Терехов заявив про необхідність запуску програми соціального житла для ВПО</title>
+<link>https://sq.com.ua/ukr/novini/17.12.2026/terexov-zayaviv-pro-neobxidnist-zapusku-programi-socialnogo-ta-municipalnogo-zitla-dlya-vpo</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/17.12.2026/terexov-zayaviv-pro-neobxidnist-zapusku-programi-socialnogo-ta-municipalnogo-zitla-dlya-vpo</guid>
+<pubDate>Thu, 17 Dec 2026 07:16:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/17.12.2026/terexov-zayaviv-pro-neobxidnist-zapusku-programi-socialnogo-ta-municipalnogo-zitla-dlya-vpo">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/22/20260722112609-54ab7a46.jpg"/></p>
+<div><p>Мер Харкова та голова Асоціації прифронтових міст та громад Ігор Терехов заявив, що держава має ухвалити стратегію й програму створення фонду соціального та муніципального житла для внутрішньо переміщених осіб.</p>
+<p>За його словами, механізм реалізації такого проєкту є цілком зрозумілим і реалістичним. </p>
+<p>Громади можуть:</p>
+<ul>
+<li>надавати земельні ділянки;</li>
+<li>власним коштом підводити необхідні інженерні комунікації.</li>
+</ul>
+<p>Держава спільно з міжнародними донорами:</p>
+<ul>
+<li>має забезпечити співфінансування будівництва.</li>
+</ul>
+<blockquote>
+<p>«Люди не можуть відкладати своє життя на потім, на «після війни». І сьогодні житло – це головне. Як зробити? Я вважаю, що сьогодні нам потрібно прийняти і стратегію, і програму соціального та муніципального житла. Житла для вимушених переселенців. І це можливо зробити», - заявив мер.</p>
+</blockquote>
+<p><strong>Джерело:</strong> <a href="https://t.me/apmg_ua/2188">Асоціація прифронтових міст та громад</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/22/20260722112609-54ab7a46.jpg"/></p>
+<div><p>Мер Харкова та голова Асоціації прифронтових міст та громад Ігор Терехов заявив, що держава має ухвалити стратегію й програму створення фонду соціального та муніципального житла для внутрішньо переміщених осіб.</p>
+<p>За його словами, механізм реалізації такого проєкту є цілком зрозумілим і реалістичним. </p>
+<p>Громади можуть:</p>
+<ul>
+<li>надавати земельні ділянки;</li>
+<li>власним коштом підводити необхідні інженерні комунікації.</li>
+</ul>
+<p>Держава спільно з міжнародними донорами:</p>
+<ul>
+<li>має забезпечити співфінансування будівництва.</li>
+</ul>
+<blockquote>
+<p>«Люди не можуть відкладати своє життя на потім, на «після війни». І сьогодні житло – це головне. Як зробити? Я вважаю, що сьогодні нам потрібно прийняти і стратегію, і програму соціального та муніципального житла. Житла для вимушених переселенців. І це можливо зробити», - заявив мер.</p>
+</blockquote>
+<p><strong>Джерело:</strong> <a href="https://t.me/apmg_ua/2188">Асоціація прифронтових міст та громад</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/07/22/20260722112609-54ab7a46.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/22/20260722112609-54ab7a46.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/07/22/20260722112609-54ab7a46.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>На Харківщині попрощалися з 29-річним прикордонником, який загинув у Куп’янському районі</title>
