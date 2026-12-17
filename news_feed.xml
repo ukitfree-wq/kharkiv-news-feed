@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 10:34:27 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 10:38:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -830,6 +830,32 @@
 <enclosure url="https://dumka.media/static/img/s/n/snapedit_1776928555389_512x290_1_512x290_2_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/s/n/snapedit_1776928555389_512x290_1_512x290_2_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/s/n/snapedit_1776928555389_512x290_1_512x290_2_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Захворюваність на кашлюк на Харківщині зросла майже в 4 рази: причини</title>
+<link>https://objectiv.tv/uk/objectively/2026/12/16/zahvoryuvanist-na-kashlyuk-na-harkivshhini-zrosla-majzhe-v-4-razi-prichini</link>
+<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/16/zahvoryuvanist-na-kashlyuk-na-harkivshhini-zrosla-majzhe-v-4-razi-prichini</guid>
+<pubDate>Wed, 16 Dec 2026 18:54:58 +0000</pubDate>
+<dc:creator>МГ «Обʼєктив»</dc:creator>
+<source url="https://objectiv.tv/uk/objectively/2026/12/16/zahvoryuvanist-na-kashlyuk-na-harkivshhini-zrosla-majzhe-v-4-razi-prichini">МГ «Обʼєктив»</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg"/></p>
+<div><p><em><span><span>У Харківській області зареєстровано 216 випадків захворювання на кашлюк. Більшість хворих – 207 осіб – діти, повідомила головний державний санітарний лікар області Любов Махота, </span></span><a href="https://kharkivoda.gov.ua/news/138387"><span><span>передає</span></span></a><span><span> пресслужба ХОВА. </span></span></em></p><p><span><span>“Питома вага нещеплених серед хворих склала 30%, з яких майже 70% не щеплені через відмову батьків від щеплень. Серед щеплених майже у 90% хворих були порушені терміни проведення відповідно до Календаря, що, ймовірно, і було однією з причин формування недостатнього імунного захисту”, – зазначила Любов Махота.</span></span></p>
+
+<p>https://www.youtube.com/watch?v=9-sBkp462QM</p>
+
+<p><span><span>Нагадаємо, у Харківській області </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/16/zahvoryuvanist-zrostaye-shho-vidbuvayetsya-z-gripom-ta-grvi-na-harkivshhini/"><span><span>зростає також захворюваність на грип та ГРВІ</span></span></a><span><span>. Темп приросту захворюваності порівняно з попереднім тижнем становив 13,8%.</span></span></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg"/></p>
+<div><p><em><span><span>У Харківській області зареєстровано 216 випадків захворювання на кашлюк. Більшість хворих – 207 осіб – діти, повідомила головний державний санітарний лікар області Любов Махота, </span></span><a href="https://kharkivoda.gov.ua/news/138387"><span><span>передає</span></span></a><span><span> пресслужба ХОВА. </span></span></em></p><p><span><span>“Питома вага нещеплених серед хворих склала 30%, з яких майже 70% не щеплені через відмову батьків від щеплень. Серед щеплених майже у 90% хворих були порушені терміни проведення відповідно до Календаря, що, ймовірно, і було однією з причин формування недостатнього імунного захисту”, – зазначила Любов Махота.</span></span></p>
+
+<p>https://www.youtube.com/watch?v=9-sBkp462QM</p>
+
+<p><span><span>Нагадаємо, у Харківській області </span></span><a href="https://www.objectiv.tv/uk/objectively/2026/12/16/zahvoryuvanist-zrostaye-shho-vidbuvayetsya-z-gripom-ta-grvi-na-harkivshhini/"><span><span>зростає також захворюваність на грип та ГРВІ</span></span></a><span><span>. Темп приросту захворюваності порівняно з попереднім тижнем становив 13,8%.</span></span></p></div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d9e95d0dfbda18bd5765.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
