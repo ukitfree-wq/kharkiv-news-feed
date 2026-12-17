@@ -3314,6 +3314,132 @@ def _is_followup_report(r: dict) -> bool:
     return False
 
 
+
+# ------------------------------------------------------------------ 17.12.2026: aftermath / rescue / utility posts are not strike reports
+# Rubble clearing, deblocking, rescue / search operations, recovery of bodies, footage from the scene.
+_AFTERMATH_TITLE_RE = re.compile(
+    r"з-під\s+завал|з-під\s+ру[їі]н|під\s+завалами|під\s+бетон|під\s+уламк|деблок|врятува\w*|врятован|порятун\w*|рятувальн\w*\s+операц"
+    r"|пошуково-рятувальн|аварійно-рятувальн|рятувальники\s+(?:дістал|знайшл|звільнил|вилучил)|тіл[оа]\s+(?:\w+\s+){0,2}загибл"
+    r"|дістали\s+(?:\w+\s+){0,3}(?:тіло|з-під)|показал\w*\s+(?:кадри|фото|відео)|оприлюднил\w*\s+(?:кадри|фото|відео)"
+    r"|кадри\s+з\s+місця|фоторепортаж|як\s+виглядає\s+місце",
+    re.I,
+)
+# A strike reported as happening (in the title): such a post stays a strike report even if it also mentions rescue.
+_STRIKE_TITLE_RE = re.compile(
+    r"атакува\w*|атакують|(?:завда|завдав|завдали)\w*\s+(?:\w+\s+){0,2}удар|\bудар(?:у|ом|ів|и)?\b|влучи\w*|влучанн\w*|поціли\w*"
+    r"|обстріля(?:в|ли|ла|ло)\b|приліт\w*|прильот\w*|скину\w*|вдари\w*|\bбили\b",
+    re.I,
+)
+# Utility / infrastructure repair summaries (gas, power, water crews).
+_UTILITY_REPAIR_RE = re.compile(
+    r"локалізу\w*\s+(?:\w+\s+){0,2}аварі|аварійн\w*\s+ситуац|аварійник\w*|аварійно-відновлювальн|газовик\w*|газмереж"
+    r"|ремонт\w*\s+(?:\w+\s+){0,2}(?:мереж|труб)|відновлю\w*\s+(?:\w+\s+){0,3}(?:газопостач|електропостач|водопостач|теплопостач)"
+    r"|комунальник\w*\s+(?:\w+\s+){0,2}(?:прибира|лагод|ремонт|відновлю|закрива)|енергетик\w*\s+(?:\w+\s+){0,2}віднов",
+    re.I,
+)
+_UTILITY_FEED_RE = re.compile(r"gas|gaz|naftogaz|oblenergo|vodokanal|teplomerezh|utility", re.I)
+# Not an incident at all: psychological / health features, front-line daily reports, movement warnings.
+_NONINCIDENT_RE = re.compile(
+    r"безсоння|панічн\w*\s+атак|стрес\w*\s+від|до\s+лікаря|психолог\w*\s+(?:\w+\s+){0,2}(?:порад|поясн|розпов)"
+    r"|бойов\w*\s+зіткнен|генштаб|зупинили\s+(?:\w+\s+){0,2}атак\w*\s+(?:росіян|противника|ворога|окупант)"
+    r"|^\s*(?:\w+\s+){0,2}(?:каби|бпла|дрони|шахеди)\s+(?:на|в\s+напрямку|курсом)|курсом\s+на\b",
+    re.I,
+)
+_PREV_PERIOD_RE = re.compile(
+    r"протягом\s+минулої\s+доби|минулої\s+доби|упродовж\s+доби|за\s+минулу\s+добу|за\s+добу|напередодні|\bучора\b|\bвчора\b",
+    re.I,
+)
+_LONG_UNDER_RUBBLE_RE = re.compile(
+    r"(?:\d{1,3}|кілька|понад|більш\s+як|майже|близько|приблизно)\s*(?:\w+\s+){0,2}годин\w*\s+(?:\w+\s+){0,4}?(?:під\s+завал|під\s+бетон|під\s+уламк|під\s+руїн)"
+    r"|(?:під\s+завалами|під\s+бетоном|під\s+уламками)\s+(?:\w+\s+){0,3}?(?:\d{1,3}|понад|більш)\s*(?:\w+\s+){0,2}годин"
+    r"|(?:через|після)\s+(?:\w+\s+){0,2}(?:\d{1,3})\s*годин\w*\s+після\s+(?:обстріл|удар|атак)",
+    re.I,
+)
+_BG_CUT_RE = re.compile(r"нагадаємо|як\s+писав|як\s+раніше|як\s+повідомлялося", re.I)
+
+
+def _main_part(title: str, text: str) -> str:
+    """Title + body without the «Нагадаємо …» background tail."""
+    blob = (title or "") + ". " + " ".join((text or "").split())
+    m = _BG_CUT_RE.search(blob, len(title or "") + 2)
+    return blob[:m.start()] if m else blob
+
+
+def _about_earlier_day(d: dict) -> bool:
+    dt = _item_dt(d)
+    if dt is None:
+        return False
+    loc = dt.astimezone(KYIV)
+    main = _main_part(d.get("title") or "", d.get("content_text") or "").lower()
+    for dm in re.finditer(r"\b(\d{1,2})\s+(" + "|".join(MONTHS_GEN) + r")\b", main):
+        mon = MONTHS_GEN.index(dm.group(2)) + 1
+        day = int(dm.group(1))
+        if mon < loc.month or (mon == loc.month and day < loc.day):
+            return True
+    for dm in re.finditer(r"\b(\d{1,2})\.(\d{2})\.(\d{2,4})\b", main):
+        day, mon = int(dm.group(1)), int(dm.group(2))
+        if 1 <= mon <= 12 and 1 <= day <= 31 and (mon < loc.month or (mon == loc.month and day < loc.day)):
+            return True
+    return bool(_PREV_PERIOD_RE.search(main))
+
+
+def _headline_reports_strike(title: str) -> bool:
+    """«Чотири російські ракети на Харків: з-під завалів врятували людину»: the headline before «:» is the strike."""
+    head = re.split(r"[:–—]", title or "", maxsplit=1)[0]
+    if head == (title or "") or _AFTERMATH_TITLE_RE.search(head):
+        return False
+    return bool(re.search(r"атак\w*|ракет\w*|\bудар\w*|обстріл\w*|бпла|дрон\w*|шахед\w*|каб\w*", head, re.I))
+
+
+def _lead_recap_period(d: dict) -> bool:
+    """A strike-titled post whose lead says it is about the previous day / previous 24 hours."""
+    title = d.get("title") or ""
+    lead = title + " " + " ".join(_sentences(d.get("content_text") or "")[:3])
+    if re.search(r"\bсьогодні\b|\bщойно\b", title, re.I):
+        return False
+    if _PREV_PERIOD_RE.search(lead):
+        return True
+    dt = _item_dt(d)
+    if dt is None:
+        return False
+    loc = dt.astimezone(KYIV)
+    low = lead.lower()
+    for dm in re.finditer(r"\b(\d{1,2})\s+("+ "|".join(MONTHS_GEN) + r")\b", low):
+        mon = MONTHS_GEN.index(dm.group(2)) + 1
+        if mon == loc.month and int(dm.group(1)) == loc.day:
+            return False  # lead dates the event to today
+    for dm in re.finditer(r"\b(\d{1,2})\s+("+ "|".join(MONTHS_GEN) + r")\b", low):
+        mon = MONTHS_GEN.index(dm.group(2)) + 1
+        if mon < loc.month or (mon == loc.month and int(dm.group(1)) < loc.day):
+            return True
+    return False
+
+
+def wave_exclusion_reason(d: dict) -> str:
+    """Why a post must not be a strike report of an attack wave ('' = it may be)."""
+    title = d.get("title") or ""
+    text = d.get("content_text") or ""
+    fid = str(d.get("feed_id") or "")
+    if _NONINCIDENT_RE.search(title):
+        return "nonincident"
+    if _UTILITY_REPAIR_RE.search(title) or (_UTILITY_FEED_RE.search(fid) and _UTILITY_REPAIR_RE.search(text[:400])
+                                            and not _STRIKE_TITLE_RE.search(title)):
+        return "utility_repair"
+    head = title + " " + " ".join(_sentences(text)[:3])
+    if "оперативна інформація" in head.lower() and re.search(r"зіткнен|напрямк|відбит", text, re.I):
+        return "frontline"
+    fresh_title = bool(_STRIKE_TITLE_RE.search(title))
+    if _AFTERMATH_TITLE_RE.search(title) and not fresh_title and not _headline_reports_strike(title):
+        return "aftermath"
+    if not fresh_title and _about_earlier_day(d):
+        return "earlier_day"
+    if fresh_title and _lead_recap_period(d):
+        return "earlier_day"
+    if _LONG_UNDER_RUBBLE_RE.search(title + " " + text) and not fresh_title:
+        return "earlier_strike_rescue"
+    return ""
+
+
 _WAVE_NONINCIDENT_RE = re.compile(r"від\s+самого\s+ранку|з\s+самого\s+ранку|благодійн|допомага\w*\s+харків|матеріальн\w*\s+допомог|гуманітарн|реєстраці\w*\s+мешкан", re.I)
 
 
@@ -3325,6 +3451,8 @@ def wave_pool(local: list[dict], peer: list[dict]) -> list[dict]:
         if not is_wave_incident(d.get("title") or "", d.get("content_text") or "", d.get("extraction_status"), d.get("skip_reason")):
             continue
         if _item_dt(d) is None or is_later_recap(d) or _WAVE_NONINCIDENT_RE.search(d.get("title") or ""):
+            continue
+        if wave_exclusion_reason(d):
             continue
         pool.append(d)
     return pool
