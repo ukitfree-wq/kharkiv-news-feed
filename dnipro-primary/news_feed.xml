@@ -10,10 +10,30 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:19:07 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:23:19 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Підсумок атаки: БпЛА вдарили по Дніпра</title>
+<link>https://ukitfree-wq.github.io/kharkiv-news-feed/wave/dnipro-wave-20261217-0733-6c28f4/summary</link>
+<guid isPermaLink="true">https://ukitfree-wq.github.io/kharkiv-news-feed/wave/dnipro-wave-20261217-0733-6c28f4/summary</guid>
+<pubDate>Thu, 17 Dec 2026 06:21:29 +0000</pubDate>
+<category>extraction:ok</category>
+<category>nf:digest</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/144cca7b3f7a968de699.jpg"/></p><p>17.12.2026 з 07:33 до 08:01 російські війська атакували Дніпро (БпЛА).</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/b473026d8980c941ea74.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e8fc7dd89c483769802e.jpg"/></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/144cca7b3f7a968de699.jpg"/></p><p>17.12.2026 з 07:33 до 08:01 російські війська атакували Дніпро (БпЛА).</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/b473026d8980c941ea74.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e8fc7dd89c483769802e.jpg"/></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/144cca7b3f7a968de699.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/144cca7b3f7a968de699.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/144cca7b3f7a968de699.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/b473026d8980c941ea74.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/e8fc7dd89c483769802e.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>17.12.2026 р. Неспокійна ніч для Марганецької громади</title>
 <link>https://t.me/MN_rada/12893</link>
