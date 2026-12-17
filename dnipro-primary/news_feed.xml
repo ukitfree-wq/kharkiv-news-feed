@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 08:41:55 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 08:46:53 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -127,35 +127,6 @@
 <p>З вірою в наші ЗСУ розпочинаємо новий робочий день. Усі служби продовжують виконувати свої обов'язки, перебувають на робочих місцях та дбають про стабільне функціонування міста.</p>
 <p>Бажаю всім нам тихого та успішного четверга. Бережіть себе та тих, хто поряд! - міський голова Геннадій Боровик.</p>
 <p>Джерело: <a href="https://t.me/MN_rada/12893">Telegram-канал Марганецької міської ради</a></p>]]></content:encoded>
-</item>
-<item>
-<title>Ніч на Нікопольщині минула під ворожими обстрілами</title>
-<link>https://t.me/adm_nikrda/4241</link>
-<guid isPermaLink="true">https://t.me/adm_nikrda/4241</guid>
-<pubDate>Thu, 17 Dec 2026 05:42:30 +0000</pubDate>
-<dc:creator>Telegram-канал Нікопольської районної військової адміністрації</dc:creator>
-<source url="https://t.me/adm_nikrda/4241">Telegram-канал Нікопольської районної військової адміністрації</source>
-<category>Нікопольщина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/166559110e0e464e3d5f.jpg"/></p>
-<p>Ніч на Нікопольщині минула під ворожими обстрілами. Противник завдавав ударів по Нікополю, Марганцю, Покровській, Марганецькій та Мирівській громадах.</p>
-<p>Ворог продовжує тримати під вогнем мирні населені пункти району, створюючи постійну небезпеку для людей. Мешканці змушені жити в умовах, коли загроза може виникнути будь-якої миті.</p>
-<p>Триває обстеження територій, відповідні служби встановлюють наслідки обстрілів.</p>
-<p>Закликаємо мешканців бути уважними та обережними, не наближатися до місць влучань і підозрілих предметів. Водіям слід зважати на безпекову ситуацію на дорогах, за можливості відкласти необов'язкові поїздки. Бережіть себе та своїх близьких!</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/bb89668625de534c94bb.jpg"/></p>
-<p>Джерело: <a href="https://t.me/adm_nikrda/4241">Telegram-канал Нікопольської районної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/166559110e0e464e3d5f.jpg"/></p>
-<p>Ніч на Нікопольщині минула під ворожими обстрілами. Противник завдавав ударів по Нікополю, Марганцю, Покровській, Марганецькій та Мирівській громадах.</p>
-<p>Ворог продовжує тримати під вогнем мирні населені пункти району, створюючи постійну небезпеку для людей. Мешканці змушені жити в умовах, коли загроза може виникнути будь-якої миті.</p>
-<p>Триває обстеження територій, відповідні служби встановлюють наслідки обстрілів.</p>
-<p>Закликаємо мешканців бути уважними та обережними, не наближатися до місць влучань і підозрілих предметів. Водіям слід зважати на безпекову ситуацію на дорогах, за можливості відкласти необов'язкові поїздки. Бережіть себе та своїх близьких!</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/bb89668625de534c94bb.jpg"/></p>
-<p>Джерело: <a href="https://t.me/adm_nikrda/4241">Telegram-канал Нікопольської районної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/166559110e0e464e3d5f.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/166559110e0e464e3d5f.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/166559110e0e464e3d5f.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/bb89668625de534c94bb.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
