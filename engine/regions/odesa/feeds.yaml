@@ -114,3 +114,13 @@ feeds:
     enabled: true
     category: Одеса
     name: Центр публічних розслідувань
+
+  # Added 17.12.2026: Odesa Online (Ukrainian WordPress RSS, 10 items). The page's
+  # machine-readable date is Kyiv time labelled UTC, so the RSS pubDate is used
+  # (sites.py ignore_page_date). Generic PR posts are tagged «Реклама» and carry no
+  # Odesa title keyword, so the keyword and advertorial filters drop them.
+  - id: odessa-online
+    url: https://odessa.online/feed/
+    enabled: true
+    category: Одеса
+    name: Odesa Online

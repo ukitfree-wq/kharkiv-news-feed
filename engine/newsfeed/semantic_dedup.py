@@ -56,6 +56,8 @@ The model is downloaded once from the Hugging Face hub and cached in
 
 from __future__ import annotations
 
+from newsfeed.date_guard import different_dates
+
 import logging
 import math
 import os
@@ -1664,6 +1666,12 @@ class SemanticDeduper:
             for other in self.docs:
                 sc = score_pair(doc, other, self.idf, self.s, story_idf=self.story_idf, title_vec=self.title_vec)
                 if sc["duplicate"] and (best is None or sc["score"] > best[1]["score"]):
+                    if different_dates(
+                        {"title": doc.title, "content_text": doc.text, "published_at": doc.published_at},
+                        {"title": other.title, "content_text": other.text, "published_at": other.published_at},
+                    ):
+                        # Recurring announcement repeated for another date (all feeds).
+                        continue
                     best = (other.key, sc)
         finally:
             self.idf.n -= 1

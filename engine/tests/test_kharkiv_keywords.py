@@ -75,7 +75,7 @@ def test_kharkiv_guards_and_ambiguous_names(kharkiv_kw, title):
 
 def test_odesa_keyword_files_untouched():
     raw = [l.strip() for l in (ODESA / "title_keywords.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert len(raw) == 527
+    assert len(raw) == 539
     guards = (ODESA / "title_guards.txt").read_text(encoding="utf-8")
     assert "Exclusion guards for title keywords (Odesa region)" in guards
 

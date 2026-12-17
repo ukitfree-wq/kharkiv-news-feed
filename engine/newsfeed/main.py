@@ -61,6 +61,7 @@ from newsfeed.rss_fetch import fetch_feeds
 from newsfeed.sites import apply_overrides, item_url_allowed, profile_for
 from newsfeed import polite
 from newsfeed.semantic_dedup import extract_dates
+from newsfeed.date_guard import different_dates
 from newsfeed.feed_html import refresh_ukrinform_item_images
 from newsfeed.lead_image import refresh_feed_leads
 from newsfeed import cross_dedup, require_image
@@ -246,6 +247,8 @@ def _choose_existing_match(item: dict, recent: list[dict], title_th: int, conten
                 continue
             if _late_title_veto(item, other, tnorm, other.get("title_norm") or ""):
                 continue
+            if different_dates(item, other):
+                continue
             return other, "duplicate_title"
     fp = item.get("minhash") or []
     text = item.get("content_text") or ""
@@ -256,6 +259,8 @@ def _choose_existing_match(item: dict, recent: list[dict], title_th: int, conten
             if max(len(other_text), int(other.get("content_len") or 0)) < 200:
                 continue
             if contents_similar(fp, other.get("minhash") or [], content_th):
+                if different_dates(item, other):
+                    continue
                 return other, "duplicate_content"
     return None, ""
 

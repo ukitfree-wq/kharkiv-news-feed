@@ -55,7 +55,7 @@ def test_odesa_extra_declined_forms_match(odesa_kw, title):
 
 def test_user_keywords_all_kept():
     raw = [l.strip() for l in (ODESA / "title_keywords.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert len(raw) == 527
+    assert len(raw) == 539
 
 
 def test_missing_region_config_fails(monkeypatch):

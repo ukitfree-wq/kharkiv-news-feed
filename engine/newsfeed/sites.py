@@ -468,6 +468,20 @@ SITE_PROFILES: dict[str, dict] = {
         "lead_image_selectors": ["article.post-full div.post-image img"],
         "remove": ["div.post-share", "script"],
     },
+    "odessa.online": {
+        # Odesa Online (added 17.12.2026). The article body is div.plain-text; the
+        # featured photo is div.post__img above it. Without this profile the generic
+        # extractor takes breadcrumbs, the date line, the social line («Дізнайтесь
+        # головні новини Одеси першими в Facebook и Telegram») and the tag list.
+        # The page's article:published_time / JSON-LD datePublished carry Kyiv local
+        # time labelled +00:00 (2 h ahead of the real time), so the RSS pubDate is used.
+        "strip_comments": True,
+        "name": "Odesa Online",
+        "selectors": ["div.plain-text"],
+        "lead_image_selectors": ["div.post__img img"],
+        "ignore_page_date": True,
+        "remove": ["script", "ins"],
+    },
     "grad.ua": {
         "strip_comments": True,
         "name": "Новини Град",
