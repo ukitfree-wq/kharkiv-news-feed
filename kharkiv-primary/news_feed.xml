@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:39:43 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:43:51 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -39,6 +39,32 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/52fd00227249c0704a40.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/42b19c539e5e936867b7.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/4b5d0c65b5b0c48e546a.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Локалізували аварії після російських ударів у будинках восьми громад Харківщини</title>
+<link>https://t.me/khgas_naftogaz/2192</link>
+<guid isPermaLink="true">https://t.me/khgas_naftogaz/2192</guid>
+<pubDate>Thu, 17 Dec 2026 06:39:22 +0000</pubDate>
+<dc:creator>Telegram-канал Харківської філії «Газмережі»</dc:creator>
+<source url="https://t.me/khgas_naftogaz/2192">Telegram-канал Харківської філії «Газмережі»</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/0b0b96f8b6f1841714c3.jpg"/></p>
+<p>Лише з початку цього місяця наші фахівці локалізували аварійні ситуації на газових мережах після обстрілів у 30 житлових будинках.</p>
+<p>Найчастіше на ліквідацію наслідків обстрілів у оселях людей виїжджали аварійники у Ізюмській громаді. У будинках Золочевської громади газовики виконали ремонт пошкоджених снарядами труб без відключення опалювальних приладів в домівках.</p>
+<p>Продовжуємо працювати та намагаємося оперативно підключати газу там, де це технічно можливо.</p>
+<p>Facebook /Cайт (kh.grmu.com.ua)</p>
+<p>Джерело: <a href="https://t.me/khgas_naftogaz/2192">Telegram-канал Харківської філії «Газмережі»</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/0b0b96f8b6f1841714c3.jpg"/></p>
+<p>Лише з початку цього місяця наші фахівці локалізували аварійні ситуації на газових мережах після обстрілів у 30 житлових будинках.</p>
+<p>Найчастіше на ліквідацію наслідків обстрілів у оселях людей виїжджали аварійники у Ізюмській громаді. У будинках Золочевської громади газовики виконали ремонт пошкоджених снарядами труб без відключення опалювальних приладів в домівках.</p>
+<p>Продовжуємо працювати та намагаємося оперативно підключати газу там, де це технічно можливо.</p>
+<p>Facebook /Cайт (kh.grmu.com.ua)</p>
+<p>Джерело: <a href="https://t.me/khgas_naftogaz/2192">Telegram-канал Харківської філії «Газмережі»</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/0b0b96f8b6f1841714c3.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/0b0b96f8b6f1841714c3.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/0b0b96f8b6f1841714c3.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Сьогодні, 17 грудня 2026 року, орієнтовно о 01:00 ворог завдав удару по м.Ізюм , застосувавши 2 реактивних ударних БПЛА</title>
