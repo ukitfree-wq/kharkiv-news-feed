@@ -112,6 +112,17 @@ jobs:
           FP_DEST: fp/kharkiv.json
         run: engine/ci/publish.sh
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py news_feed.xml
   # Kharkiv PRIMARY sources: official public Telegram channels (t.me/s previews),
   # kharkiv-primary/news_feed.xml, state branch `state-kharkiv-primary`. Runs first;
   # the Kharkiv media job waits for it (cross-feed dedup, see above).
@@ -181,6 +192,17 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py kharkiv-primary/news_feed.xml
   # Odesa PRIMARY sources: official public Telegram channels (t.me/s previews),
   # odesa-primary/news_feed.xml, state branch `state-odesa-primary`. Runs first;
   # the Odesa media job waits for it (cross-feed dedup, see above).
@@ -250,6 +272,17 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py odesa-primary/news_feed.xml
   # Odesa media feed. Starts after the Odesa primary-sources job (even if that one
   # failed) so its cross-feed dedup sees the primary feed's fingerprints from this very
   # run (fp/odesa-primary.json on main); see engine/newsfeed/cross_dedup.py.
@@ -334,6 +367,17 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py odesa/news_feed.xml
   update-dnipro-primary:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -401,6 +445,17 @@ jobs:
         run: engine/ci/publish.sh
 
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py dnipro-primary/news_feed.xml
   # Dnipro media feed. Starts after the Dnipro primary-sources job (even if that one failed).
   update-dnipro:
     needs: update-dnipro-primary
@@ -479,6 +534,17 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py dnipro/news_feed.xml
   # Lviv city + Lviv oblast. No Suspilne source here (owner's decision, 01.12.2026),
   # so this job does not restore the shared source cache.
   update-lviv:
@@ -541,6 +607,17 @@ jobs:
           SQUASH: '0'
         run: engine/ci/publish.sh
 
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py lviv/news_feed.xml
   update-world:
     # paused until 1bpost launch, re-enable by removing this
     # (code, state branch `state-world` and world/news_feed.xml are kept as they are)
@@ -604,3 +681,15 @@ jobs:
           IMG_DEST: world/img
           SQUASH: '0'
         run: engine/ci/publish.sh
+
+
+      # Mirror the published feed to the owner's hosting (kostopilnews.com/feedon/).
+      # GitHub Pages stays the backup, so a hosting/FTP problem never fails this job.
+      - name: Upload feed to hosting (FTP)
+        continue-on-error: true
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py world/news_feed.xml

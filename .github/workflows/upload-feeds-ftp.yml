@@ -1,0 +1,30 @@
+name: Upload feeds to hosting
+
+# Manually mirrors all 8 published news_feed.xml files (plus feedon/.htaccess)
+# from main to the owner's hosting https://kostopilnews.com/feedon/ over FTP(S).
+# The regular per-feed upload runs inside "Update feed" after each publish.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Upload all feeds
+        env:
+          FEEDS_FTP_HOST: ${{ secrets.FEEDS_FTP_HOST }}
+          FEEDS_FTP_USER: ${{ secrets.FEEDS_FTP_USER }}
+          FEEDS_FTP_PASS: ${{ secrets.FEEDS_FTP_PASS }}
+          FEEDS_FTP_REMOTE_DIR: ${{ secrets.FEEDS_FTP_REMOTE_DIR }}
+        run: python engine/ci/upload_feed_ftp.py --all --htaccess

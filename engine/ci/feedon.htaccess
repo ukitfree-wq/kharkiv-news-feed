@@ -1,0 +1,18 @@
+# kostopilnews.com/feedon/ - mirror of the news RSS feeds (uploaded from GitHub Actions).
+# Never cache the XML feeds: WordPress must always get the latest version.
+<IfModule mod_headers.c>
+  <FilesMatch "\.xml$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+<IfModule LiteSpeed>
+  CacheDisable public /
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/rss+xml "access"
+  ExpiresByType application/xml "access"
+  ExpiresByType text/xml "access"
+</IfModule>
