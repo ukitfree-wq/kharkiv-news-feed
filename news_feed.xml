@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 08:09:34 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 08:14:26 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -947,34 +947,6 @@
 <enclosure url="https://nakypilo.ua/wp-content/uploads/2026/12/2.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://nakypilo.ua/wp-content/uploads/2026/12/2.jpg"/>
 <media:content url="https://nakypilo.ua/wp-content/uploads/2026/12/2.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Армія РФ вчергове атакувала Салтівський район Харкова: постраждало немовля</title>
-<link>https://dumka.media/ukr/war/1797431485-armiya-rf-vchergove-atakuvala-saltivskiy-rayon-harkova-postrazhdalo-nemovlya</link>
-<guid isPermaLink="true">https://dumka.media/ukr/war/1797431485-armiya-rf-vchergove-atakuvala-saltivskiy-rayon-harkova-postrazhdalo-nemovlya</guid>
-<pubDate>Wed, 16 Dec 2026 14:31:23 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/war/1797431485-armiya-rf-vchergove-atakuvala-saltivskiy-rayon-harkova-postrazhdalo-nemovlya">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/i/m/images_44_512x290.jpg"/></p>
-<div>
-<p>Внаслідок чергового обстрілу Салтівського району Харкова постраждало чотиримісячне немовля.</p>
-<p>Про це повідомив мер Харкова Ігор Терехов, передає "Думка".</p>
-<p>За даними Терехова, сьогодні, 16 грудня, в Салтівському районі зафіксований червговий ворожий удар. Пошкоджено торгівельний павільйон.</p>
-<p>Повідомлялося, що постраждала одна людина. А згодом стало відомо, що це чотиримісячне немовля.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/i/m/images_44_512x290.jpg"/></p>
-<div>
-<p>Внаслідок чергового обстрілу Салтівського району Харкова постраждало чотиримісячне немовля.</p>
-<p>Про це повідомив мер Харкова Ігор Терехов, передає "Думка".</p>
-<p>За даними Терехова, сьогодні, 16 грудня, в Салтівському районі зафіксований червговий ворожий удар. Пошкоджено торгівельний павільйон.</p>
-<p>Повідомлялося, що постраждала одна людина. А згодом стало відомо, що це чотиримісячне немовля.</p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/i/m/images_44_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/i/m/images_44_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/i/m/images_44_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
