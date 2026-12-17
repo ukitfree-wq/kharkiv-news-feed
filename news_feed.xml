@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Thu, 17 Dec 2026 07:32:21 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 07:36:50 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -895,52 +895,6 @@
 <enclosure url="https://dumka.media/static/img/i/m/images_44_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/i/m/images_44_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/i/m/images_44_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Харкові змінять маршрути п’яти тролейбусів: як курсуватиме транспорт 17 грудня</title>
-<link>https://dumka.media/ukr/suspilstvo/1797431248-u-harkovi-zminyat-marshruti-p-yati-troleybusiv-17-grudnya</link>
-<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797431248-u-harkovi-zminyat-marshruti-p-yati-troleybusiv-17-grudnya</guid>
-<pubDate>Wed, 16 Dec 2026 14:27:27 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/suspilstvo/1797431248-u-harkovi-zminyat-marshruti-p-yati-troleybusiv-17-grudnya">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/p/h/photo_2026_12_16_16_19_10_512x290.jpg"/></p>
-<div>
-<p>У четвер, 17 грудня, у Харкові тимчасово змінять рух тролейбусів через ремонт контактної мережі на проспекті Льва Ландау.</p>
-<p>Про це повідомили у Харківській міській раді, передає "Думка".</p>
-<p>За даними міськради, рух тролейбусів без достатнього запасу автономного ходу на пр. Льва Ландау, від пр. Ювілейного до пр. Героїв Харкова, буде припинений з 10:00 до 15:00 17 грудня.<br/><br/>
-Як повідомили в Департаменті будівництва та шляхового господарства, це повʼязано з ремонтом контактної мережі.<br/><br/>
-У цей час тролейбуси курсуватимуть так:</p>
-<ul>
-<li>№19: частина тролейбусів за основним маршрутом (за рахунок автономного ходу), решта - від вул. Одеської до ст. м. "Турбоатом" (через пр. Байрона та пр. Льва Ландау);</li>
-<li>№31: від Північної Салтівки до ст. м. "Академіка Барабашова" (через вул. Гвардійців-Широнінців і пр. Ювілейний);</li>
-<li>№35 (частина 1): від Північної Салтівки до ст. м. "Академіка Барабашова" (через вул. Гвардійців-Широнінців і пр. Ювілейний);</li>
-<li>№35 (частина 2): від вул. Одеської до ст. м. "Турбоатом" (через пр. Байрона та пр. Льва Ландау);</li>
-<li>№57: за маршрутом тролейбуса №13 (від парку "Зустріч" до ст. м. "Захисників України");</li>
-<li>№20: не курсує.</li>
-</ul>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/p/h/photo_2026_12_16_16_19_10_512x290.jpg"/></p>
-<div>
-<p>У четвер, 17 грудня, у Харкові тимчасово змінять рух тролейбусів через ремонт контактної мережі на проспекті Льва Ландау.</p>
-<p>Про це повідомили у Харківській міській раді, передає "Думка".</p>
-<p>За даними міськради, рух тролейбусів без достатнього запасу автономного ходу на пр. Льва Ландау, від пр. Ювілейного до пр. Героїв Харкова, буде припинений з 10:00 до 15:00 17 грудня.<br/><br/>
-Як повідомили в Департаменті будівництва та шляхового господарства, це повʼязано з ремонтом контактної мережі.<br/><br/>
-У цей час тролейбуси курсуватимуть так:</p>
-<ul>
-<li>№19: частина тролейбусів за основним маршрутом (за рахунок автономного ходу), решта - від вул. Одеської до ст. м. "Турбоатом" (через пр. Байрона та пр. Льва Ландау);</li>
-<li>№31: від Північної Салтівки до ст. м. "Академіка Барабашова" (через вул. Гвардійців-Широнінців і пр. Ювілейний);</li>
-<li>№35 (частина 1): від Північної Салтівки до ст. м. "Академіка Барабашова" (через вул. Гвардійців-Широнінців і пр. Ювілейний);</li>
-<li>№35 (частина 2): від вул. Одеської до ст. м. "Турбоатом" (через пр. Байрона та пр. Льва Ландау);</li>
-<li>№57: за маршрутом тролейбуса №13 (від парку "Зустріч" до ст. м. "Захисників України");</li>
-<li>№20: не курсує.</li>
-</ul>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/p/h/photo_2026_12_16_16_19_10_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/p/h/photo_2026_12_16_16_19_10_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/p/h/photo_2026_12_16_16_19_10_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
