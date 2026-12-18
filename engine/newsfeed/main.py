@@ -1247,6 +1247,14 @@ def main(argv: list[str] | None = None) -> int:
             expired_pending,
         )
 
+    # AI regionality gate: after a prompt change, items it dropped earlier get one re-check.
+    try:
+        from newsfeed import ai_region_check as _airc_restore
+
+        _airc_restore.restore_recheckable(conn, cfg.get("region_id"))
+    except Exception as exc:  # never stop the feed
+        log.error("ai region restore failed: %s", exc)
+
     def _candidates() -> list[dict]:
         found = [dict(r) for r in feed_candidates(
             conn,
@@ -1279,6 +1287,15 @@ def main(argv: list[str] | None = None) -> int:
         generic = backfill_generic_topics(conn, _candidates())
         if generic:
             stats["generic_topic"] = generic
+
+    # Live «головне за день» chronicles from websites: the title always names the region, but the
+    # sections inside may be general news (18.12.2026 Kharkiv: «СОУ добивають Кримський міст»).
+    if (cfg.get("region_id") or "") not in ("world", "lviv"):
+        from newsfeed.digest_sections import backfill_digest_sections
+
+        digest_cut = backfill_digest_sections(conn, _candidates(), cfg.get("region_id"))
+        if digest_cut:
+            stats["digest_non_local"] = digest_cut
 
     # Minimum source-body length (output.min_body_chars) and follow-up updates of an event that is
     # already in the feed (newsfeed/min_length.py, newsfeed/update_followup.py). Regional feeds
@@ -1387,6 +1404,45 @@ def main(argv: list[str] | None = None) -> int:
                 stats["mirror_reposter_dropped"] = len(_mirror)
         except Exception as exc:  # never stop the feed
             log.error("mirror source preference failed: %s", exc)
+    # Held daily-cap items are restored above and may be released hours after they were
+    # checked as new items: re-run dedup (incl. semantic / cross-feed) for them against
+    # stories published meanwhile, before they can reach volume control (held_dedup.py).
+    if str(cfg.get("region_id") or "").lower() in _vc.KH_REGIONS:
+        try:
+            from newsfeed import held_dedup as _hd
+
+            _held_now = _hd.held_rows(conn)
+            if _held_now:
+                _held_sem = semantic
+                if _held_sem is None and sem_cfg.get("enabled"):
+                    try:
+                        from newsfeed.semantic_dedup import SemanticDeduper
+                        from newsfeed.store import semantic_reference, semantic_story_corpus
+
+                        _ref_rows, _idf_rows = semantic_reference(
+                            conn,
+                            lookback_hours=float(sem_cfg.get("lookback_hours") or 48),
+                            idf_days=lookback_days,
+                        )
+                        _ref_rows = [r for r in _ref_rows if not cross_dedup.is_recap_row(r)]
+                        _held_sem = SemanticDeduper(sem_cfg, ROOT)
+                        _story_rows = (semantic_story_corpus(conn, idf_days=lookback_days)
+                                       if sem_cfg.get("topic_enabled") else None)
+                        _held_sem.load_reference(_ref_rows, _idf_rows, _story_rows)
+                        for _peer in peers:
+                            _held_sem.add(_peer)
+                    except Exception as exc:
+                        log.warning("held re-check: semantic dedup unavailable: %s", exc)
+                        _held_sem = None
+                _held_recent = [_row_as_item(r) for r in recent_for_dedup(conn, lookback_days)
+                                if not cross_dedup.is_recap_row(r)]
+                _held_recent.extend(p for p in peers if not cross_dedup.is_recap_title(p.get("title") or ""))
+                _n_held_dup = _hd.recheck_held(conn, _held_recent, _held_sem, _choose_existing_match,
+                                              title_th, content_th, _row_as_item)
+                if _n_held_dup:
+                    stats["held_recheck_duplicates"] = _n_held_dup
+        except Exception as exc:  # never stop the feed
+            log.error("held re-check failed: %s", exc)
     rows = _candidates()
     # Stories stored before attachment scanning: scan the ones in the feed once.
     for _ in range(3):
@@ -1551,6 +1607,17 @@ def main(argv: list[str] | None = None) -> int:
         stats.update(_aw_stats)
     except Exception as exc:  # never stop the feed
         log.error("attack wave / chronicle failed: %s", exc)
+
+    # AI regionality gate (newsfeed/ai_region_check.py): Kharkiv / Odesa / Dnipro feeds only.
+    # Classifies each stored item about to be published once (SQLite-cached), drops general
+    # national / international news as not_news:ai_non_regional. Fail-open on errors.
+    try:
+        from newsfeed import ai_region_check as _airc
+
+        rows, _airc_stats = _airc.apply_ai_region_check(conn, rows, cfg.get("region_id"))
+        stats.update(_airc_stats)
+    except Exception as exc:  # never stop the feed
+        log.error("ai region check failed: %s", exc)
 
     stats["feed_items"] = len(rows)
     stats["feed_ok"] = sum(1 for r in rows if r["extraction_status"] == "ok")

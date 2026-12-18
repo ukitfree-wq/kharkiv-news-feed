@@ -204,21 +204,23 @@ def test_chronicle_timezone_empty_day_idempotent_per_region(tmp_path):
         "tg-synegubov", kyiv(23, 30, day=15))  # yesterday in Kyiv
     add(c, 3, "Ворог атакував БпЛА Холодногірський район Харкова", "Ворог атакував БпЛА Холодногірський район. Постраждала людина.",
         "tg-synegubov", kyiv(20, 30))  # after 20:00
+    add(c, 4, "Ворог атакував БпЛА Немишлянський район Харкова", "Ворог атакував БпЛА Немишлянський район Харкова. Пошкоджено будинок.",
+        "tg-synegubov", kyiv(15, 10))  # second same-day strike (chronicle needs >= 2)
     pool = aw.load_local(c, kyiv(0, 0, day=15))
     assert aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(19, 59)) is None
     a = aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(20, 0))
     b = aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(23, 0))
     assert a and b and a["canonical_url"] == b["canonical_url"] and a["content_html"] == b["content_html"]
-    assert a["title"] == "Обстріли Харківщини 16 грудня: хроніка дня"
+    assert a["title"] == "Головне за день у Харкові 16 грудня: обстріли Харківщини"
     assert "Київський" in a["content_html"] and "Салтівський" not in a["content_html"]
     assert "Холодногірський" not in a["content_html"]
     assert a["published_at"].startswith("2026-12-16T18:00")
     after_midnight = aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(1, 0, day=17))
     assert after_midnight and after_midnight["canonical_url"] == a["canonical_url"]
     assert aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(2, 30, day=17)) is None
-    for region, word in (("odesa-primary", "Одещини"), ("dnipro-primary", "Дніпропетровщини")):
+    for region, city, word in (("odesa-primary", "в Одесі", "Одещини"), ("dnipro-primary", "у Дніпрі", "Дніпропетровщини")):
         it = aw.chronicle_item(region, aw.FAMILIES[region], pool, kyiv(20, 0))
-        assert it["title"] == f"Обстріли {word} 16 грудня: хроніка дня"
+        assert it["title"] == f"Головне за день {city} 16 грудня: обстріли {word}"
     empty = db(tmp_path, "e")
     assert aw.chronicle_item("kharkiv-primary", "kharkiv", aw.load_local(empty, kyiv(0, 0)), kyiv(20, 0)) is None
 
@@ -228,6 +230,8 @@ def test_chronicle_dedups_mirror_channels(tmp_path):
     t = "Внаслідок удару ворожого БпЛА в Київському районі постраждали двоє людей"
     for i, f in enumerate(["tg-synegubov", "tg-kharkivoda", "tg-kupiansk-rva"]):
         add(c, i + 1, t, t + ". Медики надають необхідну допомогу.", f, kyiv(11, 48 + i))
+    add(c, 9, "Ворог атакував БпЛА Салтівський район Харкова", "Ворог атакував БпЛА Салтівський район Харкова. Пошкоджено будинок.",
+        "tg-synegubov", kyiv(15, 10))
     it = aw.chronicle_item("kharkiv-primary", "kharkiv", aw.load_local(c, kyiv(0, 0)), kyiv(20, 0))
     assert it["content_html"].count("постраждали двоє людей") == 1
 
@@ -253,7 +257,8 @@ def _long_wave(extra_last_title, extra_last_text):
     for i, m in enumerate([0, 10, 20, 60, 90, 115]):
         d = base + timedelta(minutes=m)
         t = "Ворог атакував ракетами Київський район Харкова"
-        items.append({"key": f"L{i}", "title": t, "content_text": t + ". Постраждали двоє людей.", "published_at": d.isoformat(),
+        items.append({"key": f"L{i}", "title": t, "content_text": t + ". Постраждали двоє людей. Уламки ракети пошкодили житловий будинок і припарковані автомобілі. "
+                      "На місці працюють рятувальники ДСНС, медики та комунальні служби. Людей із пошкодженого під'їзду тимчасово розмістили у пункті обігріву. Комунальники вже розпочали розбір завалів і закривають вибиті вікна плівкою.", "published_at": d.isoformat(),
                       "feed_id": "tg-terekhov", "_first_dt": d,
                       "_members": [{"key": f"L{i}", "title": t, "published_at": d.isoformat(), "feed_id": "tg-terekhov"}]})
     for j, m in enumerate([135, 145, 150]):
@@ -369,7 +374,8 @@ def test_freeze_guard_reuses_published_summary_text(tmp_path):
     fresh = aw.summaries_for("kharkiv", "kharkiv-primary", [wave], now)
     assert len(fresh) == 1
     link = fresh[0]["canonical_url"]
-    frozen_body = "<p>Раніше опублікований текст підсумку, який уже забрав плагін.</p>"
+    frozen_body = ("<p>Раніше опублікований текст підсумку, який уже забрав плагін. " * 8 + "</p><p>"
+                   + "Другий абзац раніше опублікованого підсумку з подробицями удару. " * 6 + "</p>")
     d = tmp_path / "kharkiv-primary"
     d.mkdir()
     (d / "news_feed.xml").write_text(

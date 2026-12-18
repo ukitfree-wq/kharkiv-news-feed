@@ -364,7 +364,8 @@ def backfill_generic_topics(conn, rows) -> int:
                   or origin_only_reason(title, text)
                   or national_results_reason(title, text)
                   or national_decision_reason(title, text)
-                  or mental_health_psa_reason(title, text))
+                  or mental_health_psa_reason(title, text)
+                  or national_non_local_reason(title, text, html=(r["content_html"] if "content_html" in keys else "") or ""))
         if not reason:
             continue
         update_article(conn, int(r["id"]), {"extraction_status": "not_news", "skip_reason": reason})
@@ -633,3 +634,121 @@ def mental_health_psa_reason(title: str, text: str, region_id: str | None = None
     if off and re.search(rf"(?<!\w)(?:{off})", body, _I):
         return ""
     return "not_news:mental_health_psa"
+
+
+# ---------------------------------------------------------------------------
+# National government / ministry decisions with no local angle (17.12.2026).
+# t.me/kharkivoda/33894 «Уряд удосконалив порядок бронювання військовозобов'язаних»
+# (Kharkiv primary) is a national Cabinet decision reposted by the Kharkiv OVA; the
+# older national_decision rule missed it because «удосконалив» is not a decision verb
+# and it only reads the title. Dropped (not_news:national_non_local) in the Kharkiv,
+# Odesa and Dnipro PRIMARY feeds when the post is about a national authority
+# (government, parliament, president, a ministry, Дія) or links a national
+# ministry domain, and neither the title nor the body names a place / institution /
+# official of the feed's region (only the «Джерело:» footer is ignored; a trailing
+# local administration signature such as «Балаклійська міська військова адміністрація» counts). Air-raid alerts, strikes and local emergencies are never
+# touched. Lviv and world are exempt; the media feeds keep their title keyword filter.
+# ---------------------------------------------------------------------------
+NATIONAL_NON_LOCAL_FAMILIES = {"kharkiv", "odesa", "dnipro"}
+
+_NNL_AUTHORITY_RE = re.compile(
+    r"(?<!\w)(?:уряд(?:у|ом|і|ові)?|кабмін\w*|кабінет\w*\s+міністрів|кму|"
+    r"верховн\w*\s+рад\w*|парламент\w*|президент\w*|зеленськ\w*|"
+    r"міністерств\w*|міністр\w*|мінекономік\w*|мінекономрозвитк\w*|моз|мон|мінсоц\w*|мінветеранів|"
+    r"мінфін\w*|мін['’ʼ`]?юст\w*|мінцифр\w*|міненерго|міноборони|мінрозвитк\w*|мвс|рнабо|рнбо|"
+    r"держ(?:авн\w*\s+)?служб\w*\s+\w+\s+україни"
+    # National agencies syndicated by regional police / DSNS / SBU / prosecutor sites and
+    # channels (17.12.2026: od.npu.gov.ua reposted the Lviv meeting of the Головне слідче
+    # управління Нацполіції, «У Нацполіції визначили пріоритети…»).
+    r"|нацполіці\w*|національн\w*\s+поліці\w*|головн\w*\s+слідч\w*\s+управлінн\w*"
+    r"|дснс\s+україни|державн\w*\s+служб\w*\s+(?:україни\s+)?з\s+надзвичайн\w*\s+ситуац\w*"
+    r"|(?:офіс\w*\s+)?генеральн\w*\s+прокурор\w*|офіс\w*\s+генпрокурор\w*"
+    r"|служб\w*\s+безпеки\s+україни|сбу)(?!\w)"
+    r"|(?<!\w)(?:портал\w*|застосун\w*|застосунок|додат(?:ок|ку)|сервіс\w*|у|на|через|в)\s+[«\"]?дія(?!\w)"
+    r"|(?<!\w)дія\s*[.\n]"
+    r"|\b(?:me|kmu|moz|mon|rada|president|msp|mva|thedigital|diia|mvs|mod|minjust|mof|minvet|mil)\.gov\.ua\b",
+    _I | re.MULTILINE,
+)
+_NNL_DOMAIN_RE = re.compile(
+    r"\b(?:me|kmu|moz|mon|rada|president|msp|mva|thedigital|diia|mvs|mod|minjust|mof|minvet)\.gov\.ua\b", _I)
+
+# Urgent alerts / strikes / emergencies: never dropped by this rule.
+_NNL_EMERGENCY_RE = re.compile(
+    r"повітрян\w*\s+тривог|відбій\s+тривог|\bвідбій\b|загроз\w*\s+(?:застосуванн|удару|ракетн|балістичн|авіа|каб|бпла|шахед)|"
+    r"рух\s+(?:ворожих\s+)?(?:бпла|ракет|шахед)|в\s+укриття|укритт\w*|вибух\w*|влучан\w*|приліт\w*|прильот\w*|"
+    r"обстріл\w*|артобстріл|шахед\w*|\bбпла\b|\bкаб(?:и|ів|ами)?\b|ракетн\w*\s+(?:удар|небезпек|атак)\w*|"
+    r"балістик\w*|атак\w*\s+(?:ворог|рф|росі)|ворож\w*\s+(?:атак|удар|дрон)\w*|"
+    r"надзвичайн\w*\s+ситуац|евакуац\w*|рятувальник\w*\s+(?:працю|ліквід)\w*",
+    _I,
+)
+
+_NNL_SOURCE_LINE_RE = re.compile(r"(?:^|\s)джерело\s*:.*$", _I | re.MULTILINE)
+
+_NNL_LOCAL_OFFICIALS = {
+    "kharkiv": r"синєгубов\w*|терехов\w*|гололобов\w*",
+    "odesa": r"кіпер\w*|лисак\w*",
+    "dnipro": r"ганж\w*|філатов\w*|вілкул\w*|лукашук\w*",
+}
+# Locative / genitive forms of oblast places that the keyword lists spell differently
+# (the Kharkiv list has «Золочові», posts write «у Золочеві»).
+_NNL_LOCAL_EXTRA = {
+    "kharkiv": r"золочев\w*|золочів\w*",
+    # Odesa primary channels of hromadas missing from the 539-word Odesa list:
+    # «Таїрівської громади» / «Таїровської», «Маяківській громаді», «с. Маяки».
+    "odesa": r"таїр(?:ов|ів)\w*|маяківськ\w*|маяк(?:и|ах|ами|ам)?",
+    "dnipro": r"",
+}
+
+
+def _nnl_strip_footer(text: str) -> str:
+    # Only the «Джерело: …» attribution is ignored: a trailing organisation signature such as
+    # «Балаклійська міська військова адміністрація» marks a local administration's own notice
+    # (balakleyamer/42138, the hromada registry outage) and counts as a local signal.
+    return _NNL_SOURCE_LINE_RE.sub(" ", text or "")
+
+
+def national_non_local_reason(title: str, text: str, region_id: str | None = None,
+                             html: str = "") -> str:
+    """'' to keep, else 'not_news:national_non_local'."""
+    from newsfeed.region_scope import has_own_signal
+
+    cfg_path = os.environ.get("NEWSFEED_CONFIG", "").replace("\\", "/").lower()
+    if "regions/lviv/" in cfg_path or "regions/world/" in cfg_path:
+        return ""
+    rid = (region_id or _region_id() or "").lower()
+    # Primary feeds only (kharkiv-primary, odesa-primary, dnipro-primary).
+    if "primary" not in rid and "primary" not in cfg_path:
+        return ""
+    fam = region_family(rid)
+    if fam not in NATIONAL_NON_LOCAL_FAMILIES:
+        return ""
+    title = title or ""
+    body = _nnl_strip_footer(text or "")
+    full = f"{title}\n{body}"
+    links = " ".join(re.findall(r"href=[\"']([^\"']+)", html or ""))
+    national = bool(_NNL_AUTHORITY_RE.search(full) or _NNL_DOMAIN_RE.search(full)
+                    or _NNL_DOMAIN_RE.search(links) or _NNL_DOMAIN_RE.search(text or ""))
+    # An event explicitly set in another oblast / big city («у Львові», «на Волині») in the
+    # title or lead, on any primary source (web / RSS included), with no local signal.
+    other_place = False
+    if not national:
+        from newsfeed.region_scope import _located_in_other
+
+        other_place = bool(_located_in_other(fam).search(f"{title}\n{lead_of(title, body)}"))
+    if not national and not other_place:
+        return ""
+    if _NNL_EMERGENCY_RE.search(title) or OPSUMMARY_RE.search(title):
+        return ""
+    # Alerts often have no title of their own: check the first lines of the body.
+    if _NNL_EMERGENCY_RE.search(body[:200]) and re.search(
+            r"тривог|укритт|вибух|загроз|увага|\bвідбій", body[:200], _I):
+        return ""
+    if has_own_signal(full, rid) or has_region_signal(title, body, rid):
+        return ""
+    off = _NNL_LOCAL_OFFICIALS.get(fam)
+    if off and re.search(rf"(?<!\w)(?:{off})", full, _I):
+        return ""
+    extra = _NNL_LOCAL_EXTRA.get(fam)
+    if extra and re.search(rf"(?<!\w)(?:{extra})", full, _I):
+        return ""
+    return "not_news:national_non_local"

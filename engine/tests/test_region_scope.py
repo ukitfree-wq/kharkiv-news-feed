@@ -235,3 +235,52 @@ def test_berehova_street_is_not_berehove(kharkiv_primary):
 
 def test_lviv_stryi_is_own_region_for_lviv(monkeypatch):
     assert rs.other_regions_named("у Стрию", "lviv") == []
+
+
+# --- Kyiv's «Подільський районний суд» is not Odesa-oblast Подільськ (pgo_gov_ua/41738, 18.12.2026) ---
+ODESA_PGO_RE = ("одес|одещин|ізмаїл|білгород-дністров|чорноморськ(?:у|ом|а)?(?!\\w)|(?<!\\w)рені(?!\\w)|подільськ|"
+                "южн\\w*\\s+(?:міськ|громад)|татарбунар|роздільнян|арциз|вилков|бессараб|овідіопол|біляївк|"
+                "лиманськ\\w*\\s+(?:громад|район)")
+VIENNA_TITLE = "Вбивство українця у Відні: розслідування завершено, справу скеровано до суду"
+VIENNA_TEXT = VIENNA_TITLE + "\n" + (
+    "Прокурори Офісу Генерального прокурора 14 грудня скерували до суду обвинувальний акт стосовно двох громадян "
+    "України, яких обвинувачують у вбивстві 21-річного українця у столиці Австрії з особливою жорстокістю та "
+    "заволодінні його майном і криптовалютними активами.\n"
+    "У підземному паркінгу одного з готелів Відня вони напали на чоловіка та, застосовуючи насильство, змусили "
+    "його переказати криптовалюту.\n"
+    "Обидва обвинувачені перебувають під вартою.\n"
+    "Справу розглядатиме Подільський районний суд міста Києва.")
+
+
+def test_kyiv_podilskyi_court_is_not_odesa_signal(odesa_primary):
+    assert not rs.national_scope_ok(VIENNA_TITLE, VIENNA_TEXT, ODESA_PGO_RE)
+    assert pf.primary_skip_reason(VIENNA_TITLE, VIENNA_TEXT, 4, ODESA_PGO_RE) == "off_region"
+    assert not rs.has_own_signal(VIENNA_TITLE + "\n" + VIENNA_TEXT)
+
+
+LOCAL_PODILSK = [
+    "У Подільську відкрили нову школу",
+    "Подільський міськрайонний суд Одеської області виніс вирок",
+    "Поліцейські відправили на лаву підсудних жителя Подільського району за побиття донечки",
+    "У Подільському районі рятувальники витягнули шкільний автобус",
+]
+
+
+LOCAL_PODILSK_BODIES = [
+    "Місцеві депутати підтримали проєкт.",
+    "Суддю притягнули до дисциплінарної відповідальності.",
+    "Справу розглядатиме Подільський міськрайонний суд.",
+    "Автобус відбуксирували.",
+]
+
+
+@pytest.mark.parametrize("title,body", list(zip(LOCAL_PODILSK, LOCAL_PODILSK_BODIES)))
+def test_odesa_podilsk_still_passes_national_filter(odesa_primary, title, body):
+    assert rs.national_scope_ok(title, title + "\n" + body, ODESA_PGO_RE)
+    assert pf.primary_skip_reason(title, title + "\n" + body, 1, ODESA_PGO_RE) != "off_region"
+
+
+def test_kyiv_court_plus_real_odesa_mention_kept(odesa_primary):
+    title = "Жителя Одеси обвинувачують у шахрайстві"
+    text = title + "\nСправу розглядатиме Подільський районний суд міста Києва."
+    assert rs.national_scope_ok(title, text, ODESA_PGO_RE)
