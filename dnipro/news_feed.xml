@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 18 Dec 2026 22:07:48 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 22:16:59 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -390,22 +390,6 @@
 <enclosure url="https://dnipro.tv/wp-content/uploads/2026/12/3-2.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dnipro.tv/wp-content/uploads/2026/12/3-2.jpg"/>
 <media:content url="https://dnipro.tv/wp-content/uploads/2026/12/3-2.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Дитинство, війна і надія: у Дніпрі відзначили переможців конкурсу «Собори наших душ»</title>
-<link>https://nashemisto.dp.ua/2026/12/18/dytynstvo-viina-i-nadiia-u-dnipri-vidznachyly-peremozhtsiv-konkursu-sobory-nashykh-dush</link>
-<guid isPermaLink="true">https://nashemisto.dp.ua/2026/12/18/dytynstvo-viina-i-nadiia-u-dnipri-vidznachyly-peremozhtsiv-konkursu-sobory-nashykh-dush</guid>
-<pubDate>Fri, 18 Dec 2026 18:30:00 +0000</pubDate>
-<dc:creator>Наше Місто</dc:creator>
-<source url="https://nashemisto.dp.ua/2026/12/18/dytynstvo-viina-i-nadiia-u-dnipri-vidznachyly-peremozhtsiv-konkursu-sobory-nashykh-dush">Наше Місто</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>low</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e0ebf46a708ddc1f7c4e.jpg"/></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e0ebf46a708ddc1f7c4e.jpg"/></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e0ebf46a708ddc1f7c4e.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e0ebf46a708ddc1f7c4e.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/e0ebf46a708ddc1f7c4e.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Смертельна ДТП у Кам’янському районі: легковик із працівниками ТЦК врізався у військову вантажівку, є загиблий</title>
