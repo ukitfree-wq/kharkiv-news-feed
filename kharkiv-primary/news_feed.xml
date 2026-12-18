@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 18 Dec 2026 23:04:20 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 23:09:13 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -43,6 +43,26 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/84707d56575715fc2e5c.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/da52690f712f9c3bfaaa.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/535c1f64436fe338ab04.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>За уточненою інформацією нашого Ситуаційного центру, влучання зафіксовано в Немишлянському та Київському районах Харкова</title>
+<link>https://t.me/ihor_terekhov/5228</link>
+<guid isPermaLink="true">https://t.me/ihor_terekhov/5228</guid>
+<pubDate>Fri, 18 Dec 2026 23:05:59 +0000</pubDate>
+<dc:creator>Telegram-канал міського голови Харкова Ігоря Терехова</dc:creator>
+<source url="https://t.me/ihor_terekhov/5228">Telegram-канал міського голови Харкова Ігоря Терехова</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<category>без фото</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p>За уточненою інформацією нашого Ситуаційного центру, влучання зафіксовано в Немишлянському та Київському районах Харкова.</p>
+<p>У Немишлянському районі ворожий безпілотник впав у дворі багатоповерхових житлових будинків, на території дитячо-спортивного майданчика. У прилеглих будинках пошкоджено скління вікон.</p>
+<p>У Київському районі влучання сталося на території недобудови.</p>
+<p>Джерело: <a href="https://t.me/ihor_terekhov/5228">Telegram-канал міського голови Харкова Ігоря Терехова</a></p>]]></description>
+<content:encoded><![CDATA[<p>За уточненою інформацією нашого Ситуаційного центру, влучання зафіксовано в Немишлянському та Київському районах Харкова.</p>
+<p>У Немишлянському районі ворожий безпілотник впав у дворі багатоповерхових житлових будинків, на території дитячо-спортивного майданчика. У прилеглих будинках пошкоджено скління вікон.</p>
+<p>У Київському районі влучання сталося на території недобудови.</p>
+<p>Джерело: <a href="https://t.me/ihor_terekhov/5228">Telegram-канал міського голови Харкова Ігоря Терехова</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
