@@ -10,10 +10,36 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 09:29:37 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 09:35:25 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Аварія в Київському районі: енергетики поступово повертають одеситам світло</title>
+<link>https://odessa.online/avariya-v-kiyivskomu-rajoni-energetiki-postupovo-povertayut-odesitam-svitlo</link>
+<guid isPermaLink="true">https://odessa.online/avariya-v-kiyivskomu-rajoni-energetiki-postupovo-povertayut-odesitam-svitlo</guid>
+<pubDate>Sat, 19 Dec 2026 09:03:30 +0000</pubDate>
+<dc:creator>Новини Одеси - Odesa Online</dc:creator>
+<source url="https://odessa.online/avariya-v-kiyivskomu-rajoni-energetiki-postupovo-povertayut-odesitam-svitlo">Новини Одеси - Odesa Online</source>
+<category>Одеса</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-19_10-51-02.jpg"/></p>
+<div>
+<p>Енергетики продовжують ліквідовувати наслідки аварії, яка сталася минулої ночі, 18 грудня, на енергетичному об’єкті у Київському районі.</p>
+<p>Як повідомили у ДТЕК «Одеські електромережі», за ніч фахівцям вдалося заживити майже 40 тисяч родин.</p>
+<p>Пошкодження складні, тому ремонт ще триває. У компанії зазначили, що світло в домівки мешканців повертатимуть поступово.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-19_10-51-02.jpg"/></p>
+<div>
+<p>Енергетики продовжують ліквідовувати наслідки аварії, яка сталася минулої ночі, 18 грудня, на енергетичному об’єкті у Київському районі.</p>
+<p>Як повідомили у ДТЕК «Одеські електромережі», за ніч фахівцям вдалося заживити майже 40 тисяч родин.</p>
+<p>Пошкодження складні, тому ремонт ще триває. У компанії зазначили, що світло в домівки мешканців повертатимуть поступово.</p>
+</div>]]></content:encoded>
+<enclosure url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-19_10-51-02.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-19_10-51-02.jpg"/>
+<media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-19_10-51-02.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Одесу треба показувати світу не лише через новини про російські обстріли</title>
 <link>https://intent.press/news/culture/2026/odesu-treba-pokazuvati-svitu-ne-lishe-cherez-novini-pro-rosiiski-obstrili</link>
