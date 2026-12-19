@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 14:20:06 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 14:24:09 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1559,36 +1559,6 @@
 <enclosure url="https://cdn.intent.press/cache/6b/58/6b58de10d3f039127dec44fca0d8ae48.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://cdn.intent.press/cache/6b/58/6b58de10d3f039127dec44fca0d8ae48.jpg"/>
 <media:content url="https://cdn.intent.press/cache/6b/58/6b58de10d3f039127dec44fca0d8ae48.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Відносно тепло та сухо: якою буде погода в Одесі та області 19 грудня</title>
-<link>https://odessa.online/vidnosno-teplo-ta-suho-yakoyu-bude-pogoda-v-odesi-ta-oblasti-19-grudnya</link>
-<guid isPermaLink="true">https://odessa.online/vidnosno-teplo-ta-suho-yakoyu-bude-pogoda-v-odesi-ta-oblasti-19-grudnya</guid>
-<pubDate>Fri, 18 Dec 2026 18:09:30 +0000</pubDate>
-<dc:creator>Новини Одеси - Odesa Online</dc:creator>
-<source url="https://odessa.online/vidnosno-teplo-ta-suho-yakoyu-bude-pogoda-v-odesi-ta-oblasti-19-grudnya">Новини Одеси - Odesa Online</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/249877.jpg"/></p>
-<div>
-<p>У суботу, 19 грудня, в Одесі та області очікується хмарна погода з проясненнями.</p>
-<p>Про це повідомили у Гідрометцентрі Чорного та Азовського морів.</p>
-<p>В Одесі опадів не прогнозують. Вітер південний, 9–14 м/с. Температура повітря вночі становитиме 4–6°С тепла, вдень — 8–10°С тепла.</p>
-<p>В Одеській області без істотних опадів, вночі та вранці місцями туман. Вітер південний, 9–14 м/с. Температура вночі — 1–6°С тепла, вдень — 7–12°С тепла.</p>
-<p>На автошляхах області вночі та вранці місцями очікується туман, видимість — 200–500 метрів.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/249877.jpg"/></p>
-<div>
-<p>У суботу, 19 грудня, в Одесі та області очікується хмарна погода з проясненнями.</p>
-<p>Про це повідомили у Гідрометцентрі Чорного та Азовського морів.</p>
-<p>В Одесі опадів не прогнозують. Вітер південний, 9–14 м/с. Температура повітря вночі становитиме 4–6°С тепла, вдень — 8–10°С тепла.</p>
-<p>В Одеській області без істотних опадів, вночі та вранці місцями туман. Вітер південний, 9–14 м/с. Температура вночі — 1–6°С тепла, вдень — 7–12°С тепла.</p>
-<p>На автошляхах області вночі та вранці місцями очікується туман, видимість — 200–500 метрів.</p>
-</div>]]></content:encoded>
-<enclosure url="https://odessa.online/wp-content/uploads/2026/12/249877.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://odessa.online/wp-content/uploads/2026/12/249877.jpg"/>
-<media:content url="https://odessa.online/wp-content/uploads/2026/12/249877.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
