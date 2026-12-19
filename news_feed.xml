@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 11:43:49 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 11:48:49 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -29,6 +29,40 @@
 <enclosure url="https://mykharkov.info/wp-content/uploads/2026/12/1-53.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://mykharkov.info/wp-content/uploads/2026/12/1-53.webp"/>
 <media:content url="https://mykharkov.info/wp-content/uploads/2026/12/1-53.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+<title>Удень 19 грудня дрон РФ вдарив по Київському району Харкова, постраждала 12-річна дівчинка</title>
+<link>https://sq.com.ua/ukr/novini/19.12.2026/uden-19-grudnya-dron-rf-vdariv-po-kiyivskomu-raionu-xarkova-postrazdala-12-ricna-divcinka</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/19.12.2026/uden-19-grudnya-dron-rf-vdariv-po-kiyivskomu-raionu-xarkova-postrazdala-12-ricna-divcinka</guid>
+<pubDate>Sat, 19 Dec 2026 11:35:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/19.12.2026/uden-19-grudnya-dron-rf-vdariv-po-kiyivskomu-raionu-xarkova-postrazdala-12-ricna-divcinka">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/04/20260704102802-f48a85ce.jpg"/></p>
+<div><p><strong>Вдень 19 грудня російські війська завдали удару безпілотником по Київському району Харкова. За уточненими даними, внаслідок атаки постраждала дитина.</strong></p>
+<h2>Наслідки удару</h2>
+<ul>
+<li>о 12:51 зафіксовано влучання ворожого БПЛА на територію приватного домоволодіння;</li>
+<li>на місці удару виникла пожежа;</li>
+<li>о 13:16 з'явилася інформація про постраждалу дитину;</li>
+<li>за уточненими даними, 12-річна дівчинка зазнала гострої реакції на стрес.</li>
+</ul>
+<p><strong>Джерело</strong>: <a href="https://t.me/ihor_terekhov">Харківська міська рада</a>, <a href="https://t.me/synegubov">Харківська ОВА</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/04/20260704102802-f48a85ce.jpg"/></p>
+<div><p><strong>Вдень 19 грудня російські війська завдали удару безпілотником по Київському району Харкова. За уточненими даними, внаслідок атаки постраждала дитина.</strong></p>
+<h2>Наслідки удару</h2>
+<ul>
+<li>о 12:51 зафіксовано влучання ворожого БПЛА на територію приватного домоволодіння;</li>
+<li>на місці удару виникла пожежа;</li>
+<li>о 13:16 з'явилася інформація про постраждалу дитину;</li>
+<li>за уточненими даними, 12-річна дівчинка зазнала гострої реакції на стрес.</li>
+</ul>
+<p><strong>Джерело</strong>: <a href="https://t.me/ihor_terekhov">Харківська міська рада</a>, <a href="https://t.me/synegubov">Харківська ОВА</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/07/04/20260704102802-f48a85ce.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/04/20260704102802-f48a85ce.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/07/04/20260704102802-f48a85ce.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>На харківські дороги виділили 530 млн грн: куди витратять кошти</title>
@@ -925,88 +959,6 @@
 <media:thumbnail url="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/image_129.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Укрзалізниця змінила маршрути приміських поїздів на Харківщині: перелік рейсів</title>
-<link>https://dumka.media/ukr/suspilstvo/1797608867-ukrzaliznitsya-zminila-marshruti-primiskih-poyizdiv-na-harkivshchini-perelik-reysiv</link>
-<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797608867-ukrzaliznitsya-zminila-marshruti-primiskih-poyizdiv-na-harkivshchini-perelik-reysiv</guid>
-<pubDate>Fri, 18 Dec 2026 15:47:45 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/suspilstvo/1797608867-ukrzaliznitsya-zminila-marshruti-primiskih-poyizdiv-na-harkivshchini-perelik-reysiv">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/t/h/thumb_newsdocument_564x376_4058_12_512x290.jpg"/></p>
-<div>
-<p>Укрзалізниця змінила маршрути приміських поїздів із Харкова до Берестина.</p>
-<p>Про це повідомила Укрзалізниця, передає "Думка".</p>
-<p>За даними УЗ, через відсутність напруги в контактній мережі з 18 до 21 грудня змінюється рух кількох приміських поїздів на напрямку Харків – Берестин.</p>
-<p><strong>18, 19 та 20 грудня </strong>зміненим маршрутом курсуватимуть:</p>
-<ul>
-<li>
-<p>№6693 Ордівка – Берестин (замість Харків-Пасажирський – Берестин);</p>
-</li>
-<li>
-<p>№6694 Берестин – Ордівка (замість Берестин – Харків-Пасажирський).</p>
-</li>
-</ul>
-<p>У ці дні тимчасово не курсуватиме поїзд №6697 Харків-Пасажирський – Берестин. Альтернатива на ділянці Харків – Мерефа поїзд №6529 Харків-Пасажирський – Біляївка</p>
-<p><strong>19, 20 та 21 грудня </strong>обмежать маршрути ще двох поїздів:</p>
-<ul>
-<li>
-<p>№6684 Берестин – Ордівка (замість Берестин – Харків-Пасажирський). На ділянці Мерефа – Харків альтернативою буде поїзд №6508 Біляївка – Харків-Пасажирський;</p>
-</li>
-<li>
-<p>№6687 Ордівка – Берестин (замість Харків-Пасажирський – Берестин). Альтернатива на ділянці Харків – Мерефа поїзд №6513 Харків-Пасажирський - Златопіль</p>
-</li>
-</ul>
-<p>Крім того, тимчасово не курсуватимуть:</p>
-<ul>
-<li>
-<p>№6683 Мерефа – Берестин;</p>
-</li>
-<li>
-<p>№6686 Берестин – Харків-Пасажирський.</p>
-</li>
-</ul>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/t/h/thumb_newsdocument_564x376_4058_12_512x290.jpg"/></p>
-<div>
-<p>Укрзалізниця змінила маршрути приміських поїздів із Харкова до Берестина.</p>
-<p>Про це повідомила Укрзалізниця, передає "Думка".</p>
-<p>За даними УЗ, через відсутність напруги в контактній мережі з 18 до 21 грудня змінюється рух кількох приміських поїздів на напрямку Харків – Берестин.</p>
-<p><strong>18, 19 та 20 грудня </strong>зміненим маршрутом курсуватимуть:</p>
-<ul>
-<li>
-<p>№6693 Ордівка – Берестин (замість Харків-Пасажирський – Берестин);</p>
-</li>
-<li>
-<p>№6694 Берестин – Ордівка (замість Берестин – Харків-Пасажирський).</p>
-</li>
-</ul>
-<p>У ці дні тимчасово не курсуватиме поїзд №6697 Харків-Пасажирський – Берестин. Альтернатива на ділянці Харків – Мерефа поїзд №6529 Харків-Пасажирський – Біляївка</p>
-<p><strong>19, 20 та 21 грудня </strong>обмежать маршрути ще двох поїздів:</p>
-<ul>
-<li>
-<p>№6684 Берестин – Ордівка (замість Берестин – Харків-Пасажирський). На ділянці Мерефа – Харків альтернативою буде поїзд №6508 Біляївка – Харків-Пасажирський;</p>
-</li>
-<li>
-<p>№6687 Ордівка – Берестин (замість Харків-Пасажирський – Берестин). Альтернатива на ділянці Харків – Мерефа поїзд №6513 Харків-Пасажирський - Златопіль</p>
-</li>
-</ul>
-<p>Крім того, тимчасово не курсуватимуть:</p>
-<ul>
-<li>
-<p>№6683 Мерефа – Берестин;</p>
-</li>
-<li>
-<p>№6686 Берестин – Харків-Пасажирський.</p>
-</li>
-</ul>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/t/h/thumb_newsdocument_564x376_4058_12_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/t/h/thumb_newsdocument_564x376_4058_12_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/t/h/thumb_newsdocument_564x376_4058_12_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
