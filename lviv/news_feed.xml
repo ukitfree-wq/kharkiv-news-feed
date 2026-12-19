@@ -10,10 +10,54 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 13:44:46 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 13:50:12 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Відбій повітряної тривоги на Львівщині: Золочівський, Шептицький райони</title>
+<link>https://dailylviv.com/news/nadzvychayna-sytuatsiya/vidbiy-povitryanoyi-tryvohy-na-lvivshchyni-zolochivskyy-sheptytskyy-rayony-201644</link>
+<guid isPermaLink="true">https://dailylviv.com/news/nadzvychayna-sytuatsiya/vidbiy-povitryanoyi-tryvohy-na-lvivshchyni-zolochivskyy-sheptytskyy-rayony-201644</guid>
+<pubDate>Sat, 19 Dec 2026 13:44:08 +0000</pubDate>
+<dc:creator>DailyLviv.com</dc:creator>
+<source url="https://dailylviv.com/news/nadzvychayna-sytuatsiya/vidbiy-povitryanoyi-tryvohy-na-lvivshchyni-zolochivskyy-sheptytskyy-rayony-201644">DailyLviv.com</source>
+<category>Львів</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/03a35cccceb1fabce874.png"/></p><p>
+            У зазначених районах Львівщини скасовано сигнал повітряної тривоги.
+        </p>
+<div>
+<figure><figcaption><span>Фото: alerts.in.ua</span></figcaption></figure>
+</div>
+<div>
+<p>Про це повідомили у <a href="https://t.me/dczloda/4305">департаменті з питань цивільного захисту Львівської ОВА</a>, пише <a href="https://dailylviv.com/news">DailyLviv.com</a>.</p><p>«Золочівський, Шептицький райони! Відбій повітряної тривоги!» — йдеться в повідомленні.</p><p>Сигнал повітряної тривоги у зазначених районах скасовано.</p><p>Стежте за актуальною ситуацією на <a href="https://dailylviv.com/карта_повітряних_тривог">карті повітряних тривог</a>.</p>
+</div>
+<p>
+            Джерело:
+                            <a href="https://t.me/dczloda/4305">
+                    Департамент з питань цивільного захисту Львівської ОВА
+                </a>
+</p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/03a35cccceb1fabce874.png"/></p><p>
+            У зазначених районах Львівщини скасовано сигнал повітряної тривоги.
+        </p>
+<div>
+<figure><figcaption><span>Фото: alerts.in.ua</span></figcaption></figure>
+</div>
+<div>
+<p>Про це повідомили у <a href="https://t.me/dczloda/4305">департаменті з питань цивільного захисту Львівської ОВА</a>, пише <a href="https://dailylviv.com/news">DailyLviv.com</a>.</p><p>«Золочівський, Шептицький райони! Відбій повітряної тривоги!» — йдеться в повідомленні.</p><p>Сигнал повітряної тривоги у зазначених районах скасовано.</p><p>Стежте за актуальною ситуацією на <a href="https://dailylviv.com/карта_повітряних_тривог">карті повітряних тривог</a>.</p>
+</div>
+<p>
+            Джерело:
+                            <a href="https://t.me/dczloda/4305">
+                    Департамент з питань цивільного захисту Львівської ОВА
+                </a>
+</p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/03a35cccceb1fabce874.png" type="image/png" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/03a35cccceb1fabce874.png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/03a35cccceb1fabce874.png" medium="image" type="image/png"/>
+</item>
 <item>
 <title>Тривога на Львівщині: загроза ударних БпЛА</title>
 <link>https://tvoemisto.tv/uk/news/15390-tryvoha-na-lvivshchyni-zahroza-udarnykh-bpla</link>
@@ -1391,38 +1435,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/fcb3335fb36ea7756af3.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/fcb3335fb36ea7756af3.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/fcb3335fb36ea7756af3.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На оновлення мереж і споруд Львівводоканалу затвердили 902,7 млн грн</title>
-<link>https://dailylviv.com/news/vlada/na-onovlennya-merezh-i-sporud-lvivvodokanalu-zatverdyly-902-7-mln-hrn-201595</link>
-<guid isPermaLink="true">https://dailylviv.com/news/vlada/na-onovlennya-merezh-i-sporud-lvivvodokanalu-zatverdyly-902-7-mln-hrn-201595</guid>
-<pubDate>Fri, 18 Dec 2026 16:08:32 +0000</pubDate>
-<dc:creator>DailyLviv.com</dc:creator>
-<source url="https://dailylviv.com/news/vlada/na-onovlennya-merezh-i-sporud-lvivvodokanalu-zatverdyly-902-7-mln-hrn-201595">DailyLviv.com</source>
-<category>Львів</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/9be3fea31a1b4f9bb46c.jpg"/></p><p>
-            Інвестиційна програма на 2027 рік також передбачає встановлення резервного живлення на обʼєктах підприємства.
-        </p>
-<div>
-<figure><figcaption><span>Фото: Львівська міська рада</span></figcaption></figure>
-</div>
-<div>
-<p>Виконавчий комітет Львівської міської ради затвердив інвестиційну програму «Львівводоканалу» на 2027 рік обсягом 902,7 млн грн. Кошти планують спрямувати на оновлення мереж і модернізацію споруд. Про це повідомляє <a href="https://t.me/lviv_adm/52078">пресслужба Львівської міської ради</a>, інформує <a href="https://dailylviv.com/novyny">DailyLviv.com</a>.</p><p>Програма передбачає реконструкцію водогонів «Винники — Кривчиці» та «Будзень ІІ — Будзень ІІІ». Також планують реконструювати аварійні колектори у Брюховичах і на ділянці від вулиці Джорджа Вашингтона до парку «Погулянка».</p><p>На обʼєктах водоканалу встановлюватимуть сонячні електростанції, системи накопичення енергії та резервного живлення. Крім того, передбачили оновлення насосного обладнання, систем очищення води, засобів контролю витоків і аварійної техніки.</p><p>У «Львівводоканалі» пояснили, що збільшення інвестицій має допомогти швидше ліквідовувати аварії та запобігати їм. Програма також спрямована на зменшення втрат води та підвищення енергетичної стійкості підприємства.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/9be3fea31a1b4f9bb46c.jpg"/></p><p>
-            Інвестиційна програма на 2027 рік також передбачає встановлення резервного живлення на обʼєктах підприємства.
-        </p>
-<div>
-<figure><figcaption><span>Фото: Львівська міська рада</span></figcaption></figure>
-</div>
-<div>
-<p>Виконавчий комітет Львівської міської ради затвердив інвестиційну програму «Львівводоканалу» на 2027 рік обсягом 902,7 млн грн. Кошти планують спрямувати на оновлення мереж і модернізацію споруд. Про це повідомляє <a href="https://t.me/lviv_adm/52078">пресслужба Львівської міської ради</a>, інформує <a href="https://dailylviv.com/novyny">DailyLviv.com</a>.</p><p>Програма передбачає реконструкцію водогонів «Винники — Кривчиці» та «Будзень ІІ — Будзень ІІІ». Також планують реконструювати аварійні колектори у Брюховичах і на ділянці від вулиці Джорджа Вашингтона до парку «Погулянка».</p><p>На обʼєктах водоканалу встановлюватимуть сонячні електростанції, системи накопичення енергії та резервного живлення. Крім того, передбачили оновлення насосного обладнання, систем очищення води, засобів контролю витоків і аварійної техніки.</p><p>У «Львівводоканалі» пояснили, що збільшення інвестицій має допомогти швидше ліквідовувати аварії та запобігати їм. Програма також спрямована на зменшення втрат води та підвищення енергетичної стійкості підприємства.</p>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/9be3fea31a1b4f9bb46c.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/9be3fea31a1b4f9bb46c.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/9be3fea31a1b4f9bb46c.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
