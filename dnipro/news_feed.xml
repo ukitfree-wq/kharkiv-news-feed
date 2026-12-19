@@ -10,10 +10,50 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 10:12:09 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 10:17:42 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Дніпрі на Західному шляху обмежили рух: як їздить громадський транспорт 19 грудня</title>
+<link>https://dnepr.info/uk/news/u-dnipri-na-zahidnomu-shlyahu-obmezhili-ruh-yak-jizdit-gromadskiy-transport-19-grudnya</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/u-dnipri-na-zahidnomu-shlyahu-obmezhili-ruh-yak-jizdit-gromadskiy-transport-19-grudnya</guid>
+<pubDate>Sat, 19 Dec 2026 09:52:59 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/u-dnipri-na-zahidnomu-shlyahu-obmezhili-ruh-yak-jizdit-gromadskiy-transport-19-grudnya">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/19/f4beced3-802b-4182-a498-42f3ca7bac73.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-na-zahidnomu-shlyahu-obmezhili-ruh-yak-jizdit-gromadskiy-transport-19-grudnya">
+
+<p>У Дніпрі 19 грудня змінили рух громадського транспорту через будівництво водоводу. Транспорт не їздить вулицею Західний шлях на ділянці від перехрестя з вулицею Посполитою до перехрестя з вулицею Коксохімічною.</p>
+<h2>Як їздить тролейбус і трамвай</h2>
+<p><strong>Тролейбус №4</strong> тимчасово має іншу кінцеву зупинку: він їде до зупинки «Лікарня № 2» без заїзду до станції метро «Металургів».</p>
+<p>На <strong>трамвайному</strong> <strong>маршруті №14</strong> «ж/м Західний - пл. Вокзальна» збільшили кількість трамваїв.</p>
+<h2>Як об'їжджають автобуси</h2>
+<p><strong>Автобус №86</strong> їде за такою схемою: вул. Посполита - просп. Свободи - вул. Академіка Белелюбського - вул. Павлова - вул. Щепкіна - вул. 128-ї Бригади Тероборони, далі за маршрутом.</p>
+<p><strong>Автобус №141</strong> курсує так: просп. Свободи - вул. Академіка Белелюбського - вул. Павлова - вул. Щепкіна - вул. 128-ї Бригади Тероборони, далі за маршрутом.</p>
+<p><strong>Автобуси №156 та №156А</strong>  їдуть так: просп. Свободи - вул. Академіка Белелюбського - вул. Павлова - вул. Щепкіна - просп. Сергія Нігояна - просп. Івана Мазепи, далі за маршрутом.</p>
+<h2>Що з іншими маршрутами</h2>
+<p>Усі інші маршрути громадського транспорту працюють у звичному режимі за розкладом вихідного дня.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/19/f4beced3-802b-4182-a498-42f3ca7bac73.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-na-zahidnomu-shlyahu-obmezhili-ruh-yak-jizdit-gromadskiy-transport-19-grudnya">
+
+<p>У Дніпрі 19 грудня змінили рух громадського транспорту через будівництво водоводу. Транспорт не їздить вулицею Західний шлях на ділянці від перехрестя з вулицею Посполитою до перехрестя з вулицею Коксохімічною.</p>
+<h2>Як їздить тролейбус і трамвай</h2>
+<p><strong>Тролейбус №4</strong> тимчасово має іншу кінцеву зупинку: він їде до зупинки «Лікарня № 2» без заїзду до станції метро «Металургів».</p>
+<p>На <strong>трамвайному</strong> <strong>маршруті №14</strong> «ж/м Західний - пл. Вокзальна» збільшили кількість трамваїв.</p>
+<h2>Як об'їжджають автобуси</h2>
+<p><strong>Автобус №86</strong> їде за такою схемою: вул. Посполита - просп. Свободи - вул. Академіка Белелюбського - вул. Павлова - вул. Щепкіна - вул. 128-ї Бригади Тероборони, далі за маршрутом.</p>
+<p><strong>Автобус №141</strong> курсує так: просп. Свободи - вул. Академіка Белелюбського - вул. Павлова - вул. Щепкіна - вул. 128-ї Бригади Тероборони, далі за маршрутом.</p>
+<p><strong>Автобуси №156 та №156А</strong>  їдуть так: просп. Свободи - вул. Академіка Белелюбського - вул. Павлова - вул. Щепкіна - просп. Сергія Нігояна - просп. Івана Мазепи, далі за маршрутом.</p>
+<h2>Що з іншими маршрутами</h2>
+<p>Усі інші маршрути громадського транспорту працюють у звичному режимі за розкладом вихідного дня.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/19/f4beced3-802b-4182-a498-42f3ca7bac73.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/19/f4beced3-802b-4182-a498-42f3ca7bac73.jpg"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2026/12/19/f4beced3-802b-4182-a498-42f3ca7bac73.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Робота з бронюванням у Кам’янському: які вакансії відкриті та скільки платять</title>
 <link>https://kamenskoe.city/news/view/robota-z-bronyuvannyam-u-kamyanskomu-yaki-vakansii-vidkriti-ta-skilki-platyat</link>
