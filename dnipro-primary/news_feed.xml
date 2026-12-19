@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 10:09:56 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 10:15:00 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -137,40 +137,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4074588cedc0645c4920.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4074588cedc0645c4920.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4074588cedc0645c4920.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Шестеро людей постраждали внаслідок ворожих обстрілів на Дніпропетровщині — прокурори фіксують наслідки</title>
-<link>https://t.me/dnipr_gp_gov_ua/10717</link>
-<guid isPermaLink="true">https://t.me/dnipr_gp_gov_ua/10717</guid>
-<pubDate>Sat, 19 Dec 2026 07:12:37 +0000</pubDate>
-<dc:creator>Telegram-канал Дніпропетровської обласної прокуратури</dc:creator>
-<source url="https://t.me/dnipr_gp_gov_ua/10717">Telegram-канал Дніпропетровської обласної прокуратури</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/38cc3814da28b2fe4e82.jpg"/></p>
-<p>У ніч на 19 грудня 2026 року військові рф атакували м. Дніпро із застосуванням безпілотників.</p>
-<p>Постраждали четверо людей, серед них двоє дітей: 17-річний хлопець та 8-річна дівчинка.</p>
-<p>Пошкоджено нежитлове приміщення, заклад освіти, багатоповерховий житловий будинок та магазин.</p>
-<p>У Дніпровському районі пошкоджено вантажні автомобілі.</p>
-<p>На Синельниківщині внаслідок ворожої атаки поранення отримали двоє людей. Пошкоджено домоволодіння.</p>
-<p>На Нікопольщині пошкоджено житлові будинки та автомобіль.</p>
-<p>Прокурори фіксують наслідки чергових воєнних злочинів рф.</p>
-<p>За процесуального керівництва Дніпропетровської обласної прокуратури розпочато кримінальні провадження за фактами вчинення воєнних злочинів (ст. 438 КК України).</p>
-<p>Джерело: <a href="https://t.me/dnipr_gp_gov_ua/10717">Telegram-канал Дніпропетровської обласної прокуратури</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/38cc3814da28b2fe4e82.jpg"/></p>
-<p>У ніч на 19 грудня 2026 року військові рф атакували м. Дніпро із застосуванням безпілотників.</p>
-<p>Постраждали четверо людей, серед них двоє дітей: 17-річний хлопець та 8-річна дівчинка.</p>
-<p>Пошкоджено нежитлове приміщення, заклад освіти, багатоповерховий житловий будинок та магазин.</p>
-<p>У Дніпровському районі пошкоджено вантажні автомобілі.</p>
-<p>На Синельниківщині внаслідок ворожої атаки поранення отримали двоє людей. Пошкоджено домоволодіння.</p>
-<p>На Нікопольщині пошкоджено житлові будинки та автомобіль.</p>
-<p>Прокурори фіксують наслідки чергових воєнних злочинів рф.</p>
-<p>За процесуального керівництва Дніпропетровської обласної прокуратури розпочато кримінальні провадження за фактами вчинення воєнних злочинів (ст. 438 КК України).</p>
-<p>Джерело: <a href="https://t.me/dnipr_gp_gov_ua/10717">Telegram-канал Дніпропетровської обласної прокуратури</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/38cc3814da28b2fe4e82.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/38cc3814da28b2fe4e82.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/38cc3814da28b2fe4e82.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
