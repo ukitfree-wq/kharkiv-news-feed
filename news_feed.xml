@@ -10,10 +10,52 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 14:12:15 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 14:16:49 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Харківській області потяги відстають від графіків руху більш як на годину</title>
+<link>https://dumka.media/ukr/suspilstvo/1797689628-u-harkivskiy-oblasti-potyagi-vidstayut-vid-grafikiv-ruhu-bilsh-yak-na-godinu</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797689628-u-harkivskiy-oblasti-potyagi-vidstayut-vid-grafikiv-ruhu-bilsh-yak-na-godinu</guid>
+<pubDate>Sat, 19 Dec 2026 14:13:48 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1797689628-u-harkivskiy-oblasti-potyagi-vidstayut-vid-grafikiv-ruhu-bilsh-yak-na-godinu">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il4_zima_5_512x290.jpg"/></p>
+<div>
+<p>Сьогодні, 19 грудня, на Харківщині до двох годин затримуються поїзди.</p>
+<p>Про це повідомила Укрзалізниця, передає "Думка”.</p>
+<p>За інформацією компанії-перевізника, затримуються наступні маршрути: ⠀</p>
+<ul>
+<li>
+<strong>6513</strong> Харків-Пас. Златопіль затримка <strong>2 год 5 хв</strong>
+</li>
+<li>
+<strong>6606</strong> Гракове Харків-Пас. затримка <strong>1 год 2 хв</strong> з ст. Основа</li>
+</ul>
+<p>В УЗ нагадали, що в разі підвищеної небезпеки поїзд буде зупинено. Тому пасажирів закликають дотримуватися правил евакуації та негайно прямувати до найближчого укриття або відійти на безпечну відстань від залізничної інфраструктури - на понад 200 метрів. Якщо поїзд затримується через "Повітряну тривогу", не очікуйте на його прибуття на платформі, а перебувайте в безпечному місці. Адже рух поїзда буде відновлений лише після завершення повітряної загрози.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il4_zima_5_512x290.jpg"/></p>
+<div>
+<p>Сьогодні, 19 грудня, на Харківщині до двох годин затримуються поїзди.</p>
+<p>Про це повідомила Укрзалізниця, передає "Думка”.</p>
+<p>За інформацією компанії-перевізника, затримуються наступні маршрути: ⠀</p>
+<ul>
+<li>
+<strong>6513</strong> Харків-Пас. Златопіль затримка <strong>2 год 5 хв</strong>
+</li>
+<li>
+<strong>6606</strong> Гракове Харків-Пас. затримка <strong>1 год 2 хв</strong> з ст. Основа</li>
+</ul>
+<p>В УЗ нагадали, що в разі підвищеної небезпеки поїзд буде зупинено. Тому пасажирів закликають дотримуватися правил евакуації та негайно прямувати до найближчого укриття або відійти на безпечну відстань від залізничної інфраструктури - на понад 200 метрів. Якщо поїзд затримується через "Повітряну тривогу", не очікуйте на його прибуття на платформі, а перебувайте в безпечному місці. Адже рух поїзда буде відновлений лише після завершення повітряної загрози.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/i/_il4_zima_5_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/i/_il4_zima_5_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/i/_il4_zima_5_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Харківській області вручили нагороди загиблих захисників їхнім родинам</title>
 <link>https://dumka.media/ukr/war/1797683830-u-harkivskiy-oblasti-vruchili-nagorodi-zagiblih-zahisnikiv-yihnim-rodinam</link>
@@ -939,54 +981,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4966410f3d4ad2a0245c.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4966410f3d4ad2a0245c.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/4966410f3d4ad2a0245c.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Куп’янському напрямку росіяни розпочали дистанційне мінування: жителів закликають до обережності</title>
-<link>https://slk.kh.ua/news/suspilstvo/distancijne-minuvanna-na-kupanskomu-napramku-poperedzenna-dla-ziteliv.html</link>
-<guid isPermaLink="true">https://slk.kh.ua/news/suspilstvo/distancijne-minuvanna-na-kupanskomu-napramku-poperedzenna-dla-ziteliv.html</guid>
-<pubDate>Fri, 18 Dec 2026 16:42:00 +0000</pubDate>
-<dc:creator>Слобідський край</dc:creator>
-<source url="https://slk.kh.ua/news/suspilstvo/distancijne-minuvanna-na-kupanskomu-napramku-poperedzenna-dla-ziteliv.html">Слобідський край</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/22/32/311c01d8dec33d250cc15713478974a5_w694h0.jpeg"/></p><div>
-<div>
- Жителів Шевченківської громади попереджають про мінну небезпеку / Фото: Сергій Старіков
-<div><p><em>Жителів Шевченківської громади Харківської області попереджають про небезпеку через дистанційне мінування територій російськими військами на Куп’янському напрямку.</em></p></div>
-<p><span>Про це повідомляє медіа «Слобідський край» із <a href="https://www.facebook.com/share/1Af4xW758r/?mibextid=wwXIfr">посиланням</a> на Сергія Старікова.</span></p>
-<p><span>Мешканців закликають бути особливо уважними та не торкатися невідомих або підозрілих предметів, зокрема виявлених у незвичних місцях.</span></p>
-<p><span>У разі виявлення підозрілого предмета необхідно дотримуватися правил мінної безпеки:</span></p>
-<ul>
-<li><span>не наближатися до предмета та не торкатися його;</span></li>
-<li><span>не намагатися самостійно перемістити або знешкодити його;</span></li>
-<li><span>відійти на безпечну відстань тим самим шляхом, яким прийшли;</span></li>
-<li><span>попередити людей поблизу про небезпеку;</span></li>
-<li><span>з безпечного місця повідомити відповідні служби за номерами 101 або 102.</span></li>
-</ul>
-<p><span>Жителів громади закликають не нехтувати правилами безпеки та бути пильними під час пересування територією.</span></p>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/22/32/311c01d8dec33d250cc15713478974a5_w694h0.jpeg"/></p><div>
-<div>
- Жителів Шевченківської громади попереджають про мінну небезпеку / Фото: Сергій Старіков
-<div><p><em>Жителів Шевченківської громади Харківської області попереджають про небезпеку через дистанційне мінування територій російськими військами на Куп’янському напрямку.</em></p></div>
-<p><span>Про це повідомляє медіа «Слобідський край» із <a href="https://www.facebook.com/share/1Af4xW758r/?mibextid=wwXIfr">посиланням</a> на Сергія Старікова.</span></p>
-<p><span>Мешканців закликають бути особливо уважними та не торкатися невідомих або підозрілих предметів, зокрема виявлених у незвичних місцях.</span></p>
-<p><span>У разі виявлення підозрілого предмета необхідно дотримуватися правил мінної безпеки:</span></p>
-<ul>
-<li><span>не наближатися до предмета та не торкатися його;</span></li>
-<li><span>не намагатися самостійно перемістити або знешкодити його;</span></li>
-<li><span>відійти на безпечну відстань тим самим шляхом, яким прийшли;</span></li>
-<li><span>попередити людей поблизу про небезпеку;</span></li>
-<li><span>з безпечного місця повідомити відповідні служби за номерами 101 або 102.</span></li>
-</ul>
-<p><span>Жителів громади закликають не нехтувати правилами безпеки та бути пильними під час пересування територією.</span></p>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://www.slk.kh.ua/storage_cache/22/32/311c01d8dec33d250cc15713478974a5_w694h0.jpeg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://www.slk.kh.ua/storage_cache/22/32/311c01d8dec33d250cc15713478974a5_w694h0.jpeg"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/22/32/311c01d8dec33d250cc15713478974a5_w694h0.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
