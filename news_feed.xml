@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 08:00:33 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 08:05:11 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -997,45 +997,6 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a22d246f397cf574b57a.webp"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a22d246f397cf574b57a.webp" medium="image" type="image/webp"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a6c33ee14aa263a7e040.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>На Харківщині загинув оператор підрозділу РЕБ із Дніпропетровщини</title>
-<link>https://dumka.media/ukr/war/1797596996-na-harkivshchini-zaginuv-operator-pidrozdilu-reb-iz-dnipropetrovshchini</link>
-<guid isPermaLink="true">https://dumka.media/ukr/war/1797596996-na-harkivshchini-zaginuv-operator-pidrozdilu-reb-iz-dnipropetrovshchini</guid>
-<pubDate>Fri, 18 Dec 2026 12:29:56 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/war/1797596996-na-harkivshchini-zaginuv-operator-pidrozdilu-reb-iz-dnipropetrovshchini">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/v/i/virt_memorial_24_512x290.jpg"/></p>
-<div>
-<p>На Харківщині під час бойових дій загинув військовий Юрій Таран із Дніпропетровщини.</p>
-<p>Про це повідомив міський голова Верхньодніпровська Геннадій Лебідь, передає "Думка".</p>
-<p>За його словами, Юрій народився 18 лютого 1987 року. </p>
-<p>Проживав у Верхньодніпровську Дніпропетровської області.</p>
-<p>Він служив оператором відділення радіоелектронної боротьби з безпілотними літальними апаратами першого аеромобільного батальйону.</p>
-<p>Солдат загинув унаслідок ураження FPV-дроном противника 9 листопада 2026 року поблизу села Сенькове Куп’янського району Харківської області.</p>
-<p>Прощання із загиблим військовослужбовцем відбулося сьогодні, 18 грудня, на площі Поля біля міського Будинку культури у Верхньодніпровську.</p>
-<p>Поховали захисника на Алеї Слави центрального кладовища.</p>
-<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/33_2.jpg"/></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/v/i/virt_memorial_24_512x290.jpg"/></p>
-<div>
-<p>На Харківщині під час бойових дій загинув військовий Юрій Таран із Дніпропетровщини.</p>
-<p>Про це повідомив міський голова Верхньодніпровська Геннадій Лебідь, передає "Думка".</p>
-<p>За його словами, Юрій народився 18 лютого 1987 року. </p>
-<p>Проживав у Верхньодніпровську Дніпропетровської області.</p>
-<p>Він служив оператором відділення радіоелектронної боротьби з безпілотними літальними апаратами першого аеромобільного батальйону.</p>
-<p>Солдат загинув унаслідок ураження FPV-дроном противника 9 листопада 2026 року поблизу села Сенькове Куп’янського району Харківської області.</p>
-<p>Прощання із загиблим військовослужбовцем відбулося сьогодні, 18 грудня, на площі Поля біля міського Будинку культури у Верхньодніпровську.</p>
-<p>Поховали захисника на Алеї Слави центрального кладовища.</p>
-<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/33_2.jpg"/></p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/v/i/virt_memorial_24_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/v/i/virt_memorial_24_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/v/i/virt_memorial_24_512x290.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://dumka.media/static/ckef/img/2026/12/33_2.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
