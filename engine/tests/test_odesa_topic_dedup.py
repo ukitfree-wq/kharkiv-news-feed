@@ -41,9 +41,14 @@ def _score(a, b, title_cos, enabled=True):
 def test_odesa_burning_cars_pair_is_one_story():
     # odessa-life and on-od, 27 seconds apart: cars set on fire by the same Russian attack.
     a, b = _doc("O4448"), _doc("O4449", emb=0.9425)
-    assert not _score(a, b, 0.973, enabled=False)["duplicate"]
+    # Without the topic rule the older rules did not flag the pair; since the city-level
+    # strike rule (incident:centre) it is caught by that rule instead.
+    off = _score(a, b, 0.973, enabled=False)
+    assert not str(off["rule"]).startswith("samestory")
+    assert off["duplicate"] and str(off["rule"]).startswith("incident:centre"), off
     sc = _score(a, b, 0.973)
-    assert sc["duplicate"] and sc["rule"].startswith("samestory:A:"), sc
+    # The incident rule runs before the topic rule, so the pair is now merged as incident:centre.
+    assert sc["duplicate"] and sc["rule"].startswith(("samestory:A:", "incident:centre")), sc
 
 
 def test_odesa_night_attack_and_morning_attack_are_different_events():

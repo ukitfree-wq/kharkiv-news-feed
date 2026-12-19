@@ -314,9 +314,25 @@ def incident_lead(title: str, text: str, chars: int = 700, published_at: str | N
     return _norm(title) + ". " + _norm(" ".join(keep))
 
 
+# Media credits name the outlet, not the place of the event: «передає “Бессарабія
+# INFORM”» made the Odesa place lexicon pick up "бессараб" (a region stem), so a
+# strike report on Odesa city looked like a strike in Bessarabia and the
+# incident rule refused it as no_shared_place. Only the outlet name itself is
+# removed; a real mention of the region («на Бессарабії») stays.
+MEDIA_CREDIT_RE = re.compile(
+    r"[«\"“„]?\s*\bбессарабі[яїює]\s+(?:inform|інформ|информ)\b\s*[»\"”“]?"
+    r"|[«\"“„]?\s*\bbessarabia\s*inform\b\s*[»\"”“]?",
+    re.IGNORECASE,
+)
+
+
+def strip_media_credits(text: str) -> str:
+    return MEDIA_CREDIT_RE.sub(" ", text or "")
+
+
 def incident_slots(title: str, text: str, places: list[str] | None = None,
                    published_at: str | None = None) -> dict:
-    lead = incident_lead(title, text, published_at=published_at)
+    lead = strip_media_credits(incident_lead(title, text, published_at=published_at))
     low = lead.casefold().replace("'", "’")
     if not _REGION:
         configure_region()
@@ -490,18 +506,23 @@ def event_match(a: dict, b: dict, s: dict) -> tuple[bool, str]:
     return True, sorted(shared_types)[0] + "+place"
 
 
-def incident_match(a: dict, b: dict, s: dict) -> tuple[bool, str]:
+def incident_match(a: dict, b: dict, s: dict, emb: float | None = None) -> tuple[bool, str]:
     """Same strike? Returns (match, reason or veto)."""
     if not (a["attack"] and b["attack"]):
         return False, "not_attack"
     if a["summary"] or b["summary"]:
         return False, "summary"
     shared_places = a["places"] & b["places"]
-    if not shared_places:
+    # Neither report names a district / town: both are about the regional centre
+    # (or its suburb) itself. There is no sub-place that could conflict, so the
+    # pair is located well enough when both reports name the same kind of damage
+    # (checked below); without that support it stays unmatched.
+    centre_only = not a["places"] and not b["places"]
+    if not shared_places and not centre_only:
         return False, "no_shared_place"
     # The two reports must be about the same set of places (a multi-district round-up
     # is not the same story as one strike it mentions).
-    if len(shared_places) / len(a["places"] | b["places"]) < float(s["incident_min_place_jaccard"]):
+    if not centre_only and len(shared_places) / len(a["places"] | b["places"]) < float(s["incident_min_place_jaccard"]):
         return False, "place_mismatch"
     spec_a = a["weapons"] - {GENERIC_WEAPON}
     spec_b = b["weapons"] - {GENERIC_WEAPON}
@@ -525,6 +546,18 @@ def incident_match(a: dict, b: dict, s: dict) -> tuple[bool, str]:
         support.append("target")
     if time_ok:
         support.append("time")
+    if centre_only:
+        # No named place at all: only the same damage counts as support (a shared
+        # weapon or clock time is common to unrelated strikes on the same city).
+        if "target" not in support:
+            return False, "no_shared_place"
+        # Without a named place the rule is weaker, so it needs a closer text match:
+        # on the survey sample the false pairs (booking rules / insurance explainers
+        # that merely use "вдарили", "прильотів") sat at 0.85-0.90, real leaked
+        # duplicates at >= 0.905.
+        if emb is not None and emb < float(s["incident_centre_emb_min"]):
+            return False, "centre_low_similarity"
+        return True, "+".join(["centre"] + support)
     if not support:
         # Shared places alone are not enough: round-ups of a day's strikes share them too.
         return False, "no_support"
@@ -734,6 +767,9 @@ DEFAULTS = {
     # Incident rule: short attack reports of the same strike (place + weapon/target/time).
     "incident_enabled": True,
     "incident_emb_min": 0.85,
+    # Minimum text similarity for the incident rule when neither strike report
+    # names a district / town (centre_only match).
+    "incident_centre_emb_min": 0.90,
     "incident_max_hours": 3,
     "incident_time_tolerance_min": 30,
     "incident_min_place_jaccard": 0.5,
@@ -1205,7 +1241,7 @@ def score_pair(a: Doc, b: Doc, idf: Idf, s: dict, story_idf: "Idf | None" = None
             and hours is not None
             and hours <= float(s["incident_max_hours"])
         ):
-            ok, why = incident_match(a.slots, b.slots, s)
+            ok, why = incident_match(a.slots, b.slots, s, emb)
             if ok:
                 rule = "incident:" + why
         if (
