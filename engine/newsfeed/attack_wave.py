@@ -589,6 +589,8 @@ def _finish_row(row: dict, reports: list[dict], cfg: dict, region: str) -> dict:
     row["lead_image"] = imgs[0] if imgs else ""
     row["images_json"] = json.dumps(imgs)
     row["images"] = list(imgs)
+    if row.get("synthetic") == "chronicle":
+        return row  # photos are placed inline under their events by apply_chronicle_photos()
     # extra photos go into the body: the feed writer collects images from the HTML
     if len(imgs) > 1:
         row["content_html"] += "\n" + "\n".join(
@@ -5446,6 +5448,439 @@ def _adopt_existing_chronicle(conn, region: str, family: str, now: datetime, cfg
         log.info("chronicle %s %s: restored from the fact-checked AI article cached earlier today", region, day.isoformat())
 
 
+# ------------------------------------------------------------------ chronicle photos inline under their events (19.12.2026)
+# 19.12 user: photos of the 20:00 chronicle must stand under the paragraph of their own event, with a factual
+# Ukrainian caption, instead of one uncaptioned photo on top and a pile of uncaptioned photos at the bottom.
+CHRONICLE_INLINE_PHOTOS_MAX = 5
+CHRONICLE_INLINE_MARK = "<figure><img alt="
+_CHRON_ATTACK_WORDS = re.compile(r"обстріл|атак|удар|влучан|БпЛА|БПЛА|безпілотник|дрон|«Шахед|шахед|ракет|КАБ|авіабомб|"
+                                r"артилер|вибух", re.I)
+
+_CHRON_PHOTO_STOP = set("""
+    який яка яке які цього цієї цьому після перед через також було були буде бути того тому коли якщо щоб
+    повідомив повідомила повідомили повідомляє повідомило повідомляли за даними словами області область
+    харків харкова харкові харківщині харківщину харківської харківська одеса одеси одесі одещини одещину
+    одеської одеська дніпро дніпра дніпрі дніпропетровщини дніпропетровській дніпропетровська регіоні
+    грудня листопада січня лютого березня квітня травня червня липня серпня вересня жовтня сьогодні учора вчора
+    міста місті місто однієї одного людина людини людей відомо стали стало через цього року років
+    російські росія росіяни росіян внаслідок унаслідок голова голови начальник начальника військової адміністрації
+""".split())
+
+
+def _chron_photo_tokens(text: str) -> set[str]:
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text or "")).lower().replace("’", "'")
+    out = set()
+    for w in re.findall(r"[a-zа-яіїєґ']+|\d+", text):
+        if w.isdigit():
+            if len(w) <= 4 and not (1900 <= int(w) <= 2100):
+                out.add("#" + w)
+            continue
+        if len(w) < 4 or w in _CHRON_PHOTO_STOP:
+            continue
+        out.add(w[:5] if len(w) > 5 else w)
+    return out
+
+
+def _chron_event_photo(d: dict) -> str:
+    """First mirrored photo of one source event (the event itself, then its merged copies), or ''."""
+    got = _mirror_images([d], limit=1)
+    return got[0] if got else ""
+
+
+# genitive -> nominative for institution names used as photo credits («Фото: …»)
+_CHRON_GEN_NOUNS = {
+    "адміністрації": "адміністрація", "ради": "рада", "міськради": "міськрада", "прокуратури": "прокуратура",
+    "поліції": "поліція", "служби": "служба", "філії": "філія", "громади": "громада", "зоопарку": "зоопарк",
+    "парку": "парк", "виконкому": "виконком", "укрзалізниці": "укрзалізниця",
+    "обленерго": "обленерго",
+}
+_CHRON_GEN_PREFIX = {"виконкому": "виконком", "департаменту": "департамент", "офісу": "офіс",
+                    "управління": "управління"}
+_CHRON_GEN_KEEP = {  # genitive-looking words that are already nominative / must stay
+    "управління", "угруповання", "об'єднання", "обʼєднання", "підприємство",
+}
+
+
+def _chron_nom_adj(w: str) -> str:
+    lw = w.lower()
+    for g, n in (("цької", "цька"), ("ської", "ська"), ("зької", "зька"), ("цького", "цький"),
+                 ("ського", "ський"), ("зького", "зький"), ("ої", "а"), ("ого", "ий")):
+        if lw.endswith(g) and len(lw) > len(g) + 1:
+            return w[: len(w) - len(g)] + n
+    return w
+
+
+def _chron_nom_first(w: str) -> str:
+    if w in _CHRON_FIRST_NAMES:
+        return _CHRON_FIRST_NAMES[w]
+    if re.search(r"[бвгджзклмнпрстфхцчшщ]и$", w.lower()) and w[:1].isupper():
+        return w[:-1] + "а"  # Галини -> Галина, Тетяни -> Тетяна
+    return _nom_first_name(w)
+
+
+_CHRON_FIRST_NAMES = {
+    "Миколи": "Микола", "Сергія": "Сергій", "Андрія": "Андрій", "Василя": "Василь", "Юрія": "Юрій",
+    "Віталія": "Віталій", "Анатолія": "Анатолій", "Григорія": "Григорій", "Валерія": "Валерій",
+    "Геннадія": "Геннадій", "Аркадія": "Аркадій", "Іллі": "Ілля", "Кузьми": "Кузьма", "Луки": "Лука",
+    "Сави": "Сава", "Олексія": "Олексій", "Дмитра": "Дмитро", "Павла": "Павло", "Олега": "Олег",
+}
+
+
+def _chron_nom_surname(w: str) -> str:
+    lw = w.lower()
+    if lw.endswith("ої") and len(lw) > 4:
+        return w[:-2] + "а"  # Мінаєвої -> Мінаєва, Ковальської -> Ковальська
+    if re.search(r"(?:ського|цького|зького)$", lw):
+        return w[:-3] + "ий"
+    if lw.endswith("жі") or lw.endswith("чі") or lw.endswith("ші") or lw.endswith("щі"):
+        return w[:-1] + "а"  # Ганжі -> Ганжа
+    return _nom_surname(w)
+
+
+def chronicle_source_nominative(label: str) -> str:
+    """Photo-credit source label in the nominative case.
+
+    «Харківської обласної прокуратури» -> «Харківська обласна прокуратура»;
+    «начальника Дніпропетровської ОВА Олександра Ганжі» -> «начальник Дніпропетровської ОВА Олександр Ганжа»;
+    «Златопільського міського голови Миколи Бакшеєва» -> «Златопільський міський голова Микола Бакшеєв»."""
+    s = " ".join((label or "").split())
+    if not s:
+        return s
+    words = s.split()
+    low = [w.lower().strip(",") for w in words]
+    # a leading role in genitive (channel named after a person: «міського голови …», «начальника … ОВА …»)
+    person_role = low[0] not in _CHRON_GEN_PREFIX and any(w in _GEN_NOUN for w in low[:3])
+    if person_role:
+        # nominative_label handles roles; then fix names it leaves in genitive
+        base = nominative_label(s) or s
+        bw = base.split()
+        # find the role word
+        ri = next((k for k, w in enumerate(bw) if w.lower() in set(_GEN_NOUN.values()) | set(_GEN_NOUN)), None)
+        if ri is not None:
+            tail = bw[ri + 1:]
+            caps = [k for k, w in enumerate(tail) if w[:1].isupper()]
+            if len(caps) >= 2 and caps[-1] == caps[-2] + 1:
+                a, b = caps[-2], caps[-1]
+                tail[a] = _chron_nom_first(tail[a])
+                tail[b] = _chron_nom_surname(tail[b])
+            bw[ri + 1:] = tail
+        res = " ".join(bw)
+        return res[:1].upper() + res[1:] if s[:1].isupper() else res
+    # institution in genitive: «<adj gen> … <noun gen> [tail]»
+    noun_idx = None
+    for k, w in enumerate(low):
+        if w in _CHRON_GEN_NOUNS and k > 0:
+            noun_idx = k
+            break
+    if low[0] in _CHRON_GEN_PREFIX or noun_idx is not None:
+        out = list(words)
+        if low[0] in _CHRON_GEN_PREFIX:
+            out[0] = _CHRON_GEN_PREFIX[low[0]]
+            # «виконкому Люботинської міської ради»: the council stays in the genitive
+        elif noun_idx is not None:
+            for k in range(noun_idx):
+                out[k] = _chron_nom_adj(out[k])
+            wn = words[noun_idx]
+            out[noun_idx] = _CHRON_GEN_NOUNS[low[noun_idx]] + wn[len(wn.rstrip(",")):]
+        # «філії «Газмережі»» -> keep quoted name; nothing else to change
+        res = " ".join(out)
+        return res[:1].upper() + res[1:]
+    # single genitive noun without adjectives: «Служби безпеки України», «Укрзалізниці», «поліції охорони …»
+    if low[0] in _CHRON_GEN_NOUNS:
+        out = list(words)
+        out[0] = _CHRON_GEN_NOUNS[low[0]]
+        res = " ".join(out)
+        return res[:1].upper() + res[1:]
+    return s
+
+
+def _chron_photo_source(d: dict, family: str) -> str:
+    """Ukrainian name of the source whose photo is used (official channel owner), for «Фото: …»."""
+    members = [d] + list(d.get("_members", []) or [])
+    pick = d
+    for m in members:
+        if m.get("lead_image") or (m.get("images_json") or "[]") not in ("", "[]"):
+            pick = m
+            break
+    pub = " ".join((pick.get("publisher") or "").split())
+    pub = re.sub(r"^(?:Telegram-канал|Сайт|Фейсбук-сторінка|Facebook-сторінка)\s+", "", pub, flags=re.I)
+    pub = pub.strip()
+    if pub.lower().startswith("telegram-канал") or not pub or pub == (pick.get("feed_id") or ""):
+        return ""
+    m = re.match(r"^«([^»]+)»\s*\((.+)\)$", pub)
+    if m:  # «Одеса. Офіційно» (Одеська міська рада та МВА)
+        pub = m.group(2).strip()
+    else:
+        m = re.match(r"^«([^»]+)»\s+(\S.*)$", pub)
+        if m:  # «Дніпро. Офіційно» Дніпровської міської ради
+            pub = m.group(2).strip()
+    pub = re.sub(r"\s*\((?:новини[^)]*)\)$", "", pub).strip()
+    pub = re.sub(r"^пресслужби\s+", "", pub, flags=re.I)
+    pub = re.sub(r"^новини\s+", "", pub, flags=re.I)
+    try:
+        pub = chronicle_source_nominative(pub) or pub
+    except Exception:
+        pass
+    pub = pub.strip(" .,:;\"")
+    if pub.count("«") > pub.count("»"):
+        pub += "»"
+    if len(pub) > 90 or re.search(r"[ыэъё]", pub, re.I):
+        return ""
+    return pub
+
+
+def _chron_strip_quotes(t: str) -> str:
+    """Trim edge punctuation/quotes but keep a closing «…» of a quoted name at the end."""
+    t = t.strip()
+    while t and t[0] in "\"«»":
+        t = t[1:].lstrip()
+    while t and t[-1] in " .,:;\"«»":
+        if t[-1] == "»" and t.count("«") >= t.count("»"):
+            break
+        t = t[:-1].rstrip()
+    if t.count("«") > t.count("»"):
+        t += "»"
+    return t
+
+
+def _chron_sentence_case(t: str) -> str:
+    """ALL-CAPS telegram headline -> sentence case, keeping abbreviations and «м. X» names capitalised."""
+    words = t.split()
+    out = []
+    for i, w in enumerate(words):
+        core = w.strip("«»\"(),.:;!?")
+        if core and core.isupper() and len(core) <= 4 and core.isalpha():
+            out.append(w)  # БПЛА, ДСНС, КП, МВА…
+            continue
+        lw = w.lower()
+        prev = words[i - 1].lower() if i else ""
+        if i and prev in ("м.", "с.", "смт", "смт."):
+            j = next((k for k, ch in enumerate(lw) if ch.isalpha()), None)
+            if j is not None:
+                lw = lw[:j] + lw[j].upper() + lw[j + 1:]
+        out.append(lw)
+    t = " ".join(out)
+    for i, ch in enumerate(t):
+        if ch.isalpha():
+            return t[:i] + ch.upper() + t[i + 1:]
+    return t
+
+
+def _chron_photo_title(d: dict) -> str:
+    t = " ".join(html.unescape(d.get("title") or "").split())
+    t = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d\u2190-\u21FF\u25A0-\u25FF\u203C\u2049]", " ", t)
+    t = re.sub(r"(?:https?://|t\.me/)\S+", " ", t)
+    t = re.sub(r"(^|\s)#\S+", " ", t)
+    t = strip_media_attribution(t) or t
+    t = " ".join(t.split()).strip(" .!?:;–—-|")
+    t = _chron_strip_quotes(t)
+    letters = [ch for ch in t if ch.isalpha()]
+    if letters and sum(ch.isupper() for ch in letters) / len(letters) > 0.7:
+        t = _chron_sentence_case(t)
+    t = re.sub(r"(^|[\s«\"(])(росія|росії|росію|росією|рф)(?=[\s,.!?:;»\")]|$)",
+               lambda m: m.group(1) + m.group(2)[:1].upper() + m.group(2)[1:], t)
+    if t.endswith("...") or t.endswith("…"):
+        t = t.rstrip(".…").rsplit(" ", 1)[0].rstrip(" ,;:—–-")
+    # a headline "Short lead: long detail" -> keep the informative part only if too long
+    if len(t) > 110 and ":" in t:
+        a, b = t.split(":", 1)
+        t = b.strip() if len(b.strip()) >= 30 else a.strip()
+        t = t[:1].upper() + t[1:]
+    if len(t) > 110:
+        t = t[:110].rsplit(" ", 1)[0].rstrip(" ,;:—–-") + "…"
+    if t:
+        t = t[:1].upper() + t[1:]
+    return t
+
+
+def chronicle_photo_caption(d: dict, family: str) -> str:
+    title = _chron_photo_title(d)
+    src = _chron_photo_source(d, family)
+    if title and src:
+        cap = f"{title.rstrip('.…') + ('…' if title.endswith('…') else '')}. Фото: {src}"
+        if title.endswith("…"):
+            cap = f"{title} Фото: {src}"
+    elif title:
+        cap = title if title.endswith("…") else title + "."
+    elif src:
+        cap = f"Фото: {src}"
+    else:
+        cap = ""
+    return cap
+
+
+def _chron_figure(url: str, caption: str) -> str:
+    c = html.escape(caption, quote=True)
+    return (f'<figure><img alt="{c}" src="{html.escape(url, quote=True)}"/>'
+            f"<figcaption>{html.escape(caption, quote=False)}</figcaption></figure>")
+
+
+def _chron_is_bare_img(block: str) -> bool:
+    return bool(re.fullmatch(r"\s*(?:<p>\s*)?<img\b[^>]*>\s*(?:</p>)?\s*", block))
+
+
+def _chron_para_kind(block: str, idx: int) -> str:
+    inner = re.sub(r"<[^>]+>", "", block).strip()
+    if re.fullmatch(r"\s*<p>\s*<strong>[^<>]{3,80}</strong>\s*</p>\s*", block):
+        return "header"
+    if inner.startswith("Підсумок дня"):
+        return "summary"
+    return "text"
+
+
+def place_chronicle_photos(body: str, attacks: list[dict], news: list[dict], family: str,
+                           lead: str = "") -> tuple[str, list[str]]:
+    """Put each event's photo (captioned <figure>) right after the paragraph that tells that event.
+
+    attacks: chronicle attack clusters (dicts with "rep"), news: the «Інші головні події дня» source items, both in
+    chronicle order. Returns (new body, inline photo URLs in document order). Unmatched photos are dropped."""
+    blocks = [b for b in (x.strip() for x in (body or "").split("\n")) if b and not _chron_is_bare_img(b)]
+    if not blocks:
+        return body, []
+    texts = [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", b)).split()) for b in blocks]
+    kinds = [_chron_para_kind(b, i) for i, b in enumerate(blocks)]
+    hdr = next((i for i, b in enumerate(blocks) if DAILY_OTHER_HEADER in texts[i] and kinds[i] == "header"), None)
+    attacks = [c for c in (attacks or []) if c.get("rep")]
+    news = list(news or [])
+    if attacks and hdr is None:
+        # the attacks block may have been dropped from today's chronicle (events-only digest after a failed
+        # fact-check): then the whole body is «other events» and must be matched against the news items
+        summ = next((i for i, t in enumerate(texts) if t.startswith("Підсумок дня")), None)
+        looks_attacks = texts[0].startswith("Хроніка обстрілів") or any(_CHRON_ATTACK_WORDS.search(texts[i])
+                                                                        for i in range(0, summ + 1 if summ is not None else len(texts)))
+        if not looks_attacks:
+            attacks = []
+    # candidate paragraphs per section
+    if attacks:
+        att_idx = list(range(0, hdr if hdr is not None else len(blocks)))
+    else:
+        att_idx = []
+    if hdr is not None:
+        news_idx = list(range(hdr + 1, len(blocks)))
+    elif not attacks:
+        news_idx = list(range(len(blocks)))
+    else:
+        news_idx = []
+    news_idx = [i for i in news_idx if kinds[i] == "text"]
+    att_idx = [i for i in att_idx if kinds[i] == "text"]
+
+    def detail_only(idxs: list[int], n_events: int, fallback_intro: str = "") -> list[int]:
+        # skip the intro/lead paragraph (and a trailing day total) so photos go under detailed event paragraphs
+        if len(idxs) > n_events and idxs:
+            first = texts[idxs[0]]
+            if len(idxs) - 1 >= n_events or not re.match(r"^(?:\d\d:\d\d|О \d\d:\d\d повідомили)", first):
+                idxs = idxs[1:]
+        return idxs
+
+    news_idx = detail_only(news_idx, len(news)) if news else news_idx
+    if att_idx:
+        if len(att_idx) > 1:
+            att_idx = att_idx[1:]  # lead / intro line of the attacks block
+        summ = next((k for k, i in enumerate(att_idx) if kinds[i] == "summary"), None)
+        if summ is not None:
+            att_idx = att_idx[:summ]  # «Підсумок дня» never gets a photo
+
+    placements: dict[int, list[tuple[str, str]]] = {}
+    used_urls: list[str] = []
+
+    _TIME_LINE = re.compile(r"^(?:\d\d:\d\d|О \d\d:\d\d повідомили|Уранці|Зранку|Вранці|Удень|Вдень|Увечері|Ввечері)")
+
+    def assign(events: list[tuple[int, dict, str]], n_all: int, idxs: list[int], positional: bool) -> None:
+        """events: (index of the event in its section, source item, photo)."""
+        taken: set[int] = set()
+        pending = []
+        if positional and len(idxs) == n_all:
+            for k, d, photo in events:
+                if k < len(idxs):
+                    placements.setdefault(idxs[k], []).append((photo, chronicle_photo_caption(d, family)))
+                    taken.add(idxs[k])
+            return
+        pending = [(d, photo) for _k, d, photo in events]
+        for d, photo in pending:
+            src_tok = _chron_photo_tokens((d.get("title") or "") + " " + " ".join(
+                _sentences(d.get("content_text") or "")[:3]))
+            scored = []
+            for i in idxs:
+                if i in taken:
+                    continue
+                pt = _chron_photo_tokens(texts[i])
+                inter = src_tok & pt
+                s_ = len(inter) / max(1, min(len(src_tok), len(pt))) ** 0.5 if (src_tok and pt) else 0.0
+                if len(inter) < 2:
+                    s_ = 0.0
+                scored.append((s_, i))
+            scored.sort(reverse=True)
+            if not scored or scored[0][0] < 0.9:
+                continue  # not confident: drop rather than dump
+            if len(scored) > 1 and scored[0][0] < scored[1][0] * 1.25:
+                continue
+            best = scored[0][1]
+            placements.setdefault(best, []).append((photo, chronicle_photo_caption(d, family)))
+            taken.add(best)
+
+    def events_with_photos(items: list[dict]) -> list[tuple[int, dict, str]]:
+        out, seen = [], set()
+        for k, d in enumerate(items):
+            p_ = _chron_event_photo(d)
+            if not p_ or p_ in seen:
+                continue
+            seen.add(p_)
+            out.append((k, d, p_))
+        return out
+
+    att_reps = [c["rep"] for c in attacks]
+    att_events = events_with_photos(att_reps)
+    news_events = events_with_photos(news)
+    news_events = [(k, d, p_) for k, d, p_ in news_events if p_ not in {x[2] for x in att_events}]
+    # near-identical photos across events: keep the first
+    try:
+        from newsfeed import image_dedup
+        keep = set(image_dedup.dedupe_images([p_ for _k, _d, p_ in att_events + news_events]))
+    except Exception:
+        keep = None
+    if keep is not None:
+        att_events = [(k, d, p_) for k, d, p_ in att_events if p_ in keep]
+        news_events = [(k, d, p_) for k, d, p_ in news_events if p_ in keep]
+    # positional mapping is reliable for the fallback line lists (one line per event, same order) and for the
+    # AI «Інші головні події дня» (exactly one paragraph per event, same order)
+    assign(news_events, len(news), news_idx, positional=True)
+    # attacks: positional only for the fallback line list (every line starts with its time marker)
+    att_positional = bool(att_idx) and all(_TIME_LINE.match(texts[i]) for i in att_idx)
+    assign(att_events, len(att_reps), att_idx, positional=att_positional)
+
+    # cap total inline photos, prefer the lead photo and earlier events
+    order = [(i, j) for i in sorted(placements) for j in range(len(placements[i]))]
+    if len(order) > CHRONICLE_INLINE_PHOTOS_MAX:
+        drop = set(order[CHRONICLE_INLINE_PHOTOS_MAX:])
+        for i, j in sorted(drop, reverse=True):
+            placements[i].pop(j)
+    out, inline = [], []
+    for i, b in enumerate(blocks):
+        out.append(b)
+        for url, cap in placements.get(i, []):
+            if url in inline:
+                continue
+            out.append(_chron_figure(url, cap))
+            inline.append(url)
+    return "\n".join(out), inline
+
+
+def apply_chronicle_photos(row: dict, attacks: list[dict], news: list[dict], family: str) -> dict:
+    body, inline = place_chronicle_photos(row.get("content_html") or "", attacks, news, family,
+                                          row.get("lead_image") or "")
+    row["content_html"] = body
+    # the main photo (<enclosure>) is the first photo actually placed under an event of this chronicle (attacks come
+    # first in the document, so an attacks chronicle gets its first attack photo); never an unrelated picture that
+    # _finish_row picked from the wider report pool, and nothing when no event photo could be placed.
+    lead = inline[0] if inline else ""
+    row["lead_image"] = lead
+    row["images_json"] = json.dumps(list(inline))
+    row["images"] = list(inline)
+    row["inline_photos"] = True
+    return row
+
+
+
 def chronicle_item(region: str, family: str, pool: list[dict], now: datetime, cfg: dict | None = None, conn=None,
                    news_pool: list[dict] | None = None) -> dict | None:
     """Frozen per (region, day): once the 20:00 chronicle was generated and passed the fact-check, the exact item is
@@ -5549,7 +5984,12 @@ def _chronicle_item_build(region: str, family: str, pool: list[dict], now: datet
     text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", b)).split())
     link = f"{SITE}/{region}/chronicle/{day.isoformat()}"
     row = _synthetic_row(title, link, start, b, text, "", "", "", 0, "high", "chronicle")
-    return _finish_row(row, (att["reps"] if att else []) + list(news), cfg or {}, region)
+    row = _finish_row(row, (att["reps"] if att else []) + list(news), cfg or {}, region)
+    try:
+        row = apply_chronicle_photos(row, cs if att else [], list(news), family)
+    except Exception as exc:  # never lose the chronicle because of photo placement
+        log.warning("chronicle photos: inline placement failed (%s)", type(exc).__name__)
+    return row
 
 
 # ------------------------------------------------------------------ keep an already published chronicle unchanged
