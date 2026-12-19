@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 08:37:53 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 08:41:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -172,202 +172,6 @@
 <media:thumbnail url="https://bessarabiainform.com/wp-content/uploads/2026/12/photo_2026-12-19_09-30-29.jpg"/>
 <media:content url="https://bessarabiainform.com/wp-content/uploads/2026/12/photo_2026-12-19_09-30-29.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://bessarabiainform.com/wp-content/uploads/2026/12/photo_2026-12-19_09-30-28.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Одеса — Мюнхен автобусом: FlixBus запустив рейс через Львів, Відень і Зальцбург — розклад і дні відправлення</title>
-<link>https://pushkinska.net/odessa/flixbus-odesa-miunkhen</link>
-<guid isPermaLink="true">https://pushkinska.net/odessa/flixbus-odesa-miunkhen</guid>
-<pubDate>Sat, 19 Dec 2026 07:37:00 +0000</pubDate>
-<dc:creator>Новини Одеси</dc:creator>
-<source url="https://pushkinska.net/odessa/flixbus-odesa-miunkhen">Новини Одеси</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/flixbus-odesa-avtobus-1230x700.jpg"/></p>
-<div>
-<p>З Одеси до Мюнхена тепер можна доїхати одним автобусом: FlixBus запустив <strong>маршрут № 3213</strong>, який іде через 13 міст в Україні, Словаччині та Австрії. Головна новизна для одеситів — траса: автобус іде до Баварії через Братиславу, Відень і Зальцбург.</p>
-<p>Про запуск оголосила сама компанія, розклад опублікувало <a href="https://biz.nv.ua/ukr/markets/flixbus-noviy-mizhnarodniy-marshrut-odesa-myunhen-proyde-cherez-13-mist-50669361.html">NV Бізнес</a>. Сторінка напрямку вже є на <a href="https://global.flixbus.com/bus-routes/bus-odesa-munich">глобальному сайті FlixBus</a>: там вказано мінімальну відстань 1 973 км і мінімальну тривалість поїздки 35 годин.</p>
-<h2>Коли їде автобус з Одеси до Мюнхена?</h2>
-<p>Відправлення — <strong>щопонеділка, щочетверга та щоп’ятниці</strong>. Сісти в Одесі можна у двох місцях: на автостанції «Старосінна» о 8:25 або на центральному автовокзалі (вул. Колонтаївська, 58) о 8:45. У Мюнхен автобус прибуває о 18:25 наступного дня. Час у розкладі місцевий: в Австрії й Німеччині годинник на годину відстає від київського.</p>
-<table>
-<thead>
-<tr>
-<th>Зупинка</th>
-<th>Відправлення</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Одеса, Старосінна / автовокзал</td>
-<td>8:25 / 8:45</td>
-</tr>
-<tr>
-<td>Умань</td>
-<td>12:05</td>
-</tr>
-<tr>
-<td>Вінниця</td>
-<td>14:55</td>
-</tr>
-<tr>
-<td>Хмельницький</td>
-<td>17:00</td>
-</tr>
-<tr>
-<td>Тернопіль</td>
-<td>18:50</td>
-</tr>
-<tr>
-<td>Львів</td>
-<td>21:10</td>
-</tr>
-<tr>
-<td>Стрий</td>
-<td>22:15</td>
-</tr>
-<tr>
-<td>Мукачево</td>
-<td>01:00</td>
-</tr>
-<tr>
-<td>Ужгород</td>
-<td>02:00</td>
-</tr>
-<tr>
-<td>Кошице</td>
-<td>04:55</td>
-</tr>
-<tr>
-<td>Братислава</td>
-<td>10:35</td>
-</tr>
-<tr>
-<td>Відень</td>
-<td>11:50</td>
-</tr>
-<tr>
-<td>Лінц</td>
-<td>14:15</td>
-</tr>
-<tr>
-<td>Зальцбург</td>
-<td>16:10</td>
-</tr>
-<tr>
-<td>Мюнхен</td>
-<td>прибуття 18:25</td>
-</tr>
-</tbody>
-</table>
-<h2>А назад — коли?</h2>
-<p>Зворотні рейси вирушають з Мюнхена <strong>щосереди, щосуботи та щонеділі о 8:00</strong>. Далі — Зальцбург (10:05), Лінц (12:00), Відень (14:35), Братислава (15:45), Кошице (21:20), Ужгород (2:30), Мукачево, Стрий, Львів (7:20), Тернопіль, Хмельницький, Вінниця й Умань (16:20). На одеський автовокзал автобус приходить о 19:35, кінцева на Старосінній — о 19:55.</p>
-<h2>Кому цей рейс справді зручний</h2>
-<p>Мюнхен — не єдиний сенс маршруту. Він закриває напрямки, куди з Одеси раніше доводилося їхати з пересадкою: <strong>Кошице, Братислава, Відень, Лінц і Зальцбург</strong>. Тобто тим, хто має родичів чи роботу в Австрії або Словаччині, не обов’язково брати квиток до кінцевої.</p>
-<p>Віцепрезидент FlixBus у Східній Європі Міхал Леман пояснив задум просто: «хочемо, щоб міжнародні подорожі починалися не лише у великих транспортних вузлах». До Німеччини з Одеси перевізник уже возить і іншими лініями — наприклад, рейсом N3212 Одеса — Берлін — Бремен, який значиться в розкладі <a href="https://www.muenchen-zob.de/en/carriers/1/connections/N3212">мюнхенського автовокзалу ZOB</a>.</p>
-<h2>Що перевірити перед покупкою квитка</h2>
-<ul>
-<li><strong>Ціну.</strong> Тарифи у FlixBus динамічні; на момент підготовки матеріалу сторінка напрямку показувала найдешевшу поїздку від 106,38 €. Ближче до дати квитки зазвичай дорожчають.</li>
-<li><strong>Документи й право на виїзд.</strong> Кордон перетинають за чинними правилами, перевізник цього не вирішує. Якщо сумніваєтеся, уточніть у Державній прикордонній службі до поїздки.</li>
-<li><strong>Багаж.</strong> За умовами FlixBus, безкоштовно — одна валіза в багажне відділення й ручна поклажа.</li>
-<li><strong>Точку посадки.</strong> В Одесі в FlixBus кілька зупинок, тож дивіться в квитку, Старосінна чи автовокзал.</li>
-</ul>
-<p>До Старосінної чи автовокзалу зручно дістатися трамваєм — тим паче що <a href="https://pushkinska.net/odessa/bezkoshtovnyj-elektrotransport-v-odesi-z-15-grudnya-yak-pereviryty-ruh-tramvayiv-i-trolejbusiv-onlajn/">електротранспорт в Одесі до 15 квітня безкоштовний</a>. А скільки коштує решта міського проїзду, ми розбирали в матеріалі <a href="https://pushkinska.net/finance/proizd-odesa-hruden-2026/">«Проїзд в Одесі у грудні 2026»</a>.</p>
-<p><em>Фото: автобус FlixBus в Одесі, архівне фото 2019 року. Zinnsoldat / Wikimedia Commons, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:FlixBus_Setra_S517_HD,_Odessa,_2019_01.jpg">commons.wikimedia.org</a>.</em></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/flixbus-odesa-avtobus-1230x700.jpg"/></p>
-<div>
-<p>З Одеси до Мюнхена тепер можна доїхати одним автобусом: FlixBus запустив <strong>маршрут № 3213</strong>, який іде через 13 міст в Україні, Словаччині та Австрії. Головна новизна для одеситів — траса: автобус іде до Баварії через Братиславу, Відень і Зальцбург.</p>
-<p>Про запуск оголосила сама компанія, розклад опублікувало <a href="https://biz.nv.ua/ukr/markets/flixbus-noviy-mizhnarodniy-marshrut-odesa-myunhen-proyde-cherez-13-mist-50669361.html">NV Бізнес</a>. Сторінка напрямку вже є на <a href="https://global.flixbus.com/bus-routes/bus-odesa-munich">глобальному сайті FlixBus</a>: там вказано мінімальну відстань 1 973 км і мінімальну тривалість поїздки 35 годин.</p>
-<h2>Коли їде автобус з Одеси до Мюнхена?</h2>
-<p>Відправлення — <strong>щопонеділка, щочетверга та щоп’ятниці</strong>. Сісти в Одесі можна у двох місцях: на автостанції «Старосінна» о 8:25 або на центральному автовокзалі (вул. Колонтаївська, 58) о 8:45. У Мюнхен автобус прибуває о 18:25 наступного дня. Час у розкладі місцевий: в Австрії й Німеччині годинник на годину відстає від київського.</p>
-<table>
-<thead>
-<tr>
-<th>Зупинка</th>
-<th>Відправлення</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Одеса, Старосінна / автовокзал</td>
-<td>8:25 / 8:45</td>
-</tr>
-<tr>
-<td>Умань</td>
-<td>12:05</td>
-</tr>
-<tr>
-<td>Вінниця</td>
-<td>14:55</td>
-</tr>
-<tr>
-<td>Хмельницький</td>
-<td>17:00</td>
-</tr>
-<tr>
-<td>Тернопіль</td>
-<td>18:50</td>
-</tr>
-<tr>
-<td>Львів</td>
-<td>21:10</td>
-</tr>
-<tr>
-<td>Стрий</td>
-<td>22:15</td>
-</tr>
-<tr>
-<td>Мукачево</td>
-<td>01:00</td>
-</tr>
-<tr>
-<td>Ужгород</td>
-<td>02:00</td>
-</tr>
-<tr>
-<td>Кошице</td>
-<td>04:55</td>
-</tr>
-<tr>
-<td>Братислава</td>
-<td>10:35</td>
-</tr>
-<tr>
-<td>Відень</td>
-<td>11:50</td>
-</tr>
-<tr>
-<td>Лінц</td>
-<td>14:15</td>
-</tr>
-<tr>
-<td>Зальцбург</td>
-<td>16:10</td>
-</tr>
-<tr>
-<td>Мюнхен</td>
-<td>прибуття 18:25</td>
-</tr>
-</tbody>
-</table>
-<h2>А назад — коли?</h2>
-<p>Зворотні рейси вирушають з Мюнхена <strong>щосереди, щосуботи та щонеділі о 8:00</strong>. Далі — Зальцбург (10:05), Лінц (12:00), Відень (14:35), Братислава (15:45), Кошице (21:20), Ужгород (2:30), Мукачево, Стрий, Львів (7:20), Тернопіль, Хмельницький, Вінниця й Умань (16:20). На одеський автовокзал автобус приходить о 19:35, кінцева на Старосінній — о 19:55.</p>
-<h2>Кому цей рейс справді зручний</h2>
-<p>Мюнхен — не єдиний сенс маршруту. Він закриває напрямки, куди з Одеси раніше доводилося їхати з пересадкою: <strong>Кошице, Братислава, Відень, Лінц і Зальцбург</strong>. Тобто тим, хто має родичів чи роботу в Австрії або Словаччині, не обов’язково брати квиток до кінцевої.</p>
-<p>Віцепрезидент FlixBus у Східній Європі Міхал Леман пояснив задум просто: «хочемо, щоб міжнародні подорожі починалися не лише у великих транспортних вузлах». До Німеччини з Одеси перевізник уже возить і іншими лініями — наприклад, рейсом N3212 Одеса — Берлін — Бремен, який значиться в розкладі <a href="https://www.muenchen-zob.de/en/carriers/1/connections/N3212">мюнхенського автовокзалу ZOB</a>.</p>
-<h2>Що перевірити перед покупкою квитка</h2>
-<ul>
-<li><strong>Ціну.</strong> Тарифи у FlixBus динамічні; на момент підготовки матеріалу сторінка напрямку показувала найдешевшу поїздку від 106,38 €. Ближче до дати квитки зазвичай дорожчають.</li>
-<li><strong>Документи й право на виїзд.</strong> Кордон перетинають за чинними правилами, перевізник цього не вирішує. Якщо сумніваєтеся, уточніть у Державній прикордонній службі до поїздки.</li>
-<li><strong>Багаж.</strong> За умовами FlixBus, безкоштовно — одна валіза в багажне відділення й ручна поклажа.</li>
-<li><strong>Точку посадки.</strong> В Одесі в FlixBus кілька зупинок, тож дивіться в квитку, Старосінна чи автовокзал.</li>
-</ul>
-<p>До Старосінної чи автовокзалу зручно дістатися трамваєм — тим паче що <a href="https://pushkinska.net/odessa/bezkoshtovnyj-elektrotransport-v-odesi-z-15-grudnya-yak-pereviryty-ruh-tramvayiv-i-trolejbusiv-onlajn/">електротранспорт в Одесі до 15 квітня безкоштовний</a>. А скільки коштує решта міського проїзду, ми розбирали в матеріалі <a href="https://pushkinska.net/finance/proizd-odesa-hruden-2026/">«Проїзд в Одесі у грудні 2026»</a>.</p>
-<p><em>Фото: автобус FlixBus в Одесі, архівне фото 2019 року. Zinnsoldat / Wikimedia Commons, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:FlixBus_Setra_S517_HD,_Odessa,_2019_01.jpg">commons.wikimedia.org</a>.</em></p>
-</div>]]></content:encoded>
-<enclosure url="https://pushkinska.net/wp-content/uploads/2026/12/flixbus-odesa-avtobus-1230x700.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://pushkinska.net/wp-content/uploads/2026/12/flixbus-odesa-avtobus-1230x700.jpg"/>
-<media:content url="https://pushkinska.net/wp-content/uploads/2026/12/flixbus-odesa-avtobus-1230x700.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>У Болградському районі вогнеборці врятували жінку з палаючого будинку</title>
@@ -1889,6 +1693,38 @@
 <enclosure url="https://on.od.ua/wp-content/uploads/2026/12/telegram-343685-5290d09566.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://on.od.ua/wp-content/uploads/2026/12/telegram-343685-5290d09566.jpg"/>
 <media:content url="https://on.od.ua/wp-content/uploads/2026/12/telegram-343685-5290d09566.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>В Ізмаїлі зіштовхнулися два авто – постраждав неповнолітній пасажир</title>
+<link>https://bessarabiainform.com/2026/12/v-izmayili-zishtovhnulysya-dva-avto-postrazhdav-nepovnolitnij-pasazhyr</link>
+<guid isPermaLink="true">https://bessarabiainform.com/2026/12/v-izmayili-zishtovhnulysya-dva-avto-postrazhdav-nepovnolitnij-pasazhyr</guid>
+<pubDate>Fri, 18 Dec 2026 09:40:23 +0000</pubDate>
+<dc:creator>Бессарабия ИНФОРМ</dc:creator>
+<source url="https://bessarabiainform.com/2026/12/v-izmayili-zishtovhnulysya-dva-avto-postrazhdav-nepovnolitnij-pasazhyr">Бессарабия ИНФОРМ</source>
+<category>Одещина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2023/09/dtp-1-_32_-620x330-1.jpeg"/></p>
+<div>
+<p><em><strong>Вчора пізно ввечері в Ізмаїлі на проспекті Незалежності сталася ДТП. У результаті зіткнення двох автомобілів, постраждав 17-річний хлопець, його госпіталізували. Про це із посиланням на власні джерела повідомляє “Бессарабія INFORM”.</strong></em></p>
+<p>Попередньо встановлено, що водій автомобіля Hyundai, рухаючись по другорядній дорозі по вул. Княгині Ольги, не надав переваги в русі автомобілю ВАЗ, що рухався проспектом Незалежності.
+</p><p>У результаті зіткнення двох автомобілів, постраждав 17-річний пасажир ВАЗу.
+</p><p>Його госпіталізували в Ізмаїльську центральну міську лікарню, попередньо, з рваною раною підборіддя.
+</p><p>Відносно водія Hyundai складено протокол за порушення правил дорожнього руху.
+</p><p>Встановлюються всі обставини ДТП.
+</p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2023/09/dtp-1-_32_-620x330-1.jpeg"/></p>
+<div>
+<p><em><strong>Вчора пізно ввечері в Ізмаїлі на проспекті Незалежності сталася ДТП. У результаті зіткнення двох автомобілів, постраждав 17-річний хлопець, його госпіталізували. Про це із посиланням на власні джерела повідомляє “Бессарабія INFORM”.</strong></em></p>
+<p>Попередньо встановлено, що водій автомобіля Hyundai, рухаючись по другорядній дорозі по вул. Княгині Ольги, не надав переваги в русі автомобілю ВАЗ, що рухався проспектом Незалежності.
+</p><p>У результаті зіткнення двох автомобілів, постраждав 17-річний пасажир ВАЗу.
+</p><p>Його госпіталізували в Ізмаїльську центральну міську лікарню, попередньо, з рваною раною підборіддя.
+</p><p>Відносно водія Hyundai складено протокол за порушення правил дорожнього руху.
+</p><p>Встановлюються всі обставини ДТП.
+</p></div>]]></content:encoded>
+<enclosure url="https://bessarabiainform.com/wp-content/uploads/2023/09/dtp-1-_32_-620x330-1.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://bessarabiainform.com/wp-content/uploads/2023/09/dtp-1-_32_-620x330-1.jpeg"/>
+<media:content url="https://bessarabiainform.com/wp-content/uploads/2023/09/dtp-1-_32_-620x330-1.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
