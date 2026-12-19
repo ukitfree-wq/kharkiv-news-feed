@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 12:51:44 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 12:56:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -124,6 +124,46 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dbf442f5740f11c35065.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/6d7ee528ae6873babaa5.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0050f6c36dbabdcade7c.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Російські дрони полюють на транспорт: де на Дніпропетровщині найбільший ризик для водіїв</title>
+<link>https://dnepr.info/uk/news/rosiyski-droni-polyuyut-na-transport-de-na-dnipropetrovshchini-naybilshiy-rizik-dlya-vodijiv</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/rosiyski-droni-polyuyut-na-transport-de-na-dnipropetrovshchini-naybilshiy-rizik-dlya-vodijiv</guid>
+<pubDate>Sat, 19 Dec 2026 12:42:00 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/rosiyski-droni-polyuyut-na-transport-de-na-dnipropetrovshchini-naybilshiy-rizik-dlya-vodijiv">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/19/64eacead-e23c-45b3-8e34-a79e69ff0716.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/rosiyski-droni-polyuyut-na-transport-de-na-dnipropetrovshchini-naybilshiy-rizik-dlya-vodijiv">
+
+<p>На ділянці автошляху Н-23 Анастасівка - Марганець на Дніпропетровщині існує небезпека ураження транспорту FPV-дронами. Про це повідомляє в дописі ексголова Нікопольської РВА Євген Євтушенко.</p>
+<h2>Де і звідки прилітають дрони</h2>
+<p>Небезпека виникає в районі села Зоря Мирівської громади. Там неодноразово атакували FPV-дронами, керованими через оптоволокно та радіоканал. Вони прилітають із боку сусіднього Марганця, а також із напрямку Іллінка - Добра Надія - Прогрес.</p>
+<p>Село вже пережило кілька масованих атак безпілотників. Їхніми цілями ставали будинки та автомобілі мирних мешканців.</p>
+<h2>Кому найбільше загрожує небезпека</h2>
+<p>Під час атак найбільший ризик ураження існує для великотоннажних вантажівок і мікроавтобусів.</p>
+<h2>Що радять водіям</h2>
+<p>Водіям, які їдуть цією ділянкою, радять бути уважними та мати в смартфонах застосунки з попередженнями про повітряну тривогу й місцеві моніторингові канали. Під час повідомлень про активність ворожих безпілотників поблизу від руху цією ділянкою Н-23 радять утриматися.</p>
+<h2>Чому дрони важко виявити</h2>
+<p>Оптоволоконні безпілотники не фіксуються детекторами БпЛА. Виявити їх можна візуально або акустично, почувши характерний шум гвинтів.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/19/64eacead-e23c-45b3-8e34-a79e69ff0716.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/rosiyski-droni-polyuyut-na-transport-de-na-dnipropetrovshchini-naybilshiy-rizik-dlya-vodijiv">
+
+<p>На ділянці автошляху Н-23 Анастасівка - Марганець на Дніпропетровщині існує небезпека ураження транспорту FPV-дронами. Про це повідомляє в дописі ексголова Нікопольської РВА Євген Євтушенко.</p>
+<h2>Де і звідки прилітають дрони</h2>
+<p>Небезпека виникає в районі села Зоря Мирівської громади. Там неодноразово атакували FPV-дронами, керованими через оптоволокно та радіоканал. Вони прилітають із боку сусіднього Марганця, а також із напрямку Іллінка - Добра Надія - Прогрес.</p>
+<p>Село вже пережило кілька масованих атак безпілотників. Їхніми цілями ставали будинки та автомобілі мирних мешканців.</p>
+<h2>Кому найбільше загрожує небезпека</h2>
+<p>Під час атак найбільший ризик ураження існує для великотоннажних вантажівок і мікроавтобусів.</p>
+<h2>Що радять водіям</h2>
+<p>Водіям, які їдуть цією ділянкою, радять бути уважними та мати в смартфонах застосунки з попередженнями про повітряну тривогу й місцеві моніторингові канали. Під час повідомлень про активність ворожих безпілотників поблизу від руху цією ділянкою Н-23 радять утриматися.</p>
+<h2>Чому дрони важко виявити</h2>
+<p>Оптоволоконні безпілотники не фіксуються детекторами БпЛА. Виявити їх можна візуально або акустично, почувши характерний шум гвинтів.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/19/64eacead-e23c-45b3-8e34-a79e69ff0716.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/19/64eacead-e23c-45b3-8e34-a79e69ff0716.jpg"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2026/12/19/64eacead-e23c-45b3-8e34-a79e69ff0716.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Рідні жили надією, проте не судилося: на фронті загинув мешканець Криворізького району</title>
@@ -1784,40 +1824,6 @@
 <enclosure url="https://dnipro.tv/wp-content/uploads/2026/12/3-2.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dnipro.tv/wp-content/uploads/2026/12/3-2.jpg"/>
 <media:content url="https://dnipro.tv/wp-content/uploads/2026/12/3-2.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Смертельна ДТП у Кам’янському районі: легковик із працівниками ТЦК врізався у військову вантажівку, є загиблий</title>
-<link>https://sobitie.com.ua/proisshestviya/smertelna-dtp-u-kamyanskomu-rajoni-legkovyk-iz-praczivnykamy-tczk-vrizavsya-u-vijskovu-vantazhivku-ye-zagyblyj-448585</link>
-<guid isPermaLink="true">https://sobitie.com.ua/proisshestviya/smertelna-dtp-u-kamyanskomu-rajoni-legkovyk-iz-praczivnykamy-tczk-vrizavsya-u-vijskovu-vantazhivku-ye-zagyblyj-448585</guid>
-<pubDate>Fri, 18 Dec 2026 18:02:58 +0000</pubDate>
-<dc:creator>Sobitie</dc:creator>
-<source url="https://sobitie.com.ua/proisshestviya/smertelna-dtp-u-kamyanskomu-rajoni-legkovyk-iz-praczivnykamy-tczk-vrizavsya-u-vijskovu-vantazhivku-ye-zagyblyj-448585">Sobitie</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3-kopyya-1-scaled.jpg"/></p>
-<div>
-<p>Увечері 18 грудня на автошляху М-30 «Стрий — Ізварине» поблизу селища Кринички Кам’янського району сталася смертельна дорожньо-транспортна пригода за участю військового вантажного автомобіля DAF та легковика Skoda Octavia. Унаслідок зіткнення загинув водій легкового авто, ще одного чоловіка госпіталізували.</p>
-<p>Як стало відомо Sobitie з власних джерел, військовий вантажний автомобіль DAF, у якому перебували 36-річний водій та 38-річний пасажир, рухався в напрямку Кривого Рогу. Під час руху водій вантажівки вирішив виконати розворот у бік Дніпра — у цей момент у задню частину DAF врізався легковик Skoda Octavia, що їхав у напрямку обласного центру.</p>
-<p>У салоні легкового автомобіля перебували двоє військовослужбовців криворізького ТЦК та СП. Обох чоловіків затиснуло в понівеченій машині, тож їх деблокували рятувальники ДСНС.</p>
-<p>Унаслідок зіткнення водій Skoda Octavia загинув на місці. Його 42-річного пасажира з тяжкими травмами госпіталізували до однієї з лікарень у Кам’янському.</p>
-<p>Наразі обставини аварії встановлюються.</p>
-<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp-kopyya-scaled.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2-kopyya-1-scaled.jpg"/></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3-kopyya-1-scaled.jpg"/></p>
-<div>
-<p>Увечері 18 грудня на автошляху М-30 «Стрий — Ізварине» поблизу селища Кринички Кам’янського району сталася смертельна дорожньо-транспортна пригода за участю військового вантажного автомобіля DAF та легковика Skoda Octavia. Унаслідок зіткнення загинув водій легкового авто, ще одного чоловіка госпіталізували.</p>
-<p>Як стало відомо Sobitie з власних джерел, військовий вантажний автомобіль DAF, у якому перебували 36-річний водій та 38-річний пасажир, рухався в напрямку Кривого Рогу. Під час руху водій вантажівки вирішив виконати розворот у бік Дніпра — у цей момент у задню частину DAF врізався легковик Skoda Octavia, що їхав у напрямку обласного центру.</p>
-<p>У салоні легкового автомобіля перебували двоє військовослужбовців криворізького ТЦК та СП. Обох чоловіків затиснуло в понівеченій машині, тож їх деблокували рятувальники ДСНС.</p>
-<p>Унаслідок зіткнення водій Skoda Octavia загинув на місці. Його 42-річного пасажира з тяжкими травмами госпіталізували до однієї з лікарень у Кам’янському.</p>
-<p>Наразі обставини аварії встановлюються.</p>
-<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp-kopyya-scaled.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2-kopyya-1-scaled.jpg"/></p>
-</div>]]></content:encoded>
-<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3-kopyya-1-scaled.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3-kopyya-1-scaled.jpg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp3-kopyya-1-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp-kopyya-scaled.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/dtp2-kopyya-1-scaled.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
