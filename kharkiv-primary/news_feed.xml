@@ -10,10 +10,42 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 14:27:21 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 14:33:20 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Поліцейські Харкова розшукали зниклу дівчину</title>
+<link>https://t.me/police_kh_region/61742</link>
+<guid isPermaLink="true">https://t.me/police_kh_region/61742</guid>
+<pubDate>Sat, 19 Dec 2026 14:29:57 +0000</pubDate>
+<dc:creator>Telegram-канал ГУНП в Харківській області</dc:creator>
+<source url="https://t.me/police_kh_region/61742">Telegram-канал ГУНП в Харківській області</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/5bfccea602af325890c2.jpg"/></p>
+<p><strong>Під час першочергової перевірки ознак вчинення кримінального правопорушення щодо дитини не встановлено.</strong></p>
+<p>У результаті проведених пошукових заходів правоохоронці встановили місцеперебування дівчини, про зникнення якої раніше повідомлялося на офіційних інформаційних ресурсах поліції: hk.npu.gov.ua/news/uvaha-rozshukuietsia-anna-borovets</p>
+<p>Поліцейські виявили розшукувану на одному з об’єктів міської інфраструктури.</p>
+<p>За попередньою інформацією, обставин, які б свідчили про вчинення щодо неї кримінального правопорушення, не встановлено.</p>
+<p>Наразі пошукові заходи завершено.</p>
+<p>Дякуємо громадянам та представникам медіа за небайдужість, активне поширення інформації про розшук.</p>
+<p><strong>Поліція закликає батьків приділяти належну увагу безпеці дітей, цікавитися їхнім місцеперебуванням, колом спілкування та дозвіллям. Важливо підтримувати з дітьми довірливі стосунки, аби вони не боялися звернутися до батьків по допомогу в будь-якій ситуації.</strong></p>
+<p>Джерело: <a href="https://t.me/police_kh_region/61742">Telegram-канал ГУНП в Харківській області</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/5bfccea602af325890c2.jpg"/></p>
+<p><strong>Під час першочергової перевірки ознак вчинення кримінального правопорушення щодо дитини не встановлено.</strong></p>
+<p>У результаті проведених пошукових заходів правоохоронці встановили місцеперебування дівчини, про зникнення якої раніше повідомлялося на офіційних інформаційних ресурсах поліції: hk.npu.gov.ua/news/uvaha-rozshukuietsia-anna-borovets</p>
+<p>Поліцейські виявили розшукувану на одному з об’єктів міської інфраструктури.</p>
+<p>За попередньою інформацією, обставин, які б свідчили про вчинення щодо неї кримінального правопорушення, не встановлено.</p>
+<p>Наразі пошукові заходи завершено.</p>
+<p>Дякуємо громадянам та представникам медіа за небайдужість, активне поширення інформації про розшук.</p>
+<p><strong>Поліція закликає батьків приділяти належну увагу безпеці дітей, цікавитися їхнім місцеперебуванням, колом спілкування та дозвіллям. Важливо підтримувати з дітьми довірливі стосунки, аби вони не боялися звернутися до батьків по допомогу в будь-якій ситуації.</strong></p>
+<p>Джерело: <a href="https://t.me/police_kh_region/61742">Telegram-канал ГУНП в Харківській області</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/5bfccea602af325890c2.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/5bfccea602af325890c2.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/5bfccea602af325890c2.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Поліцейські Харківщини спільно з рятувальниками розшукали зниклого 12-річного хлопця</title>
 <link>https://t.me/police_kh_region/61740</link>
