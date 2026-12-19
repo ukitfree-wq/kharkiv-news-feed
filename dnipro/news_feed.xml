@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 15:54:52 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 15:59:05 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1198,40 +1198,6 @@
 <enclosure url="https://img.dnepr.info/@media/uploads/2026/12/19/e2455246-67d0-4952-9db3-f019600dd3b1.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/19/e2455246-67d0-4952-9db3-f019600dd3b1.jpg"/>
 <media:content url="https://img.dnepr.info/@media/uploads/2026/12/19/e2455246-67d0-4952-9db3-f019600dd3b1.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Кам’янському збирають старовинні родинні рецепти: як долучитися до проєкту</title>
-<link>https://kamenskoe.city/news/view/u-kamyanskomu-zbirayut-starovinni-rodinni-retsepti-yak-doluchitisya-do-proektu</link>
-<guid isPermaLink="true">https://kamenskoe.city/news/view/u-kamyanskomu-zbirayut-starovinni-rodinni-retsepti-yak-doluchitisya-do-proektu</guid>
-<pubDate>Sat, 19 Dec 2026 08:12:00 +0000</pubDate>
-<dc:creator>KAMENSKOE.CITY</dc:creator>
-<source url="https://kamenskoe.city/news/view/u-kamyanskomu-zbirayut-starovinni-rodinni-retsepti-yak-doluchitisya-do-proektu">KAMENSKOE.CITY</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/grqupxmrzrfo0uqeyojosi61qkbe7f3z.jpg"/></p>
-<div>
-<p><span>Музей історії міста <a href="https://kamenskoe.city/search?tag=Кам’янське">Кам’янське</a> збирає старовинні родинні рецепти, фотографії страв, кулінарні зошити та спогади про кухню нашого краю. Передати матеріали або домовитися про запис історії можна за телефоном 067 789 92 08, а також через месенджер чи електронну пошту музею.</span></p>
-<p>Проєкт має назву «<a href="https://kamenskoe.city/search?tag=Смак+рідного+краю">Смак рідного краю</a>». Його мета – зберегти не лише рецепти страв, а й історії, які з ними пов’язані: хто готував, коли подавали частування та які родинні традиції супроводжували застілля.</p>
-<p>Музей приймає перевірені родинні рецепти, зокрема старовинні, місцеві або ті, що мають цікаву історію походження. Це можуть бути рецепти борщу, пиріжків, домашньої випічки та інших страв, які готували в Кам’янському, навколишніх селах і містечках.</p>
-<p>Також організатори збирають фотографії готових страв, архівні світлини родинних застіль, старі кулінарні зошити та кухонне приладдя. Окремий напрям – усні спогади. Працівники музею готові записати аудіо- або відеорозповіді про кулінарні звичаї минулих десятиліть.</p>
-<p>Долучитися можуть усі, хто зберігає особливий сімейний рецепт або знає людей, які пам’ятають, що і як готували в нашому краї раніше.</p>
-<h2>Як передати матеріали</h2>
-<p>Щоб поділитися рецептом, фотографіями чи спогадами, можна написати музею в месенджер або на електронну пошту. За додатковою інформацією звертайтеся за телефоном: <strong>067 789 92 08</strong>.</p>
-<p>У музеї наголошують: кожен родинний рецепт – це частина історії краю, яку важливо зберегти.</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/grqupxmrzrfo0uqeyojosi61qkbe7f3z.jpg"/></p>
-<div>
-<p><span>Музей історії міста <a href="https://kamenskoe.city/search?tag=Кам’янське">Кам’янське</a> збирає старовинні родинні рецепти, фотографії страв, кулінарні зошити та спогади про кухню нашого краю. Передати матеріали або домовитися про запис історії можна за телефоном 067 789 92 08, а також через месенджер чи електронну пошту музею.</span></p>
-<p>Проєкт має назву «<a href="https://kamenskoe.city/search?tag=Смак+рідного+краю">Смак рідного краю</a>». Його мета – зберегти не лише рецепти страв, а й історії, які з ними пов’язані: хто готував, коли подавали частування та які родинні традиції супроводжували застілля.</p>
-<p>Музей приймає перевірені родинні рецепти, зокрема старовинні, місцеві або ті, що мають цікаву історію походження. Це можуть бути рецепти борщу, пиріжків, домашньої випічки та інших страв, які готували в Кам’янському, навколишніх селах і містечках.</p>
-<p>Також організатори збирають фотографії готових страв, архівні світлини родинних застіль, старі кулінарні зошити та кухонне приладдя. Окремий напрям – усні спогади. Працівники музею готові записати аудіо- або відеорозповіді про кулінарні звичаї минулих десятиліть.</p>
-<p>Долучитися можуть усі, хто зберігає особливий сімейний рецепт або знає людей, які пам’ятають, що і як готували в нашому краї раніше.</p>
-<h2>Як передати матеріали</h2>
-<p>Щоб поділитися рецептом, фотографіями чи спогадами, можна написати музею в месенджер або на електронну пошту. За додатковою інформацією звертайтеся за телефоном: <strong>067 789 92 08</strong>.</p>
-<p>У музеї наголошують: кожен родинний рецепт – це частина історії краю, яку важливо зберегти.</p></div>]]></content:encoded>
-<enclosure url="https://kamenskoe.city/uploads/news/1200x675/grqupxmrzrfo0uqeyojosi61qkbe7f3z.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kamenskoe.city/uploads/news/1200x675/grqupxmrzrfo0uqeyojosi61qkbe7f3z.jpg"/>
-<media:content url="https://kamenskoe.city/uploads/news/1200x675/grqupxmrzrfo0uqeyojosi61qkbe7f3z.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
