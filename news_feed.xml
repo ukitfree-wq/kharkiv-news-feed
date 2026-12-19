@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 11:48:49 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 12:04:36 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -920,45 +920,6 @@
 <enclosure url="https://www.sq.com.ua/img/news/2026/12/18/Screenshot_494.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.sq.com.ua/img/news/2026/12/18/Screenshot_494.jpg"/>
 <media:content url="https://www.sq.com.ua/img/news/2026/12/18/Screenshot_494.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Якою буде погода в Харкові 19 грудня: прогноз на суботу</title>
-<link>https://dumka.media/ukr/suspilstvo/1797585060-yakoyu-bude-pogoda-v-harkovi-19-grudnya-prognoz-na-subotu</link>
-<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797585060-yakoyu-bude-pogoda-v-harkovi-19-grudnya-prognoz-na-subotu</guid>
-<pubDate>Fri, 18 Dec 2026 16:00:00 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/suspilstvo/1797585060-yakoyu-bude-pogoda-v-harkovi-19-grudnya-prognoz-na-subotu">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg"/></p>
-<div>
-<p>У суботу, 19 грудня, у Харкові переважатиме хмарна погода.<br/><br/>
-Як передає "Думка", про це свідчать дані прогнозу погоди на сайті "Синоптик".<br/><br/>
-За прогнозом синоптиків, опадів протягом дня не прогнозують.<br/><br/>
-Уночі та вранці температура повітря становитиме близько +1°C.<br/><br/>
-Удень повітря прогріється до +2°C, увечері стовпчики термометрів опустяться до 0…+1°C.<br/><br/>
-Відчуватиметься холодніше: від −1°C удень до −4°C увечері. Вітер - 2,5–3,5 м/с.<br/><br/>
-Схід сонця - о 7:29, захід - о 15:34.</p>
-<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/image_129.png"/><br/><br/>
-Народний прогноз погоди: наші пращури звернули увагу на те, що, якщо 19 грудня мжичить сніг і вітер з півночі, то через пів року – 19 червня – мжичитиме дощ і дутиме північний вітер. У цей час селяни святкували становлення санного шляху по снігу і льоду.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg"/></p>
-<div>
-<p>У суботу, 19 грудня, у Харкові переважатиме хмарна погода.<br/><br/>
-Як передає "Думка", про це свідчать дані прогнозу погоди на сайті "Синоптик".<br/><br/>
-За прогнозом синоптиків, опадів протягом дня не прогнозують.<br/><br/>
-Уночі та вранці температура повітря становитиме близько +1°C.<br/><br/>
-Удень повітря прогріється до +2°C, увечері стовпчики термометрів опустяться до 0…+1°C.<br/><br/>
-Відчуватиметься холодніше: від −1°C удень до −4°C увечері. Вітер - 2,5–3,5 м/с.<br/><br/>
-Схід сонця - о 7:29, захід - о 15:34.</p>
-<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/image_129.png"/><br/><br/>
-Народний прогноз погоди: наші пращури звернули увагу на те, що, якщо 19 грудня мжичить сніг і вітер з півночі, то через пів року – 19 червня – мжичитиме дощ і дутиме північний вітер. У цей час селяни святкували становлення санного шляху по снігу і льоду.</p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/i/m/images__3__6_512x290.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://dumka.media/static/ckef/img/2026/12/image_129.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
