@@ -10,10 +10,38 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 10:18:09 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 10:22:48 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На харківські дороги виділили 530 млн грн: куди витратять кошти</title>
+<link>https://dumka.media/ukr/suspilstvo/1797674667-na-harkivski-dorogi-vidilili-530-mln-grn-kudi-vitratyat-koshti</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1797674667-na-harkivski-dorogi-vidilili-530-mln-grn-kudi-vitratyat-koshti</guid>
+<pubDate>Sat, 19 Dec 2026 10:04:26 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1797674667-na-harkivski-dorogi-vidilili-530-mln-grn-kudi-vitratyat-koshti">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/1/_/1___2391_512x290.jpg"/></p>
+<div>
+<p>Громади Харківщини отримують понад 530 млн грн субвенції на місцеві дороги.</p>
+<p>Як передає "Думка”, про це повідомив міністр з відновлення, інфраструктури та транспорту України Микола Калашник.</p>
+<p>За його даними, ці кошти передбачені тільки для оріг місцевого значення, ще більший обсяг фінансування виділять на відновлення доріг державного значення в області.</p>
+<p>Першочергово ці кошти підуть на відновлення доріг, якими доставляють усе необхідне військовим на передову та евакуюють поранених.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/1/_/1___2391_512x290.jpg"/></p>
+<div>
+<p>Громади Харківщини отримують понад 530 млн грн субвенції на місцеві дороги.</p>
+<p>Як передає "Думка”, про це повідомив міністр з відновлення, інфраструктури та транспорту України Микола Калашник.</p>
+<p>За його даними, ці кошти передбачені тільки для оріг місцевого значення, ще більший обсяг фінансування виділять на відновлення доріг державного значення в області.</p>
+<p>Першочергово ці кошти підуть на відновлення доріг, якими доставляють усе необхідне військовим на передову та евакуюють поранених.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/1/_/1___2391_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/1/_/1___2391_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/1/_/1___2391_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>ДНК-експертиза підтвердила загибель військового з Харківщини</title>
 <link>https://dumka.media/ukr/war/1797673580-dnk-ekspertiza-pidtverdila-zagibel-viyskovogo-z-harkivshchini</link>
