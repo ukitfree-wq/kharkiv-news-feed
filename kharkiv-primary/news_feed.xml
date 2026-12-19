@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 14:33:20 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 14:37:27 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -75,26 +75,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e7297a6db86d382dd9b5.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e7297a6db86d382dd9b5.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e7297a6db86d382dd9b5.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>«Будинок один в мене, більше ж нічого нема»</title>
-<link>https://t.me/ZOLOCHIVSHCHINA/39808</link>
-<guid isPermaLink="true">https://t.me/ZOLOCHIVSHCHINA/39808</guid>
-<pubDate>Sat, 19 Dec 2026 11:33:21 +0000</pubDate>
-<dc:creator>Telegram-канал «Золочівщина» (новини Золочівської громади)</dc:creator>
-<source url="https://t.me/ZOLOCHIVSHCHINA/39808">Telegram-канал «Золочівщина» (новини Золочівської громади)</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><em>«Будинок один в мене, більше ж нічого нема».</em></p>
-<p>Жителька міста Дергачів на Харківщині Ганна Удовиченко п'ятий рік не може отримати сертифікат «єВідновлення» за зруйнований навесні 2022 року двоповерховий приватний житловий будинок. Причина — співвласники другого будинку на подвір'ї, які володіють 6% власності, не виходять на зв'язок. Нині жінка разом із літньою матір'ю та сином-студентом змушена жити у родичів.</p>
-<p>Як Ганна намагається розв'язати проблему та чим можуть зарадити в обладміністрації — дивіться, читайте (suspilne.media/kharkiv/…)</p>
-<p>Джерело: <a href="https://t.me/ZOLOCHIVSHCHINA/39808">Telegram-канал «Золочівщина» (новини Золочівської громади)</a></p>]]></description>
-<content:encoded><![CDATA[<p><em>«Будинок один в мене, більше ж нічого нема».</em></p>
-<p>Жителька міста Дергачів на Харківщині Ганна Удовиченко п'ятий рік не може отримати сертифікат «єВідновлення» за зруйнований навесні 2022 року двоповерховий приватний житловий будинок. Причина — співвласники другого будинку на подвір'ї, які володіють 6% власності, не виходять на зв'язок. Нині жінка разом із літньою матір'ю та сином-студентом змушена жити у родичів.</p>
-<p>Як Ганна намагається розв'язати проблему та чим можуть зарадити в обладміністрації — дивіться, читайте (suspilne.media/kharkiv/…)</p>
-<p>Джерело: <a href="https://t.me/ZOLOCHIVSHCHINA/39808">Telegram-канал «Золочівщина» (новини Золочівської громади)</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
