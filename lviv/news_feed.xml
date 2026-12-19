@@ -10,10 +10,32 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 08:55:15 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 08:59:32 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Львівщині чоловік провалився у триметровий колодязь</title>
+<link>https://varta1.com.ua/news/na-lvivshchyni-cholovik-provalyvsia-u-trymetrovyy-kolodiaz_416006.html</link>
+<guid isPermaLink="true">https://varta1.com.ua/news/na-lvivshchyni-cholovik-provalyvsia-u-trymetrovyy-kolodiaz_416006.html</guid>
+<pubDate>Sat, 19 Dec 2026 08:58:00 +0000</pubDate>
+<dc:creator>Варта 1</dc:creator>
+<source url="https://varta1.com.ua/news/na-lvivshchyni-cholovik-provalyvsia-u-trymetrovyy-kolodiaz_416006.html">Варта 1</source>
+<category>Львівщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/cd/1c/cd1c1790dd92419881f24bd4edab168fp4giodydwr7nqth_image.jpg"/></p>
+<div>
+<p><span>Рятувальники підняли постраждалого на поверхню та передали медикам.</span></p><p><span>У ніч на 19 грудня в Сокалі Шептицького району чоловік упав у колодязь завглибшки близько трьох метрів. На допомогу йому прибули рятувальники. Про це </span><a href="https://t.me/dsns_lviv/11758"><span>повідомили у ДСНС Львівщини.</span></a></p><p><span>За допомогою драбини та рятувальної мотузки надзвичайники підняли чоловіка на поверхню та передали медикам. Від госпіталізації врятований відмовився.</span></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/cd/1c/cd1c1790dd92419881f24bd4edab168fp4giodydwr7nqth_image.jpg"/></p>
+<div>
+<p><span>Рятувальники підняли постраждалого на поверхню та передали медикам.</span></p><p><span>У ніч на 19 грудня в Сокалі Шептицького району чоловік упав у колодязь завглибшки близько трьох метрів. На допомогу йому прибули рятувальники. Про це </span><a href="https://t.me/dsns_lviv/11758"><span>повідомили у ДСНС Львівщини.</span></a></p><p><span>За допомогою драбини та рятувальної мотузки надзвичайники підняли чоловіка на поверхню та передали медикам. Від госпіталізації врятований відмовився.</span></p>
+</div>]]></content:encoded>
+<enclosure url="https://varta1.com.ua/uploads/media/images/image/cd/1c/cd1c1790dd92419881f24bd4edab168fp4giodydwr7nqth_image.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://varta1.com.ua/uploads/media/images/image/cd/1c/cd1c1790dd92419881f24bd4edab168fp4giodydwr7nqth_image.jpg"/>
+<media:content url="https://varta1.com.ua/uploads/media/images/image/cd/1c/cd1c1790dd92419881f24bd4edab168fp4giodydwr7nqth_image.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Троє пішоходів травмувалися в ДТП на Львівщині за добу</title>
 <link>https://dailylviv.com/news/kryminal/troye-pishokhodiv-travmuvalysya-v-dtp-na-lvivshchyni-za-dobu-201623-8612</link>
@@ -1273,36 +1295,6 @@
 <media:content url="https://city-adm.lviv.ua/images/_news/2026/12/18/%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0%D1%85%D0%B0.jpg#dailylviv-paste-479ece2e-1f0e-4abf-81b1-59b11228934b" medium="image" type="image/jpeg"/>
 <media:content url="https://city-adm.lviv.ua/images/_news/2026/12/18/%D0%BC%D0%B8%D1%85%D0%B0%D0%BB%D1%8C%D0%BE%D0%B2.jpg#dailylviv-paste-f7e18c4c-4d08-467b-906f-d40d09badcdd" medium="image" type="image/jpeg"/>
 <media:content url="https://city-adm.lviv.ua/images/_news/2026/12/18/%D0%BF%D1%83%D0%BA%D0%B0%D1%81.jpg#dailylviv-paste-cdb1cf91-6ed6-4e82-9d1c-b2914382fe72" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Самбірщині змагалися команди вчителів фізичної культури</title>
-<link>https://leopolis.news/na-sambirshhyni-zmagalysya-komandy-vchyteliv-fizychnoyi-kultury</link>
-<guid isPermaLink="true">https://leopolis.news/na-sambirshhyni-zmagalysya-komandy-vchyteliv-fizychnoyi-kultury</guid>
-<pubDate>Fri, 18 Dec 2026 14:27:00 +0000</pubDate>
-<dc:creator>Leopolis.news</dc:creator>
-<source url="https://leopolis.news/na-sambirshhyni-zmagalysya-komandy-vchyteliv-fizychnoyi-kultury">Leopolis.news</source>
-<category>Львівщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2026/12/kubky-vsi.jpg"/></p>
-<div>
-<h2>Вони уміють навчати дітей фізичної культури і різних видів спорту. А які самі наставники молоді на практиці?</h2>
-<p>Про це повідомив кореспондент <strong>L</strong><strong>eopolis.news.</strong></p>
-<p>На базі ОЗЗСО І-ІІІ ст. с. Нижня Яблунька Боринської ТГ Самбірського району відбувся товариський турнір з волейболу серед вчителів фізичної культури навчальних закладів Боринської, Добромильської, Стрілківської та Хирівської територіальних громад. На переможців чекали кубки, учасників – свої нагороди.</p>
-<p>У напруженій спортивній боротьбі головний Кубок і золоті медалі здобула команда Стрілківської ТГ. Другими були господарі, а третіми вчителі-волейболісти Хирівської ТГ. Вони також відзначені відповідними нагородами.</p>
-<p>Учасники волейбольного турніру вдячні господарям за гостинний прийом, гарні умови для змагання, а захисникам за можливість навчати дітей і займатися спортом.</p>
-<p><strong>Микола СЕНЕЙКО, для <span>L</span></strong><span><strong>eopolis.news</strong></span></p> </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2026/12/kubky-vsi.jpg"/></p>
-<div>
-<h2>Вони уміють навчати дітей фізичної культури і різних видів спорту. А які самі наставники молоді на практиці?</h2>
-<p>Про це повідомив кореспондент <strong>L</strong><strong>eopolis.news.</strong></p>
-<p>На базі ОЗЗСО І-ІІІ ст. с. Нижня Яблунька Боринської ТГ Самбірського району відбувся товариський турнір з волейболу серед вчителів фізичної культури навчальних закладів Боринської, Добромильської, Стрілківської та Хирівської територіальних громад. На переможців чекали кубки, учасників – свої нагороди.</p>
-<p>У напруженій спортивній боротьбі головний Кубок і золоті медалі здобула команда Стрілківської ТГ. Другими були господарі, а третіми вчителі-волейболісти Хирівської ТГ. Вони також відзначені відповідними нагородами.</p>
-<p>Учасники волейбольного турніру вдячні господарям за гостинний прийом, гарні умови для змагання, а захисникам за можливість навчати дітей і займатися спортом.</p>
-<p><strong>Микола СЕНЕЙКО, для <span>L</span></strong><span><strong>eopolis.news</strong></span></p> </div>]]></content:encoded>
-<enclosure url="https://leopolis.news/wp-content/uploads/2026/12/kubky-vsi.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://leopolis.news/wp-content/uploads/2026/12/kubky-vsi.jpg"/>
-<media:content url="https://leopolis.news/wp-content/uploads/2026/12/kubky-vsi.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
