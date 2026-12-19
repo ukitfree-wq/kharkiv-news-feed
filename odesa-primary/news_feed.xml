@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 19:04:43 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 19:08:56 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -86,30 +86,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/9b5cf190355544f3403d.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/ce0dbe80474e11d66b2b.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/37b803090c26de42bed4.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>ХК «Одещина» зіграв на виїзді з «Кременчуком»</title>
-<link>https://t.me/odesaoda/18479</link>
-<guid isPermaLink="true">https://t.me/odesaoda/18479</guid>
-<pubDate>Sat, 19 Dec 2026 16:06:23 +0000</pubDate>
-<dc:creator>Telegram-канал Одеської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/odesaoda/18479">Telegram-канал Одеської обласної військової адміністрації</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1e4c4fe5a0f191b03e7d.jpg"/></p>
-<p>Комунальний хокейний клуб Одеської обласної державної (військової) адміністрації провів черговий матч проти ХК «Кременчук». За підсумками поєдинку наша команда поступилася супернику з мінімальним рахунком 2:1.</p>
-<p>Дякуємо гравцям за боротьбу до останньої хвилини! Окрема подяка вболівальникам за підтримку!</p>
-<p>Попереду аналіз гри, робота над помилками та підготовка до заключного матчу цього року.</p>
-<p>Джерело: <a href="https://t.me/odesaoda/18479">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1e4c4fe5a0f191b03e7d.jpg"/></p>
-<p>Комунальний хокейний клуб Одеської обласної державної (військової) адміністрації провів черговий матч проти ХК «Кременчук». За підсумками поєдинку наша команда поступилася супернику з мінімальним рахунком 2:1.</p>
-<p>Дякуємо гравцям за боротьбу до останньої хвилини! Окрема подяка вболівальникам за підтримку!</p>
-<p>Попереду аналіз гри, робота над помилками та підготовка до заключного матчу цього року.</p>
-<p>Джерело: <a href="https://t.me/odesaoda/18479">Telegram-канал Одеської обласної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1e4c4fe5a0f191b03e7d.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1e4c4fe5a0f191b03e7d.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/1e4c4fe5a0f191b03e7d.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
