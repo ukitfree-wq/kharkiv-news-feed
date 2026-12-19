@@ -10,10 +10,40 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 09:47:21 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 09:52:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Аварійні роботи на проспекті Слобожанському</title>
+<link>https://t.me/Dniprovodokanal_Dnipro/10647</link>
+<guid isPermaLink="true">https://t.me/Dniprovodokanal_Dnipro/10647</guid>
+<pubDate>Sat, 19 Dec 2026 09:51:05 +0000</pubDate>
+<dc:creator>Telegram-канал КП «Дніпроводоканал»</dc:creator>
+<source url="https://t.me/Dniprovodokanal_Dnipro/10647">Telegram-канал КП «Дніпроводоканал»</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3b26b223dd92cbb96117.jpg"/></p>
+<p>На проспекті Слобожанському, 17 підрядна організація проводить аварійно-відновлювальні роботи на водопровідній мережі.</p>
+<p>На час їх виконання тимчасово припинено водопостачання за адресами:</p>
+<p>просп. Слобожанський, 6, 6-А, 6-Б, 17, 19;</p>
+<p>вул. Котляревського, 2, 4, 5, 7 та прилеглі будинки.</p>
+<p>Завершити роботи й відновити подачу води планують протягом дня.</p>
+<p>Просимо мешканців поставитися з розумінням до тимчасових незручностей. Дякуємо за терпіння!</p>
+<p>Джерело: <a href="https://t.me/Dniprovodokanal_Dnipro/10647">Telegram-канал КП «Дніпроводоканал»</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3b26b223dd92cbb96117.jpg"/></p>
+<p>На проспекті Слобожанському, 17 підрядна організація проводить аварійно-відновлювальні роботи на водопровідній мережі.</p>
+<p>На час їх виконання тимчасово припинено водопостачання за адресами:</p>
+<p>просп. Слобожанський, 6, 6-А, 6-Б, 17, 19;</p>
+<p>вул. Котляревського, 2, 4, 5, 7 та прилеглі будинки.</p>
+<p>Завершити роботи й відновити подачу води планують протягом дня.</p>
+<p>Просимо мешканців поставитися з розумінням до тимчасових незручностей. Дякуємо за терпіння!</p>
+<p>Джерело: <a href="https://t.me/Dniprovodokanal_Dnipro/10647">Telegram-канал КП «Дніпроводоканал»</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3b26b223dd92cbb96117.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3b26b223dd92cbb96117.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/3b26b223dd92cbb96117.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Марганці запрацював безкоштовний автобусний маршрут «Кільцевий А»</title>
 <link>https://t.me/dnipropetrovskaODA/34157</link>
