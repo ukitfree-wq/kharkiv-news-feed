@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 18:40:44 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 18:45:00 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1458,38 +1458,6 @@
 <enclosure url="https://bessarabia.ua/wp-content/uploads/2026/12/dolynivka-pozhezha.png" type="image/png" length="0"/>
 <media:thumbnail url="https://bessarabia.ua/wp-content/uploads/2026/12/dolynivka-pozhezha.png"/>
 <media:content url="https://bessarabia.ua/wp-content/uploads/2026/12/dolynivka-pozhezha.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>На Сегедській в Одесі встановлюють новий світлофор</title>
-<link>https://odessa.online/na-segedskij-v-odesi-vstanovlyuyut-novij-svitlofor</link>
-<guid isPermaLink="true">https://odessa.online/na-segedskij-v-odesi-vstanovlyuyut-novij-svitlofor</guid>
-<pubDate>Sat, 19 Dec 2026 06:14:20 +0000</pubDate>
-<dc:creator>Новини Одеси - Odesa Online</dc:creator>
-<source url="https://odessa.online/na-segedskij-v-odesi-vstanovlyuyut-novij-svitlofor">Новини Одеси - Odesa Online</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/168769.jpg"/></p>
-<div>
-<p>Фахівці комунальної установи «СМЕП» розпочали облаштування світлофорного об’єкта на перехресті вулиці Сегедської та Лунного провулка.</p>
-<p>Про це повідомили у пресслужбі Одеської міськради.</p>
-<p>Комунальники встановлять закладні елементи під опори, прокладуть електричні кабелі та змонтують опори зі світлодіодними світлофорами.</p>
-<p>Також передбачено встановлення комутаційного обладнання та блока безперебійного живлення.</p>
-<p>Водіїв і пішоходів просять бути уважними та обережними на цій ділянці дороги.</p>
-<p>Нагадаємо, <strong><a href="https://odessa.online/u-hadzhibejskomu-rajoni-odesi-vidremontuvali-poshkodzhenij-u-dtp-svitlofor/?utm_source=chatgpt.com">у Хаджибейському районі Одеси відремонтували світлофор, пошкоджений внаслідок ДТП.</a></strong></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/168769.jpg"/></p>
-<div>
-<p>Фахівці комунальної установи «СМЕП» розпочали облаштування світлофорного об’єкта на перехресті вулиці Сегедської та Лунного провулка.</p>
-<p>Про це повідомили у пресслужбі Одеської міськради.</p>
-<p>Комунальники встановлять закладні елементи під опори, прокладуть електричні кабелі та змонтують опори зі світлодіодними світлофорами.</p>
-<p>Також передбачено встановлення комутаційного обладнання та блока безперебійного живлення.</p>
-<p>Водіїв і пішоходів просять бути уважними та обережними на цій ділянці дороги.</p>
-<p>Нагадаємо, <strong><a href="https://odessa.online/u-hadzhibejskomu-rajoni-odesi-vidremontuvali-poshkodzhenij-u-dtp-svitlofor/?utm_source=chatgpt.com">у Хаджибейському районі Одеси відремонтували світлофор, пошкоджений внаслідок ДТП.</a></strong></p>
-</div>]]></content:encoded>
-<enclosure url="https://odessa.online/wp-content/uploads/2026/12/168769.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://odessa.online/wp-content/uploads/2026/12/168769.jpg"/>
-<media:content url="https://odessa.online/wp-content/uploads/2026/12/168769.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
