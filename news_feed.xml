@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 11:18:13 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 11:22:57 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -41,6 +41,42 @@
 <enclosure url="https://dumka.media/static/img/1/_/1___2391_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/1/_/1___2391_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/1/_/1___2391_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Переведення автобусних маршрутів Харківщини в електронний формат: коли завершать цифровізацію</title>
+<link>https://sq.com.ua/ukr/novini/19.12.2026/perevedennya-avtobusnix-marsrutiv-xarkivshhini-v-elektronnii-format-koli-zaversat-cifrovizaciyu</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/19.12.2026/perevedennya-avtobusnix-marsrutiv-xarkivshhini-v-elektronnii-format-koli-zaversat-cifrovizaciyu</guid>
+<pubDate>Sat, 19 Dec 2026 09:47:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/19.12.2026/perevedennya-avtobusnix-marsrutiv-xarkivshhini-v-elektronnii-format-koli-zaversat-cifrovizaciyu">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/12/09/20261209153847-e6a26aaa.jpg"/></p>
+<div><p><strong>Харківська область першою серед регіонів України затвердила та підписала перші 11 електронних паспортів внутрішньообласних автобусних маршрутів з унікальними QR-кодами.</strong></p>
+<h2>Ключові деталі</h2>
+<ul>
+<li>за дорученням начальника ХОВА Олега Синєгубова документи опрацювали та оформили фахівці Департаменту економіки та міжнародних відносин обладміністрації;</li>
+<li>як зазначив директор департаменту Іван Дудка, цифровізація дасть змогу посилити контроль за безпекою, дотриманням норм на наземному транспорті та виконанням перевізниками вимог законодавства;</li>
+<li>робота триває спільно з профільними міністерствами, Управлінням патрульної поліції в Харківській області та територіальними громадами.</li>
+</ul>
+<h2>Що далі</h2>
+<p>Поетапне переведення паспортів міжміських і приміських внутрішньообласних маршрутів в електронний формат відбувається на виконання наказу Міністерства з відновлення, інфраструктури та транспорту України й має повністю завершитися до 13 липня 2027 року.</p>
+<p><strong>Джерело</strong>: <a href="https://kharkivoda.gov.ua/news/138359">ХОВА / Олег Синєгубов</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/12/09/20261209153847-e6a26aaa.jpg"/></p>
+<div><p><strong>Харківська область першою серед регіонів України затвердила та підписала перші 11 електронних паспортів внутрішньообласних автобусних маршрутів з унікальними QR-кодами.</strong></p>
+<h2>Ключові деталі</h2>
+<ul>
+<li>за дорученням начальника ХОВА Олега Синєгубова документи опрацювали та оформили фахівці Департаменту економіки та міжнародних відносин обладміністрації;</li>
+<li>як зазначив директор департаменту Іван Дудка, цифровізація дасть змогу посилити контроль за безпекою, дотриманням норм на наземному транспорті та виконанням перевізниками вимог законодавства;</li>
+<li>робота триває спільно з профільними міністерствами, Управлінням патрульної поліції в Харківській області та територіальними громадами.</li>
+</ul>
+<h2>Що далі</h2>
+<p>Поетапне переведення паспортів міжміських і приміських внутрішньообласних маршрутів в електронний формат відбувається на виконання наказу Міністерства з відновлення, інфраструктури та транспорту України й має повністю завершитися до 13 липня 2027 року.</p>
+<p><strong>Джерело</strong>: <a href="https://kharkivoda.gov.ua/news/138359">ХОВА / Олег Синєгубов</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/12/09/20261209153847-e6a26aaa.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/12/09/20261209153847-e6a26aaa.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/12/09/20261209153847-e6a26aaa.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>ДНК-експертиза підтвердила загибель військового з Харківщини</title>
