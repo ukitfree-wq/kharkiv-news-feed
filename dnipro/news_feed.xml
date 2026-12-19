@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 18:27:50 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 18:31:57 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -127,6 +127,62 @@
 <enclosure url="https://dnipro.tv/wp-content/uploads/2026/12/o_1ka7ku6hjc2u1ftg1fs0besstsa.jpeg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dnipro.tv/wp-content/uploads/2026/12/o_1ka7ku6hjc2u1ftg1fs0besstsa.jpeg"/>
 <media:content url="https://dnipro.tv/wp-content/uploads/2026/12/o_1ka7ku6hjc2u1ftg1fs0besstsa.jpeg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Зміни в русі потягів між Дніпром і Кам&apos;янським: що скасували, скоротили та що додали з 21 грудня</title>
+<link>https://dnepr.info/uk/news/zmini-v-rusi-potyagiv-mizh-dniprom-i-kam-yanskim-shcho-skasuvali-skorotili-ta-shcho-dodali-z-21-grudnya</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/zmini-v-rusi-potyagiv-mizh-dniprom-i-kam-yanskim-shcho-skasuvali-skorotili-ta-shcho-dodali-z-21-grudnya</guid>
+<pubDate>Sat, 19 Dec 2026 17:21:03 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/zmini-v-rusi-potyagiv-mizh-dniprom-i-kam-yanskim-shcho-skasuvali-skorotili-ta-shcho-dodali-z-21-grudnya">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/19/0b8f54ba-f583-4d48-b371-338bba575ee3.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/zmini-v-rusi-potyagiv-mizh-dniprom-i-kam-yanskim-shcho-skasuvali-skorotili-ta-shcho-dodali-z-21-grudnya">
+
+<p>Залізничне сполучення між Дніпром і Кам'янським ускладнене. Через безпекову ситуацію кількість поїздів на цій ділянці зменшують. Зміни діють з сьогоднішнього дня, 19 грудня.</p>
+<h2>Що змінилося для приміських поїздів</h2>
+<p>Поїзд №6043 Дніпро - П'ятихатки курсуватиме лише до Кам'янського.</p>
+<p>Поїзд №6016 П'ятихатки - Дніпро скасовано.</p>
+<p>Замість нього можна скористатися рейсом №6008 П'ятихатки - Дніпро.</p>
+<h2>Які пасажирські потяги скоротили</h2>
+<p>Маршрути деяких пасажирських потягів знову скорочені:</p>
+<ul>
+<li>№732/731 Hyundai їздить лише до Кам'янського.</li>
+<li>№54/53 Одеса - Дніпро - Одеса їздить лише до Верхівцевого.</li>
+</ul>
+<h2>Нова електричка з 21 грудня</h2>
+<p>Із 21 грудня у будні курсуватиме електричка №7304 Кам'янське - Дніпро - Ігрень. Вона їхатиме за таким розкладом:</p>
+<ul>
+<li>Кам'янське-Пасажирське: відправлення о 06:20;</li>
+<li>Дніпро-Головний: 07:11-07:18;</li>
+<li>Ігрень: прибуття о 07:49.</li>
+</ul>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/19/0b8f54ba-f583-4d48-b371-338bba575ee3.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/zmini-v-rusi-potyagiv-mizh-dniprom-i-kam-yanskim-shcho-skasuvali-skorotili-ta-shcho-dodali-z-21-grudnya">
+
+<p>Залізничне сполучення між Дніпром і Кам'янським ускладнене. Через безпекову ситуацію кількість поїздів на цій ділянці зменшують. Зміни діють з сьогоднішнього дня, 19 грудня.</p>
+<h2>Що змінилося для приміських поїздів</h2>
+<p>Поїзд №6043 Дніпро - П'ятихатки курсуватиме лише до Кам'янського.</p>
+<p>Поїзд №6016 П'ятихатки - Дніпро скасовано.</p>
+<p>Замість нього можна скористатися рейсом №6008 П'ятихатки - Дніпро.</p>
+<h2>Які пасажирські потяги скоротили</h2>
+<p>Маршрути деяких пасажирських потягів знову скорочені:</p>
+<ul>
+<li>№732/731 Hyundai їздить лише до Кам'янського.</li>
+<li>№54/53 Одеса - Дніпро - Одеса їздить лише до Верхівцевого.</li>
+</ul>
+<h2>Нова електричка з 21 грудня</h2>
+<p>Із 21 грудня у будні курсуватиме електричка №7304 Кам'янське - Дніпро - Ігрень. Вона їхатиме за таким розкладом:</p>
+<ul>
+<li>Кам'янське-Пасажирське: відправлення о 06:20;</li>
+<li>Дніпро-Головний: 07:11-07:18;</li>
+<li>Ігрень: прибуття о 07:49.</li>
+</ul>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/19/0b8f54ba-f583-4d48-b371-338bba575ee3.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/19/0b8f54ba-f583-4d48-b371-338bba575ee3.jpg"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2026/12/19/0b8f54ba-f583-4d48-b371-338bba575ee3.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>У Кривому Розі маршрутка врізалася у Mitsubish: чотирьох пасажирів відвезли до лікарні</title>
