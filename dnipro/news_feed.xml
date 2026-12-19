@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 09:30:40 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 09:35:06 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -81,6 +81,40 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/1901432b506c7959fac4.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/ac64f7aa1589acd449ac.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/5648bf28bc223bc32fe5.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Безоплатне навчання на трактористів-машиністів для мешканців Дніпропетровщини</title>
+<link>https://sobitie.com.ua/novini/meshkanczi-kamyanskogo-ta-dnipropetrovshhyny-mozhut-bezoplatno-otrymaty-prava-traktorysta-mashynista-448607</link>
+<guid isPermaLink="true">https://sobitie.com.ua/novini/meshkanczi-kamyanskogo-ta-dnipropetrovshhyny-mozhut-bezoplatno-otrymaty-prava-traktorysta-mashynista-448607</guid>
+<pubDate>Sat, 19 Dec 2026 09:00:23 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/novini/meshkanczi-kamyanskogo-ta-dnipropetrovshhyny-mozhut-bezoplatno-otrymaty-prava-traktorysta-mashynista-448607">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/939743809_1340178821569345_588505327189049766_n.jpg"/></p>
+<div>
+<p>Мешканці прифронтових громад Дніпропетровської та ще трьох областей можуть безоплатно пройти навчання на тракториста-машиніста або трактористку-машиністку категорій А2 та В1. Програма розрахована на 2,5 місяця та передбачає теоретичну і практичну підготовку. Про це повідомила <span><span><span>Кам’янська філія Дніпропетровського ОЦЗ.</span></span></span></p>
+<p>Долучитися можуть люди, які вже мають посвідчення категорії А1. Набір відкритий для мешканців Дніпропетровської, Запорізької, Миколаївської та Херсонської областей.</p>
+<p>Під час навчання учасники опановуватимуть теорію онлайн і проходитимуть практичну підготовку. Також заплановані зустрічі з роботодавцями, які шукають механізаторів і механізаторок, заняття з комунікації, командної роботи та фінансової грамотності.</p>
+<p>За потреби учасникам надаватимуть психологічну підтримку та допомогу кар’єрної консультантки.</p>
+<p>Проєкт повністю покриває вартість навчання та забезпечує учасників комплектом робочого одягу.</p>
+<p>Зареєструватися можна до 25 грудня 2026 року за посиланням: <a href="https://spivdiia.org.ua/korinniastiikosti">https://spivdiia.org.ua/korinniastiikosti</a></p>
+<p>Додаткова інформація — у координаторки набору Тамари за телефоном: 063 151 81 26.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2026/12/939743809_1340178821569345_588505327189049766_n.jpg"/></p>
+<div>
+<p>Мешканці прифронтових громад Дніпропетровської та ще трьох областей можуть безоплатно пройти навчання на тракториста-машиніста або трактористку-машиністку категорій А2 та В1. Програма розрахована на 2,5 місяця та передбачає теоретичну і практичну підготовку. Про це повідомила <span><span><span>Кам’янська філія Дніпропетровського ОЦЗ.</span></span></span></p>
+<p>Долучитися можуть люди, які вже мають посвідчення категорії А1. Набір відкритий для мешканців Дніпропетровської, Запорізької, Миколаївської та Херсонської областей.</p>
+<p>Під час навчання учасники опановуватимуть теорію онлайн і проходитимуть практичну підготовку. Також заплановані зустрічі з роботодавцями, які шукають механізаторів і механізаторок, заняття з комунікації, командної роботи та фінансової грамотності.</p>
+<p>За потреби учасникам надаватимуть психологічну підтримку та допомогу кар’єрної консультантки.</p>
+<p>Проєкт повністю покриває вартість навчання та забезпечує учасників комплектом робочого одягу.</p>
+<p>Зареєструватися можна до 25 грудня 2026 року за посиланням: <a href="https://spivdiia.org.ua/korinniastiikosti">https://spivdiia.org.ua/korinniastiikosti</a></p>
+<p>Додаткова інформація — у координаторки набору Тамари за телефоном: 063 151 81 26.</p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/939743809_1340178821569345_588505327189049766_n.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/939743809_1340178821569345_588505327189049766_n.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/939743809_1340178821569345_588505327189049766_n.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>У Дніпрі шукали вибухівку в навчальному закладі: що показала перевірка</title>
@@ -1591,6 +1625,90 @@
 <enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-kontroljujut-torgivlju-jalinkami-shhodo-cin-to-b26d11d.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-kontroljujut-torgivlju-jalinkami-shhodo-cin-to-b26d11d.jpg"/>
 <media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-kontroljujut-torgivlju-jalinkami-shhodo-cin-to-b26d11d.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Дніпрі відкрили нову експозицію проєкту «Історії Героїв» в Індустріальному районі</title>
+<link>https://nashemisto.dp.ua/2026/12/18/u-dnipri-vidkryly-novu-ekspozytsiiu-proiektu-istorii-heroiv-v-industrialnomu-raioni</link>
+<guid isPermaLink="true">https://nashemisto.dp.ua/2026/12/18/u-dnipri-vidkryly-novu-ekspozytsiiu-proiektu-istorii-heroiv-v-industrialnomu-raioni</guid>
+<pubDate>Fri, 18 Dec 2026 14:15:00 +0000</pubDate>
+<dc:creator>Наше Місто</dc:creator>
+<source url="https://nashemisto.dp.ua/2026/12/18/u-dnipri-vidkryly-novu-ekspozytsiiu-proiektu-istorii-heroiv-v-industrialnomu-raioni">Наше Місто</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dead48b935ab9a61bec3.png"/></p><div>
+
+<p>У Дніпрі представили четверту частину проєкту «Історії Героїв» – експозицію з 36 історіями полеглих захисників. Її розмістили на Алеї пам’яті в Індустріальному районі за адресою: просп. Слобожанський, 8. Проєкт має на меті зберегти пам’ять про військових, які віддали життя за Україну. Кожна історія розповідає про людину, її життєвий шлях, рішення захищати державу та подвиг, який назавжди залишиться в пам’яті рідних і громади.</p>
+<p>Серед представлених історій – розповідь про Дмитра Садовенка, який присвятив військовій службі майже все своє доросле життя. До війська він добровільно долучився у 18 років. Спочатку служив піхотинцем у механізованій роті 93-ї бригади, а згодом завдяки досвіду та професійним навичкам став командиром роти у складі 17-ї бригади.</p>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2fdc81ed0f34b6da6aef.png"/></figure>
+<p>Його наречена Юлія Одіжна розповіла, що для Дмитра найважливішими завжди були люди, за життя яких він відповідав. Він постійно наголошував, що кожен військовий повинен повернутися додому. А тих, хто загинув або зник безвісти, потрібно знайти та повернути рідним.</p>
+<blockquote>
+<p>«Він завжди казав, що для нього на першому місці ті, за кого він відповідає життям. Адже на кожного чекають удома. Він хотів, щоб усі військові – і хлопці, і дівчата – поверталися до своїх близьких. Навіть якщо людина загинула або зникла безвісти, її потрібно знайти й повернути», – каже Юлія.</p>
+</blockquote>
+<figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/fe98aec9a6c26209ae81.png"/></figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/7fdbff364242c351a11d.png"/></figure>
+</figure>
+<p>Повномасштабне вторгнення Дмитро зустрів на Харківському напрямку. Пізніше служив на Сумщині, а протягом 2022–2024 років брав участь у боях на Бахмутському напрямку. Після загибелі командира роти у 2022 році Дмитрові, який був його заступником, довелося самостійно очолити бійців під час штурму. Цей досвід зміцнив його прагнення навчати побратимів, заздалегідь продумувати різні варіанти дій і шукати способи зберегти життя кожного.</p>
+<p>За словами Юлії, Дмитро неохоче розповідав про пережите на війні, адже за роки служби втратив багатьох побратимів. Водночас він намагався створити для військових відчуття дому навіть у найскладніших умовах. Разом із побратимами облаштовував місця для відпочинку, дбав про побут, організовував невеликі свята та намагався передавати ялинки навіть на позиції.</p>
+<figure>
+<figure></figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/82772f8f457be724637a.png"/></figure>
+</figure>
+<p>Після перемоги Дмитро планував багато чого зробити. Він цікавився історією та хотів, щоб молоде покоління знало про трагедії, які пережила Україна, і пам’ятало уроки минулого.</p>
+<p>На відкриття експозиції завітали родини загиблих військових та їхні побратими, які представляли 11 бригад і бойових підрозділів.</p>
+<blockquote>
+<p>«Для нас це чергове нагадування про те, якою ціною дається мирне життя. Важливо, що завдяки таким заходам родини та побратими полеглих Героїв можуть зібратися разом, підтримати одне одного, відчути єдність і знайти сили та віру для подальшого життя», – зазначив директор департаменту ветеранської політики Дніпровської міської ради Антон Малий.</p>
+</blockquote>
+<figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f996ed0d86954358f241.png"/></figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3ed4024d40afaaaec2ed.png"/></figure>
+</figure>
+<p>Проєкт «Історії Героїв» покликаний зберегти не лише імена полеглих захисників, а й розповісти про їхні характери, мрії, родини та життєвий вибір. Це історії людей, які стали на захист України, пам’ять про яких місто передає наступним поколінням.</p>
+<p>Нагадаємо: <a href="https://nashemisto.dp.ua/2026/12/06/vony-boroniat-nebo-ta-zemliu-iak-dnipro-pidtrymuie-voiniv-ta-pam-iataie-zahyblykh-heroiv/">Вони боронять небо та землю: як Дніпро підтримує воїнів та пам’ятає загиблих героїв.</a></p>
+<p>Фото: «Наше місто».</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dead48b935ab9a61bec3.png"/></p><div>
+
+<p>У Дніпрі представили четверту частину проєкту «Історії Героїв» – експозицію з 36 історіями полеглих захисників. Її розмістили на Алеї пам’яті в Індустріальному районі за адресою: просп. Слобожанський, 8. Проєкт має на меті зберегти пам’ять про військових, які віддали життя за Україну. Кожна історія розповідає про людину, її життєвий шлях, рішення захищати державу та подвиг, який назавжди залишиться в пам’яті рідних і громади.</p>
+<p>Серед представлених історій – розповідь про Дмитра Садовенка, який присвятив військовій службі майже все своє доросле життя. До війська він добровільно долучився у 18 років. Спочатку служив піхотинцем у механізованій роті 93-ї бригади, а згодом завдяки досвіду та професійним навичкам став командиром роти у складі 17-ї бригади.</p>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2fdc81ed0f34b6da6aef.png"/></figure>
+<p>Його наречена Юлія Одіжна розповіла, що для Дмитра найважливішими завжди були люди, за життя яких він відповідав. Він постійно наголошував, що кожен військовий повинен повернутися додому. А тих, хто загинув або зник безвісти, потрібно знайти та повернути рідним.</p>
+<blockquote>
+<p>«Він завжди казав, що для нього на першому місці ті, за кого він відповідає життям. Адже на кожного чекають удома. Він хотів, щоб усі військові – і хлопці, і дівчата – поверталися до своїх близьких. Навіть якщо людина загинула або зникла безвісти, її потрібно знайти й повернути», – каже Юлія.</p>
+</blockquote>
+<figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/fe98aec9a6c26209ae81.png"/></figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/7fdbff364242c351a11d.png"/></figure>
+</figure>
+<p>Повномасштабне вторгнення Дмитро зустрів на Харківському напрямку. Пізніше служив на Сумщині, а протягом 2022–2024 років брав участь у боях на Бахмутському напрямку. Після загибелі командира роти у 2022 році Дмитрові, який був його заступником, довелося самостійно очолити бійців під час штурму. Цей досвід зміцнив його прагнення навчати побратимів, заздалегідь продумувати різні варіанти дій і шукати способи зберегти життя кожного.</p>
+<p>За словами Юлії, Дмитро неохоче розповідав про пережите на війні, адже за роки служби втратив багатьох побратимів. Водночас він намагався створити для військових відчуття дому навіть у найскладніших умовах. Разом із побратимами облаштовував місця для відпочинку, дбав про побут, організовував невеликі свята та намагався передавати ялинки навіть на позиції.</p>
+<figure>
+<figure></figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/82772f8f457be724637a.png"/></figure>
+</figure>
+<p>Після перемоги Дмитро планував багато чого зробити. Він цікавився історією та хотів, щоб молоде покоління знало про трагедії, які пережила Україна, і пам’ятало уроки минулого.</p>
+<p>На відкриття експозиції завітали родини загиблих військових та їхні побратими, які представляли 11 бригад і бойових підрозділів.</p>
+<blockquote>
+<p>«Для нас це чергове нагадування про те, якою ціною дається мирне життя. Важливо, що завдяки таким заходам родини та побратими полеглих Героїв можуть зібратися разом, підтримати одне одного, відчути єдність і знайти сили та віру для подальшого життя», – зазначив директор департаменту ветеранської політики Дніпровської міської ради Антон Малий.</p>
+</blockquote>
+<figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f996ed0d86954358f241.png"/></figure>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3ed4024d40afaaaec2ed.png"/></figure>
+</figure>
+<p>Проєкт «Історії Героїв» покликаний зберегти не лише імена полеглих захисників, а й розповісти про їхні характери, мрії, родини та життєвий вибір. Це історії людей, які стали на захист України, пам’ять про яких місто передає наступним поколінням.</p>
+<p>Нагадаємо: <a href="https://nashemisto.dp.ua/2026/12/06/vony-boroniat-nebo-ta-zemliu-iak-dnipro-pidtrymuie-voiniv-ta-pam-iataie-zahyblykh-heroiv/">Вони боронять небо та землю: як Дніпро підтримує воїнів та пам’ятає загиблих героїв.</a></p>
+<p>Фото: «Наше місто».</p>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dead48b935ab9a61bec3.png" type="image/png" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dead48b935ab9a61bec3.png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dead48b935ab9a61bec3.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/2fdc81ed0f34b6da6aef.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/fe98aec9a6c26209ae81.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/7fdbff364242c351a11d.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/82772f8f457be724637a.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f996ed0d86954358f241.png" medium="image" type="image/png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/3ed4024d40afaaaec2ed.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
