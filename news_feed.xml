@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 09:21:19 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 09:26:21 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -166,6 +166,40 @@
 <media:thumbnail url="https://dumka.media/static/img/_/i/_il3_171_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/_/i/_il3_171_512x290.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/_23.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Морози слабшають: якою буде погода на Харківщині 19 грудня</title>
+<link>https://slk.kh.ua/news/suspilstvo/pogoda-na-harkivsini-19-grudna-morozi-slabsaut.html</link>
+<guid isPermaLink="true">https://slk.kh.ua/news/suspilstvo/pogoda-na-harkivsini-19-grudna-morozi-slabsaut.html</guid>
+<pubDate>Sat, 19 Dec 2026 06:48:00 +0000</pubDate>
+<dc:creator>Слобідський край</dc:creator>
+<source url="https://slk.kh.ua/news/suspilstvo/pogoda-na-harkivsini-19-grudna-morozi-slabsaut.html">Слобідський край</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/57/30/f44ac352dd9fb65a1cebc2b763e78150_w694h0.png"/></p><div>
+<div>
+ Зимова погода на Харківщині / Ілюстрація, створена за допомогою ШІ
+<div><p><em>У суботу, 19 грудня, на Харківщині триватиме поступове ослаблення морозів. У Харкові вдень температура повітря підвищиться до +2 °C, очікується хмарна погода з проясненнями.</em></p></div>
+<p><span>Як раніше розповіла у коментарі медіа «Слобідський край» синоптикиня Марина Лисицька, після похолодання 16–17 грудня в регіоні очікувалося поступове підвищення температури повітря. Водночас суттєвого потепління фахівчиня не прогнозувала.</span></p>
+<p><span>За актуальним прогнозом на 19 грудня, у Харкові вранці температура становитиме близько 0 °C, вдень – +1…+2 °C, увечері – близько 0 °C. Імовірність опадів невисока.</span></p>
+<p><span>Напередодні жителів Харкова та області також попереджали про туман уночі та вранці 19 грудня з видимістю 200–500 метрів.</span></p>
+<p><span>Під час пересування автошляхами водіям рекомендують дотримуватися безпечної швидкості та дистанції.</span></p>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/57/30/f44ac352dd9fb65a1cebc2b763e78150_w694h0.png"/></p><div>
+<div>
+ Зимова погода на Харківщині / Ілюстрація, створена за допомогою ШІ
+<div><p><em>У суботу, 19 грудня, на Харківщині триватиме поступове ослаблення морозів. У Харкові вдень температура повітря підвищиться до +2 °C, очікується хмарна погода з проясненнями.</em></p></div>
+<p><span>Як раніше розповіла у коментарі медіа «Слобідський край» синоптикиня Марина Лисицька, після похолодання 16–17 грудня в регіоні очікувалося поступове підвищення температури повітря. Водночас суттєвого потепління фахівчиня не прогнозувала.</span></p>
+<p><span>За актуальним прогнозом на 19 грудня, у Харкові вранці температура становитиме близько 0 °C, вдень – +1…+2 °C, увечері – близько 0 °C. Імовірність опадів невисока.</span></p>
+<p><span>Напередодні жителів Харкова та області також попереджали про туман уночі та вранці 19 грудня з видимістю 200–500 метрів.</span></p>
+<p><span>Під час пересування автошляхами водіям рекомендують дотримуватися безпечної швидкості та дистанції.</span></p>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://www.slk.kh.ua/storage_cache/57/30/f44ac352dd9fb65a1cebc2b763e78150_w694h0.png" type="image/png" length="0"/>
+<media:thumbnail url="https://www.slk.kh.ua/storage_cache/57/30/f44ac352dd9fb65a1cebc2b763e78150_w694h0.png"/>
+<media:content url="https://www.slk.kh.ua/storage_cache/57/30/f44ac352dd9fb65a1cebc2b763e78150_w694h0.png" medium="image" type="image/png"/>
 </item>
 <item>
 <title>Наслідки ударів РФ по Харкову та області: у дівчинки стрес, поранений чоловік</title>
