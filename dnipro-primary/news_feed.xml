@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 19 Dec 2026 19:30:47 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 19:35:31 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -115,32 +115,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/eff2e0accc2653e37474.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/bb880969189312b37cc6.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/534b477c3e4a56bc6969.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Дві громади Криворізького району зазнали ворожих обстрілів</title>
-<link>https://t.me/KryvorizkaRDA/2617</link>
-<guid isPermaLink="true">https://t.me/KryvorizkaRDA/2617</guid>
-<pubDate>Sat, 19 Dec 2026 16:32:40 +0000</pubDate>
-<dc:creator>Telegram-канал Криворізької районної військової адміністрації</dc:creator>
-<source url="https://t.me/KryvorizkaRDA/2617">Telegram-канал Криворізької районної військової адміністрації</source>
-<category>Криворіжжя</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p>Дві громади Криворізького району зазнали ворожих обстрілів.</p>
-<p>У Кривому Розі пошкоджено промислове підприємство.</p>
-<p>У Грушівській громаді ворог завдав удару по інфраструктурі.</p>
-<p>На щастя, обійшлося без постраждалих.</p>
-<p>В інших громадах району день минув спокійно, ворожих обстрілів не зафіксовано. Всі служби працюють у штатному режимі.</p>
-<p>Працюємо</p>
-<p>Джерело: <a href="https://t.me/KryvorizkaRDA/2617">Telegram-канал Криворізької районної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p>Дві громади Криворізького району зазнали ворожих обстрілів.</p>
-<p>У Кривому Розі пошкоджено промислове підприємство.</p>
-<p>У Грушівській громаді ворог завдав удару по інфраструктурі.</p>
-<p>На щастя, обійшлося без постраждалих.</p>
-<p>В інших громадах району день минув спокійно, ворожих обстрілів не зафіксовано. Всі служби працюють у штатному режимі.</p>
-<p>Працюємо</p>
-<p>Джерело: <a href="https://t.me/KryvorizkaRDA/2617">Telegram-канал Криворізької районної військової адміністрації</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
