@@ -358,11 +358,23 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
         # "forwarded from" label (izyumrda/62504) leave as not_news:generic_psa.
         skip = generic_psa_reason(title, content_text)
     if not skip:
+        # Kharkiv / Odesa / Dnipro primary: utility billing / customer-service posts
+        # (pay for gas distribution, bills online, meter readings; khm_grmu/1867, 18.12.2026).
+        from newsfeed.primary_filter import utility_billing_reason
+
+        skip = utility_billing_reason(title, content_text)
+    if not skip:
         # Kharkiv / Odesa / Dnipro primary: national «Ти як?» mental-health PSA cards
         # posted without a local angle (odesaoda/18299, 17.12.2026).
         from newsfeed.generic_topics import mental_health_psa_reason
 
         skip = mental_health_psa_reason(title, content_text)
+    if not skip:
+        # Kharkiv / Odesa / Dnipro primary: national government / ministry decisions
+        # reposted without any local angle (kharkivoda/33894, 17.12.2026).
+        from newsfeed.generic_topics import national_non_local_reason
+
+        skip = national_non_local_reason(title, content_text, html=content_html)
 
     extracted = {
         "canonical_url": post_url,

@@ -470,6 +470,81 @@ def _service_catalog(text: str) -> tuple[int, str | None]:
     return 0, None
 
 
+# Commercial passenger-carrier route promos (pushkinska.net published "Одеса —
+# Мюнхен автобусом: FlixBus запустив рейс … — розклад і дні відправлення" as a
+# regular Odesa news item). Such pieces carry no ad label and none of the usual
+# sales wording: they sell the route with a ticket price in euros, a
+# stop-by-stop timetable, departure days, baggage terms and "перед покупкою
+# квитка" advice. A carrier route launch / new service plus at least two of
+# those commercial signals is treated as an advertorial. State and municipal
+# transport news (Укрзалізниця, city buses, trams, trolleybuses, social routes)
+# is excluded.
+_CARRIER_RE = re.compile(
+    r"перевізник|перевозчик|авіакомпан|авиакомпан|авіаперевізник|лоукост|low-?cost|"
+    r"автобусн\w*\s+(?:компан|оператор)|"
+    r"\b[A-Z][A-Za-z]*[Bb]us\b|\bFlix\w*|\bEcolines\b|\bEuroclub\b|\bInfobus\b|\bLikeBus\b|"
+    r"\bWizz\s?Air\b|\bRyanair\b|\bSkyUp\b"
+)
+_ROUTE_LAUNCH_RE = re.compile(
+    r"запуст\w*|запуск\w*|відкри\w*|старту\w*|поча\w*\s+(?:курсувати|возити|виконувати)|"
+    r"віднови\w*\s+(?:рейс|маршрут|сполучення)|"
+    r"нов\w*\s+(?:рейс|маршрут|напрям\w*|сполученн\w*|ліні\w*)|прям\w*\s+(?:рейс|сполученн\w*|маршрут)|"
+    r"без\s+пересадок|возит\w*\s+пасажир|курсуватим\w*|ходитиме|їздитиме|літатиме|виконуватиме\s+рейс",
+    re.I,
+)
+_ROUTE_WORD_RE = re.compile(r"рейс|маршрут|сполученн|напрям|ліні[яїю]\b|автобус|потяг|літак", re.I)
+_PUBLIC_TRANSPORT_RE = re.compile(
+    r"укрзалізниц|українськ\w*\s+залізниц|\bУЗ\b|комунальн|муніципальн|міськрад|міськ\w*\s+рад|виконком|"
+    r"громадськ\w*\s+транспорт|соціальн\w*\s+(?:автобус|маршрут|рейс)|трамва|тролейбус|\bметро\b|евакуаційн|"
+    r"облдержадміністрац|\bОВА\b|\bМВА\b",
+    re.I,
+)
+_CARRIER_SIGNALS = {
+    "price": re.compile(
+        r"\d[\d\s.,]*\s*(?:€|євро|\beur\b|\$|\busd\b|грн\b|грив|₴|злотих|\bzł\b|леїв)", re.I),
+    "days": re.compile(
+        r"що(?:понеділка|вівторка|середи|четверга|п['’ʼ]ятниці|суботи|неділі)|дн[ія]\s+відправленн|щодня|щоденно|"
+        r"\d+\s+раз\w*\s+на\s+(?:тиждень|день|добу)|раз\w*\s+на\s+(?:тиждень|день)|щотижня",
+        re.I),
+    "baggage": re.compile(r"багаж|ручн\w*\s+поклаж|валіз", re.I),
+    "booking": re.compile(
+        r"перед\s+(?:покупкою|придбанням|бронюванням)\s+квитк|купити\s+квит|придбати\s+квит|забронювати|"
+        r"бронюванн\w*\s+квитк|квитк\w*\s+(?:можна\s+)?(?:купити|придбати|забронювати)|продаж\w*\s+квитк|"
+        r"вартіст\w*\s+квитк|цін\w*\s+(?:на\s+)?квит",
+        re.I),
+}
+_CLOCK_RE = re.compile(r"\b\d{1,2}[:.]\d{2}\b")
+CARRIER_MIN_SIGNALS = 2
+
+
+def carrier_route_signals(title: str, text: str) -> list[str]:
+    full = (title or "") + "\n" + (text or "")
+    out = [k for k, rx in _CARRIER_SIGNALS.items() if rx.search(full)]
+    # A stop-by-stop timetable lists several departure times.
+    if len(_CLOCK_RE.findall(text or "")) >= 4:
+        out.append("timetable")
+    return sorted(out)
+
+
+def carrier_route_promo(item: dict[str, Any]) -> str:
+    """Non-empty reason when the story is a commercial carrier's route promo."""
+    title = item.get("title") or ""
+    text = item.get("content_text") or ""
+    full = title + "\n" + text
+    if not _CARRIER_RE.search(full):
+        return ""
+    if not (_ROUTE_LAUNCH_RE.search(title) or _ROUTE_LAUNCH_RE.search(text[:600])):
+        return ""
+    if not _ROUTE_WORD_RE.search(title):
+        return ""
+    if _PUBLIC_TRANSPORT_RE.search(title) or len(_PUBLIC_TRANSPORT_RE.findall(full)) >= 2:
+        return ""
+    signals = carrier_route_signals(title, text)
+    if len(signals) < CARRIER_MIN_SIGNALS:
+        return ""
+    return "advertorial:carrier_route=" + "+".join(signals)
+
+
 def advertorial_reason(item: dict[str, Any]) -> str:
     """Non-empty reason when the story is a paid / promotional piece."""
     markers = item.get("ad_markers")
@@ -495,6 +570,9 @@ def advertorial_reason(item: dict[str, Any]) -> str:
         notes.insert(0, ";".join(markers["weak"][:2]))
     if score >= WEAK_THRESHOLD:
         return f"advertorial:score={score};" + ";".join(notes)
+    carrier = carrier_route_promo(item)
+    if carrier:
+        return carrier
     # The outlet promoting itself: a quiz about the source + a subscription /
     # support call or the source's name in the headline (newsfeed/selfpromo.py).
     from newsfeed.selfpromo import selfpromo_reason

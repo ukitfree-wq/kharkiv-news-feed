@@ -607,6 +607,9 @@ def backfill_primary_value(conn, rows) -> int:
         if not reason:
             reason = kharkiv_routine_reason(title, text)
         if not reason:
+            # Stored rows too: utility billing / customer-service posts (khm_grmu/1867, 18.12.2026).
+            reason = utility_billing_reason(title, text)
+        if not reason:
             # Stored rows too: generic national PSAs without a local signal (16.12.2026).
             reason = generic_psa_reason(title, text)
         if not reason:
@@ -719,6 +722,24 @@ _KH_DROP_RULES: list[tuple[str, re.Pattern]] = [
 ]
 
 
+# Medical procedures (21.12.2026). t.me/synegubov/28825 «В Обласній клінічній лікарні провели
+# важливу й складну операцію…» (organ retrieval for transplantation at Kharkiv Regional Clinical
+# Hospital, ~40 medics) was dropped as not_news:kh_protocol only because the protocol rule lists
+# «провели» (intended for «провели нараду / зустріч / засідання»). A headline whose only protocol
+# word is «провів / провела / провели / проведено» and that names a medical procedure (операція in
+# a hospital / by surgeons / medics, transplantation, organ retrieval) is real local news: keep.
+# Visits, meetings and briefings about hospitals («відвідав обласні лікарні») still match their
+# own protocol words and stay dropped.
+_KH_CONDUCTED_RE = re.compile(r"пров(?:ів|ела|ели|едено)", _I)
+_KH_MEDICAL_PROCEDURE_RE = re.compile(
+    r"трансплант\w*|пересадк\w*\s+(?:\w+\s+){0,2}?(?:орган|серц|нирк|печінк|леген)|забір\w*\s+(?:\w+\s+){0,2}?(?:орган|анатомічн)"
+    r"|(?:лікарн|кліні[кцч]|госпітал|пологов|медзаклад|медцентр|кардіоцентр|онкоцентр|нейрохірург|хірург|кардіохірург|медик|лікар)\w*"
+    r"(?:\s+\S+){0,8}?\s+операці(?:я|ї|ю|єю|й)\b"
+    r"|операці(?:я|ї|ю|єю|й)\b(?:\s+\S+){0,8}?\s+(?:лікарн|кліні[кцч]|госпітал|пологов|медзаклад|медцентр|нейрохірург|хірург|кардіохірург|медик|лікар)\w*",
+    _I,
+)
+
+
 _DP_CALENDAR_RE = re.compile(
     r"^\s*(?:що|які\s+свята)\s+(?:відзнача\w*|святку\w*)|^\s*(?:цей|сьогоднішній)\s+день\s+в\s+історії"
     r"|^\s*(?:народний|церковний)\s+календар|\bвідзнача\w*\s+(?:в|у)\s+україні\s+та\s+світі"
@@ -732,6 +753,16 @@ _DP_EMERG_NOTICE_RE = re.compile(
 
 def is_emergency_notice(text: str) -> bool:
     return bool(_DP_EMERG_NOTICE_RE.search(text or ""))
+
+
+def _kh_medical_procedure_only_conducted(title: str) -> bool:
+    """True when every protocol-rule hit in the headline is «провів/провела/провели/проведено»
+    and the headline names a medical procedure (synegubov/28825, 21.12.2026)."""
+    rx = dict(_KH_DROP_RULES)["protocol"]
+    hits = [m.group(0) for m in rx.finditer(title or "")]
+    if not hits or not all(_KH_CONDUCTED_RE.fullmatch(h.strip()) for h in hits):
+        return False
+    return bool(_KH_MEDICAL_PROCEDURE_RE.search(title or ""))
 
 
 def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) -> str:
@@ -784,6 +815,8 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
             return ""
         if service and name in ("appeal", "safety_tips", "feature", "event"):
             return ""
+        if name == "protocol" and _kh_medical_procedure_only_conducted(t):
+            continue
         return f"not_news:kh_{name}"
     if _KH_CAMPAIGN_RE.search(t) and not _KH_INCIDENT_RE.search(t):
         return "not_news:kh_protocol"
@@ -793,6 +826,65 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
         return "not_news:kh_feature"
     return ""
 
+
+
+# Utility customer-service posts (18.12.2026).
+# t.me/khm_grmu/1867 «У новий рік без боргів: подбайте про оплату розподілу газу вже сьогодні!» is a
+# billing reminder of the Kharkiv city gas distribution company («Газмережі»): pay for gas
+# distribution by the 20th, how to pay (КУБ app, personal cabinet). The same class: bills /
+# receipts online (khgas_naftogaz/2174, khm_grmu/1866), payment methods (khgas_naftogaz/2189),
+# meter readings (khm_grmu/1843, 1854), personal cabinet how-tos. The routine rule only knew
+# the wording «оплата за розподіл», so other wordings («оплату розподілу», «рахунок за розподіл»,
+# «квитанція за розподіл») passed. Dropped in the Kharkiv / Odesa / Dnipro primary feeds as
+# not_news:utility_billing; incidents, outages, repairs, tariff changes, subsidies and debt
+# cut-offs are kept.
+UTILITY_BILLING_REGIONS = {"kharkiv-primary", "odesa-primary", "dnipro-primary"}
+
+_UB_SERVICE_RE = re.compile(
+    r"розподіл\w*\s+(?:природного\s+)?газу"
+    r"|(?:оплат|сплат|рахунк|квитанц|платіжк)\w*\s+за\s+(?:розподіл|доставк|постачанн)\w*\s+(?:природного\s+)?газу"
+    r"|показанн\w*\s+(?:\w+\s+){0,2}?(?:газов\w*\s+)?лічильник\w*|лічильник\w*\s+(?:\w+\s+){0,2}?показанн"
+    r"|(?:особист\w*|особов\w*)\s+кабінет\w*\s+(?:«|\")?(?:газмереж|нафтогаз|облгаз|водоканал|обленерго|оператор\w*\s+грм)"
+    r"|(?:застосун\w*|додат\w*|мобільн\w*\s+додат\w*)\s+(?:«|\")?куб\b",
+    _I,
+)
+_UB_BILLING_RE = re.compile(
+    r"оплат|сплат|сплач|платіж|платіжк|квитанц|рахун(?:ок|к)|борг|заборгован|показанн"
+    r"|особист\w*\s+кабінет|особов\w*\s+кабінет|застосун\w*\s+(?:«|\")?куб",
+    _I,
+)
+_UB_KEEP_RE = re.compile(
+    r"обстріл|удар\w*\s+(?:по|рф|росі)|атак|влучан|пошкоджен|зруйнован|аварі|витік|вибух|пожеж|поранен|загин"
+    r"|без\s+(?:газу|води|світла|тепла)|не\s+буде\s+(?:газу|води|світла)|припинен\w*\s+(?:газо|водо|електро|тепло)"
+    r"|відключ\w*\s+(?:\w+\s+){0,2}?(?:боржник|абонент|споживач)|обмежу\w*\s+наданн|припиня\w*\s+наданн"
+    r"|відремонт|ремонт\w*\s+(?:\w+\s+){0,2}?газопров|віднов\w*\s+(?:\w+\s+){0,2}?газопостач"
+    r"|тариф|подорожч|здоровч|зрост\w*\s+(?:\w+\s+){0,2}?(?:цін|вартіст)|цін\w*\s+на\s+(?:газ|розподіл)"
+    r"|субсид|пільг|допомог\w*\s+(?:\w+\s+){0,3}?оплат|компенсац|перерах|змін\w*\s+(?:\w+\s+){0,2}?платіжк"
+    r"|млрд|млн\s+грн",
+    _I,
+)
+
+
+def utility_billing_reason(title: str, text: str, region_id: str | None = None) -> str:
+    """'' to keep, else 'not_news:utility_billing' for a utility billing / customer-service post."""
+    if region_id is None:
+        from newsfeed.generic_topics import _region_id
+
+        region_id = _region_id()
+    if (region_id or "").lower() not in UTILITY_BILLING_REGIONS:
+        return ""
+    t = " ".join((title or "").split())
+    body = " ".join((text or "").split())
+    if not t:
+        t = body[:160]
+    if not t:
+        return ""
+    head = t + " " + body[:400]
+    if not (_UB_SERVICE_RE.search(head) and _UB_BILLING_RE.search(t)):
+        return ""
+    if _UB_KEEP_RE.search(head):
+        return ""
+    return "not_news:utility_billing"
 
 
 # ---------------------------------------------------------------------------

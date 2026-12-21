@@ -109,6 +109,9 @@ dedup:
     cross_enabled: true
     # Same strike + same district + same victim age across the two Kharkiv feeds (victim_signature_match).
     victim_sig_enabled: true
+    # Same strike + same city district + same number of injured and injured children across the
+    # two Kharkiv feeds, also when one side is a daily police round-up (casualty_sig.py).
+    casualty_sig_enabled: true
     # Late same-event rule: a non-breaking story republished by another source 1-4 days later (late_entity_match).
     late_enabled: true
     # Train-delay notices: the delay bulletin and a single-train hold are one story for the site.

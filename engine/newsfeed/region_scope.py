@@ -164,6 +164,24 @@ def other_region_reason(title: str, text: str, region_id: str | None = None) -> 
     return "not_news:other_region"
 
 
+def _mask_region_guards(s: str) -> str:
+    """Blank the region's exclusion-guard phrases (e.g. «Подільський районний суд міста Києва»
+    is not Odesa-oblast Подільськ) before a national channel's ``require_text_re`` is matched.
+    18.12.2026: pgo_gov_ua/41738 (Vienna murder, tried by Kyiv's Podilskyi district court)
+    reached the Odesa primary feed through the bare ``подільськ`` alternative."""
+    try:
+        from newsfeed.keywords import apply_guards, normalize_match_text
+        from newsfeed.primary_filter import _forward_places
+
+        comp = _forward_places()
+        if not comp or not getattr(comp, "guards", None):
+            return s or ""
+        masked, _ = apply_guards(normalize_match_text(s or ""), comp)
+        return masked
+    except Exception:  # noqa: BLE001
+        return s or ""
+
+
 def national_scope_ok(title: str, text: str, require_re: str = "", region_places: bool = False,
                       region_id: str | None = None) -> bool:
     """For national channels: does the region signal belong to what the post is about?"""
@@ -176,7 +194,7 @@ def national_scope_ok(title: str, text: str, require_re: str = "", region_places
             ok = mentions_region_place(s)
         if not ok and require_re:
             try:
-                ok = bool(re.search(require_re, s, _I))
+                ok = bool(re.search(require_re, _mask_region_guards(s), _I))
             except re.error:
                 ok = True
         return ok

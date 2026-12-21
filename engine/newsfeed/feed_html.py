@@ -490,6 +490,7 @@ def sanitize_feed_html(
     html: str,
     base_url: str = "",
     lead_image: str = "",
+    prepend_lead: bool = True,
 ) -> tuple[str, str, list[str]]:
     """Return (clean HTML, lead image URL, all absolute image URLs).
 
@@ -778,7 +779,7 @@ def sanitize_feed_html(
             if len(imgs) == 1 and imgs[0].get("src") == lead_image and not first.get_text(strip=True):
                 starts_with_lead = True
 
-    if lead_image and not starts_with_lead:
+    if lead_image and not starts_with_lead and prepend_lead:
         lead_tag = BeautifulSoup("", "lxml").new_tag("img", src=lead_image, alt="")
         wrap = BeautifulSoup("", "lxml").new_tag("p")
         wrap.append(lead_tag)

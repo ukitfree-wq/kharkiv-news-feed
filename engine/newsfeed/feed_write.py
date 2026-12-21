@@ -252,7 +252,11 @@ def render_feed(
         pub = _rfc822(row["published_at"] if "published_at" in row.keys() else None)
         lead, images = _images_of(row)
         content_html = (row["content_html"] if "content_html" in row.keys() else "") or ""
-        content_html, lead, images = sanitize_feed_html(content_html, base_url=link, lead_image=lead)
+        # 20:00 chronicles carry their photos inline as captioned <figure>s under the matching event
+        # paragraphs (attack_wave.place_chronicle_photos): never prepend the lead photo uncaptioned on top.
+        chronicle_inline = "/chronicle/" in (link or "") and "<figure><img alt=" in content_html
+        content_html, lead, images = sanitize_feed_html(content_html, base_url=link, lead_image=lead,
+                                                        prepend_lead=not chronicle_inline)
         if not _is_frozen_row(row):
             lead, images, content_html = _dedupe_near_images(lead, images, content_html)
         if is_telegram_item(link):
