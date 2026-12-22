@@ -1029,6 +1029,26 @@ def main(argv: list[str] | None = None) -> int:
             failure_counts[key] = failure_counts.get(key, 0) + 1
         fresh.append(item)
 
+    # Primary sources: transcribe short-caption Telegram video posts via OpenAI
+    # before primary_skip / dedup / min_length checks (newsfeed/video_transcribe.py).
+    if fresh and str(cfg.get("region_id") or "").endswith("-primary"):
+        from newsfeed.video_transcribe import enrich_video_items
+
+        vt_stats = enrich_video_items(
+            fresh,
+            conn=conn,
+            region_id=str(cfg.get("region_id") or ""),
+            user_agent=extract_cfg["user_agent"],
+            now=now,
+        )
+        if any(vt_stats.values()):
+            stats["video_transcribe"] = vt_stats
+            for it in fresh:
+                if it.get("tg_transcribed"):
+                    it["title_norm"] = normalize_title(it.get("title") or "")
+                    it["title_hash"] = title_hash(it["title_norm"])
+                    it["minhash"] = content_minhash(it.get("content_text") or "")
+
     # Same-run: earliest publish time first; completeness only breaks a tie.
     def _sort_key(it: dict):
         pub = it.get("published_at") or "9999"

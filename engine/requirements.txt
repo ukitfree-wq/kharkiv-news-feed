@@ -14,3 +14,4 @@ onnxruntime==1.32.0
 tokenizers==0.23.3
 huggingface_hub==2.5.0
 pillow
+telethon>=1.36.0

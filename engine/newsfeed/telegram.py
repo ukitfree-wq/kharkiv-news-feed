@@ -233,6 +233,32 @@ def _media(msg: Tag) -> tuple[list[str], bool]:
     return images, has_video
 
 
+def _video_meta(msg: Tag) -> tuple[str, int | None]:
+    """Return (direct_video_url, duration_seconds) from public t.me/s HTML if present."""
+    from newsfeed.video_transcribe import parse_duration_seconds
+
+    video_url = ""
+    vid = msg.select_one(
+        ".tgme_widget_message_video_player video, "
+        ".tgme_widget_message_roundvideo_wrap video, "
+        "video"
+    )
+    if vid is not None:
+        src = (vid.get("src") or "").strip()
+        if not src:
+            source_tag = vid.select_one("source[src]")
+            if source_tag is not None:
+                src = (source_tag.get("src") or "").strip()
+        if src.startswith("//"):
+            src = "https:" + src
+        if src.startswith(("http://", "https://")):
+            video_url = src
+
+    dur_el = msg.select_one("time.message_video_duration, .message_video_duration")
+    duration = parse_duration_seconds(dur_el.get_text(" ", strip=True)) if dur_el is not None else None
+    return video_url, duration
+
+
 def _preview_image(msg: Tag) -> str:
     """Link-preview picture, only when the linked page is an official .gov.ua site."""
     prev = msg.select_one("a.tgme_widget_message_link_preview")
@@ -299,6 +325,7 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
     texts = [_line_text(l) for l in lines]
 
     images, has_video = _media(msg)
+    video_url, video_duration = _video_meta(msg) if has_video else ("", None)
     if not images:
         pv = _preview_image(msg)
         if pv:
@@ -327,54 +354,22 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
     parts.append(f'<p>{SOURCE_PREFIX} <a href="{post_url}">{htmllib.escape(label, quote=False)}</a></p>')
     content_html = "\n".join(parts)
 
-    skip = ""
-    # Forwarded posts: middle rule. Kept only when they mention the region / a place of the
-    # region or carry an incident / local-service signal, and are not a generic weather
-    # forecast or a national-leadership post (newsfeed/primary_filter.forward_skip_reason).
-    # A forward copied from a channel we also read directly is merged by dedup. Attribution
-    # stays with the forwarding official channel (post URL and «Джерело:» line).
-    if msg.select_one(".tgme_widget_message_forwarded_from") is not None:
-        skip = forward_skip_reason(title, content_text)
-    if not skip:
-        skip = primary_skip_reason(
-            title=title,
-            text=content_text,
-            n_images=len(images),
-            require_re=feed.get("require_text_re") or "",
-            require_region_places=bool(feed.get("require_region_places")),
-            link_texts=_link_texts(lines),
-            n_buttons=len(msg.select(".tgme_widget_message_inline_button")),
-        )
-    if not skip:
-        # Counts-only DSNS daily summary («оперативна інформація станом на 07:00»): the media
-        # feeds carry the full story (Kharkiv and Odesa primary only).
-        skip = dsns_stub_reason(title, content_text)
-    if not skip:
-        # Kharkiv primary only: routine official posts (daily recaps, greetings, protocol,
-        # events, police PR) are trimmed (newsfeed/primary_filter.kharkiv_routine_reason).
-        skip = kharkiv_routine_reason(title, content_text)
-    if not skip:
-        # Kharkiv / Odesa / Dnipro primary: generic national PSAs copied without Telegram's
-        # "forwarded from" label (izyumrda/62504) leave as not_news:generic_psa.
-        skip = generic_psa_reason(title, content_text)
-    if not skip:
-        # Kharkiv / Odesa / Dnipro primary: utility billing / customer-service posts
-        # (pay for gas distribution, bills online, meter readings; khm_grmu/1867, 18.12.2026).
-        from newsfeed.primary_filter import utility_billing_reason
-
-        skip = utility_billing_reason(title, content_text)
-    if not skip:
-        # Kharkiv / Odesa / Dnipro primary: national «Ти як?» mental-health PSA cards
-        # posted without a local angle (odesaoda/18299, 17.12.2026).
-        from newsfeed.generic_topics import mental_health_psa_reason
-
-        skip = mental_health_psa_reason(title, content_text)
-    if not skip:
-        # Kharkiv / Odesa / Dnipro primary: national government / ministry decisions
-        # reposted without any local angle (kharkivoda/33894, 17.12.2026).
-        from newsfeed.generic_topics import national_non_local_reason
-
-        skip = national_non_local_reason(title, content_text, html=content_html)
+    is_forwarded = msg.select_one(".tgme_widget_message_forwarded_from") is not None
+    link_texts = _link_texts(lines)
+    n_buttons = len(msg.select(".tgme_widget_message_inline_button"))
+    require_re = feed.get("require_text_re") or ""
+    require_region_places = bool(feed.get("require_region_places"))
+    skip = _compute_primary_skip(
+        title=title,
+        content_text=content_text,
+        content_html=content_html,
+        n_images=len(images),
+        is_forwarded=is_forwarded,
+        require_re=require_re,
+        require_region_places=require_region_places,
+        link_texts=link_texts,
+        n_buttons=n_buttons,
+    )
 
     extracted = {
         "canonical_url": post_url,
@@ -412,7 +407,123 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
         "primary_skip": skip,
         "tg_edited": edited,
         "tg_post_id": int(pid),
+        "tg_channel": chan,
+        "tg_has_video": has_video,
+        "tg_video_url": video_url,
+        "tg_video_duration": video_duration,
+        "tg_is_forwarded": is_forwarded,
+        "tg_link_texts": link_texts,
+        "tg_n_buttons": n_buttons,
+        "tg_require_text_re": require_re,
+        "tg_require_region_places": require_region_places,
     }
+
+
+def _compute_primary_skip(
+    *,
+    title: str,
+    content_text: str,
+    content_html: str,
+    n_images: int,
+    is_forwarded: bool = False,
+    require_re: str = "",
+    require_region_places: bool = False,
+    link_texts: list[str] | None = None,
+    n_buttons: int = 0,
+) -> str:
+    """Run the full primary-source skip chain on (title, content_text, content_html)."""
+    skip = ""
+    if is_forwarded:
+        skip = forward_skip_reason(title, content_text)
+    if not skip:
+        skip = primary_skip_reason(
+            title=title,
+            text=content_text,
+            n_images=n_images,
+            require_re=require_re,
+            require_region_places=require_region_places,
+            link_texts=link_texts or [],
+            n_buttons=n_buttons,
+        )
+    if not skip:
+        skip = dsns_stub_reason(title, content_text)
+    if not skip:
+        skip = kharkiv_routine_reason(title, content_text)
+    if not skip:
+        skip = generic_psa_reason(title, content_text)
+    if not skip:
+        from newsfeed.primary_filter import utility_billing_reason
+
+        skip = utility_billing_reason(title, content_text)
+    if not skip:
+        from newsfeed.generic_topics import mental_health_psa_reason
+
+        skip = mental_health_psa_reason(title, content_text)
+    if not skip:
+        from newsfeed.generic_topics import national_non_local_reason
+
+        skip = national_non_local_reason(title, content_text, html=content_html)
+    return skip
+
+
+def apply_transcript_to_item(item: dict[str, Any], transcript: str) -> dict[str, Any]:
+    """Merge a video transcript with the post's short caption and re-evaluate primary filters."""
+    clean_tr = " ".join((transcript or "").split()).strip()
+    if not clean_tr:
+        return item
+
+    pref = item.get("prefetched") if isinstance(item.get("prefetched"), dict) else {}
+    orig_text = (item.get("content_text") or pref.get("content_text") or "").strip()
+    caption_lines = [ln.strip() for ln in orig_text.splitlines() if ln.strip() and not _BOILER_RE.match(ln.strip())]
+    transcript_lines = [ln.strip() for ln in clean_tr.splitlines() if ln.strip()]
+    combined_lines = caption_lines + transcript_lines
+
+    title = build_title(combined_lines)
+    content_text = "\n".join(combined_lines)
+
+    post_url = item.get("source_url") or pref.get("canonical_url") or ""
+    label = item.get("publisher") or pref.get("publisher") or "Telegram-канал"
+    images = list(item.get("images") or pref.get("images") or [])
+    lead = item.get("lead_image") or pref.get("lead_image") or (images[0] if images else "")
+    if lead and lead not in images:
+        images.insert(0, lead)
+
+    parts = []
+    if lead:
+        parts.append(f'<p><img src="{htmllib.escape(lead, quote=True)}" alt=""/></p>')
+    for ln in combined_lines:
+        parts.append(f"<p>{htmllib.escape(ln, quote=False)}</p>")
+    for u in images[1:]:
+        parts.append(f'<p><img src="{htmllib.escape(u, quote=True)}" alt=""/></p>')
+    if item.get("tg_has_video") and post_url:
+        parts.append(f"<p>{post_url}</p>")
+    if post_url:
+        parts.append(f'<p>{SOURCE_PREFIX} <a href="{post_url}">{htmllib.escape(label, quote=False)}</a></p>')
+    content_html = "\n".join(parts)
+
+    skip = _compute_primary_skip(
+        title=title,
+        content_text=content_text,
+        content_html=content_html,
+        n_images=len(images),
+        is_forwarded=bool(item.get("tg_is_forwarded")),
+        require_re=item.get("tg_require_text_re") or "",
+        require_region_places=bool(item.get("tg_require_region_places")),
+        link_texts=item.get("tg_link_texts") or [],
+        n_buttons=int(item.get("tg_n_buttons") or 0),
+    )
+
+    item["title"] = title
+    item["raw_title"] = title
+    item["content_text"] = content_text
+    item["content_html"] = content_html
+    item["primary_skip"] = skip
+    item["tg_transcribed"] = True
+    if isinstance(item.get("prefetched"), dict):
+        item["prefetched"]["title"] = title
+        item["prefetched"]["content_text"] = content_text
+        item["prefetched"]["content_html"] = content_html
+    return item
 
 
 def parse_page(html_text: str, feed: dict, listed: dict[str, str] | None = None) -> list[dict[str, Any]]:

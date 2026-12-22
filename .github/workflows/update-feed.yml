@@ -172,6 +172,9 @@ jobs:
         working-directory: engine
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -252,6 +255,9 @@ jobs:
         working-directory: engine
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)
@@ -424,6 +430,9 @@ jobs:
         working-directory: engine
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
         run: python -m newsfeed
 
       - name: Compact state.db (old bodies and run history only)

@@ -81,6 +81,13 @@ def prune(conn: sqlite3.Connection, level: int, now: datetime | None = None) -> 
         out["runs"] = conn.execute(
             "DELETE FROM runs WHERE started_at < ?", (_ts(now, RUNS_DAYS),)
         ).rowcount
+        has_vt = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='video_transcripts'"
+        ).fetchone()
+        if has_vt:
+            out["video_transcripts"] = conn.execute(
+                "DELETE FROM video_transcripts WHERE created_at < ?", (_ts(now, 30),)
+            ).rowcount
         marks = ",".join("?" for _ in LIVE_STATUSES)
         conn.execute("DROP TABLE IF EXISTS temp.keep_ids")
         conn.execute("CREATE TEMP TABLE keep_ids (id INTEGER PRIMARY KEY)")
