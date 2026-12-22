@@ -222,6 +222,28 @@ def _parse_ts(v):
         return None
     return d.replace(tzinfo=None)
 
+def _kh_daily_strikes_other_day(item: dict, other: dict) -> bool:
+    """True when both titles are the Kharkiv governor's morning strike summary («Протягом минулої
+    доби ворожих ударів зазнали …») published on different Kyiv calendar days.
+
+    The headline is the same template every morning (token_set_ratio ~99 across days), so the
+    title check used to drop each new day's summary as a duplicate of an older copy (e.g.
+    synegubov/28497…28584 vs bogodukhiv_rda/37291 of 10.12). Same-day reposts by district /
+    community channels stay duplicates, so one copy per day is kept.
+    """
+    from newsfeed.primary_filter import is_kh_governor_daily_strikes
+
+    if not (is_kh_governor_daily_strikes(item.get("title") or "")
+            and is_kh_governor_daily_strikes(other.get("title") or "")):
+        return False
+    from newsfeed.date_guard import _kyiv_dt
+
+    ta, tb = _kyiv_dt(item.get("published_at")), _kyiv_dt(other.get("published_at"))
+    if ta is None or tb is None:
+        return False
+    return ta.date() != tb.date()
+
+
 def _choose_existing_match(item: dict, recent: list[dict], title_th: int, content_th: float):
     """Return (existing, reason) if this item is a near-duplicate of one already kept."""
     uh = item.get("url_hash") or ""
@@ -248,6 +270,8 @@ def _choose_existing_match(item: dict, recent: list[dict], title_th: int, conten
             if _late_title_veto(item, other, tnorm, other.get("title_norm") or ""):
                 continue
             if different_dates(item, other):
+                continue
+            if _kh_daily_strikes_other_day(item, other):
                 continue
             return other, "duplicate_title"
     fp = item.get("minhash") or []

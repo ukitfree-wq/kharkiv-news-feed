@@ -638,6 +638,23 @@ _KH_DAILY_RE = re.compile(
     r"|ситуація\s+в\s+.{0,60}?станом\s+на",
     _I,
 )
+# Governor's morning strike summary (22.12.2026). t.me/synegubov/28845 «Протягом минулої доби
+# ворожих ударів зазнали 9 населених пунктів Харківської області» (with photos; reposted by the
+# district / community channels) is the region's daily report of overnight strikes, casualties and
+# damage that media (Dumka 08:31) publish as news. It is NOT a routine district / DSNS «Оперативна
+# інформація» bulletin, so in the Kharkiv primary feed it is kept (one copy per day: same-day
+# reposts are title duplicates). District «Оперативна інформація … станом на» and DSNS summaries
+# stay dropped.
+_KH_GOVERNOR_DAILY_STRIKES_RE = re.compile(
+    r"^\W*(?:протягом|упродовж|за)\s+минул\w+\s+доб\w*\s+ворож\w*\s+удар\w*\s+зазнал",
+    _I,
+)
+
+
+def is_kh_governor_daily_strikes(title: str) -> bool:
+    return bool(_KH_GOVERNOR_DAILY_STRIKES_RE.search(" ".join((title or "").split())))
+
+
 _KH_GPV_RE = re.compile(r"\bгпв\b|графік\w*\s+погодинн\w*\s+відключен|погодинн\w*\s+відключен|орієнтовні\s+години\s+відсутності", _I)
 _KH_WEEKLY_ATTACK_RE = re.compile(
     r"(?:минул\w+\s+тиж(?:день|ня)|(?:протягом|упродовж|за)\s+тижн\w*).{0,80}(?:атак|обстріл|удар)"
@@ -780,7 +797,8 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
     lead = body[:300]
     # Routine morning recaps (РВА / DSNS «Оперативна інформація», «протягом минулої доби»).
     if _KH_DAILY_RE.search(t) or (not title and _KH_DAILY_RE.search(body[:120])):
-        return "not_news:kh_daily_recap"
+        if not ((region_id or "").lower() == "kharkiv-primary" and is_kh_governor_daily_strikes(t)):
+            return "not_news:kh_daily_recap"
     # Weekly summaries of attacks (OVA / mayor) are real news: keep.
     if _KH_WEEKLY_ATTACK_RE.search(t):
         return ""
