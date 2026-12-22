@@ -10,10 +10,44 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 22 Dec 2026 05:08:42 +0000</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 05:12:50 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На трьох вулицях Одеси висадили 32 молоді дерева</title>
+<link>https://odessa.online/na-troh-vulitsyah-odesi-visadili-32-molodi-dereva</link>
+<guid isPermaLink="true">https://odessa.online/na-troh-vulitsyah-odesi-visadili-32-molodi-dereva</guid>
+<pubDate>Tue, 22 Dec 2026 05:06:18 +0000</pubDate>
+<dc:creator>Новини Одеси - Odesa Online</dc:creator>
+<source url="https://odessa.online/na-troh-vulitsyah-odesi-visadili-32-molodi-dereva">Новини Одеси - Odesa Online</source>
+<category>Одеса</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42-2.jpg"/></p>
+<div>
+<p>В Одесі тривають роботи з озеленення міських вулиць.</p>
+<p>Про це повідомили в КП «Міськзелентрест».</p>
+<p><img alt="На трьох вулицях Одеси висадили 32 молоді дерева" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42.jpg"/></p>
+<p>На вулиці Розумовській комунальники висадили 14 каштанів, на Дерибасівській — 12 лип, а на Рішельєвській — шість платанів.</p>
+<p><img alt="На трьох вулицях Одеси висадили 32 молоді дерева" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-43.jpg"/></p>
+<p>Нагадаємо, <strong><a href="https://odessa.online/v-odeskomu-skveri-visadili-verbi-na-chest-zagiblih-ukrayinskih-vijskovih/?utm_source=chatgpt.com">у листопаді в одеському сквері на 9-й станції Великого Фонтану висадили 25 молодих верб на честь загиблих українських захисників та захисниць.</a></strong></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42-2.jpg"/></p>
+<div>
+<p>В Одесі тривають роботи з озеленення міських вулиць.</p>
+<p>Про це повідомили в КП «Міськзелентрест».</p>
+<p><img alt="На трьох вулицях Одеси висадили 32 молоді дерева" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42.jpg"/></p>
+<p>На вулиці Розумовській комунальники висадили 14 каштанів, на Дерибасівській — 12 лип, а на Рішельєвській — шість платанів.</p>
+<p><img alt="На трьох вулицях Одеси висадили 32 молоді дерева" src="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-43.jpg"/></p>
+<p>Нагадаємо, <strong><a href="https://odessa.online/v-odeskomu-skveri-visadili-verbi-na-chest-zagiblih-ukrayinskih-vijskovih/?utm_source=chatgpt.com">у листопаді в одеському сквері на 9-й станції Великого Фонтану висадили 25 молодих верб на честь загиблих українських захисників та захисниць.</a></strong></p>
+</div>]]></content:encoded>
+<enclosure url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42-2.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42-2.jpg"/>
+<media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42-2.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-42.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-12-21_10-09-43.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Одеса сьогодні, 22 грудня: «Кармен» в опері, джазові колядки у філармонії, дощ і графіки світла</title>
 <link>https://pushkinska.net/odessa/odesa-sogodni-22-grudnya</link>
@@ -1576,148 +1610,6 @@
 <media:content url="https://odessa.online/wp-content/uploads/2026/01/613fc57739662c6091c998a9db3790774a7e5450.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://odessa.online/wp-content/uploads/2026/12/Report-Viroki-za-poshirennya-informatsiyi-pro-ZSU.png" medium="image" type="image/png"/>
 <media:content url="https://odessa.online/wp-content/uploads/2026/12/Report-Sposib-poshirennya-informatsiyi-pro-ZSU-u-spravah.png" medium="image" type="image/png"/>
-</item>
-<item>
-<title>Одеса сьогодні, 21 грудня: туман до обіду, без світла частина Пересипу й різдвяний ярмарок біля кірхи до 27-го</title>
-<link>https://pushkinska.net/odessa/odesa-sogodni-21-grudnia</link>
-<guid isPermaLink="true">https://pushkinska.net/odessa/odesa-sogodni-21-grudnia</guid>
-<pubDate>Mon, 21 Dec 2026 05:04:00 +0000</pubDate>
-<dc:creator>Новини Одеси</dc:creator>
-<source url="https://pushkinska.net/odessa/odesa-sogodni-21-grudnia">Новини Одеси</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/kirkha-odesa-rizdvianyi-iarmarok-1230x700.jpg"/></p>
-<div>
-<div>
-<p><strong>Коротко</strong></p>
-<ul>
-<li>До обіду — туман, видимість місцями 200–500 метрів.</li>
-<li>З 08:00 до 17:00 частина Пересипського району без світла: ДТЕК ремонтує обладнання.</li>
-<li>Увечері — «Різдвяна прелюдія» у філармонії, а ярмарок біля кірхи працює до 21:00.</li>
-</ul>
-</div>
-<p>Понеділок, 21 грудня, в Одесі починається з сірого молока за вікном і закінчується найдовшою ніччю року: зимове сонцестояння настає о 22:50 за київським часом. Між цими двома точками — планове відключення на Пересипі, перший робочий день для консультацій підприємців і кілька способів зловити святковий настрій, не виїжджаючи з центру.</p>
-<p>Про туман і ремонтні роботи повідомила <a href="https://omr.gov.ua/ua/news/249897/">Одеська міська рада</a> з посиланням на ДТЕК Одеські електромережі та синоптиків. Час сонцестояння для Одеси наводить <a href="https://www.timeanddate.com/sun/ukraine/odesa?month=12">timeanddate.com</a>.</p>
-<h2>Транспорт і дороги: туман до обіду</h2>
-<p>За даними міськради, туман тримається вночі та в першій половині дня, видимість — <strong>200–500 метрів</strong>. Водіям — ближнє світло й більша дистанція, пішоходам — світловідбивачі: о сьомій ранку ще темно, а туман тільки додає сутінків.</p>
-<h2>Світло: Пересип — з 08:00 до 17:00</h2>
-<p>ДТЕК Одеські електромережі виконуватимуть невідкладні ремонти обладнання, тож <strong>у частині Пересипського району світла не буде з 08:00 до 17:00</strong>. Енергетики попереджають: якщо оголосять повітряну тривогу, роботи можуть затягнутися. Точні адреси й час повернення — у чат-ботах ДТЕК у Viber і Telegram.</p>
-<p>Якщо вдома не вийде ні працювати, ні зарядити павербанк, згодиться наш перелік: <a href="https://pushkinska.net/odessa/punkty-nezlamnosti-kyivskyi-raion-odesa/">44 пункти незламності в Київському районі</a> з цілодобовими ліцеями. Адреси пунктів у Пересипському районі публікує міськрада на своєму сайті.</p>
-<h2>Що робити ввечері</h2>
-<table>
-<thead>
-<tr>
-<th>Коли</th>
-<th>Що</th>
-<th>Де</th>
-<th>Чому варто</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>12:00–21:00</td>
-<td>Різдвяний ярмарок</td>
-<td>Подвір’я кірхи святого Павла, вул. Новосельського, 68</td>
-<td>Іграшки й прикраси від місцевих майстрів, мед, сири, гарячі напої; 20% прибутку — на ЗСУ</td>
-</tr>
-<tr>
-<td>15:00–16:00</td>
-<td>Резиденція Санти</td>
-<td>Там само, у кірсі</td>
-<td>Діти можуть розповісти вірш і віддати лист із бажаннями; працює щодня до 27 грудня</td>
-</tr>
-<tr>
-<td>18:00</td>
-<td>«Різдвяна прелюдія»</td>
-<td>Одеська філармонія, Велика зала</td>
-<td>Камерний оркестр: Вівальді, Моцарт, Бізе, Гуно і «Щедрик» Леонтовича; квитки від 200 грн</td>
-</tr>
-<tr>
-<td>18:00</td>
-<td>«Різдвяна казка»</td>
-<td>Сцена оперного театру</td>
-<td>Хореографічна вистава за мотивами «Лускунчика»; квитки — у квиткових операторів</td>
-</tr>
-</tbody>
-</table>
-<p>Деталі ярмарку описало <a href="https://suspilne.media/odesa/1467919-hocemo-otrimati-rizdvanij-nastrij-ak-v-odesi-pracue-svatkovij-armarok/">Суспільне Одеса</a>: крім торгових рядів, там обіцяють органні концерти й кіно просто неба, але розклад варто уточнювати на місці. Сама опера своїх вистав сьогодні не грає — найближча, <strong>«Кармен» Бізе, 22 грудня о 17:00</strong>, квитки від 220 грн, за <a href="https://operahouse.od.ua/afisha/">афішею театру</a>.</p>
-<h2>Одеса сьогодні</h2>
-<ul>
-<li><strong>Підприємцям:</strong> з понеділка департамент економіки знову консультує щодо міської програми підтримки бізнесу — 72,1 млн грн на 2027 рік; що можна отримати, ми розписали в матеріалі <a href="https://pushkinska.net/odessa/pidtrymka-biznesu-odesa-2027/">про кредити під 0% і компенсації</a>.</li>
-<li>Тривога під час заходу: де найближче укриття, краще спитати в організаторів ще до початку; ярмарок просто неба на час тривоги варто залишити.</li>
-<li>Виконком міськради збирається 24 грудня об 11:00, у порядку денному поки лише нагородження.</li>
-<li>Найдовша ніч року: після 22:50 світловий день почне рости — спершу на лічені секунди, до кінця січня вже помітно.</li>
-</ul>
-<p><em>Фото: кірха святого Павла на вулиці Новосельського, архівне фото. Dniprovych / Wikimedia Commons, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Кірха_Одеса.jpg">commons.wikimedia.org</a>.</em></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://pushkinska.net/wp-content/uploads/2026/12/kirkha-odesa-rizdvianyi-iarmarok-1230x700.jpg"/></p>
-<div>
-<div>
-<p><strong>Коротко</strong></p>
-<ul>
-<li>До обіду — туман, видимість місцями 200–500 метрів.</li>
-<li>З 08:00 до 17:00 частина Пересипського району без світла: ДТЕК ремонтує обладнання.</li>
-<li>Увечері — «Різдвяна прелюдія» у філармонії, а ярмарок біля кірхи працює до 21:00.</li>
-</ul>
-</div>
-<p>Понеділок, 21 грудня, в Одесі починається з сірого молока за вікном і закінчується найдовшою ніччю року: зимове сонцестояння настає о 22:50 за київським часом. Між цими двома точками — планове відключення на Пересипі, перший робочий день для консультацій підприємців і кілька способів зловити святковий настрій, не виїжджаючи з центру.</p>
-<p>Про туман і ремонтні роботи повідомила <a href="https://omr.gov.ua/ua/news/249897/">Одеська міська рада</a> з посиланням на ДТЕК Одеські електромережі та синоптиків. Час сонцестояння для Одеси наводить <a href="https://www.timeanddate.com/sun/ukraine/odesa?month=12">timeanddate.com</a>.</p>
-<h2>Транспорт і дороги: туман до обіду</h2>
-<p>За даними міськради, туман тримається вночі та в першій половині дня, видимість — <strong>200–500 метрів</strong>. Водіям — ближнє світло й більша дистанція, пішоходам — світловідбивачі: о сьомій ранку ще темно, а туман тільки додає сутінків.</p>
-<h2>Світло: Пересип — з 08:00 до 17:00</h2>
-<p>ДТЕК Одеські електромережі виконуватимуть невідкладні ремонти обладнання, тож <strong>у частині Пересипського району світла не буде з 08:00 до 17:00</strong>. Енергетики попереджають: якщо оголосять повітряну тривогу, роботи можуть затягнутися. Точні адреси й час повернення — у чат-ботах ДТЕК у Viber і Telegram.</p>
-<p>Якщо вдома не вийде ні працювати, ні зарядити павербанк, згодиться наш перелік: <a href="https://pushkinska.net/odessa/punkty-nezlamnosti-kyivskyi-raion-odesa/">44 пункти незламності в Київському районі</a> з цілодобовими ліцеями. Адреси пунктів у Пересипському районі публікує міськрада на своєму сайті.</p>
-<h2>Що робити ввечері</h2>
-<table>
-<thead>
-<tr>
-<th>Коли</th>
-<th>Що</th>
-<th>Де</th>
-<th>Чому варто</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>12:00–21:00</td>
-<td>Різдвяний ярмарок</td>
-<td>Подвір’я кірхи святого Павла, вул. Новосельського, 68</td>
-<td>Іграшки й прикраси від місцевих майстрів, мед, сири, гарячі напої; 20% прибутку — на ЗСУ</td>
-</tr>
-<tr>
-<td>15:00–16:00</td>
-<td>Резиденція Санти</td>
-<td>Там само, у кірсі</td>
-<td>Діти можуть розповісти вірш і віддати лист із бажаннями; працює щодня до 27 грудня</td>
-</tr>
-<tr>
-<td>18:00</td>
-<td>«Різдвяна прелюдія»</td>
-<td>Одеська філармонія, Велика зала</td>
-<td>Камерний оркестр: Вівальді, Моцарт, Бізе, Гуно і «Щедрик» Леонтовича; квитки від 200 грн</td>
-</tr>
-<tr>
-<td>18:00</td>
-<td>«Різдвяна казка»</td>
-<td>Сцена оперного театру</td>
-<td>Хореографічна вистава за мотивами «Лускунчика»; квитки — у квиткових операторів</td>
-</tr>
-</tbody>
-</table>
-<p>Деталі ярмарку описало <a href="https://suspilne.media/odesa/1467919-hocemo-otrimati-rizdvanij-nastrij-ak-v-odesi-pracue-svatkovij-armarok/">Суспільне Одеса</a>: крім торгових рядів, там обіцяють органні концерти й кіно просто неба, але розклад варто уточнювати на місці. Сама опера своїх вистав сьогодні не грає — найближча, <strong>«Кармен» Бізе, 22 грудня о 17:00</strong>, квитки від 220 грн, за <a href="https://operahouse.od.ua/afisha/">афішею театру</a>.</p>
-<h2>Одеса сьогодні</h2>
-<ul>
-<li><strong>Підприємцям:</strong> з понеділка департамент економіки знову консультує щодо міської програми підтримки бізнесу — 72,1 млн грн на 2027 рік; що можна отримати, ми розписали в матеріалі <a href="https://pushkinska.net/odessa/pidtrymka-biznesu-odesa-2027/">про кредити під 0% і компенсації</a>.</li>
-<li>Тривога під час заходу: де найближче укриття, краще спитати в організаторів ще до початку; ярмарок просто неба на час тривоги варто залишити.</li>
-<li>Виконком міськради збирається 24 грудня об 11:00, у порядку денному поки лише нагородження.</li>
-<li>Найдовша ніч року: після 22:50 світловий день почне рости — спершу на лічені секунди, до кінця січня вже помітно.</li>
-</ul>
-<p><em>Фото: кірха святого Павла на вулиці Новосельського, архівне фото. Dniprovych / Wikimedia Commons, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Кірха_Одеса.jpg">commons.wikimedia.org</a>.</em></p>
-</div>]]></content:encoded>
-<enclosure url="https://pushkinska.net/wp-content/uploads/2026/12/kirkha-odesa-rizdvianyi-iarmarok-1230x700.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://pushkinska.net/wp-content/uploads/2026/12/kirkha-odesa-rizdvianyi-iarmarok-1230x700.jpg"/>
-<media:content url="https://pushkinska.net/wp-content/uploads/2026/12/kirkha-odesa-rizdvianyi-iarmarok-1230x700.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
