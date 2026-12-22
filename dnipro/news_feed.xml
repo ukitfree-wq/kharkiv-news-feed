@@ -10,10 +10,40 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 22 Dec 2026 05:16:46 +0000</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 05:21:47 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Уночі в Дніпрі було чутно вибухи</title>
+<link>https://dnepr.express/ua/post/unochi-v-dnipri-bulo-chutno-vibuhi</link>
+<guid isPermaLink="true">https://dnepr.express/ua/post/unochi-v-dnipri-bulo-chutno-vibuhi</guid>
+<pubDate>Tue, 22 Dec 2026 05:13:00 +0000</pubDate>
+<dc:creator>Новини Дніпра | Останні новини Дніпро Оперативний</dc:creator>
+<source url="https://dnepr.express/ua/post/unochi-v-dnipri-bulo-chutno-vibuhi">Новини Дніпра | Останні новини Дніпро Оперативний</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f55969c10d21b4d86a6e.png"/></p>
+<div>
+<p>Ніч на вівторок, 22 грудня, знову була неспокійною в Дніпрі. Містяни чули звуки вибухів. Що відомо на цю хвилину, повідомляє <a href="https://dnepr.express/ua">“Дніпро Оперативний”</a>. </p>
+<p>Протягом ночі для Дніпра двічі оголошували повітряну тривогу. Їхня загальна тривалість, за інформацією міськради, склала півтори години. </p>
+<p>О 01:11 в місті пролунали вибухи. Незадовго до цього Повітряні Сили ЗСУ попереджали про реактивні БпЛА курсом на Дніпро з півночі.</p>
+<p>Було це влучання чи робота ППО, поки що невідомо. </p>
+<p>Чекаємо на офіційну інформацією від ОВА. </p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f55969c10d21b4d86a6e.png"/></p>
+<div>
+<p>Ніч на вівторок, 22 грудня, знову була неспокійною в Дніпрі. Містяни чули звуки вибухів. Що відомо на цю хвилину, повідомляє <a href="https://dnepr.express/ua">“Дніпро Оперативний”</a>. </p>
+<p>Протягом ночі для Дніпра двічі оголошували повітряну тривогу. Їхня загальна тривалість, за інформацією міськради, склала півтори години. </p>
+<p>О 01:11 в місті пролунали вибухи. Незадовго до цього Повітряні Сили ЗСУ попереджали про реактивні БпЛА курсом на Дніпро з півночі.</p>
+<p>Було це влучання чи робота ППО, поки що невідомо. </p>
+<p>Чекаємо на офіційну інформацією від ОВА. </p>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f55969c10d21b4d86a6e.png" type="image/png" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f55969c10d21b4d86a6e.png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/f55969c10d21b4d86a6e.png" medium="image" type="image/png"/>
+</item>
 <item>
 <title>Кривий Ріг планує витратити 4,58 млн грн на світлофори: що охопить тендер</title>
 <link>https://krivbass.city/news/view/krivij-rig-planue-vitratiti-4-58-mln-grn-na-svitlofori-shho-ohopit-tender</link>
@@ -1854,48 +1884,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/1a9a66f2e0e28b8ff01c.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0907a03d552cd9d28ef9.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/38fc24423dd28980eb42.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Дніпропетровщині зафіксували застосування Росією хімічної речовини: що відомо</title>
-<link>https://dnepr.info/uk/news/na-dnipropetrovshchini-zafiksuvali-zastosuvannya-rosiyeyu-himichnoji-rechovini-shcho-vidomo</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/na-dnipropetrovshchini-zafiksuvali-zastosuvannya-rosiyeyu-himichnoji-rechovini-shcho-vidomo</guid>
-<pubDate>Mon, 21 Dec 2026 10:36:29 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/na-dnipropetrovshchini-zafiksuvali-zastosuvannya-rosiyeyu-himichnoji-rechovini-shcho-vidomo">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/21/c5b11c8f-f93c-49eb-8ed3-3dfbe91a1a6d.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-dnipropetrovshchini-zafiksuvali-zastosuvannya-rosiyeyu-himichnoji-rechovini-shcho-vidomo">
-<figure>
-
-<figcaption>Військовий у протигазі. Фото умовне </figcaption>
-</figure>
-<p>Міністерство оборони України повідомило про задокументоване застосування російськими військами хімічної речовини CS поблизу Іллінки на Дніпропетровщині. Отримані матеріали стали частиною доказової бази щодо воєнних злочинів РФ.</p>
-<p>Про це повідомили в Міністерстві оборони України.</p>
-<p>За даними відомства, випадок застосування хімічної речовини зафіксували у 2026 році. Служба безпеки України та Технічний секретаріат Організації із заборони хімічної зброї надали технічну допомогу в розслідуванні. Звіт ОЗХЗ поширили серед держав — учасниць Конвенції про заборону хімічної зброї.</p>
-<p>У Міноборони зазначають, що українські правоохоронці розслідують понад 276 тисяч воєнних злочинів. Військові нерідко першими виявляють докази злочинів російських військ і передають їх слідчим для подальшого використання в судових процесах.</p>
-<p>Також відомство разом із правоохоронцями розробляє протоколи евакуації тіл загиблих. Вони мають визначити порядок документування та збереження інформації, необхідної для ідентифікації загиблих і встановлення обставин їхньої смерті.</p>
-<p>Окремий напрям роботи — розслідування атак FPV-дронів на цивільних. Для цього слідчі та прокурори навчаються отримувати дані з бойової системи DELTA.</p>
-<p>Крім того, Міноборони бере участь у трирічній програмі НАТО з криміналістики на полі бою. Вона передбачає розробку відповідних доктрин і впровадження стандартів збирання та збереження доказів за участі військових, слідчих і прокурорів.</p>
-<p>У 2027 році Міноборони та правоохоронці планують доопрацювати протоколи евакуації тіл, удосконалити обмін матеріалами та розширити участь військових експертів у слідчих групах.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/21/c5b11c8f-f93c-49eb-8ed3-3dfbe91a1a6d.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-dnipropetrovshchini-zafiksuvali-zastosuvannya-rosiyeyu-himichnoji-rechovini-shcho-vidomo">
-<figure>
-
-<figcaption>Військовий у протигазі. Фото умовне </figcaption>
-</figure>
-<p>Міністерство оборони України повідомило про задокументоване застосування російськими військами хімічної речовини CS поблизу Іллінки на Дніпропетровщині. Отримані матеріали стали частиною доказової бази щодо воєнних злочинів РФ.</p>
-<p>Про це повідомили в Міністерстві оборони України.</p>
-<p>За даними відомства, випадок застосування хімічної речовини зафіксували у 2026 році. Служба безпеки України та Технічний секретаріат Організації із заборони хімічної зброї надали технічну допомогу в розслідуванні. Звіт ОЗХЗ поширили серед держав — учасниць Конвенції про заборону хімічної зброї.</p>
-<p>У Міноборони зазначають, що українські правоохоронці розслідують понад 276 тисяч воєнних злочинів. Військові нерідко першими виявляють докази злочинів російських військ і передають їх слідчим для подальшого використання в судових процесах.</p>
-<p>Також відомство разом із правоохоронцями розробляє протоколи евакуації тіл загиблих. Вони мають визначити порядок документування та збереження інформації, необхідної для ідентифікації загиблих і встановлення обставин їхньої смерті.</p>
-<p>Окремий напрям роботи — розслідування атак FPV-дронів на цивільних. Для цього слідчі та прокурори навчаються отримувати дані з бойової системи DELTA.</p>
-<p>Крім того, Міноборони бере участь у трирічній програмі НАТО з криміналістики на полі бою. Вона передбачає розробку відповідних доктрин і впровадження стандартів збирання та збереження доказів за участі військових, слідчих і прокурорів.</p>
-<p>У 2027 році Міноборони та правоохоронці планують доопрацювати протоколи евакуації тіл, удосконалити обмін матеріалами та розширити участь військових експертів у слідчих групах.</p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/21/c5b11c8f-f93c-49eb-8ed3-3dfbe91a1a6d.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/21/c5b11c8f-f93c-49eb-8ed3-3dfbe91a1a6d.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/21/c5b11c8f-f93c-49eb-8ed3-3dfbe91a1a6d.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
