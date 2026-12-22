@@ -10,10 +10,28 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Tue, 22 Dec 2026 06:35:30 +0000</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 06:40:14 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Через аварійний порив тимчасово відсутнє водопостачання в мікрорайоні Решкут</title>
+<link>https://t.me/samargromada/10617</link>
+<guid isPermaLink="true">https://t.me/samargromada/10617</guid>
+<pubDate>Tue, 22 Dec 2026 06:35:17 +0000</pubDate>
+<dc:creator>Telegram-канал Самарівської міської територіальної громади</dc:creator>
+<source url="https://t.me/samargromada/10617">Telegram-канал Самарівської міської територіальної громади</source>
+<category>Самар</category>
+<category>extraction:ok</category>
+<category>без фото</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p>У зв’язку з поривом на водопровідній мережі тимчасово припинено водопостачання в мікрорайоні Решкут.</p>
+<p>Подачу води відновлять одразу після завершення аварійно-ремонтних робіт.</p>
+<p>Джерело: <a href="https://t.me/samargromada/10617">Telegram-канал Самарівської міської територіальної громади</a></p>]]></description>
+<content:encoded><![CDATA[<p>У зв’язку з поривом на водопровідній мережі тимчасово припинено водопостачання в мікрорайоні Решкут.</p>
+<p>Подачу води відновлять одразу після завершення аварійно-ремонтних робіт.</p>
+<p>Джерело: <a href="https://t.me/samargromada/10617">Telegram-канал Самарівської міської територіальної громади</a></p>]]></content:encoded>
+</item>
 <item>
 <title>22.12.2026 р. Вночі ворог безпілотниками атакував мешканців Марганецької громади</title>
 <link>https://t.me/MN_rada/12908</link>
