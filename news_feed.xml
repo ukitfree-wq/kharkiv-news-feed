@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 25 Dec 2026 23:24:37 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 23:29:56 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1100,7 +1100,6 @@
 <source url="https://dumka.media/ukr/suspilstvo/1798198731-cherez-viynu-na-harkivshchini-postrazhdali-62-sportivni-ob-ekti-zatverdili-programu-yih-vidnovlennya">DUMKA.MEDIA</source>
 <category>Харків</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/oblrada_kh/16947</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/k/h/khrc3798_2048x1365_512x290.jpg"/></p>
 <div>
