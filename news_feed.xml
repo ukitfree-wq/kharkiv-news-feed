@@ -10,10 +10,46 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 25 Dec 2026 23:46:23 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 23:51:52 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Перший етап перемир’я завершився, на Харківську область полетіли дрони та КАБи</title>
+<link>https://sq.com.ua/ukr/novini/26.12.2026/persii-etap-peremirya-zaversivsya-na-xarkivsku-oblast-poletili-droni-ta-kabi</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/26.12.2026/persii-etap-peremirya-zaversivsya-na-xarkivsku-oblast-poletili-droni-ta-kabi</guid>
+<pubDate>Fri, 25 Dec 2026 23:45:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/26.12.2026/persii-etap-peremirya-zaversivsya-na-xarkivsku-oblast-poletili-droni-ta-kabi">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/08/06/20260806120612-0a84e43b.jpg"/></p>
+<div><div>
+<p>О 23:01 25 грудня завершився перший етап перемир’я між Україною та РФ на новорічні свята, узгоджений за посередництва США. Приблизно через годину після закінчення перемир’я в Харкові та області розпочалася повітряна тривога. Було оголошено про ракетну загрозу та загрозу ударних БПЛА.</p>
+<p>Станом на 01:35 прильоти балістики - в Києві, а також, за даними моніторингових каналів, Запоріжжя зазнає масованої атаки КАБами та безпілотниками.</p>
+<p>У Харківській області моніторингові канали повідомляють про КАБи на Ізюм, КАБи на Вовчанському напрямку та далі в бік Печеніг і Старого Салтова, а також про реактивні дрони — поки що вони, здебільшого, вилітають з області курсом на Полтавську та Дніпропетровську області.</p>
+<p>Наступний етап перемир’я має розпочатися о 23:01 30 грудня.</p>
+<p>Про те, чи порушувала РФ перший етап — <a href="https://www.sq.com.ua/ukr/novini/25.12.2026/rezim-tisi-u-xarkivskii-oblasti-ci-dotrimuyutsya-peremirya">у нашому матеріалі.</a></p>
+ 
+
+
+</div></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/08/06/20260806120612-0a84e43b.jpg"/></p>
+<div><div>
+<p>О 23:01 25 грудня завершився перший етап перемир’я між Україною та РФ на новорічні свята, узгоджений за посередництва США. Приблизно через годину після закінчення перемир’я в Харкові та області розпочалася повітряна тривога. Було оголошено про ракетну загрозу та загрозу ударних БПЛА.</p>
+<p>Станом на 01:35 прильоти балістики - в Києві, а також, за даними моніторингових каналів, Запоріжжя зазнає масованої атаки КАБами та безпілотниками.</p>
+<p>У Харківській області моніторингові канали повідомляють про КАБи на Ізюм, КАБи на Вовчанському напрямку та далі в бік Печеніг і Старого Салтова, а також про реактивні дрони — поки що вони, здебільшого, вилітають з області курсом на Полтавську та Дніпропетровську області.</p>
+<p>Наступний етап перемир’я має розпочатися о 23:01 30 грудня.</p>
+<p>Про те, чи порушувала РФ перший етап — <a href="https://www.sq.com.ua/ukr/novini/25.12.2026/rezim-tisi-u-xarkivskii-oblasti-ci-dotrimuyutsya-peremirya">у нашому матеріалі.</a></p>
+ 
+
+
+</div></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/08/06/20260806120612-0a84e43b.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/08/06/20260806120612-0a84e43b.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/08/06/20260806120612-0a84e43b.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Два харківські виші отримають на наукові дослідження майже 16 млн грн – МОН</title>
 <link>https://dumka.media/ukr/osvita/1798192017-dva-harkivski-vishi-otrimayut-na-naukovi-doslidzhennya-mayzhe-16-mln-grn-mon</link>
@@ -1672,30 +1708,6 @@
 <media:content url="https://dumka.media/static/ckef/img/2026/12/photo_2026-12-25%2010_3.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/photo_2026-12-25%2010_6.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://dumka.media/static/ckef/img/2026/12/photo_2026-12-25%2010_5.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Ірина Підгайна та Артем Коваль — «Спортивні зірки Слобожанщини»</title>
-<link>https://infocity.kharkiv.ua/obshchestvo/iryna-pidhajna-ta-artem-koval-udostoieni-pochesnoho-zvannia-sportyvna-zirka-slobozhanshchyny</link>
-<guid isPermaLink="true">https://infocity.kharkiv.ua/obshchestvo/iryna-pidhajna-ta-artem-koval-udostoieni-pochesnoho-zvannia-sportyvna-zirka-slobozhanshchyny</guid>
-<pubDate>Fri, 25 Dec 2026 07:42:00 +0000</pubDate>
-<dc:creator>&quot;Інфосіті&quot; - інформаційно-аналітичний портал</dc:creator>
-<source url="https://infocity.kharkiv.ua/obshchestvo/iryna-pidhajna-ta-artem-koval-udostoieni-pochesnoho-zvannia-sportyvna-zirka-slobozhanshchyny">&quot;Інфосіті&quot; - інформаційно-аналітичний портал</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<figure><img alt="Ірина Підгайна та Артем Коваль удостоєні почесного звання «Спортивна зірка Слобожанщини»" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/bezymiannyj-29.png"/></figure>
-<p>Студенти кафедри олімпійського та професійного спорту, фігуристи Ірина Підгайна та Артем Коваль отримали почесне звання за підсумками грудня 2026 року, передає <a href="https://izvestia.kharkov.ua/">Інфосіті</a>.</p>
-<p>Це визнання стало результатом роботи Відділення НОК України в Харківській області, яке в межах спільного проєкту «Спортивна зірка Слобожанщини» разом з Управлінням у справах молоді та спорту Харківської ОВА та спортивними журналістами Харківщини щомісяця відзначає спортсменів і тренерів, які досягають вагомих результатів на спортивній арені.</p>
-<p>Також за рішенням Відділення НОК України в Харківській області найкращою тренеркою грудня визнано Галину Чурілову, Заслуженого тренера України, особисту тренерку дуету.</p>
-<p><strong>ОСТАННІ НОВИНИ</strong></p>]]></description>
-<content:encoded><![CDATA[<figure><img alt="Ірина Підгайна та Артем Коваль удостоєні почесного звання «Спортивна зірка Слобожанщини»" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/bezymiannyj-29.png"/></figure>
-<p>Студенти кафедри олімпійського та професійного спорту, фігуристи Ірина Підгайна та Артем Коваль отримали почесне звання за підсумками грудня 2026 року, передає <a href="https://izvestia.kharkov.ua/">Інфосіті</a>.</p>
-<p>Це визнання стало результатом роботи Відділення НОК України в Харківській області, яке в межах спільного проєкту «Спортивна зірка Слобожанщини» разом з Управлінням у справах молоді та спорту Харківської ОВА та спортивними журналістами Харківщини щомісяця відзначає спортсменів і тренерів, які досягають вагомих результатів на спортивній арені.</p>
-<p>Також за рішенням Відділення НОК України в Харківській області найкращою тренеркою грудня визнано Галину Чурілову, Заслуженого тренера України, особисту тренерку дуету.</p>
-<p><strong>ОСТАННІ НОВИНИ</strong></p>]]></content:encoded>
-<enclosure url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/bezymiannyj-29.png" type="image/png" length="0"/>
-<media:thumbnail url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/bezymiannyj-29.png"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/bezymiannyj-29.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
