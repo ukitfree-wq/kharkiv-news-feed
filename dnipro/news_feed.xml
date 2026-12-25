@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Fri, 25 Dec 2026 22:03:49 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 22:08:51 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1646,6 +1646,42 @@
 <enclosure url="https://sobitie.com.ua/wp-content/uploads/2026/12/giymat-roza.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2026/12/giymat-roza.jpg"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2026/12/giymat-roza.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Понад 50 нетверезих водіїв за тиждень: скільки ДТП з постраждалими сталося на Дніпропетровщині</title>
+<link>https://dnepr.info/uk/news/ponad-50-netverezih-vodijiv-za-tizhden-skilki-dtp-z-postrazhdalimi-stalosya-na-dnipropetrovshchini</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/ponad-50-netverezih-vodijiv-za-tizhden-skilki-dtp-z-postrazhdalimi-stalosya-na-dnipropetrovshchini</guid>
+<pubDate>Fri, 25 Dec 2026 07:34:58 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/ponad-50-netverezih-vodijiv-za-tizhden-skilki-dtp-z-postrazhdalimi-stalosya-na-dnipropetrovshchini">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/25/6a82e464-ce52-4c6c-aa86-b5f7c4a02693.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/ponad-50-netverezih-vodijiv-za-tizhden-skilki-dtp-z-postrazhdalimi-stalosya-na-dnipropetrovshchini">
+
+<p>На дорогах Дніпропетровської області за тиждень зафіксували 8 дорожньо-транспортних пригод із постраждалими. За цей самий період патрульні виявили 53 водіїв з ознаками сп’яніння.</p>
+<p>Про це повідомили в патрульній поліції регіону.</p>
+<h2>Скільки аварій сталося за тиждень</h2>
+<p>За даними правоохоронців, із 14 до 20 грудня патрульні екіпажі зафіксували на території обслуговування 8 ДТП, у яких постраждали люди. Також за цей час поліцейські виявили 53 водіїв із ознаками сп’яніння. На них склали відповідні адміністративні протоколи.</p>
+<h2>Що нагадують водіям</h2>
+<p>У поліції закликають учасників дорожнього руху дотримуватися правил і бути уважними за кермом. Водіям радять обирати безпечну швидкість, дотримуватися дистанції та інтервалу, а також не сідати за кермо у стані сп’яніння.</p>
+<p>Нагадаємо, у Дніпрі через <a href="https://dnepr.info/uk/news/u-dnipri-cherez-dtp-zi-snigopribiralnoyu-mashinoyu-na-prospekti-nauki-utvorivsya-velikiy-zator">ДТП зі снігоприбиральною машиною</a> на проспекті Науки утворився великий затор.</p>
+<p>Як ми писали раніше, у Дніпрі через ожеледицю ввечері <a href="https://dnepr.info/uk/news/dorogi-yak-kovzanka-u-dnipri-cherez-ozheledicyu-vvecheri-stalisya-dtp-ta-utvorilisya-zatori">сталися ДТП та утворилися затори</a>.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/25/6a82e464-ce52-4c6c-aa86-b5f7c4a02693.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/ponad-50-netverezih-vodijiv-za-tizhden-skilki-dtp-z-postrazhdalimi-stalosya-na-dnipropetrovshchini">
+
+<p>На дорогах Дніпропетровської області за тиждень зафіксували 8 дорожньо-транспортних пригод із постраждалими. За цей самий період патрульні виявили 53 водіїв з ознаками сп’яніння.</p>
+<p>Про це повідомили в патрульній поліції регіону.</p>
+<h2>Скільки аварій сталося за тиждень</h2>
+<p>За даними правоохоронців, із 14 до 20 грудня патрульні екіпажі зафіксували на території обслуговування 8 ДТП, у яких постраждали люди. Також за цей час поліцейські виявили 53 водіїв із ознаками сп’яніння. На них склали відповідні адміністративні протоколи.</p>
+<h2>Що нагадують водіям</h2>
+<p>У поліції закликають учасників дорожнього руху дотримуватися правил і бути уважними за кермом. Водіям радять обирати безпечну швидкість, дотримуватися дистанції та інтервалу, а також не сідати за кермо у стані сп’яніння.</p>
+<p>Нагадаємо, у Дніпрі через <a href="https://dnepr.info/uk/news/u-dnipri-cherez-dtp-zi-snigopribiralnoyu-mashinoyu-na-prospekti-nauki-utvorivsya-velikiy-zator">ДТП зі снігоприбиральною машиною</a> на проспекті Науки утворився великий затор.</p>
+<p>Як ми писали раніше, у Дніпрі через ожеледицю ввечері <a href="https://dnepr.info/uk/news/dorogi-yak-kovzanka-u-dnipri-cherez-ozheledicyu-vvecheri-stalisya-dtp-ta-utvorilisya-zatori">сталися ДТП та утворилися затори</a>.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/25/6a82e464-ce52-4c6c-aa86-b5f7c4a02693.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/25/6a82e464-ce52-4c6c-aa86-b5f7c4a02693.jpg"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2026/12/25/6a82e464-ce52-4c6c-aa86-b5f7c4a02693.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
