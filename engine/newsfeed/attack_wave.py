@@ -55,8 +55,10 @@ _ATTACK_RE = re.compile(
     r"|росі[йя]\w*\s+(?:\w+\s+)?(?:атак|удар|обстріл)\w*|атак\w*\s+(?:ворога|росіян|рф|росії)"
     r"|обстріл\w*|\bудар(?:у|ом|ів|и|ах)?\b|влучанн\w*|влучи\w*|поцілив|прильот\w*|приліт\w*"
     # КАБ only as a whole word: «кабелю», «кабінет», «кабмін» are not guided bombs (20.12 Odesa DTEK repair)
-    r"|\b(?:шахед|геран[ьі]|бпла|fpv|фпв|ракет)\w*|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])"
-    r"|атакува\w*|атакують|під\s+завал",
+    r"|\b(?:шахед|геран[ьі]|бпла|fpv|фпв|ракет(?!к))\w*|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])"
+    r"|атакува\w*|атакують|під\s+завал"
+    # 23.12 Odesa: «Ворог продовжив терор Одеси» is a strike report too
+    r"|(?:ворог|росі)\w*\s+[^.!?]{0,30}?терор",
     re.I,
 )
 # Not a fresh strike: daily summaries, consequences shown later, air-raid alerts, front-line reports.
@@ -464,7 +466,7 @@ def wave_title(family: str, reports: list[dict], story: dict) -> str:
     blob = " ".join(texts).lower()
     if len(reports) <= 1:
         return story.get("title") or ""
-    weapon = "Шахеди" if re.search(r"шахед|бпла|дрон", blob) else ("Ракети" if "ракет" in blob else "Ворог")
+    weapon = "Шахеди" if re.search(r"шахед|бпла|дрон", blob) else ("Ракети" if re.search(r"ракет(?!к)", blob) else "Ворог")
     verb = "вдарили" if weapon != "Ворог" else "атакував"
     city = {"kharkiv": "Харкова", "odesa": "Одеси", "dnipro": "Дніпра", "lviv": "Львова"}.get(family, "")
     city_dat = CITY_DAT.get(family, city)
@@ -1228,7 +1230,7 @@ def _quotes(text: str) -> list[str]:
 
 
 _WEAPON = [("«Шахеди»", r"шахед"), ("реактивні дрони", r"реактивн\w*\s+(?:дрон|безпілотн)"),
-           ("БпЛА", r"бпла|безпілотн|дрон"), ("ракети", r"ракет"), ("КАБи", r"\bкаб(?:и|ів|ами|ах)?\b")]
+           ("БпЛА", r"бпла|безпілотн|дрон"), ("ракети", r"ракет(?!к)"), ("КАБи", r"\bкаб(?:и|ів|ами|ах)?\b")]
 
 
 def _weapons(blob: str) -> list[str]:
@@ -2194,9 +2196,9 @@ _FC_RULES_DAILY = (
     "цього дня. Формулювання «<дата> повідомили, що…» для події без дати в джерелі — допустиме.\n"
     "d) Змішані в один текст непов'язані події або місцева новина подана як наслідок обстрілу (чи навпаки).\n"
     "e) Заголовок підсумовує щось, чого немає в тексті, або перебільшує зміст. Початок заголовка — назва рубрики підсумку дня "
-    "(«Головне за день у Харкові / у Дніпрі / в Одесі <дата>:», «Підсумки дня на Харківщині, <дата>:», «Чим жила Одещина "
-    "<дата>:», «Вечірнє зведення з Дніпропетровщини, <дата>:», «Що сталося на … за день, <дата>:», «Головні події дня …», "
-    "«… за день, <дата>:») для всієї області, а не твердження, що всі події сталися в місті; "
+    "(«Головне за день у Харкові / у Дніпрі / в Одесі <дата>:», «Підсумки дня на Харківщині, <дата>:», «Хроніка дня у Харкові / "
+    "в Одесі / у Дніпрі …:», «Чим жила Одещина <дата>:», «Вечірнє зведення з Дніпропетровщини, <дата>:», «Що сталося в … / на … "
+    "<дата>:», «Головні події дня …», «… за день, <дата>:») для всієї області, а не твердження, що всі події сталися в місті; "
     "перевіряй лише частину після двокрапки. Підзаголовки розділів (<h2>, <h3>) — лише рубрикація, не факти.\n"
     "f) Порожні фрази-заповнювачі («інформація уточнюється», «деталі уточнюються» тощо) або текст-обрубок.\n"
     "Перефразування й узагальнення в заголовку допустимі, якщо зміст не змінено. Назви офіційних осіб не є проблемою.\n"
@@ -2553,7 +2555,7 @@ OBLAST_AREAS = {
         (r"болградщин|болградськ\w*\s+район|\bболград", "Болградщину", "Болградщині"),
         (r"подільськ\w*\s+район|\bподільськ\b", "Подільський район", "Подільському району"),
         (r"розділя?нщин|роздільнянськ\w*\s+район|\bроздільн", "Роздільнянщину", "Роздільнянщині"),
-        (r"бессараб", "Бессарабію", "Бессарабії"),
+        (r"бессараб(?!і[яїює]\s+(?:inform|інформ|информ))", "Бессарабію", "Бессарабії"),
         (r"одеськ\w*\s+район", "Одеський район", "Одеському району"),
     ],
     "dnipro": [
@@ -2754,7 +2756,7 @@ _CHRON_EXCLUDE_RE = re.compile(
     re.I,
 )
 _CHRON_ATTACK_RE = re.compile(
-    r"удар|обстріл|атак|ракет|бпла|безпілотн|дрон|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])|авіабомб|шахед|вибух|влучи|влучан|приліт|прильот|постраждал|поранен|загин",
+    r"удар|обстріл|атак|ракет(?!к)|бпла|безпілотн|дрон|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])|авіабомб|шахед|вибух|влучи|влучан|приліт|прильот|постраждал|поранен|загин",
     re.I,
 )
 
@@ -2776,6 +2778,8 @@ def _chron_about_past(d: dict) -> bool:
     if _chron_other_date(head5, loc.date()):
         return True  # describes an event of an earlier calendar day (e.g. 16 December)
     if re.search(r"\b(?:учора|вчора)\s+(?:увечері|ввечері|уночі|вночі)|(?:увечері|ввечері|пізно\s+ввечері)\s+(?:учора|вчора)\b", full, re.I):
+        return True
+    if re.search(r"\bминулого\s+тижня\b|за\s+минулий\s+тиждень|протягом\s+минулого\s+тижня", head, re.I):
         return True
     if re.search(r"нічн\w*\s+(?:обстріл|атак|удар)", head, re.I) and loc.hour >= 6:
         return True
@@ -3279,7 +3283,12 @@ def _chron_day_total(pool: list[dict], d0: datetime, start: datetime, family: st
         coll = {2: "двоє", 3: "троє", 4: "четверо", 5: "п'ятеро", 6: "шестеро", 7: "семеро"}.get(dead)
         parts.append("загинула одна людина" if dead == 1 else "загинули " + (coll + " людей" if coll else f"{dead} людей"))
     if inj:
-        parts.append(f"{approx}{inj} {_people_word(inj)} дістали поранень" if inj > 1 else "одна людина дістала поранення")
+        _inj_sen = (tot.get("inj_sen") or "").lower() if tot else ""
+        _affected_only = ("постражда" in _inj_sen) and not re.search(r"\b\d+\s+поранен|поранен\w*\s+\d+|дістал\w*\s+поранен", _inj_sen)
+        if _affected_only:
+            parts.append(f"{approx}{inj} {_people_word(inj)} постраждали" if inj > 1 else "одна людина постраждала")
+        else:
+            parts.append(f"{approx}{inj} {_people_word(inj)} дістали поранень" if inj > 1 else "одна людина дістала поранення")
     if not parts:
         return ""
     t = "Підсумок дня: " + ", ".join(parts)
@@ -3322,7 +3331,7 @@ _CHRON_NONATTACK_RE = re.compile(
 _CHRON_TERROR_RE = re.compile(r"теракт|терористичн\w*\s+акт", re.I)
 _CHRON_EXPLOSION_RE = re.compile(r"вибух", re.I)
 _CHRON_BLAST_RE = re.compile(r"вибух(?!отехн|онебезпеч|ів[кц]|ов\w*\s+хвил)\w*|підірва\w*|детонац", re.I)
-_CHRON_STRIKE_RE = re.compile(r"удар|обстріл|атак|ракет|бпла|безпілотн|дрон|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])|авіабомб|шахед|влучи|влучан|приліт|прильот", re.I)
+_CHRON_STRIKE_RE = re.compile(r"удар|обстріл|атак|ракет(?!к)|бпла|безпілотн|дрон|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])|авіабомб|шахед|влучи|влучан|приліт|прильот", re.I)
 _CHRON_OFFICIAL_FEED_RE = re.compile(
     r"^(?:tg|web)-(?:.*(?:oda|ova|rva|mva|rada|city|dsns|police|prokurat|sbu|ssu|pgo|patrol|guard|terekhov|synegubov|kiper|"
     r"filatov|lukashuk|vilkul|lysak|koval|vodokanal|gas|uz|dtek|npu|gunp|omva).*)$", re.I)
@@ -3429,6 +3438,9 @@ _CHRON_RECAP_CAS_RE = re.compile(
 
 
 def _chron_nonevent_line(line: str) -> bool:
+    if re.match(r"^\s*інформація\s+(?:щодо|про)\s+(?:ворож\w*\s+)?обстріл", line or "", re.I) and not re.search(
+            r"влучи|влучан|поцілив|пошкодж|зруйнов|постражда|поранен|загин|пожеж|вибух", line or "", re.I):
+        return True
     if _CHRON_NONEVENT_LINE_RE.search(line):
         if re.search(r"тривають\s+(?:пошуково-рятувальні|аварійно-рятувальні|рятувальні)\s+роботи|триває\s+(?:пошукова|рятувальна)\s+операція", line, re.I) \
                 and _CHRON_NEWVICTIM_RE.search(line):
@@ -3520,7 +3532,7 @@ _CHRON_QUOTED_LABEL_RE = re.compile(r"голова|очільник|секрет
 _CHRON_AI_SKIP_RE = re.compile(
     r"безпеков\w*\s+ситуац|ситуаці\w*\s+(?:\w+\s+){0,3}?(?:залишається|є)\s+(?:стабільною|контрольованою)|"
     r"розповів\s+про\s+(?:\w+\s+){0,2}ситуац|про\s+ситуацію\s+в\s+регіоні|"
-    r"(?:шахед|бпла|дрон\w*|безпілотник\w*|ракет\w*)[\s«»]*\s*(?:\w+\s+){0,3}?(?:рухався|рухається|рухаються|рухався|летить|летять|прямує|прямують)|"
+    r"(?:шахед|бпла|дрон\w*|безпілотник\w*|ракет(?!к)\w*)[\s«»]*\s*(?:\w+\s+){0,3}?(?:рухався|рухається|рухаються|рухався|летить|летять|прямує|прямують)|"
     r"(?:зафіксувал|фіксують|зафіксовано)\w*\s+(?:\w+\s+){0,4}?(?:біля|у\s+напрямку|в\s+напрямку)|"
     r"(?:у|в)\s+напрямку\s+[А-ЯІЇЄҐ]",
     re.I)
@@ -3646,10 +3658,12 @@ _CHRON_OFFTOPIC_RE = re.compile(
     r"здач\w*\s+крові|донор\w*\s+кров|кров\w*\s+для\s+(?:поранених|військов|зашпитал|госпітал)|долучил\w*\s+до\s+(?:\w+\s+){0,2}?(?:акці|здач|збор)"
     r"|на\s+псевдо\b|кинувся\s+на\s+допомогу|допом\w+\s+(?:загасити|врятувати|евакуювати)"  # police hero features (17.12)
     r"|благодійн|благотворн|ярмарок|толок[аиу]\b|суботник|флешмоб|концерт|виставк|фестивал|нагородж|привіта\w*\s+з"
+    r"|професійн\w+\s+свят|дн(?:ем|я)\s+енергетик|шановні\s+енергетик|люди,?\s+від\s+роботи\s+яких\s+залежить\s+світло"
+    r"|ваша\s+(?:робота|праця)\s+(?:пов['’ʼ]?язана|завжди|—\s+це)"
     r"|(?:собак|пес\b|пса\b|цуцен|кошен|кот[аиу]\b|кішк|кіт\b|тварин|чотирилап)\w*"
     r"|(?:відкри\w*|віднови\w*|запрацюва\w*|відновил\w*)\s+(?:\w+\s+){0,4}?(?:після\s+(?:відновлення|ремонту|реконструкції|обстрілу|удару|влучання)|роботу\s+після)"
     r"|віднов\w*\s+роботу\s+після|після\s+відновлення\s+(?:відкри|запрацюва)|реконструкц|капітальн\w*\s+ремонт"
-    r"|оголоси\w*\s+(?:\w+\s+){0,2}?загроз|існує\s+загроза|загроза\s+(?:\w+\s+){0,3}?(?:артобстріл|обстріл|бпла|дрон|безпілотн|атак|удар|ракет|каб)|"
+    r"|оголоси\w*\s+(?:\w+\s+){0,2}?загроз|існує\s+загроза|загроза\s+(?:\w+\s+){0,3}?(?:артобстріл|обстріл|бпла|дрон|безпілотн|атак|удар|ракет(?!к)|каб)|"
     r"загроз\w*\s+(?:застосування|повторного)"
     r"|ожелед|ожеледиц|замерзл\w*\s+водойм|тонк\w*\s+(?:лід|льоду|криг)|на\s+(?:льоду|кризі)\b|провали\w*\s+під\s+(?:лід|кригу)|"
     r"\bдтп\b|дорожньо-транспортн|автопригод|зіткнул\w*\s+(?:\w+\s+){0,2}?автомобіл"
@@ -3818,19 +3832,30 @@ def _chronicle_attacks(region: str, family: str, pool: list[dict], now: datetime
                       "strike": bool(_NEW_STRIKE_RE.search(line)) or not (aw_casualty_only(line))})
     cands.sort(key=lambda c: c["dt"])
 
+    def _item_place_key(item: dict) -> str:
+        rep_ = item.get("rep") or {}
+        return _chron_place_key((item.get("line") or "") + " " + (rep_.get("title") or "") + " " + (rep_.get("content_text") or "")[:300])
+
     def apply_casualty(k, c):
+        if c.get("rep") is not None:
+            k.setdefault("merged_reps", []).append(c["rep"])
         if c["injured"] or c["dead"]:
             if (c["injured"] and not k["injured"]) or (c["dead"] and not k["dead"]) or len(c["line"]) > len(k["line"]):
-                if (c["line"] not in k["line"] and len(k["line"]) + len(c["line"]) <= 330
+                if (c["line"] not in k["line"] and len(k["line"]) + len(c["line"]) <= 360
                         and _chron_src_key(c["src"]) == _chron_src_key(k["src"])
                         and not any(_tok_overlap(c["line"], x) >= 0.6 for x in _sentences(k["line"]))):
                     base = k["line"].rstrip()
                     if base and base[-1] not in ".!?»:":
                         base += "."
-                    k["line"] = base + " " + c["line"]
+                    if (c["dt"] - k["dt"]) >= timedelta(minutes=5):
+                        t_upd = c["dt"].astimezone(KYIV).strftime("%H:%M")
+                        k["line"] = f"{base} Згодом (о {t_upd}) уточнили: {c['line']}"
+                    else:
+                        k["line"] = base + " " + c["line"]
                 elif (len(c["line"]) > len(k["line"]) and len(k["line"]) < 60 and not _CHRON_BUILDING_RE.search(k["line"])
                       and (c["official"] or not k["official"]) and not c.get("recap_cas")):
                     k["line"], k["src"] = c["line"], c["src"]
+                    k["dt"], k["rep"] = c["dt"], c["rep"]
                     k["official"] = c["official"]
             k["injured"] = k["injured"] or c["injured"]
             k["dead"] = k["dead"] or c["dead"]
@@ -3840,7 +3865,9 @@ def _chronicle_attacks(region: str, family: str, pool: list[dict], now: datetime
         dup = False
         casualty_only = (c["injured"] or c["dead"]) and not _NEW_STRIKE_RE.search(c["line"])
         if casualty_only:
-            # attach to the latest earlier event line (same district if known) within 90 min
+            # attach to the latest earlier event line (same district/place/source) within 90 min
+            c_pk = _item_place_key(c)
+            c_sk = _chron_src_key(c["src"])
             target = None
             for k in reversed(kept):
                 gap = (c["dt"] - k["dt"]).total_seconds() / 60
@@ -3848,7 +3875,11 @@ def _chronicle_attacks(region: str, family: str, pool: list[dict], now: datetime
                     break
                 if c["district"] and k["district"] and c["district"] != k["district"]:
                     continue
-                if _chron_place_key(c["line"]) != _chron_place_key(k["line"]):
+                k_pk = _item_place_key(k)
+                if c_pk != k_pk:
+                    continue
+                # require at least one concrete link (same district, same non-empty place, or same source)
+                if not (c["district"] and c["district"] == k["district"]) and not c_pk and not (c_sk and c_sk == _chron_src_key(k["src"])):
                     continue
                 target = k
                 break
@@ -4111,11 +4142,13 @@ def _chron_best_member(r: dict) -> dict:
 
 def _chron_line_dt(r: dict) -> datetime:
     """Time of a chronicle line: the first report time, unless the copy whose text is used was published much
-    later (17.12 Dnipro: the 07:31 OVA morning post was merged with its 18:31 evening update, whose text says
-    «18:30», and the line was shown at 07:31)."""
+    later or explicitly calls the strike repeated («знову», «повторно», «ще один»)."""
     first = r["_first_dt"]
-    best_dt = _item_dt(_chron_best_member(r))
+    best = _chron_best_member(r)
+    best_dt = _item_dt(best)
     if best_dt is not None and best_dt - first > timedelta(hours=2):
+        return best_dt
+    if best_dt is not None and best_dt > first and re.search(r"знову\s+(?:завдав|вдар|атакув)|повторн|ще\s+один|чергов\w*\s+(?:удар|влучан)", best.get("title") or "", re.I):
         return best_dt
     return first
 
@@ -4281,7 +4314,7 @@ def _headline_reports_strike(title: str) -> bool:
     head = re.split(r"[:–—]", title or "", maxsplit=1)[0]
     if head == (title or "") or _AFTERMATH_TITLE_RE.search(head):
         return False
-    return bool(re.search(r"атак\w*|ракет\w*|\bудар\w*|обстріл\w*|бпла|дрон\w*|шахед\w*|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])", head, re.I))
+    return bool(re.search(r"атак\w*|ракет(?!к)\w*|\bудар\w*|обстріл\w*|бпла|дрон\w*|шахед\w*|(?<![а-яіїєґa-z])каб(?:ами|ів|ах|ом|и|у)?(?![а-яіїєґa-z])", head, re.I))
 
 
 def _lead_recap_period(d: dict) -> bool:
@@ -4734,9 +4767,10 @@ def chronicle_ai_postcheck(body: str, source: str, totals_line: str, tot: dict, 
         a, b_ = m.group(0).split(":")
         if (int(a), int(b_)) not in src_hm:
             problems.append("invented time: " + m.group(0))
-    # the closing «Підсумок дня» restates the lead totals by design: compare body paragraphs only
+    # the lead and closing «Підсумок дня» summarize the day by design: compare detail paragraphs only
     body_paras = paras[:-1] if paras and paras[-1].startswith("Підсумок дня") else paras
-    sents = [x for p in body_paras for x in _sentences(p)]
+    detail_paras = body_paras[1:] if len(body_paras) > 2 else body_paras
+    sents = [x for p in detail_paras for x in _sentences(p)]
     for i, a in enumerate(sents):
         for b2 in sents[i + 1:]:
             if len(a) > 30 and (_norm(a) == _norm(b2) or _tok_overlap(a, b2) >= 0.85):
@@ -4836,8 +4870,11 @@ def build_chronicle_article(region: str, family: str, day, cs: list[dict], pool:
         "Структура:\n"
         "1. Перший абзац — лід: головний підсумок дня і офіційні цифри загиблих і поранених ТОЧНО як у блоці «ПІДСУМОК», "
         "із зазначенням, хто їх повідомив, якщо джерело вказане.\n"
-        "2. Далі — хронологічні абзаци, згруповані за районом міста / громадою / населеним пунктом (сусідні за часом події "
-        "одного місця можна об'єднати в один абзац; порядок — за часом першої події абзацу). Час подавай природно "
+        "2. Далі — абзаци по одному удару / події (сусідні за часом удари по одному місцю можна об'єднати в один абзац), "
+        "у хронологічному порядку. Редакційна система потім сама розставить блоки: спочатку удари по місту, потім головна "
+        "подія в області окремим підзаголовком, потім решта області та наслідки; всередині блоку — за часом. Пиши коротко й "
+        "змістовно: абзаци по 1–3 речення, усі конкретні цифри постраждалих, місця й пошкодження, без води і повторів. "
+        "Час подавай природно "
         "(«о 08:31», «близько 14:30»), лише той, що є у фактах. Кожну подію, де вказано офіційне джерело, атрибутуй "
         "за посадою та ім'ям у правильному відмінку («повідомив міський голова …», «за даними начальника ОВА …», «повідомила поліція …»). "
         "Якщо джерело «офіційне не названо», подавай факт без атрибуції.\n"
@@ -4858,7 +4895,7 @@ def build_chronicle_article(region: str, family: str, day, cs: list[dict], pool:
         f"- Обсяг: від {CHRONICLE_AI_MIN if len(cs) >= 6 else 800} до {CHRONICLE_AI_MAX} символів.\n"
         "Поверни лише абзаци, розділені порожнім рядком.\n\n"
         f"ПІДСУМОК (офіційні підсумкові цифри): {totals_desc}"
-        + (f" (поранених — {tot['inj']}{', ' + scope if scope else ''}{'; серед поранених дітей: ' + str(child) if child else ''})" if tot.get("inj") else "")
+        + (f" ({'постраждалих' if ('постражда' in (tot.get('inj_sen') or '').lower() and not re.search(r'\b\d+\s+поранен|поранен\w*\s+\d+', (tot.get('inj_sen') or '').lower())) else 'поранених'} — {tot['inj']}{', ' + scope if scope else ''}{'; серед них дітей: ' + str(child) if child else ''})" if tot.get("inj") else "")
         + (f" (загиблих — {tot['dead']})" if tot.get("dead") else "")
         + (f"; підсумок повідомили: поранені — {tot.get('inj_src') or '—'}, загиблі — {tot.get('dead_src') or '—'}" if (tot.get("inj") or tot.get("dead")) else "")
         + "\n\nПОДІЇ (час публікації | місце | подія | джерело):\n" + facts
@@ -4919,11 +4956,55 @@ def build_chronicle_article(region: str, family: str, day, cs: list[dict], pool:
     return result
 
 
+def _fact_source_items(cs: list[dict], pool: list[dict], news: list[dict] | None = None, day=None) -> list[dict]:
+    """Order raw source posts so every included item, merged follow-up, and same-day attack/casualty post
+    fits inside the fact-checker window before older (previous-day) pool entries."""
+    items: list[dict] = []
+    seen: set[int] = set()
+    def _add(d):
+        if d is not None and id(d) not in seen:
+            seen.add(id(d))
+            items.append(d)
+    for d in (news or []):
+        _add(d)
+    for c in (cs or []):
+        rep = c.get("rep")
+        _add(rep)
+        for m in (c.get("merged_reps") or []):
+            _add(m)
+        if rep:
+            for m in (rep.get("_members") or []):
+                _add(m)
+    if day is None:
+        for x in items:
+            dt_ = _item_dt(x)
+            if dt_ is not None:
+                day = dt_.astimezone(KYIV).date()
+                break
+    same_day_hi, same_day_lo, other_day = [], [], []
+    for d in (pool or []):
+        if id(d) in seen:
+            continue
+        dt_ = _item_dt(d)
+        is_same = (day is None) or (dt_ is not None and dt_.astimezone(KYIV).date() == day)
+        if is_same:
+            blob = ((d.get("title") or "") + " " + (d.get("content_text") or "")[:300]).lower()
+            if re.search(r"постражда|поранен|загин|удар|обстріл|атак|бпла|дрон|ракет(?!к)|каб|влучан", blob):
+                same_day_hi.append(d)
+            else:
+                same_day_lo.append(d)
+        else:
+            other_day.append(d)
+    # newest same-day attack/casualty updates first (they carry updated totals and follow-ups)
+    same_day_hi.reverse()
+    for bucket in (same_day_hi, same_day_lo, other_day):
+        for d in bucket:
+            _add(d)
+    return items
+
+
 def _chronicle_fact_sources(cs: list[dict], pool: list[dict]) -> str:
-    items = [c["rep"] for c in cs if c.get("rep")]
-    ids = {id(x) for x in items}
-    items += [d for d in (pool or []) if id(d) not in ids]
-    return _source_posts_text(items, limit=80)
+    return _source_posts_text(_fact_source_items(cs, pool), limit=80)
 
 
 # ------------------------------------------------------------------ 17.12.2026: «Головне за день» — attacks + other top local news
@@ -4956,7 +5037,7 @@ _DAILY_FLUFF_RE = re.compile(
 _DAILY_CATS = [
     ("crime", 3, re.compile(
         r"підозр|засуджен|вирок|ув['’]язненн|затрима|викри(?:л|ли|ла|то|в)|обвинувальн|лав\w*\s+підсудних|судитим|арешт"
-        r"|шахра|хабар|розбі[йю]|розкрада|ухилен\w+\s+від\s+сплати|наркот|\bpvp\b|теракт|«крот|кріт\b|підпал|вимага", re.I)),
+        r"|шахра|хабар|розбі[йю]|розкрада|ухилен\w+\s+від\s+сплати|наркот|\bpvp\b|(?<!\w)теракт|«крот|кріт\b|підпал|вимага", re.I)),
     ("utility", 3, re.compile(
         r"водопостачан|газопостачан|електропостачан|теплопостачан|опаленн|без\s+(?:світла|води|газу|тепла)"
         r"|відключенн\w*\s+(?:води|газу|тепла|світла|електро)|аварійн\w+[\s-]+(?:ремонтн\w+\s+)?(?:робіт|роботи|відключ|ремонт)"
@@ -5206,29 +5287,29 @@ DAILY_OPENERS = {
     "kharkiv": [
         "Головне за день у Харкові {d}",
         "Підсумки дня на Харківщині, {d}",
-        "Чим жила Харківщина {d}",
+        "Хроніка дня у Харкові та області, {d}",
         "Вечірнє зведення з Харківщини, {d}",
-        "Що сталося на Харківщині за день, {d}",
+        "Що сталося в Харкові та області {d}",
         "Головні події дня у Харкові та області, {d}",
-        "Харківщина за день, {d}",
+        "Чим жила Харківщина {d}",
     ],
     "odesa": [
         "Головне за день в Одесі {d}",
         "Підсумки дня на Одещині, {d}",
-        "Чим жила Одещина {d}",
+        "Хроніка дня в Одесі та області, {d}",
         "Вечірнє зведення з Одещини, {d}",
-        "Що сталося на Одещині за день, {d}",
+        "Що сталося в Одесі та області {d}",
         "Головні події дня в Одесі та області, {d}",
-        "Одещина за день, {d}",
+        "Чим жила Одещина {d}",
     ],
     "dnipro": [
         "Головне за день у Дніпрі {d}",
         "Підсумки дня на Дніпропетровщині, {d}",
-        "Чим жила Дніпропетровщина {d}",
+        "Хроніка дня у Дніпрі та області, {d}",
         "Вечірнє зведення з Дніпропетровщини, {d}",
-        "Що сталося на Дніпропетровщині за день, {d}",
+        "Що сталося у Дніпрі та області {d}",
         "Головні події дня у Дніпрі та області, {d}",
-        "Дніпропетровщина за день, {d}",
+        "Чим жила Дніпропетровщина {d}",
     ],
 }
 _DAILY_OPENER_OFFSET = {"kharkiv": 0, "odesa": 2, "dnipro": 4}
@@ -5254,15 +5335,29 @@ def daily_title_prefixes(family: str, day) -> list[str]:
 
 
 def apply_daily_title_variant(title: str, family: str, day) -> str:
-    """Swap the canonical rubric «Головне за день у <місті> <дата>: » for the day's rotating opener."""
+    """Ensure the 20:00 chronicle title carries a varied daily-roundup marker before the concrete events.
+    If the title uses the fixed canonical prefix, rotate it to the day's varied opener; if it already starts
+    with a recognized varied roundup marker + colon, keep it; if it lacks a marker, prepend the day's opener."""
     t = " ".join((title or "").split())
+    if not t:
+        return t
     canon = _daily_canon_prefix(family, day)
-    if t.startswith(canon):
-        return daily_title_prefix(family, day) + t[len(canon):]
-    return t
+    day_pref = daily_title_prefix(family, day)
+    if t.startswith(canon) and len(t) > len(canon):
+        out = day_pref + t[len(canon):]
+    elif any(t.startswith(p) and len(t) > len(p) for p in daily_title_prefixes(family, day)):
+        out = t
+    elif ":" in t and _DAILY_RUBRIC_TITLE_RE.search(t.split(":", 1)[0]):
+        out = t
+    else:
+        out = day_pref + _daily_lower_first(t)
+    if len(out) > DAILY_TITLE_MAX_HARD:
+        cut = out[:DAILY_TITLE_MAX_HARD - 1]
+        out = (cut.rsplit(" ", 1)[0] if " " in cut else cut).rstrip(" ,:;—-") + "…"
+    return out
 
 
-DAILY_SECTION_ORDER = ["attacks", "emergency", "crime", "utility", "transport", "municipal", "pow", "infra",
+DAILY_SECTION_ORDER = ["attacks", "emergency", "crime", "utility", "transport", "municipal", "pow", "defense", "infra",
                        "community", "other"]
 DAILY_SECTION_TITLES = {
     "attacks": "Обстріли та атаки",
@@ -5272,6 +5367,7 @@ DAILY_SECTION_TITLES = {
     "transport": "Транспорт",
     "municipal": "Рішення місцевої влади",
     "pow": "Повернення з полону",
+    "defense": "Допомога ЗСУ та оборона",
     "infra": "Відновлення та будівництво",
     "community": "Громади області",
     "other": "Інші події дня",
@@ -5281,23 +5377,118 @@ _DAILY_COMMUNITY_RE = re.compile(
     r"(?:від|генератор)", re.I)
 _DAILY_WATER_REPAIR_RE = re.compile(r"водогін|водопров|водопостач|без\s+води|відключ\w*\s+вод|вод[уи]\s+(?:відключ|вимкн)", re.I)
 _DAILY_SECTION_BLOCK_RE = re.compile(r"^\s*<h2(?:\s[^>]*)?>.*?</h2>\s*$", re.S | re.I)
+# 24.12.2026: digest <h2> headings off topic («Підсумки дня на Харківщині, 24 грудня»). «інтерактивні панелі» contains
+# «теракт» -> crime (fixed with a left word boundary above); a newly opened local fire brigade («підрозділ місцевої
+# пожежної охорони», МПО) is not a fire / emergency; equipment handed by a council to an army unit is not a court case.
+_DAILY_FIRE_UNIT_RE = re.compile(
+    r"пожежн\w+\s+(?:охорон|част|депо|команд)|\bмпо\b|пожежн\w+\s+(?:авто|машин)|пожежн\w+\s+безпек|"
+    r"цивільн\w+\s+захист\w*\s+(?:ізюмщин|громад|район|област)", re.I)
+_DAILY_INCIDENT_RE = re.compile(
+    r"пожеж[аіуєю]\b|пожеж\s+(?:у|в|на)\b|загоран|займанн|горіл|згоріл|палал|загасил|гасил|ліквідув\w*\s+(?:пожеж|наслідк)|"
+    r"\bдтп\b|автопригод|зіткнен|перекинул|наїха|наїзд|потонул|потонув|отруєн|вибух\w*\s+газу|обвал|загин|постражда|травм",
+    re.I)
+_DAILY_ARMY_RE = re.compile(
+    r"\bзсу\b|збройн\w*\s+сил\w*|\bсв\s+зсу\b|сухопутн\w*\s+військ|\bтро\b|територіальн\w+\s+оборон|"
+    r"військов\w+\s+частин|\w*бригад\w*|\w*батальйон\w*|захисник\w*|військовослужбовц\w*|центр\w*\s+підготовки\s+підрозділ",
+    re.I)
+_DAILY_AID_VERB_RE = re.compile(
+    r"передал\w*|передан\w*|отриал\w*|отримал\w*|допомог\w*|підтрим\w*|зміцн\w*|матеріально-технічн|"
+    r"закупил\w*|придбал\w*|вручил\w*|направил\w*|відправил\w*", re.I)
+_DAILY_CRIME_CONTEXT_RE = re.compile(
+    r"підозр|засудж|вирок|затрим|викри|обвинувач|шахра|хабар|розкрад|привласн|судит|кримінальн", re.I)
 DAILY_STRUCTURE_MARK = "<!--nf:digest-sections-->"
+
+
+def _daily_fire_unit_only(title: str, blob: str) -> bool:
+    """Opening / developing a local fire brigade or civil-protection unit, without an actual fire or accident."""
+    if not (_DAILY_FIRE_UNIT_RE.search(title) or _DAILY_FIRE_UNIT_RE.search(blob)):
+        return False
+    return not _DAILY_INCIDENT_RE.search(blob)
+
+
+def _daily_defense_aid(title: str, blob: str) -> bool:
+    """A community / authority handing equipment, vehicles or aid to the army (not a crime story)."""
+    if _DAILY_CRIME_CONTEXT_RE.search(title):
+        return False
+    for probe in (title, blob):
+        if _DAILY_ARMY_RE.search(probe) and _DAILY_AID_VERB_RE.search(probe):
+            return True
+    return False
 
 
 def daily_event_section(d: dict) -> str:
     """Thematic section key of one digest event (by its own headline first, then the start of its text)."""
     title = " ".join((d.get("title") or "").split())
     text = (d.get("content_text") or "")[:400]
+    blob = title + " " + text
     if d.get("_lone_attack"):
         return "attacks"
     if _DAILY_COMMUNITY_RE.search(title):
         return "community"
     if _DAILY_WATER_REPAIR_RE.search(title):
         return "utility"
-    cats = _daily_categories(title)[0] or _daily_categories(title + " " + text)[0]
+    cats = _daily_categories(title)[0] or _daily_categories(blob)[0]
+    if _daily_defense_aid(title, blob) and (not cats or cats[0] in ("crime", "municipal", "infra", "other")):
+        return "defense"
+    if cats and cats[0] == "emergency" and _daily_fire_unit_only(title, blob):
+        cats = [c for c in cats if c != "emergency"]
+        if not cats:
+            return "community"
     if cats:
         return cats[0] if cats[0] in DAILY_SECTION_TITLES else "other"
     return "other"
+
+
+_DAILY_ANY_HEADING_RE = re.compile(r"^\s*<(h[23])(?:\s[^>]*)?>(.*?)</\1\s*>\s*$", re.S | re.I)
+
+
+def _daily_merge_duplicate_headings(blocks: list[str]) -> list[str]:
+    """24.12.2026: never emit the same <h2>/<h3> heading twice in one digest. On a quiet day the city-first layout builds
+    thematic sections separately for the city block and for the oblast block, so e.g. «Суди та правоохоронці» could appear
+    once for a Kharkiv story and again for an oblast story. Later repeats are folded into the first section with that
+    heading (its events keep their order and are appended after the events already there)."""
+    heads: list[tuple[str, str] | None] = []
+    for b in blocks:
+        m = _DAILY_ANY_HEADING_RE.match(b or "")
+        heads.append((m.group(1).lower(), " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).split()).casefold())
+                     if m else None)
+    seen: dict[tuple[str, str], int] = {}
+    dup = False
+    for h in heads:
+        if h is None:
+            continue
+        if h in seen:
+            dup = True
+        seen.setdefault(h, 1)
+    if not dup:
+        return blocks
+    # split into (heading_key or None, heading_block or None, content blocks)
+    lead: list[str] = []
+    secs: list[list] = []  # [key, heading_block, [content]]
+    for b, h in zip(blocks, heads):
+        if h is not None:
+            secs.append([h, b, []])
+        elif secs:
+            secs[-1][2].append(b)
+        else:
+            lead.append(b)
+    merged: list[list] = []
+    first: dict[tuple[str, str], list] = {}
+    for sec in secs:
+        if sec[0] in first:
+            first[sec[0]][2].extend(sec[2])
+        else:
+            first[sec[0]] = sec
+            merged.append(sec)
+    out = list(lead)
+    for _k, hb, content in merged:
+        if not content:
+            continue
+        out.append(hb)
+        out.extend(content)
+    # a heading that lost all its content is dropped; also drop a heading left right before another heading
+    return [b for i, b in enumerate(out)
+            if not (_DAILY_ANY_HEADING_RE.match(b) and (i + 1 >= len(out) or _DAILY_ANY_HEADING_RE.match(out[i + 1])))]
 
 
 def _daily_is_section_block(b: str) -> bool:
@@ -5330,7 +5521,525 @@ def _daily_match_events(paras: list[str], news: list[dict]) -> list[int]:
     return out
 
 
-def structure_daily_body(body: str, news: list[dict], family: str, day, has_attacks: bool) -> str:
+# ------------------------------------------------------------------ 22.12.2026: city-first hierarchy + chronology inside each block
+# User 22.12 (t672-t674), model = Gromada Group «Росія атакувала Харків ракетами: пошкоджено підстанцію, кілька районів
+# міста знеструмлено» (22.12, 16:53): a live news headline about the main event (no «Головне за день …» / «Хроніка дня»
+# rubric), a 2-3 sentence lead, then the CITY block right after the lead (no heading), then the major oblast incident in
+# its own <h2> (e.g. «Росіяни атакували Чугуїв: 11 постраждалих, серед них діти»), then the remaining oblast events and the
+# consequences (other settlements, power cuts, transport limits, investigations) in their own <h2>. Inside every block the
+# events go strictly by time, morning -> evening (event clock time from the source when it is given, else report time).
+# Quiet days without attacks keep thematic <h2> sections, but city sections come first.
+DAILY_HIER_MARK = "<!--nf:city-first-->"
+DAILY_OBLAST_HEADER = {"kharkiv": "Події на Харківщині", "odesa": "Події на Одещині", "dnipro": "Події на Дніпропетровщині"}
+DAILY_ATTACKS_OBLAST_HEADER = {"kharkiv": "Атаки на Харківщині", "odesa": "Атаки на Одещині",
+                              "dnipro": "Атаки на Дніпропетровщині"}
+
+_DL_CITY_RE = {
+    "kharkiv": re.compile(
+        r"(?<![\w'’ʼ-])(?:харків(?=-пасажирськ)|харків|харкова|харкову|харковом|харкові|харків['’ʼ]ян\w*|харків['’ʼ]янок|харків['’ʼ]янк\w*|"
+        r"харківськ\w*\s+(?:міськ\w+\s+)?(?:міськрад\w*|міськ\w*\s+рад\w*|міський\s+голова|міського\s+голови|мер\b|мера\b|метрополітен\w*|"
+        r"водоканал\w*|тепломереж\w*))(?![\w])"
+        r"|(?:київськ|шевченківськ|салтівськ|немишлянськ|індустріальн|слобідськ|основ['’ʼ]?янськ|новобаварськ|холодногірськ)"
+        r"\w*\s+район\w*(?:\s+харкова)?|\bсалтівк\w*|\bпавлов\w+\s+пол\w*|\bолексіївк\w*|\bжуравлівк\w*|\bмороховець\w*|\bнемишл\w*",
+        re.I),
+    "odesa": re.compile(
+        r"(?<![\w'’ʼ-])(?:одеса|одеси|одесі|одесу|одесою|одесит\w*|одеськ\w*\s+(?:міськ\w+\s+)?(?:міськрад\w*|міськ\w*\s+рад\w*|міський\s+голова|"
+        r"міського\s+голови|мер\b|мера\b))(?![\w-])"
+        r"|(?:приморськ|київськ|хмельницьк|суворовськ|пересипськ|хаджибейськ)\w*\s+район\w*(?:\s+одеси)?", re.I),
+    "dnipro": re.compile(
+        r"(?<![\w'’ʼ-])(?:дніпро|дніпра|дніпру|дніпром|дніпрі|дніпрян\w*|дніпровськ\w*\s+(?:міськ\w+\s+)?(?:міськрад\w*|"
+        r"міськ\w*\s+рад\w*|міський\s+голова|міського\s+голови|мер\b|мера\b))(?![\w-])"
+        r"|(?:соборн|шевченківськ|центральн|чечелівськ|новокодацьк|амур-нижньодніпровськ|індустріальн|самарськ)\w*\s+район\w*"
+        r"(?:\s+дніпра)?", re.I),
+}
+_DL_OBLAST_RE = {
+    "kharkiv": re.compile(
+        r"харківщин|харківськ\w*\s+(?:район|облас)|\bобласт[іию]\b|чугу|ізюм|куп['’ʼ]?ян|лозов|богодухів|балаклі|мереф|"
+        r"дергач|люботин|вовчан|берестин|красноград|златопіл|зміїв|первомайськ|пісочин|писочин|високий|високому|безлюдівк|"
+        r"золочів|борів|велик\w+\s+бурлук|кегичівк|близнюк|савин|шевченков|старий\s+салтів|малоданилівк|роган|"
+        r"козач\w+\s+лопан|липці|барвінк|печеніг|артемівк|дворічн|коломак|валки|нова\s+водолага", re.I),
+    "odesa": re.compile(
+        r"одещин|одеськ\w*\s+(?:район|облас)|\bобласт[іию]\b|ізмаїл|білгород-дністров|чорноморськ|подільськ|південн|"
+        r"болград|роздільн|арциз|татарбунар|кілі|рені|біляїв|теплодар|овідіопол|затока|сергіївк|"
+        r"доброслав|березів|ширяєв|сарат|вилкове|балт|любашівк|ананьїв|усатов|фонтанк|крижанівк|авангард|нерубайськ", re.I),
+    "dnipro": re.compile(
+        r"дніпропетровщин|\bобласт[іию]\b|кривий\s+ріг|криворі|кам['’ʼ]?янськ|нікопол|павлоград|марганец|покров|синельников|"
+        r"жовті\s+води|тернівк|вільногірськ|першотравенськ|верхньодніпровськ|підгородн|самар\b(?!ськ\w*\s+район)|новомосковськ|"
+        r"апостолов|п['’ʼ]?ятихатк|межов|петриків|царичанка|солон|слобожанськ|васильківк|магдалинівк", re.I),
+}
+_DL_CONSEQUENCE_RE = re.compile(
+    r"знеструм|без\s+(?:світла|електропостачання|електроенергії)"
+    r"|перебо\w*\s+(?:в|з|із)\s+(?:електропостачанн|енергопостачанн)"
+    r"|віднов\w*\s+(?:електро|енерго)постачанн"
+    r"|електротранспорт\w*.{0,80}(?:обмеженн|не\s+курс)|(?:трамва|тролейбус)\w*.{0,80}(?:через\s+(?:перебої|відсутність|знеструмлення)|не\s+курсу)"
+    r"|ліквід\w*\s+наслідк|усува\w*\s+наслідк|розбира\w*\s+завал"
+    r"|досудов\w*\s+розслідуванн|розпочал\w*\s+(?:досудове\s+)?розслідуванн", re.I)
+_DL_STRIKE_RE = re.compile(r"обстріл|атак|удар|влучан|бпла|безпілотник|дрон|шахед|герань|ракет(?!к)|\bкаб\b|авіабомб|фпв|fpv|вибух",
+                           re.I)
+_DL_DEAD_RE = re.compile(r"загин\w*|загибл\w*", re.I)
+_DL_NUMWORDS = [("одн", 1), ("двоє", 2), ("двох", 2), ("дві", 2), ("два", 2), ("троє", 3), ("трьох", 3), ("три", 3),
+                ("четверо", 4), ("чотирьох", 4), ("чотири", 4), ("п'ятеро", 5), ("п’ятеро", 5), ("п'ять", 5),
+                ("п’ять", 5), ("шестеро", 6), ("шість", 6), ("семеро", 7), ("сім", 7), ("восьмеро", 8), ("вісім", 8),
+                ("дев'ять", 9), ("дев’ять", 9), ("десять", 10)]
+_DL_CLOCK_RE = re.compile(
+    r"(?:\bо|\bоб|\bблизько|\bприблизно|\bорієнтовно)(?:\s+о)?\s+(\d{1,2})[:.](\d{2})\b", re.I)
+
+
+def _dl_num(tok: str | None) -> int:
+    if not tok:
+        return 0
+    if tok.isdigit():
+        return int(tok)
+    t = tok.lower()
+    for w, n in _DL_NUMWORDS:
+        if t.startswith(w):
+            return n
+    return 0
+
+
+# regional institutions name the oblast even when the event is in the city: «поліція Харківщини», «Харківська обласна
+# прокуратура», «начальник Харківської ОВА» — they do not place the event
+_DL_INSTITUTION_RE = re.compile(
+    r"(?:поліц\w*|гунп|прокуратур\w*|дснс|рятувальник\w*|начальник\w*|очільник\w*|голов\w*|речник\w*|речниц\w*|"
+    r"синєгубов\w*|кіпер\w*)\s+(?:\w+\s+){0,2}?(?:харківщин\w*|одещин\w*|дніпропетровщин\w*|област\w*|"
+    r"(?:харківськ|одеськ|дніпропетровськ)\w*\s+(?:обласн\w*\s+)?(?:військов\w*\s+)?(?:адміністрац\w*|прокуратур\w*))"
+    r"|(?:харківськ\w*|одеськ\w*|дніпропетровськ\w*)\s+обласн\w*\s+(?:прокуратур\w*|військов\w*\s+адміністрац\w*|"
+    r"військов\w*\s+адміністраці\w*|рад\w*)"
+    r"|(?:гунп|гу\s+дснс)\s+(?:у|в)\s+\w+\s+област\w*",
+    re.I)
+
+
+_DL_CITY_FEEDS = {
+    "kharkiv": {"tg-citykharkiv", "tg-terekhov", "tg-kharkiv_metro", "tg-kharkiv_vodokanal", "tg-kharkiv_teplo"},
+    "odesa": {"tg-odesa_official"},
+    "dnipro": {"tg-dniprorada", "tg-borys_filatov"},
+}
+
+
+def daily_event_scope(d: dict, family: str) -> str:
+    """'city' when the event is in the regional centre, else 'oblast'. The headline decides first, then the text."""
+    city_rx, obl_rx = _DL_CITY_RE.get(family), _DL_OBLAST_RE.get(family)
+    if not city_rx:
+        return "oblast"
+    for part in (" ".join((d.get("title") or "").split()), " ".join((d.get("content_text") or "")[:600].split())):
+        part = _DL_INSTITUTION_RE.sub(" ", part)
+        if not part:
+            continue
+        c = city_rx.search(part)
+        o = obl_rx.search(part) if obl_rx else None
+        if c and not o:
+            return "city"
+        if o and not c:
+            return "oblast"
+        if c and o:
+            return "city" if c.start() <= o.start() else "oblast"
+    if (d.get("feed_id") or "") in _DL_CITY_FEEDS.get(family, ()):
+        return "city"
+    return "oblast"
+
+
+def _dl_casualties(text: str) -> tuple[int, int]:
+    """Rough (dead, injured/affected) counts stated in the text."""
+    low = (text or "").lower()
+    nw = r"\d+|" + "|".join(re.escape(w) + r"\w*" for w, _n in _DL_NUMWORDS)
+    dead = inj = 0
+    for m in re.finditer(r"(?:загин\w*|загибл\w*)\s+(?:щонайменше\s+)?(" + nw + r")|(" + nw +
+                         r")\s+(?:\w+\s+){0,3}?(?:загин\w*|загибл\w*)", low):
+        dead = max(dead, _dl_num(m.group(1) or m.group(2)))
+    if not dead and _DL_DEAD_RE.search(low):
+        dead = 1
+    for m in re.finditer(r"(?:постраждал\w*|поранен\w*|травмован\w*)\s+(?:щонайменше\s+)?(" + nw + r")|(" + nw +
+                         r")\s+(?:\w+\s+){0,3}?(?:постраждал\w*|дістал\w*\s+пораненн\w*|отриал\w*\s+пораненн\w*|"
+                         r"отримали\s+пораненн\w*|поранен\w*|травмован\w*)", low):
+        inj = max(inj, _dl_num(m.group(1) or m.group(2)))
+    if not inj and re.search(r"постраждал|поранен|травмован", low):
+        inj = 1
+    return dead, inj
+
+
+def daily_event_severity(d: dict) -> float:
+    t = " ".join(((d.get("_line") or "") + " " + (d.get("title") or "") + " " + (d.get("content_text") or "")[:900]).split())
+    dead, inj = _dl_casualties(t)
+    s = dead * 10 + inj * 2
+    if _DL_STRIKE_RE.search(t):
+        s += 3
+    if re.search(r"пожеж|зруйнован|пошкоджен", t, re.I):
+        s += 1
+    return float(s)
+
+
+def _dl_pub_minutes(dt: datetime | None) -> float:
+    if dt is None:
+        return 24 * 60.0
+    k = dt.astimezone(KYIV)
+    return k.hour * 60 + k.minute + k.second / 60.0
+
+
+def _dl_clock_minutes(text: str, pub: float) -> float | None:
+    best = None
+    for m in _DL_CLOCK_RE.finditer(text or ""):
+        h, mi = int(m.group(1)), int(m.group(2))
+        if h > 23 or mi > 59:
+            continue
+        v = h * 60 + mi
+        if v <= pub + 5:
+            best = v if best is None else min(best, v)
+    return float(best) if best is not None else None
+
+
+def daily_event_minutes(d: dict) -> float:
+    """Sort key inside a block: the event clock time stated by the source («близько 08:30», «о 15:12») when it is not
+    later than the report, otherwise the report time."""
+    if d.get("_attack_cluster"):
+        c = d.get("_cluster") or {}
+        pub = _dl_pub_minutes(c.get("dt") or _item_dt(d))
+        txt = (c.get("line") or "") + " " + (d.get("title") or "") + " " + (d.get("content_text") or "")[:800]
+    else:
+        pub = _dl_pub_minutes(_item_dt(d))
+        txt = " ".join(((d.get("title") or "") + " " + (d.get("content_text") or "")[:1200]).split())
+    v = _dl_clock_minutes(txt, pub)
+    return v if v is not None else pub
+
+
+def _dl_attack_item(c: dict) -> dict:
+    rep = dict(c.get("rep") or {})
+    rep["_attack_cluster"] = True
+    rep["_cluster"] = c
+    if c.get("line"):
+        rep["_line"] = c["line"]
+    return rep
+
+
+def _dl_scope_attack(d: dict, family: str) -> str:
+    c = d.get("_cluster") or {}
+    if c.get("district") and family == "kharkiv":
+        return "city"
+    probe = {"title": c.get("line") or d.get("title") or "", "content_text": d.get("content_text") or ""}
+    return daily_event_scope(probe, family)
+
+
+def _dl_heading_from(d: dict) -> str:
+    t = " ".join((d.get("title") or d.get("_line") or "").split()).strip(" .!")
+    t = strip_media_attribution(t) or t
+    t = re.sub(r"^(?:увага!?|терміново!?|важливо!?|харківщина|одещина|дніпропетровщина)\s*[:!]?\s*", "", t, flags=re.I)
+    if len(t) > 110:
+        cut = t[:110]
+        t = (cut.rsplit(" ", 1)[0] if " " in cut else cut).rstrip(" ,:;—-") + "…"
+    return (t[:1].upper() + t[1:]) if t else ""
+
+
+_DL_TIME_LINE_RE = re.compile(r"^(?:О|Об|Близько|Уранці|Зранку|Вранці|Удень|Вдень|Увечері|Ввечері|Вночі|Уночі)\b")
+
+
+_DL_PLACE_GEN = {
+    "чугу": "Чугуєва",
+    "ізюм": "Ізюма",
+    "куп": "Куп'янська",
+    "лозов": "Лозової",
+    "балакл": "Балаклії",
+    "золоч": "Золочева",
+    "мереф": "Мерефи",
+    "богодух": "Богодухова",
+    "вовчан": "Вовчанська",
+    "дергач": "Дергачів",
+}
+
+
+def _dl_major_heading(major: dict, major_group: list[dict], tail: list[str], family: str) -> str:
+    """Heading for the major oblast incident <h2>: never freeze an earlier lower casualty count when later
+    paragraphs in the same section (or the day total for that place) report higher official numbers."""
+    raw = _dl_heading_from(major["item"])
+    group_texts = [_daily_plain(p) for u in major_group for p in u["paras"]]
+    m_pk = _chron_place_key(" ".join(group_texts) + " " + (major["item"].get("title") or ""))
+    for tp in tail or []:
+        pt = _daily_plain(tp)
+        if m_pk and _chron_place_key(pt) == m_pk:
+            group_texts.append(pt)
+    h_dead, h_inj = _dl_casualties(raw)
+    g_dead = g_inj = 0
+    best_child_txt = ""
+    for txt in group_texts:
+        d_, i_ = _dl_casualties(txt)
+        if d_ > g_dead:
+            g_dead = d_
+        if i_ > g_inj:
+            g_inj = i_
+            best_child_txt = txt
+    stale = (h_inj and g_inj > h_inj) or (h_dead and g_dead > h_dead)
+    if not stale and raw:
+        return raw
+    place_gen = next((v for k, v in _DL_PLACE_GEN.items() if m_pk.startswith(k)), "") if m_pk else ""
+    if place_gen:
+        parts = []
+        if g_dead:
+            parts.append(f"{g_dead} загибл" + ("ий" if g_dead == 1 else "их"))
+        if g_inj:
+            parts.append(f"{g_inj} постраждал" + ("ий" if g_inj == 1 else "их"))
+        cm = re.search(r"серед\s+(?:них|яких)\s*[—–-]?\s*((?:двоє|троє|четверо|п'ятеро|п’ятеро|\d+)\s+дітей|дитина)", best_child_txt, re.I)
+        if cm and g_inj:
+            parts[-1] += f", серед них {cm.group(1).lower()}"
+        if parts:
+            return f"Обстріл {place_gen}: " + ", ".join(parts)
+        return f"Обстріл {place_gen} та наслідки атаки"
+    return raw or DAILY_ATTACKS_OBLAST_HEADER.get(family, "Події області")
+
+
+def _dl_match_attack_paras(paras: list[str], items: list[dict], family: str = "") -> list[int]:
+    n = len(items)
+    if len(paras) == n and all(_DL_TIME_LINE_RE.match(_daily_plain(p)) for p in paras):
+        return list(range(n))  # fallback line list: one line per attack, same order
+    src = [_chron_photo_tokens((d.get("_line") or "") + " " + (d.get("title") or "") + " "
+                              + " ".join(_sentences(d.get("content_text") or "")[:4])) for d in items]
+    item_pk = [_chron_place_key((d.get("_line") or "") + " " + (d.get("title") or "") + " " + (d.get("content_text") or "")[:200]) for d in items]
+    item_dist = [((d.get("_cluster") or {}).get("district") or "").lower() for d in items]
+    item_scope = [_dl_scope_attack(d, family) if family else "" for d in items]
+    out: list[int] = []
+    p_scopes: list[str] = []
+    for p in paras:
+        pt = _daily_plain(p)
+        ps = daily_event_scope({"title": pt, "content_text": pt}, family) if family else ""
+        p_scopes.append(ps)
+        t = _chron_photo_tokens(pt)
+        p_pk = _chron_place_key(pt)
+        p_dists = [x.lower() for x in _districts_in(pt, family)] if family else []
+        scores = []
+        for idx, s in enumerate(src):
+            sc = len(t & s)
+            if p_dists and item_dist[idx] and item_dist[idx] in p_dists:
+                sc += 6
+            elif p_dists and item_scope[idx] == "oblast":
+                sc -= 4
+            if p_pk and item_pk[idx] == p_pk:
+                sc += 4
+            elif p_pk and item_pk[idx] and item_pk[idx] != p_pk:
+                sc -= 4
+            scores.append(sc)
+        best = max(scores) if scores else 0
+        if best > 0:
+            best_idxs = [idx for idx, sc in enumerate(scores) if sc == best]
+            if len(best_idxs) == 1:
+                out.append(best_idxs[0])
+            else:
+                same_sc = [idx for idx in best_idxs if not ps or item_scope[idx] == ps]
+                out.append(same_sc[0] if len(same_sc) == 1 else best_idxs[0])
+        else:
+            out.append(-1)
+    for i, k in enumerate(out):  # continuation paragraph -> previous event ONLY if same scope/place
+        if k < 0 and i > 0 and out[i - 1] >= 0:
+            prev_k = out[i - 1]
+            if not p_scopes[i] or not item_scope[prev_k] or p_scopes[i] == item_scope[prev_k]:
+                out[i] = prev_k
+    return out
+
+
+def _dl_thematic(units: list[dict], key) -> list[str]:
+    groups: dict[str, list[dict]] = {}
+    for u in units:
+        groups.setdefault(daily_event_section(u["item"]), []).append(u)
+    out: list[str] = []
+    for sec in DAILY_SECTION_ORDER:
+        if sec in groups:
+            out.append(f"<h2>{html.escape(DAILY_SECTION_TITLES[sec])}</h2>")
+            for u in sorted(groups[sec], key=key):
+                out.extend(u["paras"])
+    return out
+
+
+def structure_daily_hierarchy(body: str, news: list[dict], family: str, day, attacks: list[dict] | None) -> str:
+    """City-first hierarchy for the 20:00 chronicle (22.12.2026). Idempotent. Returns the body unchanged when the
+    paragraphs cannot be mapped to the source events safely."""
+    if not body or DAILY_HIER_MARK in body:
+        return body
+    blocks = [b for b in _daily_split_blocks(body) if not b.startswith("<!--")]
+    if any("<figure" in b for b in blocks):
+        return body
+    attacks = [c for c in (attacks or []) if c.get("rep")]
+    news = list(news or [])
+    hdr_i = next((i for i, b in enumerate(blocks)
+                  if DAILY_OTHER_HEADER in _daily_plain(b)
+                  and (_chron_para_kind(b, i) == "header" or _daily_is_section_block(b))), None)
+    if attacks and hdr_i is None and news:
+        attacks = []  # attacks block was dropped earlier (events-only fallback)
+    lead = ""
+    att_paras: list[str] = []
+    news_paras: list[str] = []
+    tail: list[str] = []
+    if attacks:
+        att_blocks = [b for b in (blocks[:hdr_i] if hdr_i is not None else blocks) if not _daily_is_section_block(b)]
+        rest = [b for b in (blocks[hdr_i + 1:] if hdr_i is not None else []) if not _daily_is_section_block(b)]
+        if any(not b.startswith("<p") for b in att_blocks + rest):
+            return body
+        if att_blocks:
+            first = _daily_plain(att_blocks[0])
+            if first.startswith("Хроніка обстрілів"):
+                att_blocks = att_blocks[1:]  # template intro line
+            elif not _DL_TIME_LINE_RE.match(first):
+                lead, att_blocks = att_blocks[0], att_blocks[1:]
+                if att_blocks and _daily_plain(att_blocks[0]).startswith("Хроніка обстрілів"):
+                    att_blocks = att_blocks[1:]  # template intro line after the daily lead
+        for b in att_blocks:
+            (tail if _daily_plain(b).startswith("Підсумок дня") else att_paras).append(b)
+        news_paras = rest
+    else:
+        bl = [b for b in blocks if not _daily_is_section_block(b)]
+        if any(not b.startswith("<p") for b in bl):
+            return body
+        if len(bl) > len(news):
+            lead, news_paras = bl[0], bl[1:]
+        elif len(bl) == len(news):
+            news_paras = bl
+        else:
+            return body
+    if not att_paras and not news_paras:
+        return body
+
+    units: list[dict] = []
+    if attacks and att_paras:
+        # Drop redundant attack-block overview lead when daily lead already summarizes the day
+        if lead and len(att_paras) >= 2 and not _DL_TIME_LINE_RE.match(_daily_plain(att_paras[0])):
+            p0 = _daily_plain(att_paras[0])
+            is_overview = bool(re.match(r"^(?:\d{1,2}\s+\S+\s+(?:повідом\w*|унаслідок|внаслідок|російськ\w*)|протягом\s+(?:дня|доби)|за\s+день|упродовж\s+дня)", p0, re.I))
+            if is_overview and ("інших населених пунктах" in p0.lower() or "населені пункти області" in p0.lower()
+                                or _tok_overlap(p0, _daily_plain(lead)) >= 0.30
+                                or any(_tok_overlap(p0, _daily_plain(tp)) >= 0.40 for tp in tail)):
+                att_paras = att_paras[1:]
+        items = [_dl_attack_item(c) for c in attacks]
+        amap = _dl_match_attack_paras(att_paras, items, family=family)
+        by: dict[int, list[str]] = {}
+        for idx_p, (p, k) in enumerate(zip(att_paras, amap)):
+            if 0 <= k < len(items):
+                by.setdefault(k, []).append(p)
+            else:
+                if idx_p == 0 and lead and (_tok_overlap(_daily_plain(p), _daily_plain(lead)) >= 0.35
+                                            or any(_tok_overlap(_daily_plain(p), _daily_plain(tp)) >= 0.45 for tp in tail)):
+                    continue
+                # unmatched paragraph that clearly describes a city attack stays in city block
+                pt = _daily_plain(p)
+                if daily_event_scope({"title": pt, "content_text": pt}, family) == "city" and _DL_STRIKE_RE.search(pt):
+                    units.append({"paras": [p], "item": {"title": pt, "content_text": pt}, "attack": True,
+                                  "scope": "city", "t": _dl_pub_minutes(None), "order": 50 + idx_p})
+                    continue
+                tail.append(p)  # unmatched (e.g. the day total line)
+        for k, it in enumerate(items):
+            if k in by:
+                # split mixed-scope paragraphs so city paragraphs never leak into oblast blocks
+                it_scope = _dl_scope_attack(it, family)
+                city_ps, obl_ps = [], []
+                for p_ in by[k]:
+                    pt_ = _daily_plain(p_)
+                    ps_ = daily_event_scope({"title": pt_, "content_text": pt_}, family)
+                    if ps_ == "city" and not _chron_place_key(pt_):
+                        city_ps.append(p_)
+                    elif it_scope == "city" and not _chron_place_key(pt_):
+                        city_ps.append(p_)
+                    else:
+                        obl_ps.append(p_)
+                if city_ps:
+                    units.append({"paras": city_ps, "item": it, "attack": True, "scope": "city",
+                                  "t": daily_event_minutes(it), "order": k})
+                if obl_ps:
+                    units.append({"paras": obl_ps, "item": it, "attack": True, "scope": "oblast",
+                                  "t": daily_event_minutes(it), "order": k})
+    if news_paras:
+        if len(news_paras) == len(news) and all(re.match(r"^О \d\d:\d\d повідомили", _daily_plain(p)) for p in news_paras):
+            nmap = list(range(len(news)))
+        else:
+            nmap = _daily_match_events(news_paras, news)
+            for i, k in enumerate(nmap):
+                if k < 0 and i > 0:
+                    nmap[i] = nmap[i - 1]
+        if any(k < 0 for k in nmap):
+            return body
+        nby: dict[int, list[str]] = {}
+        for p, k in zip(news_paras, nmap):
+            nby.setdefault(k, []).append(p)
+        for k, d in enumerate(news):
+            if k in nby:
+                it = _dl_attack_item({"rep": d, "line": d.get("title") or ""}) if d.get("_lone_attack") else d
+                para_blob = " ".join(_daily_plain(p_) for p_ in nby[k])
+                sc_ = _dl_scope_attack(it, family) if d.get("_lone_attack") else daily_event_scope(d, family)
+                if sc_ != "city" and daily_event_scope({"title": para_blob, "content_text": para_blob}, family) == "city":
+                    sc_ = "city"
+                units.append({"paras": nby[k], "item": it, "attack": bool(d.get("_lone_attack")),
+                              "scope": sc_, "t": daily_event_minutes(it), "order": 100 + k})
+    if not units:
+        return body
+
+    strikes_day = any(u["attack"] for u in units)
+    for u in units:
+        txt = " ".join(_daily_plain(p) for p in u["paras"]) + " " + (u["item"].get("title") or "")
+        u["conseq"] = strikes_day and not u["attack"] and bool(_DL_CONSEQUENCE_RE.search(txt))
+        u["sev"] = daily_event_severity(u["item"]) if u["attack"] else 0.0
+
+    key = lambda u: (u["t"], u["order"])
+    city = sorted([u for u in units if u["scope"] == "city"], key=lambda u: (0 if u["attack"] else 1, u["t"], u["order"]))
+    obl = [u for u in units if u["scope"] != "city" and not u["conseq"]]
+    conseq = [u for u in units if u["scope"] != "city" and u["conseq"]]
+    out: list[str] = [lead] if lead else []
+
+    if not strikes_day:
+        # quiet day: thematic <h2> sections, the city ones first
+        if city and obl:
+            out.extend(_dl_thematic(city, key))
+            out.extend(_dl_thematic(obl, key))
+        else:
+            out.extend(_dl_thematic(units, key))
+    else:
+        for u in city:
+            out.extend(u["paras"])
+        obl_strikes = [u for u in obl if u["attack"]]
+        major = None
+        major_group: list[dict] = []
+        if obl_strikes:
+            cand = max(obl_strikes, key=lambda u: (u["sev"], -u["t"]))
+            others = len(obl) + len(conseq) - 1
+            if cand["sev"] >= 7 or (cand["sev"] >= 4 and others >= 1) or (len(obl_strikes) >= 2 and others >= 1):
+                major = cand
+        if major is not None:
+            m_pk = _chron_place_key(" ".join(_daily_plain(p) for p in major["paras"]) + " " + (major["item"].get("title") or ""))
+            if m_pk:
+                major_group = sorted([u for u in obl_strikes if _chron_place_key(" ".join(_daily_plain(p) for p in u["paras"]) + " " + (u["item"].get("title") or "")) == m_pk], key=key)
+            else:
+                major_group = [major]
+            out.append(f"<h2>{html.escape(_dl_major_heading(major, major_group, tail, family))}</h2>")
+            for u in major_group:
+                out.extend(u["paras"])
+        major_ids = {id(u) for u in major_group}
+        rest_strikes = sorted([u for u in obl_strikes if id(u) not in major_ids], key=key)
+        rest_other = sorted([u for u in obl if not u["attack"]] + conseq, key=key)
+        if rest_strikes:
+            hdr = DAILY_ATTACKS_OBLAST_HEADER.get(family, "Події області")
+            if major is not None:
+                hdr = "Інші " + hdr[:1].lower() + hdr[1:]
+            out.append(f"<h2>{html.escape(hdr)}</h2>")
+            for u in rest_strikes:
+                out.extend(u["paras"])
+        if rest_other:
+            out.append(f"<h2>{html.escape(DAILY_OBLAST_HEADER.get(family, 'Інші події дня'))}</h2>")
+            for u in rest_other:
+                out.extend(u["paras"])
+    out.extend(tail)
+    cleaned = [b for i, b in enumerate(out)
+               if not (b.startswith("<h2>") and (i + 1 >= len(out) or out[i + 1].startswith("<h2>")))]
+    cleaned = _daily_merge_duplicate_headings(cleaned)
+    return DAILY_HIER_MARK + "\n" + "\n".join(cleaned)
+
+
+def structure_daily_body(body: str, news: list[dict], family: str, day, has_attacks: bool,
+                         attacks: list[dict] | None = None) -> str:
+    """22.12.2026: city-first hierarchy (lead -> city -> major oblast incident <h2> -> remaining oblast / consequences
+    <h2>; quiet days: thematic <h2> with city sections first), events inside each block by time. Falls back to the
+    21.12 thematic grouping only when the paragraphs cannot be mapped to the events."""
+    if body and DAILY_HIER_MARK not in body:
+        try:
+            h = structure_daily_hierarchy(body, news, family, day, attacks if has_attacks else None)
+        except Exception as exc:  # never lose the chronicle because of presentation
+            log.warning("daily chronicle hierarchy failed (%s)", type(exc).__name__)
+            h = body
+        if DAILY_HIER_MARK in h:
+            return h.replace(DAILY_HIER_MARK + "\n", "", 1)
+    elif body:
+        return body
     """Group the digest's event paragraphs under thematic <h2> sections; keep the lead first.
 
     Idempotent. Events whose paragraph cannot be matched keep their place in a trailing «Інші події дня»."""
@@ -5377,60 +6086,110 @@ def structure_daily_body(body: str, news: list[dict], family: str, day, has_atta
         if sec in groups:
             out.append(f"<{htag}>{html.escape(DAILY_SECTION_TITLES[sec])}</{htag}>")
             out.extend(groups[sec])
-    return DAILY_STRUCTURE_MARK + "\n" + "\n".join(out)
+    return DAILY_STRUCTURE_MARK + "\n" + "\n".join(_daily_merge_duplicate_headings(out))
+
+
+def _daily_headline_clean(t: str) -> str:
+    t = " ".join((t or "").split()).strip(" .!")
+    t = strip_media_attribution(t) or t
+    t = re.sub(r"^(?:увага!?|терміново!?|важливо!?|оновлено:?|шановні[^!]{0,40}!)\s*[:!]?\s*", "", t, flags=re.I)
+    return t
+
+
+def _daily_lower_first(t: str) -> str:
+    # keep names / abbreviations capitalised («КП», «Харків»), lowercase ordinary first words
+    w = t.split(" ", 1)[0]
+    if len(w) > 1 and w[1:].lower() != w[1:] and w.isupper():
+        return t
+    if w[:1].isupper() and not w[1:2].isupper() and not re.match(
+            r"^(?:Харк|Одес|Дніпр|Куп|Ізюм|Чугу|Лозов|Богодух|Росі|Укра|ЗСУ|СБУ|ДСНС|Кабмін|Верховн|Президент|Златоп|Дергач|Мереф|"
+            r"Балакл|Вовчан|Крив|Нікопол|Кам|Павлогр|Ізмаїл|Салт|Олексі|Журавл|Основ|Індустріальн|Київськ|Шевченківськ|Немишл|"
+            r"Слобідськ|Холодногір|Новобаварськ|Поліц|Суд)", w):
+        return t[:1].lower() + t[1:]
+    return t
 
 
 def daily_fallback_title(family: str, day, attack_cs: list[dict] | None, news: list[dict]) -> str:
-    """Deterministic «<roundup opener of the day> <D місяця>: …» title (fallback only)."""
+    """Deterministic headline for the 20:00 chronicle: varied daily-roundup prefix + the main concrete event(s)
+    of the day (the most severe attack when there were attacks, else the top-scored local event)."""
     prefix = daily_title_prefix(family, day)
-    parts = []
-    if attack_cs:
-        _city, obl = _CHRON_CITY.get(family, ("", "області"))
-        parts.append(f"обстріли {obl}")
-    lone = False
-    for d in news:
-        if d.get("_lone_attack"):
-            if not lone and not attack_cs:
-                _city, obl = _CHRON_CITY.get(family, ("", "області"))
-                parts.append(f"атака на {obl[:-1]}і" if obl.endswith("и") else f"атака {obl}")
-                lone = True
+    cands: list[tuple[float, str]] = []
+    for c in attack_cs or []:
+        it = _dl_attack_item(c)
+        t = _daily_headline_clean(c.get("line") or (c.get("rep") or {}).get("title") or "")
+        if t:
+            cands.append((100 + daily_event_severity(it), t))
+    scored = []
+    for d in news or []:
+        t = _daily_headline_clean(d.get("title") or "")
+        if not t or not _daily_title_usable(t) or t.endswith("?"):
+            t = _daily_headline_clean(_daily_news_line(d))
+        if not t:
             continue
-        # the headline names the event; the body may mention side topics (20.12 Odesa: tram headline, body about
-        # «знеструмлені» substations -> «комунальні аварії» in the title, rejected by the fact-check)
-        cats = _daily_categories(d.get("title") or "")[0] or _daily_categories((d.get("content_text") or "")[:300])[0]
-        ph = _DAILY_CAT_PHRASE.get(cats[0]) if cats else ""
-        if ph and ph not in parts:
-            parts.append(ph)
-    parts = parts[:3]
-    if not parts:
-        parts = ["основні події регіону"]
-    tail = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " і " + parts[-1]
-    title = prefix + tail
-    while len(title) > DAILY_TITLE_MAX and len(parts) > 1:
-        parts = parts[:-1]
-        tail = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " і " + parts[-1]
-        title = prefix + tail
+        base = (100 + daily_event_severity(_dl_attack_item({"rep": d, "line": d.get("title") or ""}))) if d.get("_lone_attack") \
+            else _daily_score(d)
+        if daily_event_scope(d, family) == "city":
+            base += 1.5
+        scored.append((base, t))
+    cands += scored
+    if not cands:
+        _city, obl = _CHRON_CITY.get(family, ("", "області"))
+        return prefix + f"основні події {obl}"
+    cands.sort(key=lambda x: -x[0])
+    main = _daily_lower_first(cands[0][1])
+    budget = DAILY_TITLE_MAX_HARD - len(prefix)
+    if len(main) > budget:
+        cut = main[:max(20, budget - 1)]
+        main = (cut.rsplit(" ", 1)[0] if " " in cut else cut).rstrip(" ,:;—-") + "…"
+    title = prefix + main
+    for _s, t2 in cands[1:]:
+        if len(title) >= DAILY_TITLE_MAX_HARD - 25 or _near_dup(t2, cands[0][1]):
+            break
+        add = _daily_lower_first(t2)
+        cand = f"{title}, а також {add}"
+        if len(cand) <= DAILY_TITLE_MAX_HARD:
+            title = cand
+        break
     return title
 
 
+_DAILY_RUBRIC_TITLE_RE = re.compile(
+    r"^\s*(?:головне\s+за\s+(?:день|добу)|підсумки\s+дня|чим\s+жила|вечірнє\s+зведення|що\s+сталося\s+(?:в|у|на)|головні\s+події\s+дня|"
+    r"(?:харківщина|одещина|дніпропетровщина)\s+за\s+день|хроніка\s+(?:дня|подій))",
+    re.I)
+_DAILY_OTHER_REGION_PREFIX = {
+    "kharkiv": re.compile(r"одес|одещин|дніпр|дніпропетровщин", re.I),
+    "odesa": re.compile(r"харк[іо]в|харківщин|дніпр|дніпропетровщин", re.I),
+    "dnipro": re.compile(r"харк[іо]в|харківщин|одес|одещин", re.I),
+}
+
+
 def daily_title_problems(title: str, family: str, day, source: str) -> list[str]:
-    prefix = _daily_canon_prefix(family, day)
+    """The chronicle title starts with a varied daily-roundup marker + colon, followed by the concrete top events."""
     probs = []
     t = (title or "").strip()
-    hit = next((p for p in [prefix] + daily_title_prefixes(family, day) if t.startswith(p)), None)
-    if hit is None:
-        probs.append("title must start with «" + prefix.strip() + "»")
-    tail = t[len(hit):] if hit else t
-    if not (DAILY_TITLE_MIN <= len(t) <= DAILY_TITLE_MAX_HARD) or len(tail.split()) < 3:
+    if ":" not in t:
+        probs.append("missing roundup prefix with colon")
+    else:
+        head, tail = t.split(":", 1)
+        if not _DAILY_RUBRIC_TITLE_RE.search(head):
+            probs.append("missing daily-roundup marker (e.g. Головне за день / Підсумки дня / Хроніка дня)")
+        other_re = _DAILY_OTHER_REGION_PREFIX.get(family)
+        if other_re and other_re.search(head):
+            probs.append("wrong region in title prefix")
+        tail = tail.strip()
+        if len(tail) < 20 or re.fullmatch(r"хроніка\s+дня\.?", tail, re.I):
+            probs.append("title tail too generic or short")
+    if not (45 <= len(t) <= DAILY_TITLE_MAX_HARD) or len(t.split()) < 6:
         probs.append(f"title length {len(t)}")
-    src_nums = _numbers(source)
-    bad = [x for x in _numbers(tail) if x not in src_nums and (x.lstrip("0") or "0") not in src_nums]
+    src_nums = _numbers(source) | {str(day.day)}
+    bad = [x for x in _numbers(t) if x not in src_nums and (x.lstrip("0") or "0") not in src_nums]
     if bad:
         probs.append("title numbers not in input: " + ", ".join(bad))
     mm = media_mention(t)
     if mm:
         probs.append("title media name: " + mm)
-    if re.search(r"[!?]|шок|сенсац|жах", tail, re.I):
+    if re.search(r"[!?]|шок|сенсац|жах", t, re.I):
         probs.append("clickbait title")
     return probs
 
@@ -5438,7 +6197,7 @@ def daily_title_problems(title: str, family: str, day, source: str) -> list[str]
 def daily_news_postcheck(paras: list[str], source: str, n_news: int) -> list[str]:
     probs = []
     text = "\n".join(paras)
-    if len(paras) < min(n_news, DAILY_NEWS_MIN) or len(paras) > n_news + 1:
+    if len(paras) < min(n_news, DAILY_NEWS_MIN) or len(paras) > max(n_news + 1, 3 * n_news):
         probs.append(f"news paragraphs {len(paras)} for {n_news} events")
     src_nums = _numbers(source)
     bad = sorted(x for x in _numbers(text) if x not in src_nums and (x.lstrip("0") or "0") not in src_nums)
@@ -5456,7 +6215,7 @@ def daily_news_postcheck(paras: list[str], source: str, n_news: int) -> list[str
     fill = summary_filler_reason("", text)
     if fill:
         probs.append("filler: " + fill)
-    if re.search(r"обстріл|атак|удар|шахед|дрон|ракет", text, re.I) and not re.search(r"обстріл|атак|удар|шахед|дрон|ракет", source, re.I):
+    if re.search(r"обстріл|атак|удар|шахед|дрон|ракет(?!к)", text, re.I) and not re.search(r"обстріл|атак|удар|шахед|дрон|ракет(?!к)", source, re.I):
         probs.append("attack wording in other news")
     return probs
 
@@ -5488,12 +6247,12 @@ def _daily_paras_html(paras: list[str]) -> str:
 
 def compose_daily_body(attack_body: str | None, lead: str, news_html: str) -> str:
     parts = []
+    if lead:
+        parts.append(f"<p>{html.escape(lead.strip(), quote=False)}</p>")
     if attack_body:
         parts.append(attack_body.strip())
         if news_html:
             parts.append(f"<p><strong>{DAILY_OTHER_HEADER}</strong></p>")
-    elif lead:
-        parts.append(f"<p>{html.escape(lead.strip(), quote=False)}</p>")
     if news_html:
         parts.append(news_html.strip())
     return "\n".join(parts)
@@ -5515,21 +6274,21 @@ def daily_fallback_lead(family: str, day) -> str:
 
 
 def _daily_fact_sources(cs: list[dict], news: list[dict], pool: list[dict]) -> str:
-    """Raw posts of ALL included items (attacks + other news) first, then the rest of the attack pool."""
-    items = list(news or []) + [c["rep"] for c in (cs or []) if c.get("rep")]
-    ids = {id(x) for x in items}
-    if cs:
-        items += [d for d in (pool or []) if id(d) not in ids]
-    return _source_posts_text(items, limit=80)
+    """Raw posts of ALL included items (attacks + merged follow-ups + other news) first, then same-day pool."""
+    return _source_posts_text(_fact_source_items(cs, pool if cs else [], news=news), limit=80)
 
 
-def _daily_present(result, family: str, day, news: list[dict], has_att: bool):
-    """Apply the 21.12 presentation (rotating roundup opener + thematic sections) to a (title, body) pair."""
+def _daily_strip_marks(b: str) -> str:
+    return (b or "").replace(DAILY_STRUCTURE_MARK + "\n", "", 1).replace(DAILY_HIER_MARK + "\n", "", 1)
+
+
+def _daily_present(result, family: str, day, news: list[dict], has_att: bool, attacks: list[dict] | None = None):
+    """Apply the 22.12 presentation (live headline + city-first hierarchy) to a (title, body) pair."""
     try:
         t, b = result
         t = apply_daily_title_variant(t, family, day)
-        b2 = structure_daily_body(b, news, family, day, has_att)
-        return t, b2.replace(DAILY_STRUCTURE_MARK + "\n", "", 1)
+        b2 = structure_daily_body(b, news, family, day, has_att, attacks)
+        return t, _daily_strip_marks(b2)
     except Exception as exc:  # presentation must never lose the chronicle
         log.warning("daily digest presentation failed (%s)", type(exc).__name__)
         return tuple(result)
@@ -5546,7 +6305,7 @@ def build_daily_article(region: str, family: str, day, cs: list[dict] | None, at
     if os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("CHRONICLE_AI_TEST"):
         return None
     dstr = f"{day.day} {MONTHS_GEN[day.month - 1]}"
-    prefix = f"{DAILY_TITLE_PREFIX.get(family, 'Головне за день')} {dstr}: "
+    prefix = daily_title_prefix(family, day)
     city, obl = _CHRON_CITY.get(family, ("місті", "області"))
     news_facts = _daily_news_facts(news, family)
     attack_text = _plain(attack_body or "") if cs else ""
@@ -5554,7 +6313,7 @@ def build_daily_article(region: str, family: str, day, cs: list[dict] | None, at
     strict = fact_check_active()
     key = ("fc1-" if strict else "") + "daily-ai:" + region + ":" + day.isoformat()
     if key in _CHRON_AI_MEM and _CHRON_AI_MEM[key]:
-        return _daily_present(tuple(json.loads(_CHRON_AI_MEM[key])), family, day, news, bool(cs and attack_body))
+        return _daily_present(tuple(json.loads(_CHRON_AI_MEM[key])), family, day, news, bool(cs and attack_body), cs)
     cached = _cache_get(conn, key)
     if not (cached and cached[1]) and strict:
         legacy = _cache_latest_prefix(conn, "fc1-daily-ai:" + region + ":" + day.isoformat() + ":")
@@ -5565,7 +6324,7 @@ def build_daily_article(region: str, family: str, day, cs: list[dict] | None, at
         try:
             t_, b_ = json.loads(cached[1])
             _CHRON_AI_MEM[key] = cached[1]
-            return _daily_present((t_, b_), family, day, news, bool(cs and attack_body))
+            return _daily_present((t_, b_), family, day, news, bool(cs and attack_body), cs)
         except Exception:
             pass
     if not os.environ.get("OPENAI_API_KEY"):
@@ -5573,33 +6332,42 @@ def build_daily_article(region: str, family: str, day, cs: list[dict] | None, at
         return None
     has_att = bool(cs and attack_body)
     prompt = (
-        "Ти редактор регіональних новин. Склади українською мовою підсумок дня "
-        f"({dstr}, з 00:00 до 20:00) для читачів {obl} СУВОРО лише з наведених фактів.\n"
-        + ("Блок про обстріли вже написано (див. «ОБСТРІЛИ ДНЯ» нижче) — його НЕ переписуй і НЕ повторюй.\n" if has_att else
+        "Ти редактор регіональних новин. Склади українською мовою вечірню хроніку дня "
+        f"({dstr}, з 00:00 до 20:00) для читачів {obl} СУВОРО лише з наведених фактів — як цілісну новину, "
+        "а не як список чи рубрику.\n"
+        + ("Блок про обстріли вже написано (див. «ОБСТРІЛИ ДНЯ» нижче) — його НЕ переписуй і НЕ повторюй; "
+           "напиши лише заголовок, лід і абзаци про інші події.\n" if has_att else
            ("Серед подій дня є повідомлення про атаку — подай його як окрему подію за його джерелом; інших атак чи тривог не додавай.\n"
             if any(d.get("_lone_attack") for d in news) else
-            "Обстрілів за цей день у підсумку немає — не згадуй атак, обстрілів чи тривог взагалі.\n"))
+            "Обстрілів за цей день у підсумку немає — не згадуй атак, обстрілів чи тривог взагалі. Хроніку все одно склади "
+            "зі звичайних місцевих подій дня.\n"))
         + "Поверни ЛИШЕ JSON без markdown: {\"title\": \"...\", \"lead\": \"...\", \"news\": [\"абзац 1\", ...]}\n"
-        f"1. title — заголовок, що починається ТОЧНО з «{prefix}» і далі 4–10 коротких слів про весь зміст "
-        + ("(і обстріли, і інші головні події)" if has_att else "(головні події)") +
-        f"; загалом 75–135 символів; без знаків оклику й питання, без клікбейту, лише факти з наведених даних. "
-        f"Префікс «{prefix.strip()}» — фіксована назва рубрики для всієї області; після двокрапки подію поза самим містом "
-        "називай з її населеним пунктом чи районом («відключення води в Лісках»), а не як подію в місті. "
-        f"Приклад стилю: «{prefix}удари по Куп’янщині, вирок за підготовку теракту та нові маршрути транспорту».\n"
-        + ("2. lead — порожній рядок \"\".\n" if has_att else
-           f"2. lead — один вступний абзац (1–2 речення), що узагальнює головні місцеві події {obl} за {dstr}, без нових фактів.\n")
-        + f"3. news — рівно {len(news)} абзаців, по одному на кожну подію з переліку «ІНШІ ПОДІЇ», у тому самому порядку. "
-        "Кожен абзац — 2–3 речення: що сталося, де саме (місто/громада/район — точно як у джерелі), ключові цифри й деталі, "
-        "хто повідомив (атрибуція за посадою/назвою органу в правильному відмінку, якщо джерело вказане; якщо «офіційне не названо» — без атрибуції).\n"
+        f"1. title — заголовок вечірнього підсумку дня з варіативним маркером рубрики на початку (почни з «{prefix}» "
+        f"або іншого природного варіанту зі списку: «" + "», «".join(daily_title_prefixes(family, day)[:4]) + "»), "
+        "а після двокрапки — конкретні головні події дня"
+        + (" (якщо головне — обстріли міста чи області, назви саме їх і головний наслідок)" if has_att else "") +
+        ", загалом 60–155 символів, без знаків оклику й питання, без клікбейту, лише факти з наведених даних. "
+        "Подію поза обласним центром називай з її населеним пунктом. "
+        f"Приклад стилю: «{prefix}обстріли міста та області, пошкодження інфраструктури та зміни руху транспорту».\n"
+        f"2. lead — щільний вступний абзац із 2–3 речень, що дає головне за день у {city} та області: головна подія, "
+        "де саме, ключові цифри (постраждалі, пошкодження) і найважливіші наслідки, без нових фактів і без загальних фраз.\n"
+        + f"3. news — рівно {len(news)} абзаців, по одному на кожну подію з переліку «ІНШІ ПОДІЇ», у тому самому порядку "
+        "(порядок і розділи потім розставить редакційна система: спочатку події в обласному центрі, потім головна подія "
+        "в області, потім решта області та наслідки; всередині кожного блоку — за часом). "
+        "Кожен абзац — 1–3 речення, але змістовно й повніше за телеграфний рядок: що сталося, де саме (місто/громада/район — "
+        "точно як у джерелі), усі конкретні цифри, кількість постраждалих, пошкодження й наслідки, хто повідомив "
+        "(атрибуція за посадою/назвою органу в правильному відмінку, якщо джерело вказане; якщо «офіційне не названо» — без атрибуції). "
+        "Без води, повторів і оцінок.\n"
         "Правила точності:\n"
         "- Нічого не вигадуй: жодних нових чисел, дат, часу, місць, імен, сум, статей кодексу чи наслідків. Не змішуй різні події в одну.\n"
         f"- Якщо джерело не вказує, коли сталася подія, НЕ стверджуй, що вона сталася {dstr}: пиши «{dstr} повідомили, що…», "
-        "«поліція повідомила…». Час публікації не є часом події; час подавай лише як «о HH:MM повідомили», якщо він потрібен.\n"
+        "«поліція повідомила…». Час публікації не є часом події. Якщо джерело прямо називає час події "
+        "(«о 15:12», «близько 08:30»), подай його саме так.\n"
         "- Події з майбутньою датою (наприклад, зміни маршрутів чи відключення наступного дня) подавай як анонс із точною датою з джерела.\n"
         "- Для підозр і справ, де немає вироку, зберігай презумпцію невинуватості («підозрюють», «повідомили про підозру»).\n"
-        "- Не пиши порожніх фраз («інформація уточнюється», «деталі уточнюються», «наслідки уточнюються»).\n"
+        "- Не пиши порожніх фраз («інформація уточнюється», «деталі уточнюються», «наслідки уточнюються», «наслідки уточнювали»).\n"
         "- НЕ називай медіа, видань, сайтів чи телеканалів; без підпису редакції.\n\n"
-        + (f"ОБСТРІЛИ ДНЯ (вже написаний блок, лише для заголовка):\n{attack_text[:3500]}\n\n" if has_att else "")
+        + (f"ОБСТРІЛИ ДНЯ (вже написаний блок, для заголовка й ліда):\n{attack_text[:3500]}\n\n" if has_att else "")
         + f"ІНШІ ПОДІЇ ({len(news)}):\n{news_facts}"
     )
     fc_sources = _daily_fact_sources(cs or [], news, pool)
@@ -5616,14 +6384,14 @@ def build_daily_article(region: str, family: str, day, cs: list[dict] | None, at
             feedback = "\n\nПопередня відповідь не була коректним JSON. Поверни лише JSON."
             continue
         title = " ".join(str(data.get("title") or "").split())
-        lead = " ".join(str(data.get("lead") or "").split()) if not has_att else ""
+        lead = " ".join(str(data.get("lead") or "").split())
         paras = [" ".join(str(p).split()) for p in (data.get("news") or []) if str(p).strip()] if isinstance(data.get("news"), list) else []
         num_src = news_facts + f" {dstr} {day.year}"  # «17 грудня повідомили…» is allowed
         probs = daily_title_problems(title, family, day, source) + daily_news_postcheck(paras, num_src, len(news))
-        if not has_att:
-            if len(lead) < 40:
-                probs.append("lead missing")
-            probs += [p for p in daily_news_postcheck([lead], num_src, 1) if not p.startswith("news paragraphs")]
+        lead_src = source if has_att else num_src
+        if len(lead) < 40:
+            probs.append("lead missing")
+        probs += [p for p in daily_news_postcheck([lead], lead_src, 1) if not p.startswith("news paragraphs")]
         if probs:
             log.warning("daily chronicle AI: attempt %d rejected (%s)", attempt + 1, "; ".join(probs)[:300])
             feedback = "\n\nПопередня спроба мала такі недоліки, виправ їх: " + "; ".join(probs)[:600]
@@ -5643,7 +6411,7 @@ def build_daily_article(region: str, family: str, day, cs: list[dict] | None, at
     _CHRON_AI_MEM[key] = json.dumps(result, ensure_ascii=False) if result else None
     if result:
         _cache_put(conn, key, "daily-ai", json.dumps(result, ensure_ascii=False))
-        return _daily_present(result, family, day, news, has_att)
+        return _daily_present(result, family, day, news, has_att, cs)
     return result
 
 
@@ -5707,7 +6475,7 @@ def _adopt_existing_chronicle(conn, region: str, family: str, now: datetime, cfg
 # Ukrainian caption, instead of one uncaptioned photo on top and a pile of uncaptioned photos at the bottom.
 CHRONICLE_INLINE_PHOTOS_MAX = 5
 CHRONICLE_INLINE_MARK = "<figure><img alt="
-_CHRON_ATTACK_WORDS = re.compile(r"обстріл|атак|удар|влучан|БпЛА|БПЛА|безпілотник|дрон|«Шахед|шахед|ракет|КАБ|авіабомб|"
+_CHRON_ATTACK_WORDS = re.compile(r"обстріл|атак|удар|влучан|БпЛА|БПЛА|безпілотник|дрон|«Шахед|шахед|ракет(?!к)|КАБ|авіабомб|"
                                 r"артилер|вибух", re.I)
 
 _CHRON_PHOTO_STOP = set("""
@@ -5984,6 +6752,26 @@ def _chron_para_kind(block: str, idx: int) -> str:
     return "text"
 
 
+def _chron_positional_ok(items: list[dict], idxs: list[int], texts: list[str], regrouped: bool, attacks: bool) -> bool:
+    """True when paragraph idxs[k] tells items[k] (content check), so positional photo mapping is safe."""
+    if len(idxs) != len(items) or not items:
+        return len(idxs) == len(items)
+    src = [_chron_photo_tokens((d.get("title") or "") + " " + " ".join(_sentences(d.get("content_text") or "")[:4]))
+           for d in items]
+    order = []
+    for i in idxs:
+        t = _chron_photo_tokens(texts[i])
+        scores = [len(t & s_) for s_ in src]
+        best = max(scores) if scores else 0
+        order.append(scores.index(best) if best >= 2 and scores.count(best) == 1 else -1)
+    known = [k for k in order if k >= 0]
+    if any(k >= 0 and k != j for j, k in enumerate(order)):
+        return False
+    if not known and regrouped:
+        return False
+    return True
+
+
 def place_chronicle_photos(body: str, attacks: list[dict], news: list[dict], family: str,
                            lead: str = "") -> tuple[str, list[str]]:
     """Put each event's photo (captioned <figure>) right after the paragraph that tells that event.
@@ -6100,9 +6888,16 @@ def place_chronicle_photos(body: str, attacks: list[dict], news: list[dict], fam
         news_events = [(k, d, p_) for k, d, p_ in news_events if p_ in keep]
     # positional mapping is reliable for the fallback line lists (one line per event, same order) and for the
     # AI «Інші головні події дня» (exactly one paragraph per event, same order)
-    assign(news_events, len(news), news_idx, positional=True)
+    # 22.12.2026: the city-first hierarchy regroups and re-sorts the event paragraphs, so position no longer means
+    # «the k-th paragraph is the k-th event». Paragraphs are mapped to their events by content; positional mapping stays
+    # only when that mapping confirms the original order (or cannot decide and the body was not restructured).
+    regrouped = any(_daily_is_section_block(b) for b in blocks)
+    news_pos = _chron_positional_ok(news, news_idx, texts, regrouped, attacks=False)
+    assign(news_events, len(news), news_idx, positional=news_pos)
     # attacks: positional only for the fallback line list (every line starts with its time marker)
     att_positional = bool(att_idx) and all(_TIME_LINE.match(texts[i]) for i in att_idx)
+    if att_positional and regrouped and not _chron_positional_ok(att_reps, att_idx, texts, True, attacks=True):
+        att_positional = False
     assign(att_events, len(att_reps), att_idx, positional=att_positional)
 
     # cap total inline photos, prefer the lead photo and earlier events
@@ -6228,7 +7023,7 @@ def _chronicle_item_build(region: str, family: str, pool: list[dict], now: datet
         title = daily_fallback_title(family, day, cs, news)
         b = compose_daily_body(attack_body if att else (None), daily_fallback_lead(family, day),
                                daily_fallback_news_html(news, family))
-        b = structure_daily_body(b, news, family, day, bool(att)).replace(DAILY_STRUCTURE_MARK + "\n", "", 1)
+        b = _daily_strip_marks(structure_daily_body(b, news, family, day, bool(att), cs))
         if fact_check_active():
             ok_, issues_ = run_fact_check("daily", title, b, _daily_fact_sources(cs, news, pool))
             if not ok_ and att and attack_body != att["b"]:
@@ -6253,8 +7048,7 @@ def _chronicle_item_build(region: str, family: str, pool: list[dict], now: datet
                             ev_title = daily_fallback_title(family, day, [], ev_news)
                             ev_b = compose_daily_body(None, daily_fallback_lead(family, day),
                                                       daily_fallback_news_html(ev_news, family))
-                            ev_b = structure_daily_body(ev_b, ev_news, family, day, False).replace(
-                                DAILY_STRUCTURE_MARK + "\n", "", 1)
+                            ev_b = _daily_strip_marks(structure_daily_body(ev_b, ev_news, family, day, False))
                             ev_ok, ev_issues = run_fact_check("daily", ev_title, ev_b,
                                                               _daily_fact_sources([], ev_news, pool))
                             if ev_ok:

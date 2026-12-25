@@ -89,8 +89,10 @@ def test_attacks_plus_top_local_news_combined_format(tmp_path):
     assert it is not None
     body = it["content_html"]
     assert it["title"].startswith(aw.daily_title_prefix("kharkiv", kyiv(12, 0).date()))
-    assert "обстріли" in it["title"]
-    assert body.index("Київський") < body.index("<h2>Інші головні події дня</h2>") < body.index("Сумській")
+    assert len(it["title"]) <= aw.DAILY_TITLE_MAX_HARD
+    assert "бпла" in it["title"].lower() or "атакув" in it["title"].lower()
+    assert "Інші головні події дня" not in body
+    assert body.index("Київський") < body.index("Сумській")
     for marker in ("ошукав покупців", "Сумській", "змінить маршрути", "наркобізнесу"):
         assert marker in body
     # fluff / PSA / ГПВ / blood donation / weather / past date never make it into the summary
@@ -106,6 +108,7 @@ def test_no_attack_day_emits_top_news_digest(tmp_path):
     assert it["title"].startswith(aw.daily_title_prefix("odesa", kyiv(12, 0).date()))
     assert "обстріл" not in it["title"].lower()
     assert "Інші головні події дня" not in it["content_html"]
+    assert "<h2>" in it["content_html"]
     assert it["content_html"].startswith("<p>Головні місцеві новини Одещини за 17 грудня")
     assert it["content_html"].count("повідомили:</strong>") == 4
 
@@ -129,6 +132,7 @@ def test_attacks_without_other_news_still_emitted(tmp_path):
     c = _conn(tmp_path, "an", news=False, fluff=True)
     it = aw.chronicle_item("dnipro-primary", "dnipro", _pool(c), kyiv(20, 5))
     assert it and it["title"].startswith(aw.daily_title_prefix("dnipro", kyiv(12, 0).date()))
+    assert len(it["title"]) <= aw.DAILY_TITLE_MAX_HARD
     assert "Інші головні події дня" not in it["content_html"]
 
 
@@ -218,16 +222,16 @@ def test_headline_format_all_regions(tmp_path, region, family, prefix):
     day = kyiv(12, 0).astimezone(aw.KYIV).date()
     c = _conn(tmp_path, family)
     it = aw.chronicle_item(region, family, _pool(c), kyiv(20, 10))
-    prefix = aw.daily_title_prefix(family, day)
-    assert it["title"].startswith(prefix) and len(it["title"]) <= aw.DAILY_TITLE_MAX_HARD
-    t = aw.daily_fallback_title(family, day, [{"line": "x"}], [])
-    assert t.startswith(prefix)
-    src = "трамваї маршрути 18 грудня вирок 9 років"
-    good = prefix + "удари по області, вирок на 9 років і нові маршрути трамваїв"
+    day_prefix = aw.daily_title_prefix(family, day)
+    assert it["title"].startswith(day_prefix) and len(it["title"]) <= aw.DAILY_TITLE_MAX_HARD
+    t = aw.daily_fallback_title(family, day, [{"line": "Ворог атакував дронами район області"}], [])
+    assert t.startswith(day_prefix) and "атакував дронами" in t
+    src = "трамваї маршрути 17 грудня 18 грудня вирок 9 років удари по області"
+    good = day_prefix + "удари по області, вирок на 9 років і нові маршрути трамваїв"
     assert aw.daily_title_problems(good, family, day, src) == []
     assert aw.daily_title_problems("Обстріли 17 грудня: хроніка дня", family, day, src)
-    assert any("numbers" in p for p in aw.daily_title_problems(prefix + "вирок на 12 років, нові маршрути трамваїв і ремонт", family, day, src))
-    assert any("clickbait" in p for p in aw.daily_title_problems(prefix + "шок у місті: нові маршрути трамваїв і вирок!", family, day, src))
+    assert any("numbers" in p for p in aw.daily_title_problems(day_prefix + "вирок на 12 років, нові маршрути трамваїв і ремонт", family, day, src))
+    assert any("clickbait" in p for p in aw.daily_title_problems(day_prefix + "шок у місті: нові маршрути трамваїв і вирок!", family, day, src))
     wrong = {"kharkiv": "Головне за день в Одесі", "dnipro": "Головне за день у Харкові", "odesa": "Головне за день у Дніпрі"}[family]
     assert aw.daily_title_problems(wrong + " 17 грудня: удари по області, вирок і нові маршрути трамваїв", family, day, src)
 
@@ -235,7 +239,7 @@ def test_headline_format_all_regions(tmp_path, region, family, prefix):
 def test_headline_date_is_dynamic(tmp_path):
     day18 = kyiv(12, 0, day=18).astimezone(aw.KYIV).date()
     t18 = aw.daily_fallback_title("odesa", day18, [], [])
-    assert t18.startswith(aw.daily_title_prefix("odesa", day18)) and "18 грудня: " in t18
+    assert "Одещини" in t18 and "18 грудня" in t18
 
 
 def test_attack_prompt_uses_the_chronicle_date_not_17_december(monkeypatch):
@@ -278,17 +282,17 @@ def test_news_only_digest_fails_closed(tmp_path):
     assert aw.chronicle_item("odesa-primary", "odesa", _pool(c), kyiv(20, 10)) is None
 
 
-def _ai_json(prefix, n, lead="17 грудня в області повідомили про кілька важливих місцевих подій: підозри, вирок і зміни транспорту."):
+def _ai_json(title, n, lead="17 грудня в області повідомили про кілька важливих місцевих подій: підозри, вирок і зміни транспорту."):
     paras = [NEWS[i][2] for i in range(n)]
-    return json.dumps({"title": prefix + "підозра, ремонт водогону, нові маршрути і вирок", "lead": lead, "news": paras},
-                      ensure_ascii=False)
+    return json.dumps({"title": title, "lead": lead, "news": paras}, ensure_ascii=False)
 
 
 def test_ai_digest_passes_and_is_used(tmp_path, monkeypatch):
     monkeypatch.setenv("CHRONICLE_AI_TEST", "1")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     calls = []
-    monkeypatch.setattr(aw, "_chron_ai_call", lambda p: calls.append(p) or _ai_json("Головне за день в Одесі 17 грудня: ", 4))
+    ai_title = "Головне за день в Одесі 17 грудня: підозра, ремонт водогону, нові маршрути і вирок"
+    monkeypatch.setattr(aw, "_chron_ai_call", lambda p: calls.append(p) or _ai_json(ai_title, 4))
     kinds = []
     aw.set_fact_checker(lambda kind, t, b, s: kinds.append(kind) or {"pass": True, "issues": []})
     c = _conn(tmp_path, "ai", attacks=False)
@@ -303,7 +307,8 @@ def test_ai_digest_rejected_twice_then_fallback_rejected_drops_item(tmp_path, mo
     monkeypatch.setenv("CHRONICLE_AI_TEST", "1")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     calls = []
-    monkeypatch.setattr(aw, "_chron_ai_call", lambda p: calls.append(p) or _ai_json("Головне за день у Харкові 17 грудня: ", 4))
+    ai_title = "Головне за день у Харкові 17 грудня: підозра, ремонт водогону, нові маршрути і вирок"
+    monkeypatch.setattr(aw, "_chron_ai_call", lambda p: calls.append(p) or _ai_json(ai_title, 4))
     aw.set_fact_checker(lambda *a: {"pass": False, "issues": ["вигадана сума"]})
     c = _conn(tmp_path, "rej", attacks=False)
     assert aw.chronicle_item("kharkiv-primary", "kharkiv", _pool(c), kyiv(20, 10)) is None
@@ -360,12 +365,13 @@ def test_events_only_fallback_when_attacks_block_fails_fact_check(tmp_path, monk
     def fake_fc(kind, title, body, sources):
         calls.append(title)
         # Reject any chronicle that includes the attacks block; accept events-only fallback
-        if "обстріли" in title.lower():
+        if "бпла" in body.lower() or "обстріл" in body.lower() or "обстріли" in title.lower():
             return False, ["bad attack date"]
         return True, []
 
     monkeypatch.setattr(aw, "run_fact_check", fake_fc)
     it = aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(20, 10))
     assert it is not None
+    assert "бпла" not in it["content_html"].lower()
     assert "обстріли" not in it["title"].lower()
     assert len(calls) >= 2

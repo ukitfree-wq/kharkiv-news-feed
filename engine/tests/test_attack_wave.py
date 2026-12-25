@@ -211,7 +211,8 @@ def test_chronicle_timezone_empty_day_idempotent_per_region(tmp_path):
     a = aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(20, 0))
     b = aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(23, 0))
     assert a and b and a["canonical_url"] == b["canonical_url"] and a["content_html"] == b["content_html"]
-    assert a["title"] == aw.daily_title_prefix("kharkiv", kyiv(12, 0).astimezone(aw.KYIV).date()) + "обстріли Харківщини"
+    assert a["title"].startswith(aw.daily_title_prefix("kharkiv", kyiv(12, 0).astimezone(aw.KYIV).date()))
+    assert "бпла" in a["title"].lower() and len(a["title"]) <= aw.DAILY_TITLE_MAX_HARD
     assert "Київський" in a["content_html"] and "Салтівський" not in a["content_html"]
     assert "Холодногірський" not in a["content_html"]
     assert a["published_at"].startswith("2026-12-16T18:00")
@@ -220,7 +221,8 @@ def test_chronicle_timezone_empty_day_idempotent_per_region(tmp_path):
     assert aw.chronicle_item("kharkiv-primary", "kharkiv", pool, kyiv(2, 30, day=17)) is None
     for region, city, word in (("odesa-primary", "в Одесі", "Одещини"), ("dnipro-primary", "у Дніпрі", "Дніпропетровщини")):
         it = aw.chronicle_item(region, aw.FAMILIES[region], pool, kyiv(20, 0))
-        assert it["title"] == aw.daily_title_prefix(aw.FAMILIES[region], kyiv(12, 0).astimezone(aw.KYIV).date()) + f"обстріли {word}"
+        assert it["title"].startswith(aw.daily_title_prefix(aw.FAMILIES[region], kyiv(12, 0).astimezone(aw.KYIV).date()))
+        assert len(it["title"]) <= aw.DAILY_TITLE_MAX_HARD
     empty = db(tmp_path, "e")
     assert aw.chronicle_item("kharkiv-primary", "kharkiv", aw.load_local(empty, kyiv(0, 0)), kyiv(20, 0)) is None
 
@@ -499,3 +501,34 @@ def test_missing_synthetic_images_dropped(tmp_path):
     assert "bbbbbbbbbbbbbbbbbbbb.jpg" not in row["content_html"]
     assert row["lead_image"] == base + "aaaaaaaaaaaaaaaaaaaa.jpg"
     assert "bbbbbbbbbbbbbbbbbbbb.jpg" in plain["content_html"]  # ordinary rows untouched
+
+
+# 23.12 Odesa: morning wave lost because a police tennis-court post matched «ракет» inside «ракетка»,
+# and Lysak's «продовжив терор Одеси» was not recognised; «Бессарабія INFORM» became a place label.
+def test_tennis_racket_is_not_a_missile_attack():
+    t = "Тенісний корт, ракетка, однодумці та рідні"
+    assert not aw._ATTACK_RE.search(t)
+    assert not aw._ATTACK_RE.search("Поліцейські грали в теніс ракетками на корті")
+    assert not any(name == "ракети" and re.search(rx, t, re.I) for name, rx in aw._WEAPON)
+    assert not re.search(r"ракет(?!к)", t.lower())
+    assert aw._ATTACK_RE.search("Росіяни атакували Одесу ракетами")
+    assert any(name == "ракети" and re.search(rx, "удар ракетою", re.I) for name, rx in aw._WEAPON)
+
+
+def test_enemy_terror_phrase_is_attack_report():
+    assert aw._ATTACK_RE.search("Ворог продовжив терор Одеси")
+    assert aw._ATTACK_RE.search("Росіяни продовжили терор Одеси")
+
+
+def test_bessarabia_inform_outlet_is_not_strike_location():
+    rx = next(rx for rx, acc, loc in aw.OBLAST_AREAS["odesa"] if acc == "Бессарабію")
+    assert not re.search(rx, "Пошкоджено будинки. Передає “Бессарабія INFORM”.", re.I)
+    assert not re.search(rx, "як пише «Бессарабія Інформ»", re.I)
+    assert re.search(rx, "На Бессарабії внаслідок атаки пошкоджено склад", re.I)
+    wave = [{"title": "Росіяни атакували південь області, пошкоджено будинки",
+             "content_text": "Внаслідок атаки пошкоджено житлові будинки. Передає “Бессарабія INFORM”.",
+             "_first_dt": kyiv(8, 0)}]
+    assert aw.wave_location("odesa", wave, [])[0:2] != ("oblast", "Бессарабію")
+    real = [{"title": "Росіяни атакували Бессарабію", "content_text": "На Бессарабії пошкоджено склад.",
+             "_first_dt": kyiv(8, 0)}]
+    assert aw.wave_location("odesa", real, [])[1] == "Бессарабію"

@@ -655,6 +655,14 @@ def main(argv: list[str] | None = None) -> int:
         mirror = _mirror_from_config(cfg, ROOT.parent, paths["output_feed"])
     except Exception as exc:
         log.warning("image mirror disabled for this run: %s", exc)
+    if mirror is not None:
+        try:
+            from newsfeed import image_filter as _image_filter
+
+            # Newly mirrored files live in the staging dir until publish.
+            _image_filter.set_roots([_Path(mirror.staging), _Path(mirror.public_dir)])
+        except Exception as exc:
+            log.debug("image filter roots not set: %s", exc)
     stats = {
         "feeds_ok": 0,
         "feeds_not_modified": 0,
@@ -1672,6 +1680,22 @@ def main(argv: list[str] | None = None) -> int:
         stats.update(_airc_stats)
     except Exception as exc:  # never stop the feed
         log.error("ai region check failed: %s", exc)
+
+    # AI same-event follow-up matcher (newsfeed/ai_followup.py): a later report with new details
+    # on an already published event gets <nf:update_of>; a re-report without new facts leaves the
+    # feed as duplicate_semantic. Regional feeds only; fail-open.
+    try:
+        from newsfeed import ai_followup as _aifu
+
+        if _aifu.enabled(cfg):
+            from newsfeed.semantic_dedup import Embedder as _AifuEmbedder, settings as _sem_settings
+
+            _aifu_s = _sem_settings((dedup_cfg.get("semantic") or {}))
+            rows, _aifu_stats = _aifu.apply_ai_followups(
+                conn, rows, cfg, peers, _AifuEmbedder(_aifu_s, ROOT), _aifu_s)
+            stats.update(_aifu_stats)
+    except Exception as exc:  # never stop the feed
+        log.error("ai follow-up check failed: %s", exc)
 
     stats["feed_items"] = len(rows)
     stats["feed_ok"] = sum(1 for r in rows if r["extraction_status"] == "ok")

@@ -259,6 +259,16 @@ def render_feed(
                                                         prepend_lead=not chronicle_inline)
         if not _is_frozen_row(row):
             lead, images, content_html = _dedupe_near_images(lead, images, content_html)
+            # Junk frames (tiny / <5 KB / blank) and visual duplicates within the item
+            # (newsfeed/image_filter.py). Unknown images are kept.
+            try:
+                from newsfeed import image_filter
+
+                lead, images, content_html = image_filter.filter_item(
+                    lead, images, content_html, label=link or ""
+                )
+            except Exception as exc:  # never break the feed
+                log.warning("image filter skipped: %s", exc)
         if is_telegram_item(link):
             # Primary sources (Telegram): no outbound links / channel footers in the body
             # (newsfeed/primary_links.py). Done at render time, so stored rows are cleaned too.
@@ -291,6 +301,11 @@ def render_feed(
             # cross-post duplicate check for items marked nf:digest (a digest overlaps
             # the single news items it collects by design).
             lines.append("<category>nf:digest</category>")
+        upd = row["update_of"] if "update_of" in row.keys() else ""
+        if upd:
+            # AI follow-up matcher (newsfeed/ai_followup.py): this item gives new details on an
+            # event already published as the item with this link / guid.
+            lines.append(f"<nf:update_of>{_text(upd)}</nf:update_of>")
         if with_priority:
             from newsfeed.volume_control import priority_of
 

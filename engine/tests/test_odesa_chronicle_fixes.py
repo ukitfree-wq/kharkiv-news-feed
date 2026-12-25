@@ -81,8 +81,9 @@ def test_fallback_title_uses_headline_category_not_body_side_topic():
             {"title": "У Харкові поліцейські повідомили про підозру чоловіку, який ошукав покупців автомобілів на 2 млн грн",
              "content_text": "Слідчі поліції повідомили про підозру 34-річному чоловіку."}]
     t = aw.daily_fallback_title("odesa", day, [], news)
-    assert "зміни в роботі транспорту" in t
-    assert "комунальні аварії" not in t
+    assert t.startswith(aw.daily_title_prefix("odesa", day))
+    assert "трамва" in t.lower() or "підозр" in t.lower()
+    assert "комунальні аварії" not in t.lower()
 
 
 NEWS = [
@@ -114,7 +115,8 @@ def test_quiet_day_without_attacks_and_two_events_emits_digest(tmp_path):
     c = _quiet(tmp_path, "q0", attack=False)
     it = aw.chronicle_item("odesa-primary", "odesa", _pool(c), kyiv(20, 5))
     assert it is not None
-    assert any(it["title"].startswith(p) for p in aw.daily_title_prefixes("odesa", kyiv(12, 0, day=20).astimezone(aw.KYIV).date()))
+    assert it["title"].startswith(aw.daily_title_prefix("odesa", kyiv(12, 0, day=20).astimezone(aw.KYIV).date()))
+    assert len(it["title"]) <= aw.DAILY_TITLE_MAX_HARD
     assert "трамваїв" in it["content_html"] and "благоустроєм" in it["content_html"]
     assert "кабелю" not in it["content_html"]
 

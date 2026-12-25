@@ -31,7 +31,7 @@ import urllib.request
 
 log = logging.getLogger(__name__)
 
-MODEL = os.environ.get("AI_REGION_MODEL") or "gpt-5.4-mini"
+MODEL = os.environ.get("AI_REGION_MODEL") or "gpt-6-luna"
 API_URL = "https://api.openai.com/v1/chat/completions"
 TIMEOUT_S = 12
 MAX_CALLS_PER_RUN = 30
@@ -132,7 +132,6 @@ def call_openai(family: str, title: str, text: str, api_key: str, timeout: float
             {"role": "user", "content": build_user_prompt(family, title, text)},
         ],
         "response_format": {"type": "json_object"},
-        "temperature": 0,
         "max_completion_tokens": 200,
     }).encode()
     req = urllib.request.Request(API_URL, data=payload, method="POST", headers={

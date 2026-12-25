@@ -373,6 +373,13 @@ def drop_reason(row: Any, region_id: str) -> str:
     if _OPER_RE.search(title):
         if _CASUALTY_RE.search(title) and not re.search(r"без\s+постраждал|немає\s+постраждал", title, _I):
             return ""
+        # 22.12.2026: kharkiv-primary keeps a district / community bulletin that reports a death
+        # in its body (t.me/kupyansk_rva/51543, FPV drone killed a man near Hrushivka).
+        if (region_id or "").lower() == "kharkiv-primary":
+            from newsfeed.primary_filter import is_kh_district_bulletin_with_death
+
+            if is_kh_district_bulletin_with_death(title, text):
+                return ""
         return "not_news:operational_info"
     if not is_telegram(row):
         return ""

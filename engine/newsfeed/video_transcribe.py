@@ -17,8 +17,9 @@ Pipeline for each eligible fresh video post on *-primary feeds:
      - Path B: Telethon MTProto fallback when web preview says "Media is too big"
        (requires TG_API_ID, TG_API_HASH, TG_SESSION). Single reused client per run.
   4. Audio extraction via ffmpeg (-vn -ac 1 -ar 16000 -b:a 32k -> .mp3).
-  5. OpenAI /v1/audio/transcriptions (gpt-4o-mini-transcribe, language=uk,
-     automatic fallback to whisper-1 on 400/404).
+  5. OpenAI /v1/audio/transcriptions (gpt-transcribe with Ukrainian language hint
+     + Ukrainian prompt; automatic fallback to gpt-4o-transcribe on 400/404 or
+     when the transcript drifts into Belarusian/Russian spelling).
   6. Merge caption + transcript into the post and re-evaluate primary filters.
 """
 from __future__ import annotations
@@ -57,8 +58,26 @@ MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024
 DEFAULT_MAX_PER_RUN = 4
 
 OPENAI_TRANSCRIPTIONS_URL = "https://api.openai.com/v1/audio/transcriptions"
-PRIMARY_MODEL = "gpt-4o-mini-transcribe"
-FALLBACK_MODEL = "whisper-1"
+# gpt-transcribe (Jul 2026) is OpenAI's current recommended file-transcription model.
+# gpt-4o-mini-transcribe / gpt-4o-transcribe / whisper-1 are deprecated (shutdown 2027-02-26).
+# Override with OPENAI_TRANSCRIBE_MODEL / OPENAI_TRANSCRIBE_FALLBACK_MODEL if needed.
+PRIMARY_MODEL = (os.environ.get("OPENAI_TRANSCRIBE_MODEL") or "").strip() or "gpt-transcribe"
+FALLBACK_MODEL = (os.environ.get("OPENAI_TRANSCRIBE_FALLBACK_MODEL") or "").strip() or "gpt-4o-transcribe"
+
+UKRAINIAN_PROMPT = (
+    "Офіційне звернення та новини України українською мовою. "
+    "Харківська, Одеська, Дніпропетровська області, Ізюм, ДСНС, ЗСУ, БпЛА, ППО, громада."
+)
+
+# Models that take the plural `languages[]` hint instead of the singular `language`.
+_PLURAL_LANGUAGE_MODELS = ("gpt-transcribe",)
+
+# Letters that exist in Belarusian/Russian but not in the Ukrainian alphabet.
+_NON_UKRAINIAN_LETTERS = frozenset("ўЎыЫэЭъЪ")
+_BELARUSIAN_TOKENS = (
+    "шаноўн", "сённяшн", "грамад", "атакава", "пашкоджан", "выніку", "супрацоўн",
+    "ратаўнік", "бяспечн", "паветранай", "жыхар",
+)
 
 _URL_RE = re.compile(r"https?://\S+|t\.me/\S+", re.IGNORECASE)
 _DURATION_RE = re.compile(r"^\s*(?:(\d+):)?(\d{1,2}):(\d{2})\s*$")
@@ -425,12 +444,40 @@ def extract_audio(video_path: Path, audio_path: Path, timeout: float = 60.0) -> 
         raise RuntimeError(f"ffmpeg failed (rc={proc.returncode}): {err}")
 
 
+def looks_belarusian(text: str) -> bool:
+    """Detect transcription language drift into Belarusian (or Russian) spelling.
+
+    Ukrainian orthography has no ў / ы / э / ъ, so any of those letters is a sure
+    sign of drift. Some Belarusian forms are also caught by characteristic tokens.
+    """
+    if not text:
+        return False
+    if any(ch in _NON_UKRAINIAN_LETTERS for ch in text):
+        return True
+    low = text.lower()
+    return any(tok in low for tok in _BELARUSIAN_TOKENS)
+
+
+def _transcription_fields(model: str) -> dict[str, str]:
+    """Form fields for one transcription request: Ukrainian hint + Ukrainian prompt."""
+    fields = {"model": model, "prompt": UKRAINIAN_PROMPT}
+    if model.startswith(_PLURAL_LANGUAGE_MODELS):
+        fields["languages[]"] = "uk"
+    else:
+        fields["language"] = "uk"
+    return fields
+
+
 def transcribe_audio_openai(
     audio_path: Path,
     api_key: str,
     timeout: float = 60.0,
 ) -> tuple[str, str]:
-    """Call OpenAI Audio Transcriptions API with gpt-4o-mini-transcribe -> whisper-1 fallback."""
+    """Call OpenAI Audio Transcriptions API (PRIMARY_MODEL -> FALLBACK_MODEL).
+
+    Falls back when the primary model returns HTTP 400/404, or when it returns
+    HTTP 200 but the text looks Belarusian (language drift).
+    """
     headers = {"Authorization": f"Bearer {api_key}"}
 
     def _call(model: str) -> requests.Response:
@@ -439,13 +486,16 @@ def transcribe_audio_openai(
                 OPENAI_TRANSCRIPTIONS_URL,
                 headers=headers,
                 files={"file": (audio_path.name, f, "audio/mpeg")},
-                data={"model": model, "language": "uk"},
+                data=_transcription_fields(model),
                 timeout=timeout,
             )
 
+    def _text(resp: requests.Response) -> str:
+        return " ".join(str(resp.json().get("text") or "").split())
+
     model = PRIMARY_MODEL
     resp = _call(model)
-    if resp.status_code in (400, 404):
+    if resp.status_code in (400, 404) and FALLBACK_MODEL != model:
         log.info("video_transcribe: %s returned HTTP %d, falling back to %s", model, resp.status_code, FALLBACK_MODEL)
         model = FALLBACK_MODEL
         resp = _call(model)
@@ -453,8 +503,28 @@ def transcribe_audio_openai(
     if resp.status_code != 200:
         raise RuntimeError(f"OpenAI transcription HTTP {resp.status_code}: {resp.text[:300]}")
 
-    payload = resp.json()
-    text = " ".join(str(payload.get("text") or "").split())
+    text = _text(resp)
+
+    if model != FALLBACK_MODEL and looks_belarusian(text):
+        log.warning(
+            "video_transcribe: %s transcript looks Belarusian/non-Ukrainian, retrying with %s",
+            model, FALLBACK_MODEL,
+        )
+        try:
+            fb = _call(FALLBACK_MODEL)
+        except requests.RequestException as exc:
+            log.warning("video_transcribe: fallback %s request failed: %s", FALLBACK_MODEL, exc)
+            return text, model
+        if fb.status_code == 200:
+            fb_text = _text(fb)
+            if fb_text and not looks_belarusian(fb_text):
+                return fb_text, FALLBACK_MODEL
+            if not text and fb_text:
+                return fb_text, FALLBACK_MODEL
+            log.warning("video_transcribe: fallback %s did not yield clean Ukrainian text either", FALLBACK_MODEL)
+        else:
+            log.warning("video_transcribe: fallback %s returned HTTP %d", FALLBACK_MODEL, fb.status_code)
+
     return text, model
 
 

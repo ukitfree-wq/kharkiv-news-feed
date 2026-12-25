@@ -58,13 +58,44 @@ def test_threshold_zero_disables():
     assert ml.min_length_reason('x', VERB_HTML, VERB_TEXT, 0) == ''
 
 
-def test_config_threshold_250_regional_only():
+def test_config_threshold_regional_only():
+    # 22.12.2026 (user decision): site feeds need >= 450 chars of body, so 2-3 sentence stubs
+    # from media sites (dumka.media Saltivskyi drone flash, 277 chars) stay out. Official
+    # Telegram *-primary feeds keep 250 so short attack flashes / waves remain intact.
     for f in ['config.yaml'] + sorted(glob.glob('regions/*/config.yaml')):
         out = yaml.safe_load(open(f, encoding='utf-8')).get('output')
         if 'world' in f:
             assert not out
-        else:
+        elif f.endswith('-primary/config.yaml'):
             assert out and int(out['min_body_chars']) == 250, f
+        else:
+            assert out and int(out['min_body_chars']) == 450, f
+
+
+DUMKA_SALTIV_TITLE = 'Росіяни вдарили бойовим дроном по Салтівському району Харкова'
+DUMKA_SALTIV_HTML = chr(10).join([
+    '<p><img alt="" src="https://dumka.media/static/img/_/_/____8721_512x290.jpg"/></p>',
+    '<div>',
+    '<p>Російські війська завдали удару бойовим безпілотником по Салтівському району Харкова.</p>',
+    '<p>Як передає "Думка", про це у своєму телеграм-каналі написав мер Харкова Ігор Терехов.</p>',
+    '<p>За його даними, російські війська атакували Салтівський район міста бойовим дроном.</p>',
+    '<p>Наслідки уточнюються.</p>',
+    '</div>',
+])
+
+
+def test_dumka_saltivskyi_drone_stub_rejected_by_site_feed_threshold():
+    n = ml.body_length(DUMKA_SALTIV_HTML)
+    assert n == 277
+    kh = int(yaml.safe_load(open('config.yaml', encoding='utf-8'))['output']['min_body_chars'])
+    assert kh == 450
+    assert ml.min_length_reason(DUMKA_SALTIV_TITLE, DUMKA_SALTIV_HTML, '', kh) == f'not_news:too_short:{n}'
+    # It used to pass the old 250 floor (padded by the attribution line).
+    assert ml.min_length_reason(DUMKA_SALTIV_TITLE, DUMKA_SALTIV_HTML, '', 250) == ''
+    # A normal site story above 450 is kept.
+    ok_html = '<p>' + ('Пілоти бригади вперше застосували в бою новий перехоплювач дронів. ' * 8) + '</p>'
+    assert ml.body_length(ok_html) >= 450
+    assert ml.min_length_reason('Бригада збила дрон', ok_html, '', kh) == ''
 
 
 def _db(tmp_path):

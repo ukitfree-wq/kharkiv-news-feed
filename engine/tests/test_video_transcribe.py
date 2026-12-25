@@ -370,7 +370,7 @@ def test_openai_transcription_primary_and_whisper_fallback(monkeypatch, tmp_path
             return self._data
 
     def _fake_post(url, headers=None, files=None, data=None, timeout=None):
-        calls.append((url, data["model"], data["language"], headers["Authorization"]))
+        calls.append((url, data["model"], data.get("language") or data.get("languages[]"), headers["Authorization"]))
         if data["model"] == vt.PRIMARY_MODEL:
             return _Resp(404, text="model not found")
         return _Resp(200, data={"text": "  Тестовий   текст   розшифровки.  "})
@@ -383,3 +383,98 @@ def test_openai_transcription_primary_and_whisper_fallback(monkeypatch, tmp_path
         (vt.OPENAI_TRANSCRIPTIONS_URL, vt.PRIMARY_MODEL, "uk", "Bearer sk-secret"),
         (vt.OPENAI_TRANSCRIPTIONS_URL, vt.FALLBACK_MODEL, "uk", "Bearer sk-secret"),
     ]
+
+
+BELARUSIAN_IZYUM = (
+    "Шаноўныя жыхары Ізюмскай грамады! Сёння ўначы вораг зноў атакаваў Ізюмскую грамаду "
+    "ўдарнымі беспілотнікамі. У выніку ўдараў пашкоджаны аб'екты цывільнай інфраструктуры. "
+    "Паранены супрацоўнік ДСНС, ратаўнік."
+)
+UKRAINIAN_IZYUM = (
+    "Шановні жителі Ізюмської громади! Сьогодні вночі ворог знову атакував Ізюмську громаду "
+    "ударними безпілотниками. Внаслідок ударів пошкоджено об'єкти цивільної інфраструктури. "
+    "Поранено співробітника ДСНС, рятувальника."
+)
+
+
+class _ApiResp:
+    def __init__(self, code, data=None, text=""):
+        self.status_code = code
+        self._data = data or {}
+        self.text = text
+
+    def json(self):
+        return self._data
+
+
+def test_default_models_are_current():
+    assert vt.PRIMARY_MODEL == "gpt-transcribe"
+    assert vt.FALLBACK_MODEL == "gpt-4o-transcribe"
+
+
+def test_ukrainian_prompt_and_language_sent(monkeypatch, tmp_path):
+    audio = tmp_path / "audio.mp3"
+    audio.write_bytes(b"ID3fake")
+    seen = []
+
+    def _fake_post(url, headers=None, files=None, data=None, timeout=None):
+        seen.append(dict(data))
+        return _ApiResp(200, data={"text": UKRAINIAN_IZYUM})
+
+    monkeypatch.setattr(vt.requests, "post", _fake_post)
+    text, model = vt.transcribe_audio_openai(audio, api_key="sk-secret")
+    assert text == UKRAINIAN_IZYUM
+    assert model == vt.PRIMARY_MODEL
+    assert len(seen) == 1
+    assert seen[0]["model"] == "gpt-transcribe"
+    assert seen[0]["languages[]"] == "uk"
+    assert "language" not in seen[0]  # gpt-transcribe must not get both fields
+    assert seen[0]["prompt"] == vt.UKRAINIAN_PROMPT
+    assert "українською мовою" in seen[0]["prompt"]
+
+    # Legacy models keep the singular `language` field.
+    legacy = vt._transcription_fields("gpt-4o-transcribe")
+    assert legacy["language"] == "uk" and "languages[]" not in legacy
+    assert legacy["prompt"] == vt.UKRAINIAN_PROMPT
+
+
+def test_looks_belarusian():
+    assert vt.looks_belarusian(BELARUSIAN_IZYUM) is True
+    assert vt.looks_belarusian(UKRAINIAN_IZYUM) is False
+    assert vt.looks_belarusian("") is False
+    assert vt.looks_belarusian("Сёння грамада") is True  # tokens without ў/ы
+    assert vt.looks_belarusian("В Харькове объявили тревогу") is True  # Russian ы
+    assert vt.looks_belarusian("У Харкові оголосили повітряну тривогу, працює ППО.") is False
+
+
+def test_belarusian_drift_triggers_fallback(monkeypatch, tmp_path):
+    audio = tmp_path / "audio.mp3"
+    audio.write_bytes(b"ID3fake")
+    models = []
+
+    def _fake_post(url, headers=None, files=None, data=None, timeout=None):
+        models.append(data["model"])
+        if data["model"] == vt.PRIMARY_MODEL:
+            return _ApiResp(200, data={"text": BELARUSIAN_IZYUM})
+        return _ApiResp(200, data={"text": UKRAINIAN_IZYUM})
+
+    monkeypatch.setattr(vt.requests, "post", _fake_post)
+    text, model = vt.transcribe_audio_openai(audio, api_key="sk-secret")
+    assert models == [vt.PRIMARY_MODEL, vt.FALLBACK_MODEL]
+    assert text == UKRAINIAN_IZYUM
+    assert model == vt.FALLBACK_MODEL
+
+
+def test_belarusian_drift_keeps_text_when_fallback_fails(monkeypatch, tmp_path):
+    audio = tmp_path / "audio.mp3"
+    audio.write_bytes(b"ID3fake")
+
+    def _fake_post(url, headers=None, files=None, data=None, timeout=None):
+        if data["model"] == vt.PRIMARY_MODEL:
+            return _ApiResp(200, data={"text": BELARUSIAN_IZYUM})
+        return _ApiResp(500, text="server error")
+
+    monkeypatch.setattr(vt.requests, "post", _fake_post)
+    text, model = vt.transcribe_audio_openai(audio, api_key="sk-secret")
+    assert text == BELARUSIAN_IZYUM
+    assert model == vt.PRIMARY_MODEL
