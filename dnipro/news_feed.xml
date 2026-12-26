@@ -10,10 +10,52 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 12:59:13 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 13:05:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Під час бойового завдання на Донеччині загинув захисник із Дніпропетровщини</title>
+<link>https://dnipro.tv/news-dnipro/pid-chas-boiovoho-zavdannia-na-donechchyni-zahynuv-zakhysnyk-iz-dnipropetrovshchyny</link>
+<guid isPermaLink="true">https://dnipro.tv/news-dnipro/pid-chas-boiovoho-zavdannia-na-donechchyni-zahynuv-zakhysnyk-iz-dnipropetrovshchyny</guid>
+<pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+<dc:creator>Телеканал «ДніпроTV»</dc:creator>
+<source url="https://dnipro.tv/news-dnipro/pid-chas-boiovoho-zavdannia-na-donechchyni-zahynuv-zakhysnyk-iz-dnipropetrovshchyny">Телеканал «ДніпроTV»</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/photo_2026-12-21_12-16-35-2.jpg"/></p>
+<div>
+<p><strong>Під час виконання бойового завдання на Донеччині загинув військовослужбовець Олексій Соломка з Дніпропетровщини. Про його загибель повідомили у Великомихайлівській об’єднаній територіальній громаді.</strong></p>
+<p>Військовий народився та виріс у селі Соснівка. Навчався у Новоселівській школі. Згодом пов’язав своє життя з будівельною справою та закінчив Придніпровську академію будівництва та архітектури.</p>
+<p>Олексій Соломка загинув 8 грудня 2026 року поблизу населеного пункту Карпівка Донецької області під час виконання бойового завдання.</p>
+<p>Прощання з Героєм відбулося 19 грудня у Дніпрі. Його поховали на кладовищі в селі Олександрівка.</p>
+<div>
+<a href="https://dnipro.tv/news-dnipro/pid-chas-boiovoho-zavdannia-na-donechchyni-zahynuv-zakhysnyk-iz-dnipropetrovshchyny/attachment/photo_2026-12-21_12-16-35-2/"></a>
+
+
+				Під час бойового завдання на Донеччині загинув захисник із Дніпропетровщини – 26.12.2026
+				<br/>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2026/12/photo_2026-12-21_12-16-35-2.jpg"/></p>
+<div>
+<p><strong>Під час виконання бойового завдання на Донеччині загинув військовослужбовець Олексій Соломка з Дніпропетровщини. Про його загибель повідомили у Великомихайлівській об’єднаній територіальній громаді.</strong></p>
+<p>Військовий народився та виріс у селі Соснівка. Навчався у Новоселівській школі. Згодом пов’язав своє життя з будівельною справою та закінчив Придніпровську академію будівництва та архітектури.</p>
+<p>Олексій Соломка загинув 8 грудня 2026 року поблизу населеного пункту Карпівка Донецької області під час виконання бойового завдання.</p>
+<p>Прощання з Героєм відбулося 19 грудня у Дніпрі. Його поховали на кладовищі в селі Олександрівка.</p>
+<div>
+<a href="https://dnipro.tv/news-dnipro/pid-chas-boiovoho-zavdannia-na-donechchyni-zahynuv-zakhysnyk-iz-dnipropetrovshchyny/attachment/photo_2026-12-21_12-16-35-2/"></a>
+
+
+				Під час бойового завдання на Донеччині загинув захисник із Дніпропетровщини – 26.12.2026
+				<br/>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://dnipro.tv/wp-content/uploads/2026/12/photo_2026-12-21_12-16-35-2.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dnipro.tv/wp-content/uploads/2026/12/photo_2026-12-21_12-16-35-2.jpg"/>
+<media:content url="https://dnipro.tv/wp-content/uploads/2026/12/photo_2026-12-21_12-16-35-2.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Від крамниць до кав’ярень: Дніпропетровщина серед лідерів жіночого бізнесу</title>
 <link>https://nashemisto.dp.ua/2026/12/26/vid-kramnyts-do-kav-iaren-dnipropetrovshchyna-sered-lideriv-zhinochoho-biznesu</link>
@@ -1660,36 +1702,6 @@
 <enclosure url="https://krivbass.city/uploads/news/1200x675/nmbv4mipe0hzmdt6uz7ez18wsbverqbs.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://krivbass.city/uploads/news/1200x675/nmbv4mipe0hzmdt6uz7ez18wsbverqbs.jpg"/>
 <media:content url="https://krivbass.city/uploads/news/1200x675/nmbv4mipe0hzmdt6uz7ez18wsbverqbs.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Кривому Розі на два дні змінять рух трамваїв до вокзалу: графік</title>
-<link>https://kryvyirih.dp.ua/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvaiv-do-vokzalu-grafik</link>
-<guid isPermaLink="true">https://kryvyirih.dp.ua/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvaiv-do-vokzalu-grafik</guid>
-<pubDate>Fri, 25 Dec 2026 17:21:43 +0000</pubDate>
-<dc:creator>Новости Кривого Рога</dc:creator>
-<source url="https://kryvyirih.dp.ua/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvaiv-do-vokzalu-grafik">Новости Кривого Рога</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvayiv-do-vokzalu-grafik-3a77a9a.jpg"/></p><div>
-<p><strong>У Кривому Розі тимчасово призупинять рух трамваїв на ділянці від площі Домнобудівників до станції «Кривий Ріг-Головний». Обмеження пов’язані з ремонтом трамвайної колії на Привокзальній площі.</strong></p>
-<p>  </p>
-<p>Роботи проводитимуть у два етапи. Перший запланований на 28 грудня з 11:00 до 12:00, а другий — на 29 грудня з 10:00 до 15:00.</p>
-<p>  У цей час трамваї № 9, 14 та 27 курсуватимуть від своїх кінцевих зупинок лише до площі Домнобудівників.</p>
-<p>  У комунальному підприємстві «Швидкісний трамвай» просять пасажирів врахувати ці зміни та заздалегідь планувати свої поїздки.</p>
-<p>  Нагадаємо, раніше ми писали про те, що у бюджеті Кривого Рогу на 2027 рік закладено кошти на забезпечення роботи комунального транспорту і безкоштовний проїзд.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvayiv-do-vokzalu-grafik-3a77a9a.jpg"/></p><div>
-<p><strong>У Кривому Розі тимчасово призупинять рух трамваїв на ділянці від площі Домнобудівників до станції «Кривий Ріг-Головний». Обмеження пов’язані з ремонтом трамвайної колії на Привокзальній площі.</strong></p>
-<p>  </p>
-<p>Роботи проводитимуть у два етапи. Перший запланований на 28 грудня з 11:00 до 12:00, а другий — на 29 грудня з 10:00 до 15:00.</p>
-<p>  У цей час трамваї № 9, 14 та 27 курсуватимуть від своїх кінцевих зупинок лише до площі Домнобудівників.</p>
-<p>  У комунальному підприємстві «Швидкісний трамвай» просять пасажирів врахувати ці зміни та заздалегідь планувати свої поїздки.</p>
-<p>  Нагадаємо, раніше ми писали про те, що у бюджеті Кривого Рогу на 2027 рік закладено кошти на забезпечення роботи комунального транспорту і безкоштовний проїзд.</p>
-</div>]]></content:encoded>
-<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvayiv-do-vokzalu-grafik-3a77a9a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvayiv-do-vokzalu-grafik-3a77a9a.jpg"/>
-<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/u-krivomu-rozi-na-dva-dni-zminjat-ruh-tramvayiv-do-vokzalu-grafik-3a77a9a.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
