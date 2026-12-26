@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 13:37:07 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 13:41:42 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -83,34 +83,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Козачолопанський напрямок</title>
-<link>https://t.me/ZOLOCHIVSHCHINA/40148</link>
-<guid isPermaLink="true">https://t.me/ZOLOCHIVSHCHINA/40148</guid>
-<pubDate>Sat, 26 Dec 2026 10:37:33 +0000</pubDate>
-<dc:creator>Telegram-канал «Золочівщина» (новини Золочівської громади)</dc:creator>
-<source url="https://t.me/ZOLOCHIVSHCHINA/40148">Telegram-канал «Золочівщина» (новини Золочівської громади)</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p>НРК на фронті – це вже не лише логістика та евакуація. Це ще й можливість виконувати бойові місії за допомогою модулів з кулеметами, стрілецькою зброєю чи гранатометами, які керуються дистанційно – без ризику для військовослужбовців, що й продемонстрували оператори НРК розвідувальної роти 58 бригади.</p>
-<p>На відео — знищення дронів-ждунів за допомогою встановленого на НРК кулемета Canik M2 (12,7 мм). Це допогло убезпечити шлях для подальшої евакуації пораненого.</p>
-<p>Харківський напрямок</p>
-<p>Підтримайте нас підпискою @kharkivnapriamok</p>
-
-<p>https://t.me/ZOLOCHIVSHCHINA/40148</p>
-
-<p>Джерело: <a href="https://t.me/ZOLOCHIVSHCHINA/40148">Telegram-канал «Золочівщина» (новини Золочівської громади)</a></p>]]></description>
-<content:encoded><![CDATA[<p>НРК на фронті – це вже не лише логістика та евакуація. Це ще й можливість виконувати бойові місії за допомогою модулів з кулеметами, стрілецькою зброєю чи гранатометами, які керуються дистанційно – без ризику для військовослужбовців, що й продемонстрували оператори НРК розвідувальної роти 58 бригади.</p>
-<p>На відео — знищення дронів-ждунів за допомогою встановленого на НРК кулемета Canik M2 (12,7 мм). Це допогло убезпечити шлях для подальшої евакуації пораненого.</p>
-<p>Харківський напрямок</p>
-<p>Підтримайте нас підпискою @kharkivnapriamok</p>
-
-<p>https://t.me/ZOLOCHIVSHCHINA/40148</p>
-
-<p>Джерело: <a href="https://t.me/ZOLOCHIVSHCHINA/40148">Telegram-канал «Золочівщина» (новини Золочівської громади)</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
