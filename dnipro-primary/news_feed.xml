@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 09:24:17 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 09:30:08 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -81,34 +81,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/abc5d5fbce7b0ebd4feb.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/abc5d5fbce7b0ebd4feb.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/abc5d5fbce7b0ebd4feb.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Цього дня у Дніпрі відкрито «Оперний»</title>
-<link>https://t.me/DniproCityOfficial/18132</link>
-<guid isPermaLink="true">https://t.me/DniproCityOfficial/18132</guid>
-<pubDate>Sat, 26 Dec 2026 06:27:04 +0000</pubDate>
-<dc:creator>Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</dc:creator>
-<source url="https://t.me/DniproCityOfficial/18132">Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg"/></p>
-<p><strong>1974 року </strong>відбулося урочисте відкриття Державного театру опери та балету.</p>
-<p>Це вже було друге відкриття театру. Перше сталося у 1931 році, тоді він був - Дніпропетровський робітничий оперний театр. <em>З початком Другої світової війни театр було евакуйовано до Красноярська, де дніпровську оперу об’єднали з одеською трупою і після війни вже не відновили.</em></p>
-<p>Сучасний театр збудовано на місці парку.</p>
-<p>Зовнішнє і внутрішнє оформлення Дніпровської опери - унікальне. А світло-музичний фонтан «Муза» є виразним акцентом притеатральної площі.</p>
-<p>У 2003 році театр отримав почесне звання Академічного. Сьогодні театр має багатий репертуар та відомий на всю Україну і за кордоном.</p>
-<p>Джерело: <a href="https://t.me/DniproCityOfficial/18132">Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg"/></p>
-<p><strong>1974 року </strong>відбулося урочисте відкриття Державного театру опери та балету.</p>
-<p>Це вже було друге відкриття театру. Перше сталося у 1931 році, тоді він був - Дніпропетровський робітничий оперний театр. <em>З початком Другої світової війни театр було евакуйовано до Красноярська, де дніпровську оперу об’єднали з одеською трупою і після війни вже не відновили.</em></p>
-<p>Сучасний театр збудовано на місці парку.</p>
-<p>Зовнішнє і внутрішнє оформлення Дніпровської опери - унікальне. А світло-музичний фонтан «Муза» є виразним акцентом притеатральної площі.</p>
-<p>У 2003 році театр отримав почесне звання Академічного. Сьогодні театр має багатий репертуар та відомий на всю Україну і за кордоном.</p>
-<p>Джерело: <a href="https://t.me/DniproCityOfficial/18132">Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
