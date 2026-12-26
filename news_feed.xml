@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 10:57:26 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 11:03:05 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -953,6 +953,7 @@
 <source url="https://2day.kh.ua/ua/kharkow/skilky-lyudey-na-kharkivshchyni-vzhe-skorystalysya-bezoplatnymy-marshrutamy">Харків Тудей</source>
 <category>Харків</category>
 <category>extraction:ok</category>
+<nf:update_of>https://t.me/oblrada_kh/16947</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e9ec08ffb615b1f3b140.png"/></p>
 <div>
@@ -1447,55 +1448,6 @@
 <enclosure url="https://dumka.media/static/img/0/0/0001_2_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/0/0/0001_2_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/0/0/0001_2_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Харкові вручили посмертні відзнаки сім’ям загиблих поліцейських (фото)</title>
-<link>https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vruchyly-posmertni-vidznaky-sim-iam-zahyblykh-politsejskykh-foto</link>
-<guid isPermaLink="true">https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vruchyly-posmertni-vidznaky-sim-iam-zahyblykh-politsejskykh-foto</guid>
-<pubDate>Fri, 25 Dec 2026 12:22:00 +0000</pubDate>
-<dc:creator>&quot;Інфосіті&quot; - інформаційно-аналітичний портал</dc:creator>
-<source url="https://infocity.kharkiv.ua/obshchestvo/u-kharkovi-vruchyly-posmertni-vidznaky-sim-iam-zahyblykh-politsejskykh-foto">&quot;Інфосіті&quot; - інформаційно-аналітичний портал</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<figure><img alt="У Харкові вручили відзнаки сім’ям загиблих поліцейських " src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/08a446b7-6442-44e6-9137-71e736fa0e42.jpg"/></figure>
-<p>Державні нагороди отримали родини десяти поліцейських Харківщини, які загинули під час виконання службових і бойових завдань. Про це повідомляє <a href="https://infocity.kharkiv.ua/">Iнфосiтi</a>.</p>
-<p>Відзнаки вручив начальник Головного управління Національної поліції в Харківській області Петро Токар.</p>
-<p>За особисту мужність і відвагу, рішучість та сміливість, проявлені під час захисту державного суверенітету й територіальної цілісності України, вірність присязі та Українському народові, незламність духу й віру в Перемогу загиблих поліцейських відзначено почесним нагрудним знаком «Комбатантський хрест» та нагрудним знаком «Знак Пошани» Міністерства оборони України.</p>
-<p>Посмертні нагороди отримали родини Олександра Поповича, Дмитра Купріянова, Максима Волика, Богдана Тарусіна, Юрія Баранова, Дениса Лозового, Владислава Свиридова, Сергія Шоптенка, Анатолія Петіка та Ігоря Кравченка.</p>
-<p>Петро Токар наголосив, що втрата кожного правоохоронця стала спільним болем для всього колективу. За його словами, пережиті події об’єднали поліцейських та їхні родини в одну велику сім’ю, яка й надалі має залишатися поруч і підтримувати одне одного.</p>
-<p>Також напередодні зимових свят дітям загиблих поліцейських вручили солодкі подарунки.</p>
-<figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/3a1d1f1e-fa35-41cf-bb30-4d43d8935364.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/3553451d-1357-4673-bfc5-4a526090852f.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/9449b9a0-41e0-4383-9b00-65758d852812.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/9b6f9362-53f6-4e31-8610-2a6230486c47.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6f04e520-0b63-4a6c-b865-199c1515da44.jpg"/></figure>
-</figure>
-<p><strong>ОСТАННІ НОВИНИ</strong></p>]]></description>
-<content:encoded><![CDATA[<figure><img alt="У Харкові вручили відзнаки сім’ям загиблих поліцейських " src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/08a446b7-6442-44e6-9137-71e736fa0e42.jpg"/></figure>
-<p>Державні нагороди отримали родини десяти поліцейських Харківщини, які загинули під час виконання службових і бойових завдань. Про це повідомляє <a href="https://infocity.kharkiv.ua/">Iнфосiтi</a>.</p>
-<p>Відзнаки вручив начальник Головного управління Національної поліції в Харківській області Петро Токар.</p>
-<p>За особисту мужність і відвагу, рішучість та сміливість, проявлені під час захисту державного суверенітету й територіальної цілісності України, вірність присязі та Українському народові, незламність духу й віру в Перемогу загиблих поліцейських відзначено почесним нагрудним знаком «Комбатантський хрест» та нагрудним знаком «Знак Пошани» Міністерства оборони України.</p>
-<p>Посмертні нагороди отримали родини Олександра Поповича, Дмитра Купріянова, Максима Волика, Богдана Тарусіна, Юрія Баранова, Дениса Лозового, Владислава Свиридова, Сергія Шоптенка, Анатолія Петіка та Ігоря Кравченка.</p>
-<p>Петро Токар наголосив, що втрата кожного правоохоронця стала спільним болем для всього колективу. За його словами, пережиті події об’єднали поліцейських та їхні родини в одну велику сім’ю, яка й надалі має залишатися поруч і підтримувати одне одного.</p>
-<p>Також напередодні зимових свят дітям загиблих поліцейських вручили солодкі подарунки.</p>
-<figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/3a1d1f1e-fa35-41cf-bb30-4d43d8935364.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/3553451d-1357-4673-bfc5-4a526090852f.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/9449b9a0-41e0-4383-9b00-65758d852812.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/9b6f9362-53f6-4e31-8610-2a6230486c47.jpg"/></figure>
-<figure><img alt="" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6f04e520-0b63-4a6c-b865-199c1515da44.jpg"/></figure>
-</figure>
-<p><strong>ОСТАННІ НОВИНИ</strong></p>]]></content:encoded>
-<enclosure url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/08a446b7-6442-44e6-9137-71e736fa0e42.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/08a446b7-6442-44e6-9137-71e736fa0e42.jpg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/08a446b7-6442-44e6-9137-71e736fa0e42.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/3a1d1f1e-fa35-41cf-bb30-4d43d8935364.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/3553451d-1357-4673-bfc5-4a526090852f.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/9449b9a0-41e0-4383-9b00-65758d852812.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/9b6f9362-53f6-4e31-8610-2a6230486c47.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6f04e520-0b63-4a6c-b865-199c1515da44.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
