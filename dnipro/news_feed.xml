@@ -10,10 +10,43 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:42:31 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 07:47:11 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Після вибуху в Дніпрі сталася пожежа: в ОВА повідомили подробиці ранкового удару</title>
+<link>https://dnepr.express/ua/post/pislya-vibuhu-v-dnipri-stalasya-pozhezha-v-ova-povidomili-podrobici-rankovogo-udaru</link>
+<guid isPermaLink="true">https://dnepr.express/ua/post/pislya-vibuhu-v-dnipri-stalasya-pozhezha-v-ova-povidomili-podrobici-rankovogo-udaru</guid>
+<pubDate>Sat, 26 Dec 2026 07:39:00 +0000</pubDate>
+<dc:creator>Новини Дніпра | Останні новини Дніпро Оперативний</dc:creator>
+<source url="https://dnepr.express/ua/post/pislya-vibuhu-v-dnipri-stalasya-pozhezha-v-ova-povidomili-podrobici-rankovogo-udaru">Новини Дніпра | Останні новини Дніпро Оперативний</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:update_of>https://dnepr.express/ua/post/u-dnipri-lunayut-vibuhi-1</nf:update_of>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/67b4965e88a2d64f8908.png"/></p>
+<div>
+<p>У Дніпрі ранок суботи, 26 грудня, почався з вибухів. Після одного з них у місті спалахнула пожежа. Про це повідомляє <a href="https://dnepr.express/ua">“Дніпро Оперативний”</a>. </p>
+<p>Нагадаємо, о 08:46 у Дніпрі під час повітряної тривоги прогриміли <a href="https://dnepr.express/ua/post/u-dnipri-lunayut-vibuhi-1">вибухи</a>. </p>
+<p>За інформацією з Telegram-каналу очільника Дніпропетровської ОВА <a href="https://t.me/dnipropetrovskaODA/34284">Олександра Ганжі</a>, ворог атакував Дніпро безпілотником. Загорілося сіно на території приватного підприємства.  </p>
+<p>На місці працюють надзвичайники. Триває ліквідація пожежі.</p>
+<p>Інформації про постраждалих наразі немає. </p>
+<p>Раніше ми повідомляли про <a href="https://dnepr.express/ua/post/bulo-guchno-v-dvoh-rajonah-yak-na-dnipropetrovshini-minula-nich-na-26-grudnya">наслідки обстрілів рф</a> у Синельниківському районі та Нікополі вночі 26 грудня. </p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/67b4965e88a2d64f8908.png"/></p>
+<div>
+<p>У Дніпрі ранок суботи, 26 грудня, почався з вибухів. Після одного з них у місті спалахнула пожежа. Про це повідомляє <a href="https://dnepr.express/ua">“Дніпро Оперативний”</a>. </p>
+<p>Нагадаємо, о 08:46 у Дніпрі під час повітряної тривоги прогриміли <a href="https://dnepr.express/ua/post/u-dnipri-lunayut-vibuhi-1">вибухи</a>. </p>
+<p>За інформацією з Telegram-каналу очільника Дніпропетровської ОВА <a href="https://t.me/dnipropetrovskaODA/34284">Олександра Ганжі</a>, ворог атакував Дніпро безпілотником. Загорілося сіно на території приватного підприємства.  </p>
+<p>На місці працюють надзвичайники. Триває ліквідація пожежі.</p>
+<p>Інформації про постраждалих наразі немає. </p>
+<p>Раніше ми повідомляли про <a href="https://dnepr.express/ua/post/bulo-guchno-v-dvoh-rajonah-yak-na-dnipropetrovshini-minula-nich-na-26-grudnya">наслідки обстрілів рф</a> у Синельниківському районі та Нікополі вночі 26 грудня. </p>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/67b4965e88a2d64f8908.png" type="image/png" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/67b4965e88a2d64f8908.png"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/67b4965e88a2d64f8908.png" medium="image" type="image/png"/>
+</item>
 <item>
 <title>Не дожив два дні до 39-річчя: загинув воїн із Дніпропетровщини Володимир Сізіков</title>
 <link>https://nashemisto.dp.ua/2026/12/26/ne-dozhyv-dva-dni-do-39-richchia-zahynuv-voin-iz-dnipropetrovshchyny-volodymyr-siziko</link>
@@ -1410,42 +1443,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a9402f6c721faa2c1e7c.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/d0c17f01bc3e17f77e59.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a881799ab5eecb003939.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>У Дніпрі чоловік ледь не загинув від чадного газу</title>
-<link>https://dnepr.info/uk/news/u-dnipri-cholovik-led-ne-zaginuv-vid-chadnogo-gazu</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/u-dnipri-cholovik-led-ne-zaginuv-vid-chadnogo-gazu</guid>
-<pubDate>Fri, 25 Dec 2026 15:37:21 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/u-dnipri-cholovik-led-ne-zaginuv-vid-chadnogo-gazu">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/25/664ae622-eec1-44de-b58f-3d6c35dac216.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-cholovik-led-ne-zaginuv-vid-chadnogo-gazu">
-<figure>
-
-<figcaption>Чоловік отруївся чадним газом. Фото умовне </figcaption>
-</figure>
-<p>У Дніпрі чоловік ледь не загинув через отруєння чадним газом. Йому стало зле серед ночі — він скаржився на біль у ділянці серця та сильну нестачу повітря.</p>
-<p>Як <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid04KzdbVH8qevbt9mwXuj1sG3PJZnVndjGFxiTmQ1CRhZDXswfhK2MjeBCBmn387Url&amp;id=100017316456449">повідомив</a> співробітник Дніпровської станції екстреної медичної допомоги Ярослав Загребельний, виклик до диспетчерської служби надійшов від сина постраждалого. Чоловік попросив допомоги для батька.</p>
-<p>На місце прибула бригада Індустріальної підстанції. Парамедик Ігор Вишнивецький та екстрений медичний технік Дмитро Вайнілович оглянули пацієнта, з'ясували причину погіршення самопочуття та провели необхідні медичні втручання.</p>
-<p>Медикам вдалося врятувати чоловіка.</p>
-<p>У Дніпровській станції екстреної медичної допомоги нагадують, що чадний газ не має кольору й запаху, але може становити смертельну небезпеку.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/25/664ae622-eec1-44de-b58f-3d6c35dac216.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-cholovik-led-ne-zaginuv-vid-chadnogo-gazu">
-<figure>
-
-<figcaption>Чоловік отруївся чадним газом. Фото умовне </figcaption>
-</figure>
-<p>У Дніпрі чоловік ледь не загинув через отруєння чадним газом. Йому стало зле серед ночі — він скаржився на біль у ділянці серця та сильну нестачу повітря.</p>
-<p>Як <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid04KzdbVH8qevbt9mwXuj1sG3PJZnVndjGFxiTmQ1CRhZDXswfhK2MjeBCBmn387Url&amp;id=100017316456449">повідомив</a> співробітник Дніпровської станції екстреної медичної допомоги Ярослав Загребельний, виклик до диспетчерської служби надійшов від сина постраждалого. Чоловік попросив допомоги для батька.</p>
-<p>На місце прибула бригада Індустріальної підстанції. Парамедик Ігор Вишнивецький та екстрений медичний технік Дмитро Вайнілович оглянули пацієнта, з'ясували причину погіршення самопочуття та провели необхідні медичні втручання.</p>
-<p>Медикам вдалося врятувати чоловіка.</p>
-<p>У Дніпровській станції екстреної медичної допомоги нагадують, що чадний газ не має кольору й запаху, але може становити смертельну небезпеку.</p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/25/664ae622-eec1-44de-b58f-3d6c35dac216.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/25/664ae622-eec1-44de-b58f-3d6c35dac216.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/25/664ae622-eec1-44de-b58f-3d6c35dac216.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
