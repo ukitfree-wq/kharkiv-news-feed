@@ -10,10 +10,54 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 09:48:45 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 09:55:34 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Відповідали дзеркально: військові розповіли про провокації росіян під час перемир’я на Харківщині</title>
+<link>https://dumka.media/ukr/war/1798278400-vidpovidali-dzerkalno-viyskovi-rozpovili-pro-provokatsiyi-rosiyan-pid-chas-peremir-ya-na-harkivshchini</link>
+<guid isPermaLink="true">https://dumka.media/ukr/war/1798278400-vidpovidali-dzerkalno-viyskovi-rozpovili-pro-provokatsiyi-rosiyan-pid-chas-peremir-ya-na-harkivshchini</guid>
+<pubDate>Sat, 26 Dec 2026 09:46:38 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/war/1798278400-vidpovidali-dzerkalno-viyskovi-rozpovili-pro-provokatsiyi-rosiyan-pid-chas-peremir-ya-na-harkivshchini">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il13_19_512x290.jpg"/></p>
+<div>
+<p>У Харківській області військові фіксували численні порушення протягом другої доби різдвяного перемир’я.</p>
+<p>Як передає "Думка”, про це повідомив 16 армійський корпус ЗСУ.</p>
+<p>У корпусі розповіли, що попри оголошене перемир’я, протягом минулої доби противник продовжував порушувати режим тиші.</p>
+<p>Загалом зафіксовано 82 порушення:</p>
+<p>52 застосування FPV-дронів;</p>
+<p>30 обстрілів позицій наших військ.</p>
+<p>Однак авіаційних та ракетних ударів противника не зафіксовано. Штурмових дій ворог також не проводив.</p>
+<p>У відповідь на порушення режиму тиші підрозділи Сил оборони України відповідали дзеркально, знешкодивши 32 особи агресора.</p>
+<p>Також виведено з експлуатації 29 одиниць озброєння та військової техніки, з них:</p>
+<p>28 безпілотних літальних апаратів;</p>
+<p>1 одиниць автомобільної техніки;</p>
+<p>Крім того, уражено 6 укриттів для ворожого особового складу, 1 з яких повністю нейтралізовано.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il13_19_512x290.jpg"/></p>
+<div>
+<p>У Харківській області військові фіксували численні порушення протягом другої доби різдвяного перемир’я.</p>
+<p>Як передає "Думка”, про це повідомив 16 армійський корпус ЗСУ.</p>
+<p>У корпусі розповіли, що попри оголошене перемир’я, протягом минулої доби противник продовжував порушувати режим тиші.</p>
+<p>Загалом зафіксовано 82 порушення:</p>
+<p>52 застосування FPV-дронів;</p>
+<p>30 обстрілів позицій наших військ.</p>
+<p>Однак авіаційних та ракетних ударів противника не зафіксовано. Штурмових дій ворог також не проводив.</p>
+<p>У відповідь на порушення режиму тиші підрозділи Сил оборони України відповідали дзеркально, знешкодивши 32 особи агресора.</p>
+<p>Також виведено з експлуатації 29 одиниць озброєння та військової техніки, з них:</p>
+<p>28 безпілотних літальних апаратів;</p>
+<p>1 одиниць автомобільної техніки;</p>
+<p>Крім того, уражено 6 укриттів для ворожого особового складу, 1 з яких повністю нейтралізовано.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/i/_il13_19_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/i/_il13_19_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/i/_il13_19_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Нарахування за газ і переоформлення особового рахунку: куди звертатися харків’янам</title>
 <link>https://slk.kh.ua/news/suspilstvo/gazmerezi-harkiv-narahuvanna-pereoformlenna-rahunku-ta-telefoni-kontakt-centru.html</link>
@@ -848,7 +892,6 @@
 <source url="https://2day.kh.ua/ua/kharkow/skilky-lyudey-na-kharkivshchyni-vzhe-skorystalysya-bezoplatnymy-marshrutamy">Харків Тудей</source>
 <category>Харків</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/oblrada_kh/16947</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e9ec08ffb615b1f3b140.png"/></p>
 <div>
@@ -1537,32 +1580,6 @@
 <media:content url="https://www.sq.com.ua/img/news/2026/12/25/park2.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://www.sq.com.ua/img/news/2026/12/25/park.jpeg" medium="image" type="image/jpeg"/>
 <media:content url="https://www.sq.com.ua/img/news/2026/12/25/park1.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>FPV на оптоволокні долітає до Харкова менше, але який виклик є тепер</title>
-<link>https://objectiv.tv/uk/objectively/2026/12/25/fpv-na-optovolokni-dolitaye-do-harkova-menshe-ale-yakij-viklik-ye-teper</link>
-<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/25/fpv-na-optovolokni-dolitaye-do-harkova-menshe-ale-yakij-viklik-ye-teper</guid>
-<pubDate>Fri, 25 Dec 2026 11:21:04 +0000</pubDate>
-<dc:creator>МГ «Обʼєктив»</dc:creator>
-<source url="https://objectiv.tv/uk/objectively/2026/12/25/fpv-na-optovolokni-dolitaye-do-harkova-menshe-ale-yakij-viklik-ye-teper">МГ «Обʼєктив»</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d8f677903baaa34f8d13.jpg"/></p>
-<div><p><em>За останні місяці інтенсивність обстрілів Харкова змінюється постійно, зазначив в етері нацмарафону мер міста Ігор Терехов.</em></p><p>«То трошки менше інтенсивність обстрілів, то навпаки, набагато більше. Якщо брати тільки FPV-дрони, то дійсно, до Харкова декілька типів FPV долітають. Перше – це FPV-дрони на оптоволокні. І тут ми разом з військовими відпрацювали певний механізм і сьогодні багато зробили. Я дуже дякую нашим військовим, які доєдналися до наших комунальних служб, до інженерного складу міських служб. І ми розробили певний механізм, і сьогодні набагато менше долітає FPV-дронів на оптоволокні. Але ж, попри це, нове озброєння – на радіоканалі FPV-дрони. І хочу сказати, що тут працюють військові і ми допомагаємо в цьому. Вони працюють, щоб якомога менше долітало до Харкова цих FPV-дронів. Але попри це за листопад ми фіксували 70 таких ударів по Харкову. Це дуже великий виклик, який є перед нами», – підкреслив Терехов.</p>
-
-<p>https://www.youtube.com/watch?v=Cxr01snD9C0</p>
-
-<p><em>Відео: національний телемарафон «Єдині новини»</em></p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d8f677903baaa34f8d13.jpg"/></p>
-<div><p><em>За останні місяці інтенсивність обстрілів Харкова змінюється постійно, зазначив в етері нацмарафону мер міста Ігор Терехов.</em></p><p>«То трошки менше інтенсивність обстрілів, то навпаки, набагато більше. Якщо брати тільки FPV-дрони, то дійсно, до Харкова декілька типів FPV долітають. Перше – це FPV-дрони на оптоволокні. І тут ми разом з військовими відпрацювали певний механізм і сьогодні багато зробили. Я дуже дякую нашим військовим, які доєдналися до наших комунальних служб, до інженерного складу міських служб. І ми розробили певний механізм, і сьогодні набагато менше долітає FPV-дронів на оптоволокні. Але ж, попри це, нове озброєння – на радіоканалі FPV-дрони. І хочу сказати, що тут працюють військові і ми допомагаємо в цьому. Вони працюють, щоб якомога менше долітало до Харкова цих FPV-дронів. Але попри це за листопад ми фіксували 70 таких ударів по Харкову. Це дуже великий виклик, який є перед нами», – підкреслив Терехов.</p>
-
-<p>https://www.youtube.com/watch?v=Cxr01snD9C0</p>
-
-<p><em>Відео: національний телемарафон «Єдині новини»</em></p></div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d8f677903baaa34f8d13.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d8f677903baaa34f8d13.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/d8f677903baaa34f8d13.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
