@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 15:17:27 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 15:22:02 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1153,36 +1153,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/cab9d755e39bc38b028d.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/cab9d755e39bc38b028d.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/cab9d755e39bc38b028d.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Харківський суд кинув за ґрати військового за СЗЧ під час воєнного стану</title>
-<link>https://dumka.media/ukr/crime/1798210609-harkivskiy-sud-kinuv-za-grati-viyskovogo-za-szch-pid-chas-voennogo-stanu</link>
-<guid isPermaLink="true">https://dumka.media/ukr/crime/1798210609-harkivskiy-sud-kinuv-za-grati-viyskovogo-za-szch-pid-chas-voennogo-stanu</guid>
-<pubDate>Fri, 25 Dec 2026 14:56:46 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/crime/1798210609-harkivskiy-sud-kinuv-za-grati-viyskovogo-za-szch-pid-chas-voennogo-stanu">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg"/></p>
-<div>
-<p>У Харкові суд призначив військовослужбовцю п'ять років в'язниці за самовільне залишення військової частини.</p>
-<p>Про це виданню "Думка" стало <a href="https://reyestr.court.gov.ua/Review/142615605">відомо</a> з вироку Шевченківського районного суду міста Харкова.</p>
-<p>Згідно з вироком, йдеться про уродженця Змієва, якого звинувачують у СЗЧ в умовах воєнного стану. На той час чоловік обіймав посаду кулеметника і проходив службу ще з 25 квітня 2023 року. Утім, 2 травня 2023 року, без дозволу командування, він залишив місце тимчасової дислокації підрозділу поблизу селища Борова Ізюмського району.</p>
-<p>Понад три роки військовий перебував поза межами служби і проводив час на власний розсуд. Проте згодом його затримали правоохоронці. У суді обвинувачений повністю визнав провину і пояснив свій вчинок потребою в лікуванні.</p>
-<p>Так, 21 грудня суд визнав чоловіка винним за ч. 5 ст. 407 ККУ і призначив йому покарання у вигляді п'яти років в'язниці. Термін відбування покарання рахуватимуть із дня затримання - 21 жовтня.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg"/></p>
-<div>
-<p>У Харкові суд призначив військовослужбовцю п'ять років в'язниці за самовільне залишення військової частини.</p>
-<p>Про це виданню "Думка" стало <a href="https://reyestr.court.gov.ua/Review/142615605">відомо</a> з вироку Шевченківського районного суду міста Харкова.</p>
-<p>Згідно з вироком, йдеться про уродженця Змієва, якого звинувачують у СЗЧ в умовах воєнного стану. На той час чоловік обіймав посаду кулеметника і проходив службу ще з 25 квітня 2023 року. Утім, 2 травня 2023 року, без дозволу командування, він залишив місце тимчасової дислокації підрозділу поблизу селища Борова Ізюмського району.</p>
-<p>Понад три роки військовий перебував поза межами служби і проводив час на власний розсуд. Проте згодом його затримали правоохоронці. У суді обвинувачений повністю визнав провину і пояснив свій вчинок потребою в лікуванні.</p>
-<p>Так, 21 грудня суд визнав чоловіка винним за ч. 5 ст. 407 ККУ і призначив йому покарання у вигляді п'яти років в'язниці. Термін відбування покарання рахуватимуть із дня затримання - 21 жовтня.</p>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
