@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 14:15:51 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 14:21:09 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -194,6 +194,25 @@
 <media:thumbnail url="https://www.slk.kh.ua/storage_cache/88/79/7137aed0b55b0e47dfa0ed3635364917_w694h0.png"/>
 <media:content url="https://www.slk.kh.ua/storage_cache/88/79/7137aed0b55b0e47dfa0ed3635364917_w694h0.png" medium="image" type="image/png"/>
 <media:content url="https://www.slk.kh.ua/content/2026/12/26/mceclip1-1798290004.png" medium="image" type="image/png"/>
+</item>
+<item>
+<title>Жителів Харкова та області попередили про небезпечну погоду в неділю</title>
+<link>https://objectiv.tv/uk/objectively/2026/12/26/zhiteliv-harkova-ta-oblasti-poperedili-pro-nebezpechnu-pogodu-v-nedilyu</link>
+<guid isPermaLink="true">https://objectiv.tv/uk/objectively/2026/12/26/zhiteliv-harkova-ta-oblasti-poperedili-pro-nebezpechnu-pogodu-v-nedilyu</guid>
+<pubDate>Sat, 26 Dec 2026 12:31:32 +0000</pubDate>
+<dc:creator>МГ «Обʼєктив»</dc:creator>
+<source url="https://objectiv.tv/uk/objectively/2026/12/26/zhiteliv-harkova-ta-oblasti-poperedili-pro-nebezpechnu-pogodu-v-nedilyu">МГ «Обʼєктив»</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:update_of>https://slk.kh.ua/news/suspilstvo/pogoda-u-harkovi-ta-oblasti-26-grudna-2026-roku-prognoz-sinoptikiv.html</nf:update_of>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bbe40e8c758ce60200c1.jpg"/></p>
+<div><p><em>Синоптики опублікували попередження про небезпечні метеорологічні явища на Харківщині 27 грудня.</em></p><p>“Вночі та вранці 27 грудня по місту та області очікується туман, видимість 200-500 м”, – <a href="https://t.me/HRCGM/8068">повідомив</a> Гідрометцентр Харківської та Луганської областей.</p><p>Явищу присвоїли I рівень небезпечності, жовтий.</p><p>Нагадаємо, <a href="https://www.objectiv.tv/uk/objectively/2026/12/26/yak-harkiv-yani-svyatkuvali-rizdvo-pid-zoryanim-nebom-video/">у Харкові 24 та 25 грудня над вулицею Сумською вмикали святкову ілюмінацію «Зоряне небо».</a> Містяни виходили на вечірні прогулянки, щоб відчути різдвяну атмосферу. Під яскравими вогнями харків’яни зупинялися, фотографувалися та знімали відео на згадку.</p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bbe40e8c758ce60200c1.jpg"/></p>
+<div><p><em>Синоптики опублікували попередження про небезпечні метеорологічні явища на Харківщині 27 грудня.</em></p><p>“Вночі та вранці 27 грудня по місту та області очікується туман, видимість 200-500 м”, – <a href="https://t.me/HRCGM/8068">повідомив</a> Гідрометцентр Харківської та Луганської областей.</p><p>Явищу присвоїли I рівень небезпечності, жовтий.</p><p>Нагадаємо, <a href="https://www.objectiv.tv/uk/objectively/2026/12/26/yak-harkiv-yani-svyatkuvali-rizdvo-pid-zoryanim-nebom-video/">у Харкові 24 та 25 грудня над вулицею Сумською вмикали святкову ілюмінацію «Зоряне небо».</a> Містяни виходили на вечірні прогулянки, щоб відчути різдвяну атмосферу. Під яскравими вогнями харків’яни зупинялися, фотографувалися та знімали відео на згадку.</p></div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bbe40e8c758ce60200c1.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bbe40e8c758ce60200c1.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bbe40e8c758ce60200c1.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>По Харкову вдарив дрон: попередньо, є загиблий</title>
