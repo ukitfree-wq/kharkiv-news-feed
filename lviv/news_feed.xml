@@ -10,10 +10,32 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 15:24:30 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 15:31:03 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Львівщині 27 грудня прогнозують туман та ожеледицю</title>
+<link>https://varta1.com.ua/news/na-lvivshchyni-27-hrudnia-prohnozuiut-tuman-ta-ozeledytsiu_416184.html</link>
+<guid isPermaLink="true">https://varta1.com.ua/news/na-lvivshchyni-27-hrudnia-prohnozuiut-tuman-ta-ozeledytsiu_416184.html</guid>
+<pubDate>Sat, 26 Dec 2026 15:28:00 +0000</pubDate>
+<dc:creator>Варта 1</dc:creator>
+<source url="https://varta1.com.ua/news/na-lvivshchyni-27-hrudnia-prohnozuiut-tuman-ta-ozeledytsiu_416184.html">Варта 1</source>
+<category>Львівщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/8e/5a/8e5a6f05cf644cimbd71c62c35de8901ai585rbpsntdwi7_image.jpg"/></p>
+<div>
+<p><span>У неділю, 27 грудня, на Львівщині очікується хмарна погода з проясненнями. Істотних опадів синоптики не прогнозують.</span></p><p><span>За</span><a href="https://www.facebook.com/share/p/1DBSiz68VJ/"><span> прогнозом Львівського регіонального центру з гідрометеорології</span></a><span>, вночі та вранці місцями буде слабкий туман, а на окремих ділянках доріг утвориться ожеледиця.</span></p><p><span>Вітер південно-східний, швидкістю 3–8 м/с. Температура повітря в області вночі становитиме від 2° морозу до 3° тепла, вдень — 1–6° тепла.</span></p><p><span>У Львові вночі прогнозують від 1° морозу до 1° тепла, вдень повітря прогріється до 3–5° тепла.</span></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/8e/5a/8e5a6f05cf644cimbd71c62c35de8901ai585rbpsntdwi7_image.jpg"/></p>
+<div>
+<p><span>У неділю, 27 грудня, на Львівщині очікується хмарна погода з проясненнями. Істотних опадів синоптики не прогнозують.</span></p><p><span>За</span><a href="https://www.facebook.com/share/p/1DBSiz68VJ/"><span> прогнозом Львівського регіонального центру з гідрометеорології</span></a><span>, вночі та вранці місцями буде слабкий туман, а на окремих ділянках доріг утвориться ожеледиця.</span></p><p><span>Вітер південно-східний, швидкістю 3–8 м/с. Температура повітря в області вночі становитиме від 2° морозу до 3° тепла, вдень — 1–6° тепла.</span></p><p><span>У Львові вночі прогнозують від 1° морозу до 1° тепла, вдень повітря прогріється до 3–5° тепла.</span></p>
+</div>]]></content:encoded>
+<enclosure url="https://varta1.com.ua/uploads/media/images/image/8e/5a/8e5a6f05cf644cimbd71c62c35de8901ai585rbpsntdwi7_image.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://varta1.com.ua/uploads/media/images/image/8e/5a/8e5a6f05cf644cimbd71c62c35de8901ai585rbpsntdwi7_image.jpg"/>
+<media:content url="https://varta1.com.ua/uploads/media/images/image/8e/5a/8e5a6f05cf644cimbd71c62c35de8901ai585rbpsntdwi7_image.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Хода звіздарів у Львові: де подивитися онлайн наживо</title>
 <link>https://zaxid.net/hoda_zvizdariv_u_lvovi_de_podivitisya_onlayn_nazhivo_n1653042</link>
@@ -1173,38 +1195,6 @@
 <media:content url="https://varta1.com.ua/uploads/media/images/image/00/43/0043e304eed24fafbcb2e883fc0ba1ecvcwxb0dkewxchyo_image.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://varta1.com.ua/uploads/media/images/image/09/be/09be499051234a5395ca840f214c9261tpj800cil0i9bcw_image.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://varta1.com.ua/uploads/media/images/image/1c/c1/1cc1539eac8e49efbe9735b16bf7c071pi72u1yhbu6sd0m_image.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Трьох працівниць медзакладу у Львові підозрюють у незаконному збуті метадону</title>
-<link>https://dailylviv.com/news/kryminal/trokh-pratsivnyts-medzakladu-u-lvovi-pidozryuyut-u-nezakonnomu-zbuti-metadonu-201977-9305</link>
-<guid isPermaLink="true">https://dailylviv.com/news/kryminal/trokh-pratsivnyts-medzakladu-u-lvovi-pidozryuyut-u-nezakonnomu-zbuti-metadonu-201977-9305</guid>
-<pubDate>Fri, 25 Dec 2026 12:04:00 +0000</pubDate>
-<dc:creator>DailyLviv.com</dc:creator>
-<source url="https://dailylviv.com/news/kryminal/trokh-pratsivnyts-medzakladu-u-lvovi-pidozryuyut-u-nezakonnomu-zbuti-metadonu-201977-9305">DailyLviv.com</source>
-<category>Львів</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/bf8305c4a5684e3ec846.jpg"/></p><p>
-            За даними слідства, препарати перевезли з недіючої клініки та продавали пацієнтам замісної підтримувальної терапії.
-        </p>
-<div>
-<figure><figcaption><span>Фото: Поліція Львівської області — сайт</span></figcaption></figure>
-</div>
-<div>
-<p>У Львові правоохоронці викрили трьох працівниць комерційного медзакладу, яких підозрюють у незаконному збуті препаратів із метадоном. Про це повідомляє <a href="https://lv.npu.gov.ua/news/u-lvovi-politseiski-prypynyly-skhemu-nezakonnoho-zbutu-medychnoho-metadonu-ta-sylnodiiuchykh-medychnykh-zasobiv">поліція Львівської області</a>, інформує <a href="https://dailylviv.com/novyny">DailyLviv.com</a>.</p><p>За даними поліції, медзаклад мав право проводити замісну підтримувальну терапію. Три його працівниці раніше працювали в клініці, яка припинила роботу. Звідти вони перевезли на нове місце роботи велику партію залишків препарату, що містить метадон.</p><p>«Організували його збут пацієнтам замісної підтримувальної терапії за гроші», — йдеться у повідомленні поліції.</p><p>Під час санкціонованих обшуків правоохоронці вилучили препарати загальною вартістю 1,2 мільйона гривень:</p><ul><li><p>майже 30 тисяч таблеток з вмістом наркотичного засобу метадон;</p></li><li><p>майже 26 тисяч таблеток з вмістом наркотичного засобу бупренорфін;</p></li><li><p>більше 18,5 тисяч таблеток лікарського засобу «Димедрол»;</p></li><li><p>майже 10 тисяч таблеток лікарського засобу «Соннат»;</p></li><li><p>більше 4,5 тисяч лікарського засобу «Зопіклон» та майже 1,3 тисячі таблеток лікарського засобу «Сонован».</p></li></ul><p>Також вилучили чорнові записи, документацію, зокрема медичну, та інші речові докази. Правоохоронці задокументували продаж шести блістерів нарковмісних таблеток жінці, яка перебуває на замісній підтримувальній терапії.</p><p>Жінок затримали 17 грудня у порядку статті 615 Кримінального процесуального кодексу України. Їм повідомили про підозру за частиною 2 статті 307 Кримінального кодексу України. Санкція передбачає від шести до десяти років позбавлення волі з конфіскацією майна.</p><p>Досудове розслідування триває. Вирішується питання про обрання підозрюваним запобіжних заходів.</p><p>Жінок викрили оперативники Управління боротьби з наркозлочинністю поліції Львівщини та слідчі відділу поліції №1 Львівського районного управління поліції №2 за процесуального керівництва Франківської окружної прокуратури.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/bf8305c4a5684e3ec846.jpg"/></p><p>
-            За даними слідства, препарати перевезли з недіючої клініки та продавали пацієнтам замісної підтримувальної терапії.
-        </p>
-<div>
-<figure><figcaption><span>Фото: Поліція Львівської області — сайт</span></figcaption></figure>
-</div>
-<div>
-<p>У Львові правоохоронці викрили трьох працівниць комерційного медзакладу, яких підозрюють у незаконному збуті препаратів із метадоном. Про це повідомляє <a href="https://lv.npu.gov.ua/news/u-lvovi-politseiski-prypynyly-skhemu-nezakonnoho-zbutu-medychnoho-metadonu-ta-sylnodiiuchykh-medychnykh-zasobiv">поліція Львівської області</a>, інформує <a href="https://dailylviv.com/novyny">DailyLviv.com</a>.</p><p>За даними поліції, медзаклад мав право проводити замісну підтримувальну терапію. Три його працівниці раніше працювали в клініці, яка припинила роботу. Звідти вони перевезли на нове місце роботи велику партію залишків препарату, що містить метадон.</p><p>«Організували його збут пацієнтам замісної підтримувальної терапії за гроші», — йдеться у повідомленні поліції.</p><p>Під час санкціонованих обшуків правоохоронці вилучили препарати загальною вартістю 1,2 мільйона гривень:</p><ul><li><p>майже 30 тисяч таблеток з вмістом наркотичного засобу метадон;</p></li><li><p>майже 26 тисяч таблеток з вмістом наркотичного засобу бупренорфін;</p></li><li><p>більше 18,5 тисяч таблеток лікарського засобу «Димедрол»;</p></li><li><p>майже 10 тисяч таблеток лікарського засобу «Соннат»;</p></li><li><p>більше 4,5 тисяч лікарського засобу «Зопіклон» та майже 1,3 тисячі таблеток лікарського засобу «Сонован».</p></li></ul><p>Також вилучили чорнові записи, документацію, зокрема медичну, та інші речові докази. Правоохоронці задокументували продаж шести блістерів нарковмісних таблеток жінці, яка перебуває на замісній підтримувальній терапії.</p><p>Жінок затримали 17 грудня у порядку статті 615 Кримінального процесуального кодексу України. Їм повідомили про підозру за частиною 2 статті 307 Кримінального кодексу України. Санкція передбачає від шести до десяти років позбавлення волі з конфіскацією майна.</p><p>Досудове розслідування триває. Вирішується питання про обрання підозрюваним запобіжних заходів.</p><p>Жінок викрили оперативники Управління боротьби з наркозлочинністю поліції Львівщини та слідчі відділу поліції №1 Львівського районного управління поліції №2 за процесуального керівництва Франківської окружної прокуратури.</p>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/bf8305c4a5684e3ec846.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/bf8305c4a5684e3ec846.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/bf8305c4a5684e3ec846.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
