@@ -10,10 +10,48 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 16:16:07 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 16:20:31 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Харківщині очікується мокрий сніг з дощем: прогноз на 27 грудня</title>
+<link>https://dumka.media/ukr/suspilstvo/1798289809-na-harkivshchini-ochikuetsya-mokriy-snig-z-doshchem-prognoz-na-27-grudnya</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1798289809-na-harkivshchini-ochikuetsya-mokriy-snig-z-doshchem-prognoz-na-27-grudnya</guid>
+<pubDate>Sat, 26 Dec 2026 16:00:00 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1798289809-na-harkivshchini-ochikuetsya-mokriy-snig-z-doshchem-prognoz-na-27-grudnya">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/t/_tuman_park_9_512x290.jpg"/></p>
+<div>
+<p>У неділю, 27 грудня, у Харківській області очікується хмарна погода. </p>
+<p>Як передає "Думка”, про це повідомив Гідрометеорологічний центр Харківської та Луганської областей.</p>
+<p>За даними метеорологів, на території області вночі буде без істотних опадів, вдень - невеликі опади у вигляді мокрого снігу та дощу. Вночі та вранці також очікується туман. Вночі - слабка ожеледь. На дорогах місцями спостерігатиметься ожеледиця.</p>
+<p>Вітер північно – східний, 5 – 10 м/с.</p>
+<p>Температура повітря:</p>
+<ul>
+<li>по області протягом доби від 2° морозу до 3° тепла;</li>
+<li>по місту протягом доби близько 0°.</li>
+</ul>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/t/_tuman_park_9_512x290.jpg"/></p>
+<div>
+<p>У неділю, 27 грудня, у Харківській області очікується хмарна погода. </p>
+<p>Як передає "Думка”, про це повідомив Гідрометеорологічний центр Харківської та Луганської областей.</p>
+<p>За даними метеорологів, на території області вночі буде без істотних опадів, вдень - невеликі опади у вигляді мокрого снігу та дощу. Вночі та вранці також очікується туман. Вночі - слабка ожеледь. На дорогах місцями спостерігатиметься ожеледиця.</p>
+<p>Вітер північно – східний, 5 – 10 м/с.</p>
+<p>Температура повітря:</p>
+<ul>
+<li>по області протягом доби від 2° морозу до 3° тепла;</li>
+<li>по місту протягом доби близько 0°.</li>
+</ul>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/t/_tuman_park_9_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/t/_tuman_park_9_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/t/_tuman_park_9_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>На Харківщині підліток не змогла пояснити, де вона перебуває: додому її повертала поліція</title>
 <link>https://dumka.media/ukr/events/1798298324-na-harkivshchini-pidlitok-ne-zmogla-poyasniti-de-vona-perebuvae-dodomu-yiyi-povertala-politsiya</link>
