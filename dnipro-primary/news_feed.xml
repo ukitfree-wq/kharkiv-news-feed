@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 08:32:48 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 08:37:41 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -83,50 +83,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/4f06e9a2a5ae923fb989.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Інформація станом на ранок 26 грудня 2026р</title>
-<link>https://t.me/NikopolOperativniy/55937</link>
-<guid isPermaLink="true">https://t.me/NikopolOperativniy/55937</guid>
-<pubDate>Sat, 26 Dec 2026 05:33:54 +0000</pubDate>
-<dc:creator>Telegram-канал міського голови Нікополя Олександра Саюка</dc:creator>
-<source url="https://t.me/NikopolOperativniy/55937">Telegram-канал міського голови Нікополя Олександра Саюка</source>
-<category>Нікополь</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/881837d8d06b5ce429c4.jpg"/></p>
-<p>Шановні нікопольці! Неспокійно було у місті. Обстріли завдавались дронами-камікадзе. На жаль, постраждали троє людей.</p>
-<p>Пошкоджено багатоквартирний житловий будинок, магазин, легковий автомобіль. Інформація уточнюється.</p>
-<p>Якщо вам потрібна допомога, будь ласка, звертайтесь на гарячу лінію міської ради:</p>
-<p>0 800 504 105 цілодобово</p>
-<p>068 495 25 84 цілодобово (є Viber, WhatsApp)</p>
-<p>0566 69 60 61 цілодобово</p>
-<p>Під час повітряної тривоги негайно прямуйте до укриття!</p>
-<p>Усуваємо наслідки обстрілів, допомагаємо нікопольцям. Комунальні підприємства виконують свої функції.</p>
-<p>Нехай вихідний пройде без поспіху, зайвих турбот і тривог.</p>
-<p>Тримаймось, ми разом! Все буде Україна!</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/0cfbed0f1d993eee3a4c.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/c876da9b4830baad74a5.jpg"/></p>
-<p>Джерело: <a href="https://t.me/NikopolOperativniy/55937">Telegram-канал міського голови Нікополя Олександра Саюка</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/881837d8d06b5ce429c4.jpg"/></p>
-<p>Шановні нікопольці! Неспокійно було у місті. Обстріли завдавались дронами-камікадзе. На жаль, постраждали троє людей.</p>
-<p>Пошкоджено багатоквартирний житловий будинок, магазин, легковий автомобіль. Інформація уточнюється.</p>
-<p>Якщо вам потрібна допомога, будь ласка, звертайтесь на гарячу лінію міської ради:</p>
-<p>0 800 504 105 цілодобово</p>
-<p>068 495 25 84 цілодобово (є Viber, WhatsApp)</p>
-<p>0566 69 60 61 цілодобово</p>
-<p>Під час повітряної тривоги негайно прямуйте до укриття!</p>
-<p>Усуваємо наслідки обстрілів, допомагаємо нікопольцям. Комунальні підприємства виконують свої функції.</p>
-<p>Нехай вихідний пройде без поспіху, зайвих турбот і тривог.</p>
-<p>Тримаймось, ми разом! Все буде Україна!</p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/0cfbed0f1d993eee3a4c.jpg"/></p>
-<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/c876da9b4830baad74a5.jpg"/></p>
-<p>Джерело: <a href="https://t.me/NikopolOperativniy/55937">Telegram-канал міського голови Нікополя Олександра Саюка</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/881837d8d06b5ce429c4.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/881837d8d06b5ce429c4.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/881837d8d06b5ce429c4.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/0cfbed0f1d993eee3a4c.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/c876da9b4830baad74a5.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
