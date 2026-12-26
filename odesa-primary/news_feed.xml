@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 10:34:38 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 10:38:55 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -76,36 +76,6 @@
 <enclosure url="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg"/>
 <media:content url="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Різдво пахне корицею, ваніллю та дитячим сміхом</title>
-<link>https://t.me/odesacityofficial/68166</link>
-<guid isPermaLink="true">https://t.me/odesacityofficial/68166</guid>
-<pubDate>Sat, 26 Dec 2026 07:37:59 +0000</pubDate>
-<dc:creator>Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</dc:creator>
-<source url="https://t.me/odesacityofficial/68166">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p>Для дорослих свято часто вимірюється планами, а для дітей — це момент, коли поруч є ті, хто допоможе сформувати з тіста ідеальну зірочку, щиро обійме і вислухає. Саме таке, справжнє Різдво, відбулося в одеському дитячому будинку «Перлинка».</p>
-<p>Разом із вихованцями закладу святкову вечерю готували та випікали солодкі калачі перший віцемер Одеси Олександр Філатов та очільниця Київської райадміністрації Марина Лозовенко.</p>
-<p>Із різдвяними вітаннями та теплом посадовці також завітали до малечі з міського Центру медичної реабілітації та паліативної допомоги дітям.</p>
-<p>Окрім подарунків, кожна дитина отримала найцінніше — відчуття, що про неї пам’ятають, а дорослі — поруч.</p>
-<p>До організації свята долучився БФ «Братнє Серце».</p>
-
-<p>https://t.me/odesacityofficial/68166</p>
-
-<p>Джерело: <a href="https://t.me/odesacityofficial/68166">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></description>
-<content:encoded><![CDATA[<p>Для дорослих свято часто вимірюється планами, а для дітей — це момент, коли поруч є ті, хто допоможе сформувати з тіста ідеальну зірочку, щиро обійме і вислухає. Саме таке, справжнє Різдво, відбулося в одеському дитячому будинку «Перлинка».</p>
-<p>Разом із вихованцями закладу святкову вечерю готували та випікали солодкі калачі перший віцемер Одеси Олександр Філатов та очільниця Київської райадміністрації Марина Лозовенко.</p>
-<p>Із різдвяними вітаннями та теплом посадовці також завітали до малечі з міського Центру медичної реабілітації та паліативної допомоги дітям.</p>
-<p>Окрім подарунків, кожна дитина отримала найцінніше — відчуття, що про неї пам’ятають, а дорослі — поруч.</p>
-<p>До організації свята долучився БФ «Братнє Серце».</p>
-
-<p>https://t.me/odesacityofficial/68166</p>
-
-<p>Джерело: <a href="https://t.me/odesacityofficial/68166">Telegram-канал «Одеса. Офіційно» (Одеська міська рада та МВА)</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
