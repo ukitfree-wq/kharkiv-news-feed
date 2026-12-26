@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 13:57:15 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 14:02:40 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -61,28 +61,6 @@
 <p>https://t.me/kharkivoda/34141</p>
 
 <p>Джерело: <a href="https://t.me/kharkivoda/34141">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></content:encoded>
-</item>
-<item>
-<title>На Харківщині протягом року працевлаштували понад 23 тисячі жителів</title>
-<link>https://t.me/kharkivoda/34140</link>
-<guid isPermaLink="true">https://t.me/kharkivoda/34140</guid>
-<pubDate>Sat, 26 Dec 2026 11:00:21 +0000</pubDate>
-<dc:creator>Telegram-канал Харківської обласної військової адміністрації</dc:creator>
-<source url="https://t.me/kharkivoda/34140">Telegram-канал Харківської обласної військової адміністрації</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg"/></p>
-<p>За підтримки Харківської обласної військової адміністрації в регіоні триває реалізація програм сприяння зайнятості населення. Від початку року послугами обласного центру зайнятості скористалися майже 39 тис. жителів Харківщини, з яких понад 23 тис. отримали постійну або тимчасову роботу. Понад 5 тисяч роботодавців регіону заявили про потребу в працівниках.</p>
-<p>«Забезпечення зайнятості населення та підтримка роботодавців є важливими складовими економічної стійкості Харківщини. Попри виклики Війни за Незалежність України створюємо умови для працевлаштування жителів, розвитку підприємництва та збереження робочих місць. Важливо, щоб кожен, хто прагне працювати, отримав таку можливість, а бізнес мав необхідні інструменти для продовження діяльності», – зазначив начальник Харківської ОВА Олег Синєгубов.</p>
-<p>Джерело: <a href="https://t.me/kharkivoda/34140">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg"/></p>
-<p>За підтримки Харківської обласної військової адміністрації в регіоні триває реалізація програм сприяння зайнятості населення. Від початку року послугами обласного центру зайнятості скористалися майже 39 тис. жителів Харківщини, з яких понад 23 тис. отримали постійну або тимчасову роботу. Понад 5 тисяч роботодавців регіону заявили про потребу в працівниках.</p>
-<p>«Забезпечення зайнятості населення та підтримка роботодавців є важливими складовими економічної стійкості Харківщини. Попри виклики Війни за Незалежність України створюємо умови для працевлаштування жителів, розвитку підприємництва та збереження робочих місць. Важливо, щоб кожен, хто прагне працювати, отримав таку можливість, а бізнес мав необхідні інструменти для продовження діяльності», – зазначив начальник Харківської ОВА Олег Синєгубов.</p>
-<p>Джерело: <a href="https://t.me/kharkivoda/34140">Telegram-канал Харківської обласної військової адміністрації</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b3c23fa4d3cab0f9bbc5.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
