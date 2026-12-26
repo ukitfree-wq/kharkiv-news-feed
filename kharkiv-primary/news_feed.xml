@@ -10,10 +10,43 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 14:41:54 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 14:47:17 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Шевченківський район міста Харкова: вогнеборці ліквідували пожежу в приміщенні магазину</title>
+<link>https://t.me/DSNS_Kharkiv/28208</link>
+<guid isPermaLink="true">https://t.me/DSNS_Kharkiv/28208</guid>
+<pubDate>Sat, 26 Dec 2026 14:43:23 +0000</pubDate>
+<dc:creator>Telegram-канал ГУ ДСНС у Харківській області</dc:creator>
+<source url="https://t.me/DSNS_Kharkiv/28208">Telegram-канал ГУ ДСНС у Харківській області</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/1db4879d0a1ed025b6f0.jpg"/></p>
+<p>Пожежа сталася 26 грудня о 14:58. Вогонь охопив 30 кв. м. Горіли облицювання стелі та стелажі.</p>
+<p>О 15:28 пожежу локалізовано, а о 16:26 — повністю ліквідовано. Причина виникнення загоряння встановлюється. На місці події працювали 25 рятувальників та 6 одиниць техніки ДСНС.</p>
+<p>За попередніми даними, постраждалих немає.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ccd0c72b068345c290dd.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/904313845fa3cd3cca9d.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/aa7de683a4ceee848375.jpg"/></p>
+<p>Джерело: <a href="https://t.me/DSNS_Kharkiv/28208">Telegram-канал ГУ ДСНС у Харківській області</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/1db4879d0a1ed025b6f0.jpg"/></p>
+<p>Пожежа сталася 26 грудня о 14:58. Вогонь охопив 30 кв. м. Горіли облицювання стелі та стелажі.</p>
+<p>О 15:28 пожежу локалізовано, а о 16:26 — повністю ліквідовано. Причина виникнення загоряння встановлюється. На місці події працювали 25 рятувальників та 6 одиниць техніки ДСНС.</p>
+<p>За попередніми даними, постраждалих немає.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ccd0c72b068345c290dd.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/904313845fa3cd3cca9d.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/aa7de683a4ceee848375.jpg"/></p>
+<p>Джерело: <a href="https://t.me/DSNS_Kharkiv/28208">Telegram-канал ГУ ДСНС у Харківській області</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/1db4879d0a1ed025b6f0.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/1db4879d0a1ed025b6f0.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/1db4879d0a1ed025b6f0.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ccd0c72b068345c290dd.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/904313845fa3cd3cca9d.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/aa7de683a4ceee848375.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>«Мешканці Харківщини активно користуються безкоштовним транспортом», — Олег Синєгубов</title>
 <link>https://t.me/kharkivoda/34142</link>
