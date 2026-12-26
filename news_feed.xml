@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 14:38:54 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 14:43:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -23,7 +23,6 @@
 <source url="https://slk.kh.ua/oblast-online/balaklia/na-balaklijsini-zris-popit-na-bezplatni-avtobusi-u-gromadi-diut-13-marsrutiv.html">Слобідський край</source>
 <category>Харків</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/kharkivoda/34142</nf:update_of>
 <nf:priority>mid</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/23/74/610e7cf25a53d3f8633293dec5b0e466_w694h0.jpg"/></p><div>
 <div>
@@ -1068,6 +1067,86 @@
 <enclosure url="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/1/7/1744213_slider_6_512x290_1_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Луцьку провели в останню земну дорогу військового, який загинув на Харківщині</title>
+<link>https://dumka.media/ukr/war/1798209327-u-lutsku-proveli-v-ostannyu-zemnu-dorogu-viyskovogo-yakiy-zaginuv-na-harkivshchini</link>
+<guid isPermaLink="true">https://dumka.media/ukr/war/1798209327-u-lutsku-proveli-v-ostannyu-zemnu-dorogu-viyskovogo-yakiy-zaginuv-na-harkivshchini</guid>
+<pubDate>Fri, 25 Dec 2026 14:35:25 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/war/1798209327-u-lutsku-proveli-v-ostannyu-zemnu-dorogu-viyskovogo-yakiy-zaginuv-na-harkivshchini">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/1/_/1___2404_512x290.jpg"/></p>
+<div>
+<p>На Харківщині загинув 47-річний військовий Руслан Зіновій із Луцька, що у Волинській області.</p>
+<p>Про це повідомляють у Луцькій міській раді, передає "Думка".</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/3_31.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/2_33.jpg"/></p>
+<p>За даними Луцької міськради, вчора, 24 грудня, провели в останню дорогу бійця, який загинув, захищаючи країну в Харківській області. Чин похорону відбувся у церкві святого Іоана Богослова села Сьомаки Луцької громади.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/5_14.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/4_20.jpg"/></p>
+<p>Відомо, що чоловік народився 29 серпня 1979 року в селі Завидів колишнього Іваничівського району. А згодом родина переїхала до села Сьомаки Луцького району. Він навчався в Одерадівській середній школі, а після її закінчення вступив до професійно-технічного училища №9, де здобув фах маляра-штукатура. Працював різноробочим, а також певний час перебував на заробітках у Польщі.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/7_12.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/6_15.jpg"/></p>
+<p>"Він ніколи не відмовляв у допомозі знайомим, а багатьом односельцям допомагав із ремонтом осель. Був будівельником від Бога, хоча мав певні вади зі здоров'ям, але праці ніколи не цурався", - розповів двоюрідний брат полеглого Олег.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/9_8.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/8_9.jpg"/></p>
+<p>На військову службу Зіновія призвали за мобілізацією у квітні цього року. Він служив у Чернігівській області, а на початку листопада востаннє виходив на зв'язок. Згодом матері повідомили, що син зник безвісти. Як виявилося, він загинув 8 листопада під час виконання бойового завдання на Харківщині.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/11_1.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/10_3.jpg"/></p>
+<p>"Провести захисника в останню дорогу прийшли рідні, друзі, знайомі та представники міської влади. У загиблого залишилися мати Ганна, син Максим і брат Віталій. Висловлюємо щирі співчуття рідним і близьким загиблого. Розділяємо ваш біль і схиляємо голови у скорботі. Вічна пам'ять, честь і шана бійцю!", - йдеться у повідомленні.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/13.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/12.jpg"/></p>
+<div data-oembed-url="https://www.facebook.com/reel/1209025155324629">
+<div>
+<div><a href="https://www.facebook.com/mediaavers/videos/загинув-на-харківщині-луцька-громада-попрощалася-із-захисником-русланом-зіновієм/1209025155324629/">https://www.facebook.com/mediaavers/videos/%D0%B7%D0%B0%D0%B3%D0%B8%D0%BD%D1%83%D0%B2-%D0%BD%D0%B0-%D1%85%D0%B0%D1%80%D0%BA%D1%96%D0%B2%D1%89%D0%B8%D0%BD%D1%96-%D0%BB%D1%83%D1%86%D1%8C%D0%BA%D0%B0-%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BB%D0%B0%D1%81%D1%8F-%D1%96%D0%B7-%D0%B7%D0%B0%D1%85%D0%B8%D1%81%D0%BD%D0%B8%D0%BA%D0%BE%D0%BC-%D1%80%D1%83%D1%81%D0%BB%D0%B0%D0%BD%D0%BE%D0%BC-%D0%B7%D1%96%D0%BD%D0%BE%D0%B2%D1%96%D1%94%D0%BC/1209025155324629/</a></div>
+</div>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/1/_/1___2404_512x290.jpg"/></p>
+<div>
+<p>На Харківщині загинув 47-річний військовий Руслан Зіновій із Луцька, що у Волинській області.</p>
+<p>Про це повідомляють у Луцькій міській раді, передає "Думка".</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/3_31.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/2_33.jpg"/></p>
+<p>За даними Луцької міськради, вчора, 24 грудня, провели в останню дорогу бійця, який загинув, захищаючи країну в Харківській області. Чин похорону відбувся у церкві святого Іоана Богослова села Сьомаки Луцької громади.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/5_14.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/4_20.jpg"/></p>
+<p>Відомо, що чоловік народився 29 серпня 1979 року в селі Завидів колишнього Іваничівського району. А згодом родина переїхала до села Сьомаки Луцького району. Він навчався в Одерадівській середній школі, а після її закінчення вступив до професійно-технічного училища №9, де здобув фах маляра-штукатура. Працював різноробочим, а також певний час перебував на заробітках у Польщі.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/7_12.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/6_15.jpg"/></p>
+<p>"Він ніколи не відмовляв у допомозі знайомим, а багатьом односельцям допомагав із ремонтом осель. Був будівельником від Бога, хоча мав певні вади зі здоров'ям, але праці ніколи не цурався", - розповів двоюрідний брат полеглого Олег.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/9_8.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/8_9.jpg"/></p>
+<p>На військову службу Зіновія призвали за мобілізацією у квітні цього року. Він служив у Чернігівській області, а на початку листопада востаннє виходив на зв'язок. Згодом матері повідомили, що син зник безвісти. Як виявилося, він загинув 8 листопада під час виконання бойового завдання на Харківщині.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/11_1.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/10_3.jpg"/></p>
+<p>"Провести захисника в останню дорогу прийшли рідні, друзі, знайомі та представники міської влади. У загиблого залишилися мати Ганна, син Максим і брат Віталій. Висловлюємо щирі співчуття рідним і близьким загиблого. Розділяємо ваш біль і схиляємо голови у скорботі. Вічна пам'ять, честь і шана бійцю!", - йдеться у повідомленні.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/13.jpg"/></p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/12.jpg"/></p>
+<div data-oembed-url="https://www.facebook.com/reel/1209025155324629">
+<div>
+<div><a href="https://www.facebook.com/mediaavers/videos/загинув-на-харківщині-луцька-громада-попрощалася-із-захисником-русланом-зіновієм/1209025155324629/">https://www.facebook.com/mediaavers/videos/%D0%B7%D0%B0%D0%B3%D0%B8%D0%BD%D1%83%D0%B2-%D0%BD%D0%B0-%D1%85%D0%B0%D1%80%D0%BA%D1%96%D0%B2%D1%89%D0%B8%D0%BD%D1%96-%D0%BB%D1%83%D1%86%D1%8C%D0%BA%D0%B0-%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BB%D0%B0%D1%81%D1%8F-%D1%96%D0%B7-%D0%B7%D0%B0%D1%85%D0%B8%D1%81%D0%BD%D0%B8%D0%BA%D0%BE%D0%BC-%D1%80%D1%83%D1%81%D0%BB%D0%B0%D0%BD%D0%BE%D0%BC-%D0%B7%D1%96%D0%BD%D0%BE%D0%B2%D1%96%D1%94%D0%BC/1209025155324629/</a></div>
+</div>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/1/_/1___2404_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/1/_/1___2404_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/1/_/1___2404_512x290.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/3_31.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/2_33.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/5_14.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/4_20.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/7_12.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/6_15.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/9_8.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/8_9.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/11_1.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/10_3.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/13.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/12.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
