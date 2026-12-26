@@ -10,10 +10,41 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 11:03:05 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 11:08:59 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Полтавщині попрощалися з військовим з Харківської області</title>
+<link>https://dumka.media/ukr/war/1798282502-na-poltavshchini-poproshchalisya-z-viyskovim-z-harkivskoyi-oblasti</link>
+<guid isPermaLink="true">https://dumka.media/ukr/war/1798282502-na-poltavshchini-poproshchalisya-z-viyskovim-z-harkivskoyi-oblasti</guid>
+<pubDate>Sat, 26 Dec 2026 10:55:01 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/war/1798282502-na-poltavshchini-poproshchalisya-z-viyskovim-z-harkivskoyi-oblasti">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il1_132_512x290.jpg"/></p>
+<div>
+<p>Краснокутська громада прощається із військовим, який загинув на Донеччині.</p>
+<p>Як передає "Думка”, про це повідомила глова Краснокутської громади Харківської області Ірина Карабут.</p>
+<p>"Трагічна звістка для Краснокутської громади. У Градизькій громаді Полтавської області провели в останню земну дорогу випускника Краснокутської середньої школи Гузенка Євгенія Вікторовича, 29 січня 1981 року народження”, - написала Карабут.</p>
+<p>Євгеній, заступник командира єгерської роти, загинув 9 грудня 2026 року поблизу селища Калинівка Покровського району Донецької області, мужньо виконуючи військовий обов’язок, захищаючи незалежність, суверенітет і територіальну цілісність України.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/_29.jpg"/></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il1_132_512x290.jpg"/></p>
+<div>
+<p>Краснокутська громада прощається із військовим, який загинув на Донеччині.</p>
+<p>Як передає "Думка”, про це повідомила глова Краснокутської громади Харківської області Ірина Карабут.</p>
+<p>"Трагічна звістка для Краснокутської громади. У Градизькій громаді Полтавської області провели в останню земну дорогу випускника Краснокутської середньої школи Гузенка Євгенія Вікторовича, 29 січня 1981 року народження”, - написала Карабут.</p>
+<p>Євгеній, заступник командира єгерської роти, загинув 9 грудня 2026 року поблизу селища Калинівка Покровського району Донецької області, мужньо виконуючи військовий обов’язок, захищаючи незалежність, суверенітет і територіальну цілісність України.</p>
+<p><img alt="" src="https://dumka.media/static/ckef/img/2026/12/_29.jpg"/></p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/i/_il1_132_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/i/_il1_132_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/i/_il1_132_512x290.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://dumka.media/static/ckef/img/2026/12/_29.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Таємниця харківської Шишківки : як лука та яблуневий сад козака дали назву цілому району</title>
 <link>https://mykharkov.info/history/tayemnytsya-harkivskoyi-shyshkivky-yak-luka-ta-yablunevyj-sad-kozaka-daly-nazvu-tsilomu-rajonu-85811.html</link>
@@ -953,7 +984,6 @@
 <source url="https://2day.kh.ua/ua/kharkow/skilky-lyudey-na-kharkivshchyni-vzhe-skorystalysya-bezoplatnymy-marshrutamy">Харків Тудей</source>
 <category>Харків</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/oblrada_kh/16947</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/e9ec08ffb615b1f3b140.png"/></p>
 <div>
