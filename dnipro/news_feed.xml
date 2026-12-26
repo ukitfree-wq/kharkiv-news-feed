@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 13:54:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 13:58:09 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1629,6 +1629,34 @@
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c3335d345140e31d5700.png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/c3335d345140e31d5700.png" medium="image" type="image/png"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/dc646b74bb652b42bb18.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Дрифтував біля ялинки: у Кривому Розі оштрафували водія</title>
+<link>https://kr.informator.ua/2026/12/25/dryftuvav-bilya-yalynky-u-kryvomu-rozi-oshtrafuvaly-vodiya</link>
+<guid isPermaLink="true">https://kr.informator.ua/2026/12/25/dryftuvav-bilya-yalynky-u-kryvomu-rozi-oshtrafuvaly-vodiya</guid>
+<pubDate>Fri, 25 Dec 2026 18:22:55 +0000</pubDate>
+<dc:creator>Інформатор Кривий Ріг</dc:creator>
+<source url="https://kr.informator.ua/2026/12/25/dryftuvav-bilya-yalynky-u-kryvomu-rozi-oshtrafuvaly-vodiya">Інформатор Кривий Ріг</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_9658.jpeg"/></p>
+<div>
+<p><strong>Відео з небез їздою автомобіля Volkswagen на вулиці Ботанічній у Тернівському районі Кривого Рогу поширили в соцмережах. Після цього патрульні взялися шукати водія. Ним виявився 24-річний чоловік.</strong></p>
+<p>Після доифтів на вулиці Ботанічній у Тернівському районі правоозоронцям вдалося встановити особу керманича та розшукати його. На водія склали адміністративні матеріали, а також провели профілактичну бесіду.</p>
+<p>Правоохоронці нагадують, що небезпечні маневри можуть загрожувати не лише самому водієві, а й іншим учасникам дорожнього руху.</p>
+<p><strong>Олена Шевченко</strong></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_9658.jpeg"/></p>
+<div>
+<p><strong>Відео з небез їздою автомобіля Volkswagen на вулиці Ботанічній у Тернівському районі Кривого Рогу поширили в соцмережах. Після цього патрульні взялися шукати водія. Ним виявився 24-річний чоловік.</strong></p>
+<p>Після доифтів на вулиці Ботанічній у Тернівському районі правоозоронцям вдалося встановити особу керманича та розшукати його. На водія склали адміністративні матеріали, а також провели профілактичну бесіду.</p>
+<p>Правоохоронці нагадують, що небезпечні маневри можуть загрожувати не лише самому водієві, а й іншим учасникам дорожнього руху.</p>
+<p><strong>Олена Шевченко</strong></p>
+</div>]]></content:encoded>
+<enclosure url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_9658.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_9658.jpeg"/>
+<media:content url="https://kr.informator.ua/wp-content/uploads/2026/12/IMG_9658.jpeg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
