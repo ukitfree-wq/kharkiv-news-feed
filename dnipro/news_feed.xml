@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 14:37:25 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 14:43:12 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1602,58 +1602,6 @@
 <enclosure url="https://img.dnepr.info/@media/uploads/2026/12/25/25c80ad2-be39-4334-8423-01ecb2d3f5e9.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/25/25c80ad2-be39-4334-8423-01ecb2d3f5e9.jpg"/>
 <media:content url="https://img.dnepr.info/@media/uploads/2026/12/25/25c80ad2-be39-4334-8423-01ecb2d3f5e9.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>&quot;З’їдають до 3 кг крупи&quot;: жителі Дніпра помітили нібито зголоднілих птахів у парку Глоби</title>
-<link>https://dnepr.info/uk/news/z-jidayut-do-3-kg-krupi-zhiteli-dnipra-pomitili-nibito-zgolodnilih-ptahiv-u-parku-globi</link>
-<guid isPermaLink="true">https://dnepr.info/uk/news/z-jidayut-do-3-kg-krupi-zhiteli-dnipra-pomitili-nibito-zgolodnilih-ptahiv-u-parku-globi</guid>
-<pubDate>Fri, 25 Dec 2026 19:09:36 +0000</pubDate>
-<dc:creator>Дніпро Інфо</dc:creator>
-<source url="https://dnepr.info/uk/news/z-jidayut-do-3-kg-krupi-zhiteli-dnipra-pomitili-nibito-zgolodnilih-ptahiv-u-parku-globi">Дніпро Інфо</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/25/e5d16f96-5a0b-421b-aa2d-883a260cbe89.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/z-jidayut-do-3-kg-krupi-zhiteli-dnipra-pomitili-nibito-zgolodnilih-ptahiv-u-parku-globi">
-<figure>
-
-<figcaption>Птахи. Фото ілюстративне </figcaption>
-</figure>
-<p>У парку Глоби в Дніпрі качкам та іншим птахам нібито бракує їжі. За словами містян, за одне годування пернаті, які злітаються до людей цілими зграями, з’їдають до трьох кілограмів крупи. Тому відвідувачів парку закликають за можливості приносити корм і допомагати підгодовувати птахів.</p>
-<p>Про це жителі Дніпра <a href="https://t.me/bazadnipro/42912">повідомляють</a> в соцмережах.</p>
-<p>Водночас, варто пам'ятати, що годувати качок хлібом не варто. Він не забезпечує птахів необхідними поживними речовинами, а надлишок такого корму може шкодити їхньому здоров’ю.</p>
-<p>Для підгодовування краще обирати натуральні зернові продукти. Зокрема, качкам можна давати:</p>
-<ul>
-<li>Пшеницю та овес — цілі або подрібнені зерна.</li>
-<li>Кукурудзу — краще подрібнену, щоб птахам було зручніше її їсти.</li>
-<li>Ячмінь — у вигляді зерна або крупи.</li>
-<li>Горох — сушений, попередньо замочений до розм’якшення.</li>
-</ul>
-<p>Спеціальний корм для водоплавних птахів — готові суміші, які містять потрібні поживні речовини.</p>
-<p>Також можна давати невелику кількість дрібно нарізаних овочів, наприклад моркви або листя салату.</p>
-<p>Не варто приносити качкам солоні, смажені, гострі чи солодкі продукти, чипси, печиво, булочки та зіпсовану їжу. Не підходять також продукти з пліснявою. Корм краще давати невеликими порціями, щоб він не залишався у воді та не забруднював водойму.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/25/e5d16f96-5a0b-421b-aa2d-883a260cbe89.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/z-jidayut-do-3-kg-krupi-zhiteli-dnipra-pomitili-nibito-zgolodnilih-ptahiv-u-parku-globi">
-<figure>
-
-<figcaption>Птахи. Фото ілюстративне </figcaption>
-</figure>
-<p>У парку Глоби в Дніпрі качкам та іншим птахам нібито бракує їжі. За словами містян, за одне годування пернаті, які злітаються до людей цілими зграями, з’їдають до трьох кілограмів крупи. Тому відвідувачів парку закликають за можливості приносити корм і допомагати підгодовувати птахів.</p>
-<p>Про це жителі Дніпра <a href="https://t.me/bazadnipro/42912">повідомляють</a> в соцмережах.</p>
-<p>Водночас, варто пам'ятати, що годувати качок хлібом не варто. Він не забезпечує птахів необхідними поживними речовинами, а надлишок такого корму може шкодити їхньому здоров’ю.</p>
-<p>Для підгодовування краще обирати натуральні зернові продукти. Зокрема, качкам можна давати:</p>
-<ul>
-<li>Пшеницю та овес — цілі або подрібнені зерна.</li>
-<li>Кукурудзу — краще подрібнену, щоб птахам було зручніше її їсти.</li>
-<li>Ячмінь — у вигляді зерна або крупи.</li>
-<li>Горох — сушений, попередньо замочений до розм’якшення.</li>
-</ul>
-<p>Спеціальний корм для водоплавних птахів — готові суміші, які містять потрібні поживні речовини.</p>
-<p>Також можна давати невелику кількість дрібно нарізаних овочів, наприклад моркви або листя салату.</p>
-<p>Не варто приносити качкам солоні, смажені, гострі чи солодкі продукти, чипси, печиво, булочки та зіпсовану їжу. Не підходять також продукти з пліснявою. Корм краще давати невеликими порціями, щоб він не залишався у воді та не забруднював водойму.</p>
-</div>]]></content:encoded>
-<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/25/e5d16f96-5a0b-421b-aa2d-883a260cbe89.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/25/e5d16f96-5a0b-421b-aa2d-883a260cbe89.jpg"/>
-<media:content url="https://img.dnepr.info/@media/uploads/2026/12/25/e5d16f96-5a0b-421b-aa2d-883a260cbe89.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
