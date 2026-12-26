@@ -10,10 +10,37 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 15:29:46 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 15:35:28 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Загинула людина: поліцейські Харкова документують наслідки ворожого обстрілу</title>
+<link>https://t.me/police_kh_region/62024</link>
+<guid isPermaLink="true">https://t.me/police_kh_region/62024</guid>
+<pubDate>Sat, 26 Dec 2026 15:30:07 +0000</pubDate>
+<dc:creator>Telegram-канал ГУНП в Харківській області</dc:creator>
+<source url="https://t.me/police_kh_region/62024">Telegram-канал ГУНП в Харківській області</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:update_of>https://objectiv.tv/uk/objectively/2026/12/26/po-harkovu-vdariv-dron-poperedno-ye-zagiblij</nf:update_of>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/fdad7e659c3aaf3f41ac.jpg"/></p>
+<p>Посеред дня 26 грудня військовослужбовці росії атакували Київський район міста.</p>
+<p>Зафіксовано влучання безпілотника поблизу АЗС. В результаті вибуху загинув водій автомобіля. Знищено транспортний засіб.</p>
+<p>На місці удару працюють усі екстрені служби. Поліцейські документують наслідки воєнного злочину та вилучають речові докази.</p>
+<p>Слідчі відкрили кримінальне провадження за ст. 438 (воєнні злочини) Кримінального кодексу України.</p>
+<p>Джерело: <a href="https://t.me/police_kh_region/62024">Telegram-канал ГУНП в Харківській області</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/fdad7e659c3aaf3f41ac.jpg"/></p>
+<p>Посеред дня 26 грудня військовослужбовці росії атакували Київський район міста.</p>
+<p>Зафіксовано влучання безпілотника поблизу АЗС. В результаті вибуху загинув водій автомобіля. Знищено транспортний засіб.</p>
+<p>На місці удару працюють усі екстрені служби. Поліцейські документують наслідки воєнного злочину та вилучають речові докази.</p>
+<p>Слідчі відкрили кримінальне провадження за ст. 438 (воєнні злочини) Кримінального кодексу України.</p>
+<p>Джерело: <a href="https://t.me/police_kh_region/62024">Telegram-канал ГУНП в Харківській області</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/fdad7e659c3aaf3f41ac.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/fdad7e659c3aaf3f41ac.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/fdad7e659c3aaf3f41ac.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Шевченківський район міста Харкова: вогнеборці ліквідували пожежу в приміщенні магазину</title>
 <link>https://t.me/DSNS_Kharkiv/28208</link>
