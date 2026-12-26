@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 11:18:33 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 11:24:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1755,32 +1755,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/055c964314ec61797a55.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/119387e7a65c599d6292.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/5fb895fe0df159895cf9.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Підроблений догляд за матір’ю не дав відстрочки: суд у Кривому Розі оштрафував чоловіка</title>
-<link>https://kryvyirih.dp.ua/pidroblenij-dogljad-za-matir-ju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika</link>
-<guid isPermaLink="true">https://kryvyirih.dp.ua/pidroblenij-dogljad-za-matir-ju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika</guid>
-<pubDate>Fri, 25 Dec 2026 16:21:54 +0000</pubDate>
-<dc:creator>Новости Кривого Рога</dc:creator>
-<source url="https://kryvyirih.dp.ua/pidroblenij-dogljad-za-matir-ju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika">Новости Кривого Рога</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/pidroblenij-dogljad-za-matirju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika-5173fd7.jpg"/></p><div>
-<p>  Фальшивий медвисновок і акт виконкому Саксаганської райради викрито під час перевірки.</p>
-<p>Саксаганський районний суд визнав чоловіка винним у використанні підроблених документів для відстрочки. Покарання — штраф 850 гривень. Йдеться про спробу уникнути мобілізації через оформлення догляду за матір’ю.</p>
-<p>  До ЦНАПу подано фальшивий медвисновок про потребу жінки в постійній сторонній допомозі. Також надано акт, нібито складений виконкомом Саксаганської райради. Перевірка встановила: медкомісію жінка не проходила, а акт у виконкомі не складали.</p>
-<p> </p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/pidroblenij-dogljad-za-matirju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika-5173fd7.jpg"/></p><div>
-<p>  Фальшивий медвисновок і акт виконкому Саксаганської райради викрито під час перевірки.</p>
-<p>Саксаганський районний суд визнав чоловіка винним у використанні підроблених документів для відстрочки. Покарання — штраф 850 гривень. Йдеться про спробу уникнути мобілізації через оформлення догляду за матір’ю.</p>
-<p>  До ЦНАПу подано фальшивий медвисновок про потребу жінки в постійній сторонній допомозі. Також надано акт, нібито складений виконкомом Саксаганської райради. Перевірка встановила: медкомісію жінка не проходила, а акт у виконкомі не складали.</p>
-<p> </p>
-</div>]]></content:encoded>
-<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/pidroblenij-dogljad-za-matirju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika-5173fd7.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/pidroblenij-dogljad-za-matirju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika-5173fd7.jpg"/>
-<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2026/12/pidroblenij-dogljad-za-matirju-ne-dav-vidstrochki-sud-u-krivomu-rozi-oshtrafuvav-cholovika-5173fd7.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
