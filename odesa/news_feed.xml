@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 11:17:21 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 11:24:05 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -3517,38 +3517,6 @@
 <media:content url="https://odessa-life.od.ua/wp-content/uploads/2026/12/malyunky-na-stinah-shkilnogo-ukryttya_result.webp" medium="image" type="image/webp"/>
 <media:content url="https://odessa-life.od.ua/wp-content/uploads/2026/12/natyurmort-nyny-harytonovoyi_result.webp" medium="image" type="image/webp"/>
 <media:content url="https://odessa-life.od.ua/wp-content/uploads/2026/12/na-vystavczi-niny-harytonovoyi_result.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>В Одесі швидка допомога врізалася у стовп: постраждали шестеро людей</title>
-<link>https://odessa.online/v-odesi-shvidka-dopomoga-vrizalasya-u-stovp-postrazhdali-shestero-lyudej</link>
-<guid isPermaLink="true">https://odessa.online/v-odesi-shvidka-dopomoga-vrizalasya-u-stovp-postrazhdali-shestero-lyudej</guid>
-<pubDate>Fri, 25 Dec 2026 10:01:34 +0000</pubDate>
-<dc:creator>Новини Одеси - Odesa Online</dc:creator>
-<source url="https://odessa.online/v-odesi-shvidka-dopomoga-vrizalasya-u-stovp-postrazhdali-shestero-lyudej">Новини Одеси - Odesa Online</source>
-<category>Одеса</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/img_1acd7b06430b437d5ee393ddd59c7864.jpg"/></p>
-<div>
-<p>Внаслідок ДТП за участю автомобіля швидкої допомоги, яка сталася вранці 25 грудня на вулиці Отамана Головатого в Одесі, постраждали шестеро людей.</p>
-<p>Про це повідомили у пресслужбі ГУНП в Одеській області.</p>
-<p>За попередніми даними правоохоронців, водій швидкої допомоги виїхав за межі проїжджої частини та врізався у стовп.</p>
-<p>Внаслідок аварії постраждали водій та п’ятеро пасажирів. Усіх доставили до медичного закладу.</p>
-<p>На місці продовжують працювати правоохоронці, які встановлюють обставини ДТП.</p>
-<p>Нагадуємо, раніше Odesa Online <a href="https://odessa.online/v-odesi-stalasya-dtp-za-uchastyu-avtomobilya-shvidkoyi-dopomogi-ye-postrazhdali/">повідомляв про аварію за участю автомобіля швидкої допомоги на вулиці Отамана Головатого</a>.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://odessa.online/wp-content/uploads/2026/12/img_1acd7b06430b437d5ee393ddd59c7864.jpg"/></p>
-<div>
-<p>Внаслідок ДТП за участю автомобіля швидкої допомоги, яка сталася вранці 25 грудня на вулиці Отамана Головатого в Одесі, постраждали шестеро людей.</p>
-<p>Про це повідомили у пресслужбі ГУНП в Одеській області.</p>
-<p>За попередніми даними правоохоронців, водій швидкої допомоги виїхав за межі проїжджої частини та врізався у стовп.</p>
-<p>Внаслідок аварії постраждали водій та п’ятеро пасажирів. Усіх доставили до медичного закладу.</p>
-<p>На місці продовжують працювати правоохоронці, які встановлюють обставини ДТП.</p>
-<p>Нагадуємо, раніше Odesa Online <a href="https://odessa.online/v-odesi-stalasya-dtp-za-uchastyu-avtomobilya-shvidkoyi-dopomogi-ye-postrazhdali/">повідомляв про аварію за участю автомобіля швидкої допомоги на вулиці Отамана Головатого</a>.</p>
-</div>]]></content:encoded>
-<enclosure url="https://odessa.online/wp-content/uploads/2026/12/img_1acd7b06430b437d5ee393ddd59c7864.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://odessa.online/wp-content/uploads/2026/12/img_1acd7b06430b437d5ee393ddd59c7864.jpg"/>
-<media:content url="https://odessa.online/wp-content/uploads/2026/12/img_1acd7b06430b437d5ee393ddd59c7864.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
