@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 13:44:32 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 13:59:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -59,6 +59,52 @@
 <enclosure url="https://www.slk.kh.ua/storage_cache/23/74/610e7cf25a53d3f8633293dec5b0e466_w694h0.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.slk.kh.ua/storage_cache/23/74/610e7cf25a53d3f8633293dec5b0e466_w694h0.jpg"/>
 <media:content url="https://www.slk.kh.ua/storage_cache/23/74/610e7cf25a53d3f8633293dec5b0e466_w694h0.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Харківській області в останні дні року відновлять рух низки потягів</title>
+<link>https://dumka.media/ukr/suspilstvo/1798290724-u-harkivskiy-oblasti-v-ostanni-dni-roku-vidnovlyat-ruh-nizki-potyagiv</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1798290724-u-harkivskiy-oblasti-v-ostanni-dni-roku-vidnovlyat-ruh-nizki-potyagiv</guid>
+<pubDate>Sat, 26 Dec 2026 13:12:02 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1798290724-u-harkivskiy-oblasti-v-ostanni-dni-roku-vidnovlyat-ruh-nizki-potyagiv">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il_4_7_512x290.jpg"/></p>
+<div>
+<p>Наприкінці грудня відновлюється рух низки приміських поїздів на берестинському напрямку Харківської області.</p>
+<p>Як передає "Думка”, про це повідомила Укрзалізниця.</p>
+<p>В УЗ зазначили, що на маршрут вийдуть такі приміські поїзди:</p>
+<p><strong><u>26 та 27 грудня</u></strong></p>
+<p>№6697 Харків-Пасажирський – Берестин</p>
+<p><strong><u>27 грудня</u></strong></p>
+<p>№6693 Харків-Пасажирський – Берестин</p>
+<p>№6694 Берестин — Харків-Пасажирський</p>
+<p><strong><u>27 та 28 грудня</u></strong></p>
+<p>№6683 Мерефа – Берестин</p>
+<p>№6686 Берестин – Харків-Пасажирський</p>
+<p>№6684 Берестин – Харків-Пасажирський</p>
+<p>№6687 Харків-Пасажирський – Берестин</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il_4_7_512x290.jpg"/></p>
+<div>
+<p>Наприкінці грудня відновлюється рух низки приміських поїздів на берестинському напрямку Харківської області.</p>
+<p>Як передає "Думка”, про це повідомила Укрзалізниця.</p>
+<p>В УЗ зазначили, що на маршрут вийдуть такі приміські поїзди:</p>
+<p><strong><u>26 та 27 грудня</u></strong></p>
+<p>№6697 Харків-Пасажирський – Берестин</p>
+<p><strong><u>27 грудня</u></strong></p>
+<p>№6693 Харків-Пасажирський – Берестин</p>
+<p>№6694 Берестин — Харків-Пасажирський</p>
+<p><strong><u>27 та 28 грудня</u></strong></p>
+<p>№6683 Мерефа – Берестин</p>
+<p>№6686 Берестин – Харків-Пасажирський</p>
+<p>№6684 Берестин – Харків-Пасажирський</p>
+<p>№6687 Харків-Пасажирський – Берестин</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/i/_il_4_7_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/i/_il_4_7_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/i/_il_4_7_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Гірлянди, свічки та ялинка: у ДСНС Харківщини розповіли, як уникнути пожежі на Новий рік</title>
