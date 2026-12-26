@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 16:36:26 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 16:41:55 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -202,6 +202,28 @@
 <enclosure url="https://www.slk.kh.ua/storage_cache/87/45/4c7d6bec04b23821e38bedbb4867e18a_w694h0.jpeg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://www.slk.kh.ua/storage_cache/87/45/4c7d6bec04b23821e38bedbb4867e18a_w694h0.jpeg"/>
 <media:content url="https://www.slk.kh.ua/storage_cache/87/45/4c7d6bec04b23821e38bedbb4867e18a_w694h0.jpeg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Харкові поліцейські припинили факт домашнього насилля</title>
+<link>https://infocity.kharkiv.ua/proisshestvija/u-kharkovi-politsejski-prypynyly-fakt-domashnoho-nasyllia</link>
+<guid isPermaLink="true">https://infocity.kharkiv.ua/proisshestvija/u-kharkovi-politsejski-prypynyly-fakt-domashnoho-nasyllia</guid>
+<pubDate>Sat, 26 Dec 2026 14:30:00 +0000</pubDate>
+<dc:creator>&quot;Інфосіті&quot; - інформаційно-аналітичний портал</dc:creator>
+<source url="https://infocity.kharkiv.ua/proisshestvija/u-kharkovi-politsejski-prypynyly-fakt-domashnoho-nasyllia">&quot;Інфосіті&quot; - інформаційно-аналітичний портал</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<figure><img alt="У Харкові чоловік погрожував жінці фізичною розправою" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6b2e7995efccc872410145.jpg"/></figure>
+<p>Повідомлення про подію надійшло до Харківського районного управління поліції № 2. На виклик виїхали працівники сектору протидії домашньому насильству, які встановили, що 57-річний чоловік висловлювався нецензурною лайкою в бік своєї 51-річної співмешканки та погрожував їй фізичною розправою. Повідомляє <a href="https://infocity.kharkiv.ua/">Інфосіті </a>з посиланням на ГУНП.</p>
+<p>Поліцейські склали щодо чоловіка адміністративний протокол за ст. 173-2 Кодексу України про адміністративне правопорушення та винесли терміновий заборонний припис із заходами заборони в будь-який спосіб контактувати з постраждалою особою.</p>
+<p>Правоохоронці попередили чоловіка про адміністративну відповідальність у разі порушення термінового заборонного припису.</p>]]></description>
+<content:encoded><![CDATA[<figure><img alt="У Харкові чоловік погрожував жінці фізичною розправою" src="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6b2e7995efccc872410145.jpg"/></figure>
+<p>Повідомлення про подію надійшло до Харківського районного управління поліції № 2. На виклик виїхали працівники сектору протидії домашньому насильству, які встановили, що 57-річний чоловік висловлювався нецензурною лайкою в бік своєї 51-річної співмешканки та погрожував їй фізичною розправою. Повідомляє <a href="https://infocity.kharkiv.ua/">Інфосіті </a>з посиланням на ГУНП.</p>
+<p>Поліцейські склали щодо чоловіка адміністративний протокол за ст. 173-2 Кодексу України про адміністративне правопорушення та винесли терміновий заборонний припис із заходами заборони в будь-який спосіб контактувати з постраждалою особою.</p>
+<p>Правоохоронці попередили чоловіка про адміністративну відповідальність у разі порушення термінового заборонного припису.</p>]]></content:encoded>
+<enclosure url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6b2e7995efccc872410145.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6b2e7995efccc872410145.jpg"/>
+<media:content url="https://infocity.kharkiv.ua/wp-content/uploads/2026/12/6b2e7995efccc872410145.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>На Балаклійщині зріс попит на безплатні автобуси: у громаді діють 13 маршрутів</title>
