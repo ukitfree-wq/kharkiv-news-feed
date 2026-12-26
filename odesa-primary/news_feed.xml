@@ -10,10 +10,32 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 26 Dec 2026 08:28:09 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 08:32:51 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Одещині поліцейські разом зі школярами долучилися до благодійної акції «Теплий грудень»</title>
+<link>https://od.npu.gov.ua/news/na-odeshchyni-politseiski-razom-zi-shkoliaramy-doluchylysia-do-blahodiinoi-aktsii-teplyi-hruden</link>
+<guid isPermaLink="true">https://od.npu.gov.ua/news/na-odeshchyni-politseiski-razom-zi-shkoliaramy-doluchylysia-do-blahodiinoi-aktsii-teplyi-hruden</guid>
+<pubDate>Sat, 26 Dec 2026 08:30:00 +0000</pubDate>
+<dc:creator>Сайт ГУНП в Одеській області</dc:creator>
+<source url="https://od.npu.gov.ua/news/na-odeshchyni-politseiski-razom-zi-shkoliaramy-doluchylysia-do-blahodiinoi-aktsii-teplyi-hruden">Сайт ГУНП в Одеській області</source>
+<category>Одещина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg"/></p>
+<div>
+<p><strong>У межах ініціативи громадської організації UAnimals та проєкту «Гуманна освіта» інспектори служби освітньої безпеки спільно з поліцейським офіцером громади відділення поліції № 4 Одеського районного управління поліції № 2, головою громадської організації та дітьми з ліцеїв Південнівської міської ради організували збір корму для котів і собак, які залишилися без домівок і перебувають під опікою місцевого притулку.</strong></p><p>Зібрану допомогу поліцейські доставили тваринам, кожна з яких має свою непросту історію.</p><p>Серед мешканців притулку – покинуті та врятовані волонтерами від небезпеки чотирилапі друзі. Нині ці тварини потребують постійного догляду, харчування та, звичайно, люблячих господарів.</p><p>Особливо важливою така підтримка є в холодну пору року.</p><p>Подібні благодійні ініціативи мають не лише практичне, а й виховне значення. Вони допомагають формувати в дітей гуманне та відповідальне ставлення до тварин, виховують співчуття й небайдужість до тих, хто потребує допомоги.</p><p><strong>Одеське районне управління поліції № 2</strong></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg"/></p>
+<div>
+<p><strong>У межах ініціативи громадської організації UAnimals та проєкту «Гуманна освіта» інспектори служби освітньої безпеки спільно з поліцейським офіцером громади відділення поліції № 4 Одеського районного управління поліції № 2, головою громадської організації та дітьми з ліцеїв Південнівської міської ради організували збір корму для котів і собак, які залишилися без домівок і перебувають під опікою місцевого притулку.</strong></p><p>Зібрану допомогу поліцейські доставили тваринам, кожна з яких має свою непросту історію.</p><p>Серед мешканців притулку – покинуті та врятовані волонтерами від небезпеки чотирилапі друзі. Нині ці тварини потребують постійного догляду, харчування та, звичайно, люблячих господарів.</p><p>Особливо важливою така підтримка є в холодну пору року.</p><p>Подібні благодійні ініціативи мають не лише практичне, а й виховне значення. Вони допомагають формувати в дітей гуманне та відповідальне ставлення до тварин, виховують співчуття й небайдужість до тих, хто потребує допомоги.</p><p><strong>Одеське районне управління поліції № 2</strong></p>
+</div>]]></content:encoded>
+<enclosure url="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg"/>
+<media:content url="https://npu.gov.ua/static-objects/npu/uploads/public/6b2/ec9/683/6b2ec9683e832298841124.jpeg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Різдво пахне корицею, ваніллю та дитячим сміхом</title>
 <link>https://t.me/odesacityofficial/68166</link>
