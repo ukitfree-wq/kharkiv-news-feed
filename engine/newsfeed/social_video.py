@@ -381,3 +381,45 @@ def convert_social_widgets(body: Tag) -> None:
             if norm and norm[0] == "telegram":
                 _widget_wrapper(bq).replace_with(_bare_paragraph(norm[1]))
                 break
+
+
+TELEGRAM_YT_TEXT_RE = re.compile(
+    r"(?<![\w@./:%-])(?:https?://|//)?(?:[\w-]+\.)*(?:youtube\.com|youtu\.be)/[^\s<>\"'«»]+",
+    re.I,
+)
+
+
+def telegram_youtube_video(url: str) -> str:
+    """Canonical watch URL of an actual YouTube video; channel / playlist pages return ''."""
+    u = (url or "").strip().rstrip(".,;:!?)]}")
+    if not u:
+        return ""
+    if u.startswith("//"):
+        u = "https:" + u
+    elif not re.match(r"^https?://", u, re.I):
+        if "://" in u:
+            return ""
+        u = "https://" + u
+    try:
+        p = urlparse(u)
+        host = (p.hostname or "").lower()
+    except ValueError:
+        return ""
+    parts = [x for x in p.path.split("/") if x]
+    qs = parse_qs(p.query)
+    vid = ""
+    if host in {"youtu.be", "www.youtu.be"}:
+        if len(parts) == 1:
+            vid = parts[0]
+    elif host in {"youtube.com", "www.youtube.com", "m.youtube.com", "mobile.youtube.com"}:
+        if parts == ["watch"]:
+            vid = (qs.get("v") or [""])[0]
+        elif len(parts) == 2 and parts[0] in {"shorts", "live", "embed"}:
+            vid = parts[1]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+        return ""
+    out = f"https://www.youtube.com/watch?v={vid}"
+    start = (qs.get("t") or qs.get("start") or [""])[0]
+    if start and re.fullmatch(r"[0-9hms]+", start):
+        out += f"&t={start}"
+    return out

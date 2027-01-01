@@ -296,6 +296,12 @@ def _link_texts(lines) -> list[str]:
     return [t for t in out if t]
 
 
+def _youtube_embeds(content_html: str, post_url: str) -> list[str]:
+    from newsfeed.primary_links import telegram_youtube_videos
+
+    return telegram_youtube_videos(content_html, post_url)
+
+
 def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) -> dict[str, Any] | None:
     """One t.me/s message -> pipeline item (or None for service / unparsable messages)."""
     data_post = msg.get("data-post") or ""
@@ -369,6 +375,7 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
         require_region_places=require_region_places,
         link_texts=link_texts,
         n_buttons=n_buttons,
+        feed_id=feed.get("id") or chan,
     )
 
     extracted = {
@@ -379,7 +386,8 @@ def parse_message(msg: Tag, feed: dict, listed: dict[str, str] | None = None) ->
         "page_published_at": published,
         "lead_image": lead,
         "images": images,
-        "embeds": [{"kind": "telegram", "url": post_url}] if has_video else [],
+        "embeds": ([{"kind": "telegram", "url": post_url}] if has_video else [])
+        + [{"kind": "youtube", "url": u} for u in _youtube_embeds(content_html, post_url)],
         "content_html": content_html,
         "content_text": content_text,
         "summary": "",
@@ -430,6 +438,7 @@ def _compute_primary_skip(
     require_region_places: bool = False,
     link_texts: list[str] | None = None,
     n_buttons: int = 0,
+    feed_id: str | None = None,
 ) -> str:
     """Run the full primary-source skip chain on (title, content_text, content_html)."""
     skip = ""
@@ -448,7 +457,7 @@ def _compute_primary_skip(
     if not skip:
         skip = dsns_stub_reason(title, content_text)
     if not skip:
-        skip = kharkiv_routine_reason(title, content_text)
+        skip = kharkiv_routine_reason(title, content_text, feed_id=feed_id)
     if not skip:
         skip = generic_psa_reason(title, content_text)
     if not skip:
@@ -511,6 +520,7 @@ def apply_transcript_to_item(item: dict[str, Any], transcript: str) -> dict[str,
         require_region_places=bool(item.get("tg_require_region_places")),
         link_texts=item.get("tg_link_texts") or [],
         n_buttons=int(item.get("tg_n_buttons") or 0),
+        feed_id=item.get("feed_id"),
     )
 
     item["title"] = title
@@ -587,7 +597,12 @@ def fetch_channel(
             break
         before = min(ids)
         time.sleep(0.4)
-    return sorted(items.values(), key=lambda it: it["published_at"])
+    posts = sorted(items.values(), key=lambda it: it["published_at"])
+    # Photos posted as separate caption-less messages next to a text post.
+    from newsfeed.tg_adjacent_photos import attach_adjacent_photos
+
+    attach_adjacent_photos(posts)
+    return posts
 
 
 def fetch_telegram_feeds(

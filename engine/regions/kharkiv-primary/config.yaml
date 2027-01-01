@@ -155,6 +155,8 @@ volume_control:
   low_pace_share: 0.6
   pace_start_hour: 6
   community_channel_cap: 2
+  # 31.12.2026: metro exit closures / line stoppages are city service news: up to 4 a day.
+  channel_caps: {tg-metro: 4}
   uncapped_channels: [tg-terekhov, tg-kharkivoda, tg-synegubov, tg-police, tg-patrol, tg-dsns, tg-cityrada]
   # 16.12.2026: ALL-CAPS headlines are dropped only for community channels (spam / announcements).
   # Official channels: an ALL-CAPS headline is not a reason to drop; the other filters decide.

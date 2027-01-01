@@ -18,8 +18,8 @@ became a card with the anchor «Головна»). Applied when the feed is rend
    without the scheme («dar.gov.ua»), appended to the preceding paragraph; links to
    social networks / the channel's own socials are dropped;
 4. URLs inside a sentence lose the scheme («на сайті securitypolice.com.ua»).
-Kept on purpose: the «Джерело:» attribution link and the bare t.me URL of the post
-itself (video embed) that telegram.py adds.
+Kept on purpose: the «Джерело:» attribution link, the bare t.me URL of the post
+itself (video embed) that telegram.py adds, and YouTube video embeds from the post text.
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from urllib.parse import unquote, urlparse
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from newsfeed.social_video import TELEGRAM_YT_TEXT_RE, telegram_youtube_video
 from newsfeed.telegram import POST_URL_RE, SOURCE_PREFIX
 
 _I = re.IGNORECASE
@@ -297,20 +298,147 @@ def _insert_address_after(node, addr: str) -> None:
 
 
 
-def clean_primary_html(html: str, post_url: str, source_label: str = "") -> str:
+_YT_PROMO_RE = re.compile(
+    r"^\W*(?:підпис(?:ат|у)|підпиш|подпис(?:ат|ы|ыв)|subscribe|приєднуйтес|долучайтес|"
+    r"наш(?:і|их|ому)?\s+(?:новини|канали|сторінки|соцмережі|соціальні|youtube|ютуб)|"
+    r"наш\s+(?:\w+\s+)?(?:канал|youtube|ютуб|сайт)|"
+    r"ми\s+(?:в|у)\s+соц|читайте\s+нас|дивіться\s+нас|слідкуйте\s+за\s+нами|follow\s+us|"
+    r"youtube[- ]канал|ютуб[- ]канал)",
+    _I,
+)
+
+
+def _vid(url: str) -> str:
+    return url.split("v=", 1)[1].split("&", 1)[0] if "v=" in url else ""
+
+
+def _yt_footer_block(block) -> bool:
+    """Channel footer / subscription line. A standalone YouTube video is not a footer."""
+    if not isinstance(block, Tag):
+        return False
+    t = _visible(block)
+    if not t:
+        return False
+    if TELEGRAM_YT_TEXT_RE.fullmatch(t) and telegram_youtube_video(t):
+        return False
+    if _YT_PROMO_RE.search(t) and len(t) <= 250:
+        return True
+    rest = TELEGRAM_YT_TEXT_RE.sub(" ", t)
+    rest = re.sub(r"(?:https?://|www\.)\S+", " ", rest)
+    rest = " ".join(rest.split())
+    if not rest:
+        return False
+    rest = _strip_trailing_domain(rest)
+    return bool(SOCIAL_LABELS_RE.match(rest) or OFFICIAL_FOOTER_RE.match(rest) or READ_MORE_RE.match(rest))
+
+
+def telegram_youtube_videos(html: str, post_url: str = "") -> list[str]:
+    """YouTube videos linked in a Telegram post's body, excluding channel footers.
+
+    Called on the stored HTML before sanitizing, while footer links are still in their
+    original paragraphs (sanitize_feed_html turns video links into separate paragraphs).
+    """
+    if not html or not re.search(r"youtu", html, re.I):
+        return []
+    soup = BeautifulSoup(html, "lxml")
+    body = soup.body or soup
+    post_key = _post_key(post_url)
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def add(raw: str, node) -> None:
+        video = telegram_youtube_video(raw)
+        if not video or _vid(video) in seen:
+            return
+        block = node.parent if isinstance(node, NavigableString) else node
+        while isinstance(block, Tag) and block is not body and block.name not in {"p", "li", "blockquote"}:
+            block = block.parent
+        if not isinstance(block, Tag) or block is body:
+            block = _top_block(node, body)
+        if _is_attribution(block, post_key):
+            return
+        if _yt_footer_block(block):
+            return
+        # «Підписуйтесь на наш канал:» followed by the link on its own line.
+        if isinstance(block, Tag) and _visible(block) and (
+            telegram_youtube_video(_visible(block)) == video
+        ):
+            prev = block.find_previous_sibling()
+            while isinstance(prev, Tag) and not _visible(prev):
+                prev = prev.find_previous_sibling()
+            if isinstance(prev, Tag) and _visible(prev).endswith(":") and _YT_PROMO_RE.search(_visible(prev)):
+                return
+        seen.add(_vid(video))
+        out.append(video)
+
+    for node in body.descendants:
+        if isinstance(node, Tag):
+            if node.name == "a":
+                add(node.get("href") or "", node)
+            elif node.name == "iframe":
+                add(node.get("src") or "", node)
+        elif isinstance(node, NavigableString):
+            if node.__class__.__name__ != "NavigableString":
+                continue
+            if node.find_parent(["a", "script", "style"]) is not None:
+                continue
+            for m in TELEGRAM_YT_TEXT_RE.finditer(str(node)):
+                add(m.group(0), node)
+    return out
+
+
+def _top_block(node, body):
+    cur = node
+    while cur is not None and cur.parent is not None and cur.parent is not body:
+        cur = cur.parent
+    return cur
+
+
+def _youtube_embed(p, allowed: set[str]) -> str:
+    """Video URL if p is a standalone YouTube video paragraph allowed for this item."""
+    if not isinstance(p, Tag) or p.name != "p" or p.find(["img", "iframe"]):
+        return ""
+    t = _visible(p)
+    if not t or " " in t:
+        return ""
+    video = telegram_youtube_video(t)
+    if video and _vid(video) in allowed:
+        return video
+    return ""
+
+
+def clean_primary_html(html: str, post_url: str, source_label: str = "", videos: list[str] | None = None) -> str:
     """Remove outbound links / footers from one Telegram primary-source item (see module doc)."""
     if not html or "<" not in html:
         return html
     post_key = _post_key(post_url)
+    if videos is None:
+        videos = telegram_youtube_videos(html, post_url)
+    allowed = {_vid(v) for v in videos}
     soup = BeautifulSoup(html, "lxml")
     body = soup.body or soup
+
+    # Normalize allowed standalone YouTube videos to bare oEmbed paragraphs and drop duplicates.
+    kept_videos: set[str] = set()
+    for p in list(body.find_all("p")):
+        video = _youtube_embed(p, allowed)
+        if video:
+            if _vid(video) in kept_videos:
+                _drop(p)
+            else:
+                kept_videos.add(_vid(video))
+                p.clear()
+                p.append(NavigableString(video))
 
     # --- 1. trailing footers (before our attribution line and the own-post video embed)
     # Walk backwards over the text paragraphs, skipping our attribution line, the own-post
     # video embed and trailing album photos (telegram.py puts extra photos after the text).
     blocks = _top_blocks(body)
+    def kept_embed(b) -> bool:
+        return _is_own_embed(b, post_key) or bool(_youtube_embed(b, allowed))
+
     idx = [i for i, b in enumerate(blocks)
-           if not (_is_attribution(b, post_key) or _is_own_embed(b, post_key) or _is_image_only(b))]
+           if not (_is_attribution(b, post_key) or kept_embed(b) or _is_image_only(b))]
     k = len(idx)
     dropped_footer = False
     while k > 0 and _is_footer_line(blocks[idx[k - 1]]):
@@ -355,7 +483,7 @@ def clean_primary_html(html: str, post_url: str, source_label: str = "") -> str:
     for p in list(_top_blocks(body)):
         if not isinstance(p, Tag) or p.name != "p":
             continue
-        if _is_attribution(p, post_key) or _is_own_embed(p, post_key) or _is_image_only(p):
+        if _is_attribution(p, post_key) or kept_embed(p) or _is_image_only(p):
             continue
         u = _only_url(p)
         if not u:
@@ -377,7 +505,7 @@ def clean_primary_html(html: str, post_url: str, source_label: str = "") -> str:
 
     # --- 4. URLs inside sentences: drop the scheme
     for p in body.find_all(["p", "li", "blockquote"]):
-        if _is_attribution(p, post_key) or _is_own_embed(p, post_key):
+        if _is_attribution(p, post_key) or kept_embed(p):
             continue
         _strip_scheme_in_text(p, post_key)
 
@@ -389,7 +517,26 @@ def clean_primary_html(html: str, post_url: str, source_label: str = "") -> str:
         if not tag.get_text(strip=True) and tag.find("img") is None:
             tag.decompose()
 
+    # Plain-text YouTube URLs inside a sentence are not converted by the sanitizer.
+    for video in videos:
+        if _vid(video) in kept_videos:
+            continue
+        para = soup.new_tag("p")
+        para.string = video
+        attribution = next((b for b in reversed(_top_blocks(body)) if _is_attribution(b, post_key)), None)
+        if attribution is not None:
+            attribution.insert_before(para)
+        else:
+            body.append(para)
+        kept_videos.add(_vid(video))
+
     out = "".join(str(c) for c in body.children).strip()
+
+    def _restore_yt(mo: re.Match) -> str:
+        return f"\n\n<p>{mo.group(1)}</p>\n\n"
+
+    out = re.sub(r"[ \t\n]*<p>\s*(https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}"
+                 r"(?:&(?:amp;)?t=[0-9hms]+)?)\s*</p>[ \t\n]*", _restore_yt, out)
     # bs4 drops blank lines between blocks; restore the ones around the own-post video
     # embed (WordPress auto-embeds a bare URL that sits alone in its <p> / on its own line).
     def _restore(mo: re.Match) -> str:

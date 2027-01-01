@@ -17,7 +17,7 @@ from dateutil import parser as dateparser
 
 from newsfeed.extract import guess_image_type
 from newsfeed.feed_html import sanitize_feed_html
-from newsfeed.primary_links import clean_primary_html, is_telegram_item
+from newsfeed.primary_links import clean_primary_html, is_telegram_item, telegram_youtube_videos
 from newsfeed.lead_image import choose_lead
 from newsfeed.title_badges import strip_leading_title_badges
 
@@ -211,6 +211,46 @@ def _dedupe_near_images(lead, images, content_html):
     return new_lead, new_images, body
 
 
+_VIDEO_WORD = r"(?:відео|видео|video)"
+_TITLE_VIDEO_SUFFIX_RE = re.compile(
+    rf"\s*(?:\(\s*{_VIDEO_WORD}\s*\)|\[\s*{_VIDEO_WORD}\s*\])\s*$", re.I)
+_TITLE_VIDEO_PREFIX_RE = re.compile(
+    rf"^\s*(?:\(\s*{_VIDEO_WORD}\s*\)|\[\s*{_VIDEO_WORD}\s*\]|{_VIDEO_WORD}\s*[:|])\s*", re.I)
+_TITLE_MIXED_SUFFIX_RE = re.compile(
+    rf"\s*[\[(]\s*(?:(?:фото|photo)\s*[,/+і]\s*{_VIDEO_WORD}|"
+    rf"{_VIDEO_WORD}\s*[,/+і]\s*(?:фото|photo))\s*[\])]\s*$", re.I)
+
+
+def _title_without_unsupported_video(title: str, content_html: str) -> str:
+    """Drop a headline's «(Відео)» badge when the rendered item carries no video."""
+    if not re.search(_VIDEO_WORD, title or "", re.I):
+        return title
+    if not (_TITLE_VIDEO_SUFFIX_RE.search(title) or _TITLE_VIDEO_PREFIX_RE.search(title)
+            or _TITLE_MIXED_SUFFIX_RE.search(title)):
+        return title
+    from bs4 import BeautifulSoup
+    from newsfeed.social_video import normalize_social_post_url
+
+    soup = BeautifulSoup(content_html or "", "lxml")
+    if soup.find(["video", "iframe"]):
+        return title
+    for el in soup.find_all("p"):
+        text = el.get_text(" ", strip=True)
+        if re.fullmatch(r"https?://\S+", text or ""):
+            if normalize_social_post_url(text) or re.search(r"vimeo\.com/\d+", text):
+                return title
+    out = title
+    previous = None
+    while out != previous:
+        previous = out
+        out = _TITLE_VIDEO_SUFFIX_RE.sub("", out)
+        out = _TITLE_MIXED_SUFFIX_RE.sub(" (Фото)", out)
+        prefixed = _TITLE_VIDEO_PREFIX_RE.sub("", out)
+        if prefixed.strip():
+            out = prefixed
+    return out.strip() or title
+
+
 def render_feed(
     channel: dict[str, str],
     items: list[Any],
@@ -252,6 +292,7 @@ def render_feed(
         pub = _rfc822(row["published_at"] if "published_at" in row.keys() else None)
         lead, images = _images_of(row)
         content_html = (row["content_html"] if "content_html" in row.keys() else "") or ""
+        yt_videos = telegram_youtube_videos(content_html, link) if is_telegram_item(link) else []
         # 20:00 chronicles carry their photos inline as captioned <figure>s under the matching event
         # paragraphs (attack_wave.place_chronicle_photos): never prepend the lead photo uncaptioned on top.
         chronicle_inline = "/chronicle/" in (link or "") and "<figure><img alt=" in content_html
@@ -259,14 +300,25 @@ def render_feed(
                                                         prepend_lead=not chronicle_inline)
         if not _is_frozen_row(row):
             lead, images, content_html = _dedupe_near_images(lead, images, content_html)
+            # Junk frames (tiny / <5 KB / blank) and visual duplicates within the item
+            # (newsfeed/image_filter.py). Unknown images are kept.
+            try:
+                from newsfeed import image_filter
+
+                lead, images, content_html = image_filter.filter_item(
+                    lead, images, content_html, label=link or ""
+                )
+            except Exception as exc:  # never break the feed
+                log.warning("image filter skipped: %s", exc)
         if is_telegram_item(link):
             # Primary sources (Telegram): no outbound links / channel footers in the body
             # (newsfeed/primary_links.py). Done at render time, so stored rows are cleaned too.
-            content_html = clean_primary_html(content_html, link, publisher)
+            content_html = clean_primary_html(content_html, link, publisher, videos=yt_videos)
         if not content_html:
             fallback = _plain_description(row)
             if fallback:
                 content_html = f"<p>{html.escape(fallback)}</p>"
+        title = _title_without_unsupported_video(title, content_html)
         # Same full HTML in both places (CDATA) so readers that only look at
         # <description> still get paragraphs, images, and embeds.
         safe_html = (content_html or "").replace("]]>", "]]&gt;")
@@ -291,6 +343,11 @@ def render_feed(
             # cross-post duplicate check for items marked nf:digest (a digest overlaps
             # the single news items it collects by design).
             lines.append("<category>nf:digest</category>")
+        upd = row["update_of"] if "update_of" in row.keys() else ""
+        if upd:
+            # AI follow-up matcher (newsfeed/ai_followup.py): this item gives new details on an
+            # event already published as the item with this link / guid.
+            lines.append(f"<nf:update_of>{_text(upd)}</nf:update_of>")
         if with_priority:
             from newsfeed.volume_control import priority_of
 

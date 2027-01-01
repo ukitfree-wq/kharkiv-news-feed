@@ -360,3 +360,15 @@ def test_recap_rule_keeps_corrections_and_respects_window_and_same_source():
                  NET_ROUNDUP_TITLE, NET_ROUNDUP, "2026-12-13 08:38:40", "slk", cos=0.937)
     sc = sd.score_pair(b, a, _idf_realistic(a, b), sd.settings({}))
     assert not sc["duplicate"] and sc["veto"] == "same_source"
+
+
+# 23.12 Odesa: two duplicate strike stories passed because «атак» (genitive plural) and
+# «житловий будинок» were not recognised.
+def test_genitive_plural_atak_and_zhytlovyi_budynok():
+    t = "В Одесі внаслідок ворожих атак пошкоджено інфраструктуру та житловий будинок"
+    assert sd.ATTACK_RE.search(t)
+    assert sd.TARGET_RES["house"].search(t.casefold())
+    assert sd.TARGET_RES["house"].search("пошкоджено кілька житлових будинків")
+    assert not sd.ATTACK_RE.search("У місті відкрили нову бібліотеку")
+    assert not sd.WEAPON_RES["missile"].search("тенісна ракетка")
+    assert sd.WEAPON_RES["missile"].search("удар ракетою")

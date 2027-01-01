@@ -146,7 +146,8 @@ def test_inline_address_skipped_for_social_tme_and_own_site():
     )
     out = clean_primary_html(html, POST)
     assert "Дивіться відео та інший пост, деталі на сайті громади." in out
-    assert "youtube" not in out and "other_channel" not in out and "balakleyamer.gov.ua" not in out
+    assert "<p>https://www.youtube.com/watch?v=abcdefghijk</p>" in out  # YouTube video embed is kept
+    assert "other_channel" not in out and "balakleyamer.gov.ua" not in out
     assert "Website" not in out
 
 

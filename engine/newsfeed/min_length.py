@@ -195,6 +195,8 @@ def min_length_reason(title: str, content_html: str, content_text: str = "",
         if fl and n < fl and is_incident_report(title, " ".join(lines)):
             return f"{REASON_PREFIX}:{n}"
         return ""
+    if min_chars > 0 and n >= METRO_NOTICE_MIN_CHARS and is_metro_service_notice(title, " ".join(lines)):
+        return ""
     return f"{REASON_PREFIX}:{n}"
 
 
@@ -320,6 +322,40 @@ _SVC_NOT_NOTICE_RE = re.compile(
 )
 
 
+# Metro stoppage posts are brief («Шановні пасажири! У зв'язку з проблемами в енергопостачанні
+# рух поїздів лініями метрополітену тимчасово зупинено…» is 216 cleaned chars), so metro
+# exit closures / stoppages are kept from METRO_NOTICE_MIN_CHARS, below the 250 floor.
+METRO_NOTICE_MIN_CHARS = 180
+
+# 31.12.2026: Kharkiv metro (@kh_metro) exit closures and line stoppages are city service
+# notices too (e.g. t.me/kh_metro/3072 «На станції «Архітектора Бекетова» тимчасово зачинено
+# пішохідний вихід №1», «… рух поїздів лініями метрополітену тимчасово зупинено»).
+# Interval-only updates and restorations («рух … відновлено», «вихід … відчинено») are not.
+_SVC_METRO_EXIT_RE = re.compile(
+    r"(?:вихід|виходи|виходу|виходів)\w*\s+(?:\S+\s+){0,8}?(?:зачинен|закрит|буде\s+(?:\S+\s+){0,2}?зачин|не\s+працю)\w*"
+    r"|(?:зачинен|закрит)\w*\s+(?:\S+\s+){0,4}?(?:вихід|виходи)\w*",
+    _I,
+)
+_SVC_METRO_STOP_RE = re.compile(
+    r"рух\w*\s+(?:\S+\s+){0,3}?поїзд\w*\s+(?:\S+\s+){0,6}?(?:зупинен|припинен|зупиня|припиня)\w*"
+    r"|(?:зупинен|припинен)\w*\s+рух\w*\s+(?:\S+\s+){0,3}?поїзд\w*",
+    _I,
+)
+_SVC_METRO_CTX_RE = re.compile(r"метро|станці|ліні", _I)
+_SVC_METRO_RESTORE_RE = re.compile(r"відновлен|відчинен|відкрит\w*\s+(?:\S+\s+){0,3}?вихід", _I)
+
+
+def is_metro_service_notice(title: str, text: str = "") -> bool:
+    """Metro exit closure or train-service stoppage (not a restoration / interval update)."""
+    title = title or ""
+    full = f"{title}\n{text or ''}"
+    if not _SVC_METRO_CTX_RE.search(full):
+        return False
+    if _SVC_METRO_RESTORE_RE.search(title):
+        return False
+    return bool(_SVC_METRO_EXIT_RE.search(full) or _SVC_METRO_STOP_RE.search(full))
+
+
 def is_service_notice(title: str, text: str = "") -> bool:
     """Short official local service notice: road / bridge / crossing closure, water / heating /
     gas outage, or emergency power cut. Routine ГПВ schedules are never service notices."""
@@ -327,6 +363,8 @@ def is_service_notice(title: str, text: str = "") -> bool:
     full = f"{title}\n{text or ''}"
     if _SVC_NOT_NOTICE_RE.search(title):
         return False
+    if is_metro_service_notice(title, text):
+        return True
     traffic = bool(_SVC_TRAFFIC_RE.search(full))
     utility = bool(_SVC_UTILITY_RE.search(full))
     power = bool(_SVC_POWER_EMERG_RE.search(full) and _SVC_POWER_CTX_RE.search(full))
@@ -353,6 +391,8 @@ def telegram_min_length_reason(title: str, content_html: str, content_text: str 
     if n >= max(incident_floor(floor_chars), 1) and is_incident_report(title, " ".join(lines)):
         return ""
     if n >= max(floor_chars, 1) and is_service_notice(title, " ".join(lines)):
+        return ""
+    if n >= METRO_NOTICE_MIN_CHARS and is_metro_service_notice(title, " ".join(lines)):
         return ""
     return f"{TG_REASON_PREFIX}:{n}"
 

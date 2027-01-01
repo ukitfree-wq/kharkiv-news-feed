@@ -36,6 +36,8 @@ log = logging.getLogger(__name__)
 
 # Feed pairs (media + primary) under volume control. Dnipro added 16.12.2026 (same model as Kharkiv).
 # Odesa added 16.12.2026 (same model; priority calibrated on Odesa competitors, see odesa_priority).
+# 31.12.2026: Kharkiv city news get priority inside the daily cap (not Dnipro / Odesa).
+CITY_PRIORITY_REGIONS = {"kharkiv", "kharkiv-primary"}
 KH_REGIONS = {"kharkiv", "kharkiv-primary", "dnipro", "dnipro-primary", "odesa", "odesa-primary"}
 
 
@@ -53,6 +55,9 @@ DEFAULTS: dict[str, Any] = {
     "low_pace_share": 0.6,
     "pace_start_hour": 6,
     "community_channel_cap": 2,
+    # 31.12.2026: the Kharkiv metro channel posts several short service notices a day
+    # (exit closures, line stoppages); allow up to 4.
+    "channel_caps": {},
     "uncapped_channels": [
         "tg-terekhov", "tg-kharkivoda", "tg-synegubov", "tg-police", "tg-patrol",
         "tg-dsns", "tg-cityrada",
@@ -373,6 +378,13 @@ def drop_reason(row: Any, region_id: str) -> str:
     if _OPER_RE.search(title):
         if _CASUALTY_RE.search(title) and not re.search(r"без\s+постраждал|немає\s+постраждал", title, _I):
             return ""
+        # 22.12.2026: kharkiv-primary keeps a district / community bulletin that reports a death
+        # in its body (t.me/kupyansk_rva/51543, FPV drone killed a man near Hrushivka).
+        if (region_id or "").lower() == "kharkiv-primary":
+            from newsfeed.primary_filter import is_kh_district_bulletin_with_death
+
+            if is_kh_district_bulletin_with_death(title, text):
+                return ""
         return "not_news:operational_info"
     if not is_telegram(row):
         return ""
@@ -569,7 +581,28 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
 
     kept_ids: set[int] = set()
     held_mid: list = []
-    for row in sorted(rows, key=lambda r: str(_g(r, "published_at"))):
+    city_first = region_id.lower() in CITY_PRIORITY_REGIONS
+
+    def is_city(row) -> bool:
+        from newsfeed.city_geo import city_scope
+
+        return city_scope(str(_g(row, "title")), str(_g(row, "content_text") or ""),
+                          str(_g(row, "feed_id"))) == "city"
+
+    def order_key(row):
+        pub = str(_g(row, "published_at"))
+        if not city_first or int(_g(row, "ever_published", 0) or 0) or kyiv_day(_g(row, "published_at")) != today:
+            return (0, pub)
+        title = str(_g(row, "title"))
+        text = str(_g(row, "content_text") or "")
+        pr_ = priority_of(title, text, region_id)
+        if pr_ == "high" or is_cap_exempt(title, text):
+            return (0, pub)
+        if pr_ == "mid":
+            return (1 if is_city(row) else 3, pub)
+        return (2, pub)
+
+    for row in sorted(rows, key=order_key):
         rid = int(row["id"])
         title = str(_g(row, "title"))
         pr = priority_of(title, str(_g(row, "content_text")), region_id)
@@ -591,7 +624,8 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
             clear_hold_reason(row)
             continue
         tg_small = is_primary_region(region_id) and fid.startswith("tg-") and fid not in uncapped
-        if tg_small and chan_cap > 0 and own_ch.get(fid, 0) >= chan_cap:
+        fid_cap = int((vc.get("channel_caps") or {}).get(fid, chan_cap) or 0)
+        if tg_small and fid_cap > 0 and own_ch.get(fid, 0) >= fid_cap:
             conn.execute("UPDATE articles SET extraction_status = 'not_news', skip_reason = 'channel_cap:community' "
                          "WHERE id = ?", (rid,))
             bump("vc_channel_cap")
@@ -599,6 +633,9 @@ def apply_caps(conn, rows: list, cfg: dict, repo_root: Path, now: datetime, rete
             continue
         if pr == "mid":
             ok = count < p + float(vc.get("mid_margin", 2))
+            if city_first and ok and not is_city(row):
+                # Non-city mid items get no margin: they pass only while the day is under pace.
+                ok = count < p
         else:
             ok = count < p * float(vc.get("low_pace_share", 0.6))
         if ok:

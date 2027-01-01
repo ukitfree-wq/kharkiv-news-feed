@@ -163,7 +163,13 @@ def test_offtopic_posts_do_not_enter_chronicle(tmp_path):
     assert it
     assert "крові" not in h and "собаку" not in h and "Загроза" not in h and "15 грудня" not in h
     assert "Новобаварськ" in h and "Плоске" in h
-    assert "загинула одна людина" in h
+    # the day total may be omitted when unconfirmed; the death itself must stay, once, dated 17 December
+    # either word order, or the source wording «загинула людина», as long as it is one death dated 17 December
+    assert ("загинула одна людина" in h or "одна людина загинула" in h
+            or ("загинула людина" in h and "17 грудня" in h))
+    ploske = [b for b in h.split("</p>") if "Плоске" in b]
+    assert ploske and any("17 грудня" in b for b in ploske)
+    assert "загинули двоє" not in h and "загинули троє" not in h
 
 
 def test_odesa_reopening_excluded_and_quiet_day_has_no_chronicle(tmp_path):

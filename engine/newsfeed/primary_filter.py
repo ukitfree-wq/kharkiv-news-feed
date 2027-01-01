@@ -605,7 +605,7 @@ def backfill_primary_value(conn, rows) -> int:
                     link_texts.append(t)
         reason = value_skip_reason(title, text, link_texts)
         if not reason:
-            reason = kharkiv_routine_reason(title, text)
+            reason = kharkiv_routine_reason(title, text, feed_id=(r["feed_id"] if "feed_id" in keys else None))
         if not reason:
             # Stored rows too: utility billing / customer-service posts (khm_grmu/1867, 18.12.2026).
             reason = utility_billing_reason(title, text)
@@ -653,6 +653,49 @@ _KH_GOVERNOR_DAILY_STRIKES_RE = re.compile(
 
 def is_kh_governor_daily_strikes(title: str) -> bool:
     return bool(_KH_GOVERNOR_DAILY_STRIKES_RE.search(" ".join((title or "").split())))
+
+
+
+# District / community bulletins that report a death (22.12.2026). t.me/kupyansk_rva/51543
+# «Оперативна інформація по Куп'янському району станом на 10:00 22 грудня 2026 року» (11:39 Kyiv)
+# reported that a civilian man was killed by an FPV drone near Hrushivka, but was dropped as
+# not_news:kh_daily_recap; Dumka published the story at 12:28 from the same RVA. The same happened
+# with t.me/izyumrda/62844 (21.12, Buhaivka) and t.me/borova_gromada/16697 (21.12, Havrylivka).
+# In kharkiv-primary such a district / community bulletin («Оперативна інформація по … району»,
+# «Ситуація в … громаді станом на») is kept when its body reports a person killed by an attack.
+# Bulletins without deaths, DSNS oblast summaries and front-line daily reports stay dropped.
+_KH_DISTRICT_BULLETIN_RE = re.compile(
+    r"^\W*(?:оперативн\w*\s+(?:інформаці|зведенн)\w*\s+(?:по|у|в|щодо)\s+.{0,60}?(?:район|громад)"
+    r"|ситуація\s+в\s+.{0,60}?(?:район|громад)\w*\s+станом\s+на)",
+    _I,
+)
+_KH_KILLED_RE = re.compile(
+    r"\bзагин(?:ув|ула|ули|уло)\b|\bзагибл(?:ий|а|ого|ої)\b|\bпогиб\w*|(?:виявил|знайшл)\w*\s+тіл\w*\s+"
+    r"(?:\S+\s+){0,3}?(?:цивільн|чоловік|жінк|людин|місцев|мешкан)",
+    _I,
+)
+_KH_NOT_KILLED_RE = re.compile(
+    r"(?:ніхто|ніхто\s+з\s+\S+)\s+не\s+(?:загин|постражд)|без\s+загибл\w*|немає\s+загибл\w*", _I)
+_KH_ATTACK_WORD_RE = re.compile(
+    r"обстріл|атак|дрон|бпла|безпілот|fpv|фпв|удар|влучан|приліт|прильот|\bкаб\w*|ракет|ворож|російськ|окупант",
+    _I,
+)
+
+
+def is_kh_district_bulletin_with_death(title: str, text: str) -> bool:
+    """A district / community «Оперативна інформація» / «Ситуація в … станом на» bulletin whose
+    body reports a person killed (by an enemy attack)."""
+    t = " ".join((title or "").split())
+    if not _KH_DISTRICT_BULLETIN_RE.search(t):
+        return False
+    body = " ".join((text or "").split())
+    for m in _KH_KILLED_RE.finditer(body):
+        window = body[max(0, m.start() - 160): m.end() + 160]
+        if _KH_NOT_KILLED_RE.search(window):
+            continue
+        if _KH_ATTACK_WORD_RE.search(window):
+            return True
+    return False
 
 
 _KH_GPV_RE = re.compile(r"\bгпв\b|графік\w*\s+погодинн\w*\s+відключен|погодинн\w*\s+відключен|орієнтовні\s+години\s+відсутності", _I)
@@ -782,7 +825,90 @@ def _kh_medical_procedure_only_conducted(title: str) -> bool:
     return bool(_KH_MEDICAL_PROCEDURE_RE.search(title or ""))
 
 
-def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) -> str:
+# Official leadership appointments (22.12.2026). t.me/synegubov/28858 (also reposted by
+# t.me/bogodukhiv_rda/37709) «Представив виконувача обов’язків ректора Харківської державної
+# академії фізичної культури» and t.me/kharkivoda/33995 «Олег Синєгубов представив виконувача
+# обов’язків ректора …» are personnel news, but the feature rule lists «культур», which matched
+# the academy name «фізичної культури» -> not_news:kh_feature. A headline that presents /
+# appoints / names an acting or new head of an institution, enterprise, department etc.
+# (представили / призначили в.о. ректора, нового директора, керівника, начальника, голову …;
+# «очолив … академію»; «призначено на посаду») is not dropped by the feature rule (title rule
+# or soft feature words in the lead). Greeting / award / protocol / event rules still apply.
+_KH_LEADER_ROLE = (
+    r"(?:ректор|директор|керівник|начальник|голов(?:а|и|у|ою)|очільник|командувач|керуюч\w*|"
+    r"завідувач|головн\w*\s+лікар|прокурор)\w*"
+)
+_KH_APPOINT_VERB = (
+    r"(?:представ(?:ив|ила|или|лено)|признач(?:ив|ила|или|ено|ений|ена|ені|ення|енні))"
+)
+_KH_ACTING_OR_NEW = (
+    r"(?:(?:в\.\s?о\.?|т\.\s?в\.\s?о\.?)\s+|виконувач\w*\s+обов['’ʼ\x60]?язк\w*\s+|"
+    r"тимчасов\w*\s+виконувач\w*\s+обов['’ʼ\x60]?язк\w*\s+|нов(?:ий|ого|ому|им|а|у|ою)\s+)"
+)
+_KH_APPOINTMENT_RE = re.compile(
+    # «Представив виконувача обов’язків ректора», «призначили нового директора», «призначено начальника»
+    _KH_APPOINT_VERB + r"(?:\s+\S+){0,6}?\s+(?:" + _KH_ACTING_OR_NEW + r")?" + _KH_LEADER_ROLE
+    # «призначено на посаду …»
+    + r"|признач\w*\s+(?:\S+\s+){0,3}?на\s+посад\w*"
+    # «очолив Харківську державну академію …»
+    + r"|\bочол(?:ив|ила|ить|ює)\s+(?:\S+\s+){0,4}?(?:академі|університет|інститут|коледж|лікарн|департамент|"
+    r"управлінн|адміністраці|підприємств|заклад|установ|служб|поліці|громад)\w*"
+    # «Новий директор …» / «В.о. ректора …» as the headline subject
+    + r"|^\W*" + _KH_ACTING_OR_NEW + _KH_LEADER_ROLE,
+    _I,
+)
+
+
+def is_kh_leadership_appointment(title: str) -> bool:
+    return bool(_KH_APPOINTMENT_RE.search(" ".join((title or "").split())))
+
+
+# City culture / holiday events of the Kharkiv city council channel @citykharkivua
+# (31.12.2026). Real public events - performances, concerts at named venues (metro stations,
+# theatres), the holiday locations / ice town in Shevchenko Garden - were dropped as
+# not_news:kh_event / kh_feature / kh_protocol because those rules list «святков», «культур»,
+# «відвідав». Only these are kept; ceremonies, greetings, gift handouts, school / social-centre
+# events and officials' visits or meetings stay dropped.
+CITY_CULTURE_FEED_IDS = {"tg-cityrada"}
+_CC_EVENT_RE = re.compile(
+    r"концерт|вистав|прем'єр|прем’єр|перформанс|фестивал|святков\w*\s+локаці|новорічн\w*\s+локаці"
+    r"|різдвян\w*\s+локаці|крижан\w*\s+(?:палац|містечк)|льодов\w*\s+містечк|святков\w*\s+містечк"
+    r"|ковзанк|інсталяці",
+    _I,
+)
+_CC_VENUE_RE = re.compile(
+    r"ст\.\s*м\.?\s*«|станці\w*\s+(?:метро|м\.)|метрополітен|\bметро\b|театр|філармон|оперн|опера\s+та\s+балет"
+    r"|палац\w*\s+культур|будин\w*\s+культур|сад\w*\s+(?:ім\.\s*|імені\s+)?шевченка|парк\w*\s+горького"
+    r"|центральн\w*\s+парк|лопанськ\w*\s+набережн|площ\w*\s+конституці|пл\.\s*конституці|майдан\w*\s+свобод"
+    r"|сквер|набережн|галере|музей|цир[ку]|планетар|ляльок",
+    _I,
+)
+_CC_NOT_RE = re.compile(
+    r"діт|учн|вихованц|школяр|дошкільн|садочк|дитяч\w*\s+сад|терцентр|соціальн\w*\s+послуг|денного\s+перебування"
+    r"|гуртожит|переміщен|подарунк|привіта|вітаємо|поздоров|нагород|відзначи|церемоні|поклада|вшанув|пам'ят"
+    r"|зустріч\w*\s+з|провів|провела|нарад|засіданн|візит|делегац|конкурс|запрош|майстер-клас"
+    r"|працівник\w*\s+(?:скп|кп)|комунальник",
+    _I,
+)
+
+
+def is_city_culture_event(title: str, text: str = "", feed_id: str | None = None) -> bool:
+    "Public city culture / holiday event posted by @citykharkivua (tg-cityrada)."
+    if feed_id is None or str(feed_id) not in CITY_CULTURE_FEED_IDS:
+        return False
+    t = " ".join((title or "").split())
+    lead = " ".join((text or "").split())[:400]
+    if not t or _CC_NOT_RE.search(t):
+        return False
+    if not _CC_EVENT_RE.search(t):
+        return False
+    return bool(_CC_VENUE_RE.search(t) or _CC_VENUE_RE.search(lead)
+                or re.search(r"святков\w*\s+локаці|крижан\w*\s+палац|містечк", t, _I))
+
+
+
+def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None,
+                           feed_id: str | None = None) -> str:
     """'' to keep, else 'not_news:kh_<rule>' for routine official posts of the Kharkiv primary feed."""
     if region_id is None:
         from newsfeed.generic_topics import _region_id
@@ -797,7 +923,8 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
     lead = body[:300]
     # Routine morning recaps (РВА / DSNS «Оперативна інформація», «протягом минулої доби»).
     if _KH_DAILY_RE.search(t) or (not title and _KH_DAILY_RE.search(body[:120])):
-        if not ((region_id or "").lower() == "kharkiv-primary" and is_kh_governor_daily_strikes(t)):
+        if not ((region_id or "").lower() == "kharkiv-primary" and (
+                is_kh_governor_daily_strikes(t) or is_kh_district_bulletin_with_death(t, body))):
             return "not_news:kh_daily_recap"
     # Weekly summaries of attacks (OVA / mayor) are real news: keep.
     if _KH_WEEKLY_ATTACK_RE.search(t):
@@ -833,14 +960,27 @@ def kharkiv_routine_reason(title: str, text: str, region_id: str | None = None) 
             return ""
         if service and name in ("appeal", "safety_tips", "feature", "event"):
             return ""
+        # Official leadership appointments are news (synegubov/28858, 22.12.2026).
+        if name == "feature" and is_kh_leadership_appointment(t):
+            continue
         if name == "protocol" and _kh_medical_procedure_only_conducted(t):
+            continue
+        # Metro stoppage announced as «Шановні пасажири! … рух поїздів … зупинено» (31.12.2026).
+        if name == "appeal" and (region_id or "").lower() == "kharkiv-primary":
+            from newsfeed.min_length import is_metro_service_notice
+
+            if is_metro_service_notice(t, body):
+                continue
+        if name in ("appeal", "event", "feature", "protocol") and (region_id or "").lower() == "kharkiv-primary" \
+                and is_city_culture_event(t, body, feed_id):
             continue
         return f"not_news:kh_{name}"
     if _KH_CAMPAIGN_RE.search(t) and not _KH_INCIDENT_RE.search(t):
         return "not_news:kh_protocol"
     if _KH_TIP_RE.search(t) and not crime:
         return "not_news:kh_safety_tips"
-    if _KH_SOFT_FEATURE_RE.search(t + " " + lead[:160]) and not crime and not _KH_INCIDENT_RE.search(t):
+    if (_KH_SOFT_FEATURE_RE.search(t + " " + lead[:160]) and not crime and not _KH_INCIDENT_RE.search(t)
+            and not is_kh_leadership_appointment(t)):
         return "not_news:kh_feature"
     return ""
 
