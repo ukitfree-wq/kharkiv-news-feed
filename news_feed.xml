@@ -10,10 +10,48 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 08:12:33 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:18:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Укрзалізниця попередила про затримки потягів на Харківщині</title>
+<link>https://dumka.media/ukr/suspilstvo/1798874574-ukrzaliznitsya-poperedila-pro-zatrimki-potyagiv-na-harkivshchini</link>
+<guid isPermaLink="true">https://dumka.media/ukr/suspilstvo/1798874574-ukrzaliznitsya-poperedila-pro-zatrimki-potyagiv-na-harkivshchini</guid>
+<pubDate>Sat, 02 Jan 2027 07:22:53 +0000</pubDate>
+<dc:creator>DUMKA.MEDIA</dc:creator>
+<source url="https://dumka.media/ukr/suspilstvo/1798874574-ukrzaliznitsya-poperedila-pro-zatrimki-potyagiv-na-harkivshchini">DUMKA.MEDIA</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il_4_8_512x290.jpg"/></p>
+<div>
+<p>Два потяги харківського сполучення мають запізнення близько години.</p>
+<p>Про це повідомила Укрзалізниця, передає "Думка”.</p>
+<p>За інформацією УЗ, відстають від графіка наступні потяги:</p>
+<ul>
+<li>6902 Огульці Харків-Пас. затримка 1 год 18 хв з ст. Люботин</li>
+<li>6512 Златопіль Харків-Пас. затримка 1 год 1 хв з ст. Мерефа</li>
+</ul>
+<p>В Укрзалізниці нагадують правила безпеки під час подорожі залізницею. Пасажирів просять дотримуватись правил евакуації та негайно прямувати до найближчого укриття або відійти на безпечну відстань від залізничної інфраструктури – на понад 200 метрів у разі оголошення про тривогу.</p>
+<p>Якщо поїзд затримується через повітряну тривогу, не очікуйте на його прибуття на платформі, а перебувайте в безпечному місці. Рух поїзда буде відновлено лише по завершенні повітряної загрози.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/_/i/_il_4_8_512x290.jpg"/></p>
+<div>
+<p>Два потяги харківського сполучення мають запізнення близько години.</p>
+<p>Про це повідомила Укрзалізниця, передає "Думка”.</p>
+<p>За інформацією УЗ, відстають від графіка наступні потяги:</p>
+<ul>
+<li>6902 Огульці Харків-Пас. затримка 1 год 18 хв з ст. Люботин</li>
+<li>6512 Златопіль Харків-Пас. затримка 1 год 1 хв з ст. Мерефа</li>
+</ul>
+<p>В Укрзалізниці нагадують правила безпеки під час подорожі залізницею. Пасажирів просять дотримуватись правил евакуації та негайно прямувати до найближчого укриття або відійти на безпечну відстань від залізничної інфраструктури – на понад 200 метрів у разі оголошення про тривогу.</p>
+<p>Якщо поїзд затримується через повітряну тривогу, не очікуйте на його прибуття на платформі, а перебувайте в безпечному місці. Рух поїзда буде відновлено лише по завершенні повітряної загрози.</p>
+</div>]]></content:encoded>
+<enclosure url="https://dumka.media/static/img/_/i/_il_4_8_512x290.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://dumka.media/static/img/_/i/_il_4_8_512x290.jpg"/>
+<media:content url="https://dumka.media/static/img/_/i/_il_4_8_512x290.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Харкові двоє людей звернулия до медиків після російської атаки</title>
 <link>https://dumka.media/ukr/war/1798873569-u-harkovi-dvoe-lyudey-zvernuliya-do-medikiv-pislya-rosiyskoyi-ataki</link>
