@@ -10,10 +10,43 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 11:21:29 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 11:27:07 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Унаслідок російської атаки на Барвінкове загинули двоє людей</title>
+<link>https://t.me/prokuratura_kharkiv/31814</link>
+<guid isPermaLink="true">https://t.me/prokuratura_kharkiv/31814</guid>
+<pubDate>Sat, 02 Jan 2027 11:23:30 +0000</pubDate>
+<dc:creator>Telegram-канал Харківської обласної прокуратури</dc:creator>
+<source url="https://t.me/prokuratura_kharkiv/31814">Telegram-канал Харківської обласної прокуратури</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:update_of>https://t.me/izyum_official/52029</nf:update_of>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e09dde9ef50529307bd7.jpg"/></p>
+<p>За даними слідства, 2 січня близько 05:00 російські військові завдали удару по місту Барвінкове Ізюмського району двома безпілотниками, попередньо, типу «Герань-4».</p>
+<p>Загинули чоловік та жінка.</p>
+<p>У місті пошкоджено житлові будинки.</p>
+<p>За процесуального керівництва прокурорів розпочато досудове розслідування за фактом воєнного злочину, що спричинив загибель людей (ч. 2 ст. 438 КК України).</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/16cfcab0373e5caa4354.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ee43cf2577668616fd63.jpg"/></p>
+<p>Джерело: <a href="https://t.me/prokuratura_kharkiv/31814">Telegram-канал Харківської обласної прокуратури</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e09dde9ef50529307bd7.jpg"/></p>
+<p>За даними слідства, 2 січня близько 05:00 російські військові завдали удару по місту Барвінкове Ізюмського району двома безпілотниками, попередньо, типу «Герань-4».</p>
+<p>Загинули чоловік та жінка.</p>
+<p>У місті пошкоджено житлові будинки.</p>
+<p>За процесуального керівництва прокурорів розпочато досудове розслідування за фактом воєнного злочину, що спричинив загибель людей (ч. 2 ст. 438 КК України).</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/16cfcab0373e5caa4354.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ee43cf2577668616fd63.jpg"/></p>
+<p>Джерело: <a href="https://t.me/prokuratura_kharkiv/31814">Telegram-канал Харківської обласної прокуратури</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e09dde9ef50529307bd7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e09dde9ef50529307bd7.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/e09dde9ef50529307bd7.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/16cfcab0373e5caa4354.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/ee43cf2577668616fd63.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Поліцейські Харківщини викрили чоловіка у використанні підробленого посвідчення водія</title>
 <link>https://t.me/police_kh_region/62263</link>
