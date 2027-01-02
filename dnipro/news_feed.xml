@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 11:41:13 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 11:45:17 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -476,6 +476,39 @@
 <enclosure url="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp"/>
 <media:content url="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+<title>Якість питної води у Дніпрі та області: останні дослідження</title>
+<link>https://nashemisto.dp.ua/2027/01/02/iakist-pytnoi-vody-u-dnipri-ta-oblasti-ostanni-doslidzhennia-34</link>
+<guid isPermaLink="true">https://nashemisto.dp.ua/2027/01/02/iakist-pytnoi-vody-u-dnipri-ta-oblasti-ostanni-doslidzhennia-34</guid>
+<pubDate>Sat, 02 Jan 2027 09:00:00 +0000</pubDate>
+<dc:creator>Наше Місто</dc:creator>
+<source url="https://nashemisto.dp.ua/2027/01/02/iakist-pytnoi-vody-u-dnipri-ta-oblasti-ostanni-doslidzhennia-34">Наше Місто</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b94a69ee266d38780a6c.jpg"/></p><div>
+
+<p>З 25 по 31 грудня спеціалісти Дніпропетровського обласного центру контролю та профілактики захворювань провели дослідження якості питної води в межах області. У рамках перевірки було відібрано та проаналізовано 115 проб питної води, пише «Наше місто».</p>
+<p>За мікробіологічними показниками  питна  вода  у визначених моніторингових точках відповідала  встановленим нормативам. Збудники  інфекційних захворювань не виявлялись.</p>
+<p>Серед досліджених проб у 22 пробах ряд фізико-хімічних показників з відхиленнями  від нормативів, про що інформуються  керівники об’єктів водопостачання,  органи місцевої влади і самоврядування та Держпродспоживслужба для нрийняття відповідних заходів в межах повноважень.</p>
+<p>Для запобігання інфекційним та неінфекційним захворюванням, а також отруєнням, Дніпропетровський обласний центр контролю та профілактики хвороб МОЗ України настійно рекомендує жителям області вживати для пиття лише кип’ячену або очищену бутильовану воду.</p>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a70a8b6102d89db0f95d.png"/></figure>
+<p>Ми писали, <a href="https://nashemisto.dp.ua/2026/07/01/iak-u-dnipri-dbaiut-pro-iakist-vody/">Як у Дніпрі дбають про якість води.</a></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b94a69ee266d38780a6c.jpg"/></p><div>
+
+<p>З 25 по 31 грудня спеціалісти Дніпропетровського обласного центру контролю та профілактики захворювань провели дослідження якості питної води в межах області. У рамках перевірки було відібрано та проаналізовано 115 проб питної води, пише «Наше місто».</p>
+<p>За мікробіологічними показниками  питна  вода  у визначених моніторингових точках відповідала  встановленим нормативам. Збудники  інфекційних захворювань не виявлялись.</p>
+<p>Серед досліджених проб у 22 пробах ряд фізико-хімічних показників з відхиленнями  від нормативів, про що інформуються  керівники об’єктів водопостачання,  органи місцевої влади і самоврядування та Держпродспоживслужба для нрийняття відповідних заходів в межах повноважень.</p>
+<p>Для запобігання інфекційним та неінфекційним захворюванням, а також отруєнням, Дніпропетровський обласний центр контролю та профілактики хвороб МОЗ України настійно рекомендує жителям області вживати для пиття лише кип’ячену або очищену бутильовану воду.</p>
+<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a70a8b6102d89db0f95d.png"/></figure>
+<p>Ми писали, <a href="https://nashemisto.dp.ua/2026/07/01/iak-u-dnipri-dbaiut-pro-iakist-vody/">Як у Дніпрі дбають про якість води.</a></p>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b94a69ee266d38780a6c.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b94a69ee266d38780a6c.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/b94a69ee266d38780a6c.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a70a8b6102d89db0f95d.png" medium="image" type="image/png"/>
 </item>
 <item>
 <title>Комуналка за грудень у Кам’янському: скільки заплатимо за світло, воду, газ і тепло</title>
