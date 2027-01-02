@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:56:14 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 10:01:29 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -142,7 +142,7 @@
 <source url="https://t.me/DSNS_Kharkiv/28354">Telegram-канал ГУ ДСНС у Харківській області</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/izyum_official/52029</nf:update_of>
+<nf:update_of>https://t.me/synegubov/29060</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/411c3af0a7c42644863a.jpg"/></p>
 <p><strong>Ізюмський район</strong>:</p>
@@ -176,38 +176,6 @@
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/549960d4a49a38b89854.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/dc7ce94decce37d9f452.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/074ddb0c7c89cae4f95a.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Вороги вирішили влаштувати мотосафарі у лісах Куп’янщини</title>
-<link>https://t.me/kupyansk_rva/52042</link>
-<guid isPermaLink="true">https://t.me/kupyansk_rva/52042</guid>
-<pubDate>Sat, 02 Jan 2027 06:57:06 +0000</pubDate>
-<dc:creator>Telegram-канал Куп&apos;янської районної військової адміністрації</dc:creator>
-<source url="https://t.me/kupyansk_rva/52042">Telegram-канал Куп&apos;янської районної військової адміністрації</source>
-<category>Харківщина</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p>Вороги вирішили влаштувати мотосафарі у лісах Куп’янщини. Задля цього, як їм здавалося, надійно сховали свій мотоцикл серед дерев. Але оператори дронів батальйону безпілотних систем 41 окремої механізованої бригади виявили двоколісний транспорт та завдали влучного удару.</p>
-<p>Тим часом інший екіпаж наших пілотів знайшов ворожу схованку й завітав туди з візитом ввічливості. Як бачимо, від пильного ока наших хлопців не рятує навіть лісове маскування!</p>
-<p>Кожна уражена ворожа ціль — це ще один крок до Перемоги! За це і боремось!</p>
-<p>Приєднуйся до нас!</p>
-<p>Телефон рекрутингу до 41 окремої механізованої бригади: 098 701 08 98;</p>
-<p>Сайт рекрутингу до 41 окремої механізованої бригади: 41recruit.army</p>
-
-<p>https://t.me/kupyansk_rva/52042</p>
-
-<p>Джерело: <a href="https://t.me/kupyansk_rva/52042">Telegram-канал Куп'янської районної військової адміністрації</a></p>]]></description>
-<content:encoded><![CDATA[<p>Вороги вирішили влаштувати мотосафарі у лісах Куп’янщини. Задля цього, як їм здавалося, надійно сховали свій мотоцикл серед дерев. Але оператори дронів батальйону безпілотних систем 41 окремої механізованої бригади виявили двоколісний транспорт та завдали влучного удару.</p>
-<p>Тим часом інший екіпаж наших пілотів знайшов ворожу схованку й завітав туди з візитом ввічливості. Як бачимо, від пильного ока наших хлопців не рятує навіть лісове маскування!</p>
-<p>Кожна уражена ворожа ціль — це ще один крок до Перемоги! За це і боремось!</p>
-<p>Приєднуйся до нас!</p>
-<p>Телефон рекрутингу до 41 окремої механізованої бригади: 098 701 08 98;</p>
-<p>Сайт рекрутингу до 41 окремої механізованої бригади: 41recruit.army</p>
-
-<p>https://t.me/kupyansk_rva/52042</p>
-
-<p>Джерело: <a href="https://t.me/kupyansk_rva/52042">Telegram-канал Куп'янської районної військової адміністрації</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
