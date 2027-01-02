@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Дніпра та Дніпропетровщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 13:32:24 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 13:39:49 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -95,30 +95,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff9d72cef7dea631c9db.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff9d72cef7dea631c9db.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/ff9d72cef7dea631c9db.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Робота електротранспорту Дніпра станом на 12:30</title>
-<link>https://t.me/DniproCityOfficial/18378</link>
-<guid isPermaLink="true">https://t.me/DniproCityOfficial/18378</guid>
-<pubDate>Sat, 02 Jan 2027 10:32:23 +0000</pubDate>
-<dc:creator>Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</dc:creator>
-<source url="https://t.me/DniproCityOfficial/18378">Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/313a325f5b1a1ef9b14b.jpg"/></p>
-<p>Через знеструмлення тягових підстанцій, які живлять контактну мережу електротранспорту, роботу всіх трамвайних та тролейбусних маршрутів призупинено.</p>
-<p>У зв’язку з аварійним відключенням живлення метрополітену рух поїздів призупинено. Станції працюють як укриття.</p>
-<p><strong>ℹ</strong> Інформує департамент транспорту та транспортної інфраструктури мерії Дніпра.</p>
-<p>Джерело: <a href="https://t.me/DniproCityOfficial/18378">Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</a></p>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/313a325f5b1a1ef9b14b.jpg"/></p>
-<p>Через знеструмлення тягових підстанцій, які живлять контактну мережу електротранспорту, роботу всіх трамвайних та тролейбусних маршрутів призупинено.</p>
-<p>У зв’язку з аварійним відключенням живлення метрополітену рух поїздів призупинено. Станції працюють як укриття.</p>
-<p><strong>ℹ</strong> Інформує департамент транспорту та транспортної інфраструктури мерії Дніпра.</p>
-<p>Джерело: <a href="https://t.me/DniproCityOfficial/18378">Telegram-канал «Дніпро. Офіційно» Дніпровської міської ради</a></p>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/313a325f5b1a1ef9b14b.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/313a325f5b1a1ef9b14b.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro-primary/img/313a325f5b1a1ef9b14b.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
