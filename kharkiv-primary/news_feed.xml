@@ -10,10 +10,44 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 13:18:49 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 13:25:27 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Харківщина: з-під завалів зруйнованого житлового будинку рятувальники деблокували тіла двох загиблих людей</title>
+<link>https://t.me/DSNS_Kharkiv/28363</link>
+<guid isPermaLink="true">https://t.me/DSNS_Kharkiv/28363</guid>
+<pubDate>Sat, 02 Jan 2027 13:21:53 +0000</pubDate>
+<dc:creator>Telegram-канал ГУ ДСНС у Харківській області</dc:creator>
+<source url="https://t.me/DSNS_Kharkiv/28363">Telegram-канал ГУ ДСНС у Харківській області</source>
+<category>Харківщина</category>
+<category>extraction:ok</category>
+<nf:update_of>https://t.me/izyum_official/52029</nf:update_of>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/466a7f670e3ae091255b.jpg"/></p>
+<p>Сьогодні вранці російські війська завдали ударів реактивними безпілотниками по житловому сектору міста Барвінкове Ізюмського району. Унаслідок атаки зазнали руйнувань багатоквартирний та приватний житлові будинки, виникли дві пожежі. Також пошкоджені розташовані поруч оселі.</p>
+<p>Під завалами зруйнованого будинку опинилися чоловік та жінка. Рятувальники ДСНС деблокували їхні тіла.</p>
+<p>Ліквідація наслідків ворожої атаки триває.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/888e71025ad55ccfa650.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/c5c170fea9c75af026c2.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b9f2645936cd484db176.jpg"/></p>
+<p>Джерело: <a href="https://t.me/DSNS_Kharkiv/28363">Telegram-канал ГУ ДСНС у Харківській області</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/466a7f670e3ae091255b.jpg"/></p>
+<p>Сьогодні вранці російські війська завдали ударів реактивними безпілотниками по житловому сектору міста Барвінкове Ізюмського району. Унаслідок атаки зазнали руйнувань багатоквартирний та приватний житлові будинки, виникли дві пожежі. Також пошкоджені розташовані поруч оселі.</p>
+<p>Під завалами зруйнованого будинку опинилися чоловік та жінка. Рятувальники ДСНС деблокували їхні тіла.</p>
+<p>Ліквідація наслідків ворожої атаки триває.</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/888e71025ad55ccfa650.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/c5c170fea9c75af026c2.jpg"/></p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b9f2645936cd484db176.jpg"/></p>
+<p>Джерело: <a href="https://t.me/DSNS_Kharkiv/28363">Telegram-канал ГУ ДСНС у Харківській області</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/466a7f670e3ae091255b.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/466a7f670e3ae091255b.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/466a7f670e3ae091255b.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/888e71025ad55ccfa650.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/c5c170fea9c75af026c2.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/b9f2645936cd484db176.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Оголошення про відключення водопостачання на 3 доби</title>
 <link>https://t.me/chuhuiv_rada/16408</link>
