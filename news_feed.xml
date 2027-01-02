@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 12:53:43 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 12:59:09 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1125,44 +1125,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Маскування не допомогло: на Харківщині дрони уразили російський міномет</title>
-<link>https://dumka.media/ukr/war/1798805029-maskuvannya-ne-dopomoglo-na-harkivshchini-droni-urazili-rosiyskiy-minomet</link>
-<guid isPermaLink="true">https://dumka.media/ukr/war/1798805029-maskuvannya-ne-dopomoglo-na-harkivshchini-droni-urazili-rosiyskiy-minomet</guid>
-<pubDate>Fri, 01 Jan 2027 12:03:47 +0000</pubDate>
-<dc:creator>DUMKA.MEDIA</dc:creator>
-<source url="https://dumka.media/ukr/war/1798805029-maskuvannya-ne-dopomoglo-na-harkivshchini-droni-urazili-rosiyskiy-minomet">DUMKA.MEDIA</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dumka.media/static/img/0/1/011_9_512x290.jpg"/></p>
-<div>
-<p>На Харківщині пілоти українських безпілотників виявили та уразили російський 120-мм міномет.</p>
-<p>Відео бойової роботи оприлюднив Telegram-канал "Харківський напрямок", передає "Думка".</p>
-<p>За даними військових, ціль виявили пілоти батальйону "Northern Eagle" 151-ї окремої механізованої бригади на Дворічанському напрямку.</p>
-<p>На оприлюднених кадрах видно, як українські оператори дронів завдають точних ударів по ворожому міномету. Попри спроби замаскувати техніку, російську ціль вдалося виявити та уразити.</p>
-<div data-oembed-url="https://t.me/kharkivnapriamok/5869">
-<div>
-<div><a href="https://t.me/kharkivnapriamok/5869">https://t.me/kharkivnapriamok/5869</a></div>
-</div>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dumka.media/static/img/0/1/011_9_512x290.jpg"/></p>
-<div>
-<p>На Харківщині пілоти українських безпілотників виявили та уразили російський 120-мм міномет.</p>
-<p>Відео бойової роботи оприлюднив Telegram-канал "Харківський напрямок", передає "Думка".</p>
-<p>За даними військових, ціль виявили пілоти батальйону "Northern Eagle" 151-ї окремої механізованої бригади на Дворічанському напрямку.</p>
-<p>На оприлюднених кадрах видно, як українські оператори дронів завдають точних ударів по ворожому міномету. Попри спроби замаскувати техніку, російську ціль вдалося виявити та уразити.</p>
-<div data-oembed-url="https://t.me/kharkivnapriamok/5869">
-<div>
-<div><a href="https://t.me/kharkivnapriamok/5869">https://t.me/kharkivnapriamok/5869</a></div>
-</div>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://dumka.media/static/img/0/1/011_9_512x290.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dumka.media/static/img/0/1/011_9_512x290.jpg"/>
-<media:content url="https://dumka.media/static/img/0/1/011_9_512x290.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
