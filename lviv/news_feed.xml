@@ -10,10 +10,48 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 10:19:19 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 10:26:14 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Львові п’яний водій Volkswagen збив дорожній знак і втік з місця ДТП</title>
+<link>https://portal.lviv.ua/news/2027/01/02/u-lvovi-p-ianyj-vodij-volkswagen-zbyv-dorozhnij-znak-i-vtik-z-mistsia-dtp</link>
+<guid isPermaLink="true">https://portal.lviv.ua/news/2027/01/02/u-lvovi-p-ianyj-vodij-volkswagen-zbyv-dorozhnij-znak-i-vtik-z-mistsia-dtp</guid>
+<pubDate>Sat, 02 Jan 2027 10:19:15 +0000</pubDate>
+<dc:creator>Львівський портал</dc:creator>
+<source url="https://portal.lviv.ua/news/2027/01/02/u-lvovi-p-ianyj-vodij-volkswagen-zbyv-dorozhnij-znak-i-vtik-z-mistsia-dtp">Львівський портал</source>
+<category>Львів</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/c1eaa9aa7647be8aa718.jpg"/></p><div>
+<p>У Львові водій Volkswagen Passat після наїзду на дорожній знак на вулиці Городоцькій залишив місце ДТП. Патрульні розшукали 37-річного керманича та виявили у нього 2,49 проміле алкоголю. Про це <a href="https://t.me/lvivpatrolpolice/16904">повідомили</a> у патрульній поліції Львівської області.</p>
+<p></p>
+<p>За інформацією патрульних, водій Volkswagen не впорався з керуванням і збив дорожній знак. Свідок ДТП вирушив слідом за автомобілем та повідомив правоохоронцям, куди той рухається. Інспектори оперативно розшукали та зупинили автомобіль.</p>
+<p>«Під час спілкування з 37-річним керманичем патрульні виявили у нього ознаки алкогольного сп’яніння. Він погодився пройти перевірку за допомогою приладу Драгер. Результат – 2,49 проміле», – йдеться в повідомленні.</p>
+<p>На чоловіка склали три адміністративні протоколи:</p>
+<ul>
+<li>за ч. 1 ст. 130 КУпАП – керування транспортним засобом у стані сп’яніння;</li>
+<li>за ст. 124 КУпАП – порушення ПДР, що призвело до ДТП;</li>
+<li>за ст. 122-2 КУпАП – залишення місця ДТП.</li>
+</ul>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/c1eaa9aa7647be8aa718.jpg"/></p><div>
+<p>У Львові водій Volkswagen Passat після наїзду на дорожній знак на вулиці Городоцькій залишив місце ДТП. Патрульні розшукали 37-річного керманича та виявили у нього 2,49 проміле алкоголю. Про це <a href="https://t.me/lvivpatrolpolice/16904">повідомили</a> у патрульній поліції Львівської області.</p>
+<p></p>
+<p>За інформацією патрульних, водій Volkswagen не впорався з керуванням і збив дорожній знак. Свідок ДТП вирушив слідом за автомобілем та повідомив правоохоронцям, куди той рухається. Інспектори оперативно розшукали та зупинили автомобіль.</p>
+<p>«Під час спілкування з 37-річним керманичем патрульні виявили у нього ознаки алкогольного сп’яніння. Він погодився пройти перевірку за допомогою приладу Драгер. Результат – 2,49 проміле», – йдеться в повідомленні.</p>
+<p>На чоловіка склали три адміністративні протоколи:</p>
+<ul>
+<li>за ч. 1 ст. 130 КУпАП – керування транспортним засобом у стані сп’яніння;</li>
+<li>за ст. 124 КУпАП – порушення ПДР, що призвело до ДТП;</li>
+<li>за ст. 122-2 КУпАП – залишення місця ДТП.</li>
+</ul>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/c1eaa9aa7647be8aa718.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/c1eaa9aa7647be8aa718.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/img/c1eaa9aa7647be8aa718.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Стрию відбувся новорічний автопробіг «Гірлянда на колесах»</title>
 <link>https://varta1.com.ua/news/u-stryiu-vidbuvsia-novorichnyy-avtoprobih-hirlianda-na-kolesakh_416354.html</link>
@@ -1418,40 +1456,6 @@
 <enclosure url="https://media.tvoemisto.tv/bc8f4780-45c5-4ce5-86b2-77d2652f07be-w828.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://media.tvoemisto.tv/bc8f4780-45c5-4ce5-86b2-77d2652f07be-w828.webp"/>
 <media:content url="https://media.tvoemisto.tv/bc8f4780-45c5-4ce5-86b2-77d2652f07be-w828.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>У Львівській ОВА заплатять 1,6 млн грн за підписку на програмне забезпечення</title>
-<link>https://leopolis.news/u-lvivskij-ova-zaplatyat-16-mln-grn-za-pidpysku-na-programne-zabezpechennya</link>
-<guid isPermaLink="true">https://leopolis.news/u-lvivskij-ova-zaplatyat-16-mln-grn-za-pidpysku-na-programne-zabezpechennya</guid>
-<pubDate>Fri, 01 Jan 2027 09:12:00 +0000</pubDate>
-<dc:creator>Leopolis.news</dc:creator>
-<source url="https://leopolis.news/u-lvivskij-ova-zaplatyat-16-mln-grn-za-pidpysku-na-programne-zabezpechennya">Leopolis.news</source>
-<category>Львівщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2027/01/photo-keyboard-e1798793075754.webp"/></p>
-<div>
-<h2><strong>Управління з питань цифрового розвитку Львівської обласної державної адміністрації оголосило тендер на закупівлю послуг із постачання програмного забезпечення. </strong></h2>
-<p><a href="https://tender.uub.com.ua/tender/UA-2026-12-29-007137-a/">Оголошення</a> про це з’явилося на майданчику публічних закупівель.</p>
-<p>Очікувана вартість закупівлі становить 1 616 403 грн. За ці кошти планують придбати річну підписку на VMware vSphere Foundation на 96 ядер, адже термін дії попередньої ліцензії добігає кінця. Підписку придбають для забезпечення стабільної роботи серверної інфраструктури, на якій розгорнута система електронного документообігу.</p>
-<p><em>VMware vSphere Foundation – це спеціалізоване програмне забезпечення, яке дозволяє ефективно розподіляти ресурси серверів, створюючи на їхній базі окремі віртуальні робочі середовища. Це дасть змогу системам працювати безперебійно навіть у випадку локальних збоїв. </em></p>
-<p>Відповідно до тендерної документації переможець тендеру повинен надати свої послуги протягом 10 робочих днів з моменту підписання договору.</p>
-<p>Остання зміна в тендерній документації відбулася 29.12.2026 року.</p>
-<p>Період подання пропозицій – до 14.01.2027 року.</p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2027/01/photo-keyboard-e1798793075754.webp"/></p>
-<div>
-<h2><strong>Управління з питань цифрового розвитку Львівської обласної державної адміністрації оголосило тендер на закупівлю послуг із постачання програмного забезпечення. </strong></h2>
-<p><a href="https://tender.uub.com.ua/tender/UA-2026-12-29-007137-a/">Оголошення</a> про це з’явилося на майданчику публічних закупівель.</p>
-<p>Очікувана вартість закупівлі становить 1 616 403 грн. За ці кошти планують придбати річну підписку на VMware vSphere Foundation на 96 ядер, адже термін дії попередньої ліцензії добігає кінця. Підписку придбають для забезпечення стабільної роботи серверної інфраструктури, на якій розгорнута система електронного документообігу.</p>
-<p><em>VMware vSphere Foundation – це спеціалізоване програмне забезпечення, яке дозволяє ефективно розподіляти ресурси серверів, створюючи на їхній базі окремі віртуальні робочі середовища. Це дасть змогу системам працювати безперебійно навіть у випадку локальних збоїв. </em></p>
-<p>Відповідно до тендерної документації переможець тендеру повинен надати свої послуги протягом 10 робочих днів з моменту підписання договору.</p>
-<p>Остання зміна в тендерній документації відбулася 29.12.2026 року.</p>
-<p>Період подання пропозицій – до 14.01.2027 року.</p>
-</div>]]></content:encoded>
-<enclosure url="https://leopolis.news/wp-content/uploads/2027/01/photo-keyboard-e1798793075754.webp" type="image/webp" length="0"/>
-<media:thumbnail url="https://leopolis.news/wp-content/uploads/2027/01/photo-keyboard-e1798793075754.webp"/>
-<media:content url="https://leopolis.news/wp-content/uploads/2027/01/photo-keyboard-e1798793075754.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
