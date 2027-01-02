@@ -10,7 +10,7 @@
 <link>https://www.048.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з одеських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:12:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:19:57 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1721,34 +1721,6 @@ Prozorro.Продажі.</p>
 <media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-01-01_19-51-48-11.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-01-01_19-51-37-3.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://odessa.online/wp-content/uploads/2026/12/photo_2026-01-01_19-51-37-5.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>На Одещині ввечері зафіксували землетрус</title>
-<link>https://bessarabiainform.com/2027/01/na-odeshhyni-vvecheri-zafiksuvaly-zemletrus</link>
-<guid isPermaLink="true">https://bessarabiainform.com/2027/01/na-odeshhyni-vvecheri-zafiksuvaly-zemletrus</guid>
-<pubDate>Thu, 31 Dec 2026 22:46:24 +0000</pubDate>
-<dc:creator>Бессарабия ИНФОРМ</dc:creator>
-<source url="https://bessarabiainform.com/2027/01/na-odeshhyni-vvecheri-zafiksuvaly-zemletrus">Бессарабия ИНФОРМ</source>
-<category>Одещина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2024/05/zemletrus.jpg"/></p>
-<div>
-<p><em><strong>На території Одеської області 31 грудня зареєстрували землетрус магнітудою 3,0 за шкалою Ріхтера. Епіцентр підземних поштовхів розташовувався в межах Вилківської територіальної громади Ізмаїльського району. Про це повідомили у Головному центрі спеціального контролю, передає “Бессарабія INFORM” .</strong></em></p>
-<p>За даними фахівців, підземні поштовхи зафіксували о 18:24:25. Осередок землетрусу знаходився на глибині 12 кілометрів. Його координати — 45,57° північної широти та 29,51° східної довготи.
-</p><p>За класифікацією фахівців, землетрус належить до невідчутних. Це означає, що мешканці навколишніх населених пунктів могли його не відчути.
-</p><p>Результати обробки даних передали центральним органам державної влади та міжнародним сейсмологічним центрам.
-</p></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://bessarabiainform.com/wp-content/uploads/2024/05/zemletrus.jpg"/></p>
-<div>
-<p><em><strong>На території Одеської області 31 грудня зареєстрували землетрус магнітудою 3,0 за шкалою Ріхтера. Епіцентр підземних поштовхів розташовувався в межах Вилківської територіальної громади Ізмаїльського району. Про це повідомили у Головному центрі спеціального контролю, передає “Бессарабія INFORM” .</strong></em></p>
-<p>За даними фахівців, підземні поштовхи зафіксували о 18:24:25. Осередок землетрусу знаходився на глибині 12 кілометрів. Його координати — 45,57° північної широти та 29,51° східної довготи.
-</p><p>За класифікацією фахівців, землетрус належить до невідчутних. Це означає, що мешканці навколишніх населених пунктів могли його не відчути.
-</p><p>Результати обробки даних передали центральним органам державної влади та міжнародним сейсмологічним центрам.
-</p></div>]]></content:encoded>
-<enclosure url="https://bessarabiainform.com/wp-content/uploads/2024/05/zemletrus.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://bessarabiainform.com/wp-content/uploads/2024/05/zemletrus.jpg"/>
-<media:content url="https://bessarabiainform.com/wp-content/uploads/2024/05/zemletrus.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
