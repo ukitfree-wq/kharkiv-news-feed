@@ -10,10 +10,40 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 08:28:47 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:33:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>9 пʼяних водіїв та майже півтисячі викликів: патрульні Кривого Рогу розповіли, як пройшла новорічна ніч</title>
+<link>https://kr.informator.ua/2027/01/02/9-p-yanyh-vodiyiv-ta-majzhe-pivtysyachi-vyklykiv-patrulni-kryvogo-rogu-rozpovily-yak-projshla-novorichna-nich</link>
+<guid isPermaLink="true">https://kr.informator.ua/2027/01/02/9-p-yanyh-vodiyiv-ta-majzhe-pivtysyachi-vyklykiv-patrulni-kryvogo-rogu-rozpovily-yak-projshla-novorichna-nich</guid>
+<pubDate>Sat, 02 Jan 2027 08:00:52 +0000</pubDate>
+<dc:creator>Інформатор Кривий Ріг</dc:creator>
+<source url="https://kr.informator.ua/2027/01/02/9-p-yanyh-vodiyiv-ta-majzhe-pivtysyachi-vyklykiv-patrulni-kryvogo-rogu-rozpovily-yak-projshla-novorichna-nich">Інформатор Кривий Ріг</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2027/01/IMG_0141.jpeg"/></p>
+<div>
+<p><strong>Під час новорічних свят патрульні Кривого Рогу продовжували чергувати на вулицях міста та реагувати на звернення мешканців. За період із 31 грудня до ранку 1 січня правоохоронці отримали 439 викликів. Також на дорозі зупинили нетрезвих водіїв.</strong></p>
+<p>Про це повідомляє Інформатор із посиланням на патрульну поліцію Кривого Рогу.</p>
+<p>Також інспектори винесли 130 постанов за порушення правил дорожнього руху. Ще дев’ятьох водіїв виявили з ознаками сп’яніння. На них склали відповідні адміністративні матеріали.</p>
+<p>У патрульній поліції зазначили, що продовжують працювати в посиленому режимі та стежити за безпекою на дорогах і вулицях міста.</p>
+<p><strong>Олена Шевченко</strong></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://kr.informator.ua/wp-content/uploads/2027/01/IMG_0141.jpeg"/></p>
+<div>
+<p><strong>Під час новорічних свят патрульні Кривого Рогу продовжували чергувати на вулицях міста та реагувати на звернення мешканців. За період із 31 грудня до ранку 1 січня правоохоронці отримали 439 викликів. Також на дорозі зупинили нетрезвих водіїв.</strong></p>
+<p>Про це повідомляє Інформатор із посиланням на патрульну поліцію Кривого Рогу.</p>
+<p>Також інспектори винесли 130 постанов за порушення правил дорожнього руху. Ще дев’ятьох водіїв виявили з ознаками сп’яніння. На них склали відповідні адміністративні матеріали.</p>
+<p>У патрульній поліції зазначили, що продовжують працювати в посиленому режимі та стежити за безпекою на дорогах і вулицях міста.</p>
+<p><strong>Олена Шевченко</strong></p>
+</div>]]></content:encoded>
+<enclosure url="https://kr.informator.ua/wp-content/uploads/2027/01/IMG_0141.jpeg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://kr.informator.ua/wp-content/uploads/2027/01/IMG_0141.jpeg"/>
+<media:content url="https://kr.informator.ua/wp-content/uploads/2027/01/IMG_0141.jpeg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>На Дніпропетровщині за добу сталося три пожежі: де горіло</title>
 <link>https://dnepr.info/uk/news/na-dnipropetrovshchini-za-dobu-stalosya-tri-pozhezhi-de-gorilo</link>
