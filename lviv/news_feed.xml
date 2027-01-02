@@ -10,10 +10,40 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео зі львівських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:23:50 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:27:57 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/lviv/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Львівщині за добу вогнеборці врятували під час пожеж три будівлі та автомобіль</title>
+<link>https://leopolis.news/na-lvivshhyni-za-dobu-vogneborczi-vryatuvaly-pid-chas-pozhezh-try-budivli-ta-avtomobil</link>
+<guid isPermaLink="true">https://leopolis.news/na-lvivshhyni-za-dobu-vogneborczi-vryatuvaly-pid-chas-pozhezh-try-budivli-ta-avtomobil</guid>
+<pubDate>Sat, 02 Jan 2027 09:25:00 +0000</pubDate>
+<dc:creator>Leopolis.news</dc:creator>
+<source url="https://leopolis.news/na-lvivshhyni-za-dobu-vogneborczi-vryatuvaly-pid-chas-pozhezh-try-budivli-ta-avtomobil">Leopolis.news</source>
+<category>Львівщина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2027/01/990344580_2160507501259540_7241608365324629021_n.jpg"/></p>
+<div>
+<h2>Упродовж минулої доби на Львівщині рятувальники ліквідували чотири пожежі.</h2>
+<p>Про це <a href="https://www.facebook.com/LVIVDSNS/posts/pfbid02dhrdWLr7vNDSZo1nz3bJv4VsfZyWRSfqfVDmR9e8nYsrfwUAJ9w3VvofoTotFqUCl">повідомили</a> в ДСНС Львівської області.</p>
+<p>Завдяки оперативним діям вогнеборців вдалося запобігти знищенню вогнем трьох будівель та одного автомобіля.</p>
+<p>Рятувальники закликають мешканців дотримуватися правил пожежної безпеки: стежити за справністю електромереж та опалювальних приладів, не залишати відкритий вогонь без нагляду.</p>
+<p>У разі виникнення пожежі необхідно телефонувати за номером 101.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://leopolis.news/wp-content/uploads/2027/01/990344580_2160507501259540_7241608365324629021_n.jpg"/></p>
+<div>
+<h2>Упродовж минулої доби на Львівщині рятувальники ліквідували чотири пожежі.</h2>
+<p>Про це <a href="https://www.facebook.com/LVIVDSNS/posts/pfbid02dhrdWLr7vNDSZo1nz3bJv4VsfZyWRSfqfVDmR9e8nYsrfwUAJ9w3VvofoTotFqUCl">повідомили</a> в ДСНС Львівської області.</p>
+<p>Завдяки оперативним діям вогнеборців вдалося запобігти знищенню вогнем трьох будівель та одного автомобіля.</p>
+<p>Рятувальники закликають мешканців дотримуватися правил пожежної безпеки: стежити за справністю електромереж та опалювальних приладів, не залишати відкритий вогонь без нагляду.</p>
+<p>У разі виникнення пожежі необхідно телефонувати за номером 101.</p>
+</div>]]></content:encoded>
+<enclosure url="https://leopolis.news/wp-content/uploads/2027/01/990344580_2160507501259540_7241608365324629021_n.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://leopolis.news/wp-content/uploads/2027/01/990344580_2160507501259540_7241608365324629021_n.jpg"/>
+<media:content url="https://leopolis.news/wp-content/uploads/2027/01/990344580_2160507501259540_7241608365324629021_n.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Львові розширили один із паркмайданчиків неподалік Стрийського парку</title>
 <link>https://tvoemisto.tv/uk/news/15982-u-lvovi-rozshyryly-odyn-iz-parkmaydanchykiv-nepodalik-stryyskoho-parku</link>
@@ -1391,44 +1421,6 @@
 <enclosure url="https://media.tvoemisto.tv/4fef822e-97e3-420f-92b8-6cc3460eab72-w640.webp" type="image/webp" length="0"/>
 <media:thumbnail url="https://media.tvoemisto.tv/4fef822e-97e3-420f-92b8-6cc3460eab72-w640.webp"/>
 <media:content url="https://media.tvoemisto.tv/4fef822e-97e3-420f-92b8-6cc3460eab72-w640.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>У Львові на вулиці Повітряній автомобіль збив 69-річну жінку</title>
-<link>https://varta1.com.ua/news/u-lvovi-na-vulytsi-povitrianiy-avtomobil-zbyv-69-richnu-zinku-politsiia-rozsliduye-dtp_416326.html</link>
-<guid isPermaLink="true">https://varta1.com.ua/news/u-lvovi-na-vulytsi-povitrianiy-avtomobil-zbyv-69-richnu-zinku-politsiia-rozsliduye-dtp_416326.html</guid>
-<pubDate>Fri, 01 Jan 2027 09:01:00 +0000</pubDate>
-<dc:creator>Варта 1</dc:creator>
-<source url="https://varta1.com.ua/news/u-lvovi-na-vulytsi-povitrianiy-avtomobil-zbyv-69-richnu-zinku-politsiia-rozsliduye-dtp_416326.html">Варта 1</source>
-<category>Львівщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/d8/40/d840a83f019247b5983f0c68f1af04f8dnwxkgvc6a8qmco_image.jpg"/></p>
-<div>
-<p><span>Увечері 31 грудня, близько 17:30, у Львові сталася аварія за участю пішохода.</span></p><p><span>Про інцидент </span><a href="https://lv.npu.gov.ua/news/u-lvovi-vnaslidok-naizdu-avtomobilia-travmovana-zhinka-politseiski-vstanovliuiut-obstavyny1111"><span>повідомили</span></a><span> в поліції Львівської області 1 січня о 09:50.</span></p><p><span>За попередніми даними правоохоронців, 41-річний місцевий житель за кермом Fiat Nuovo Doblo скоїв наїзд на 69-річну львів’янку. Постраждала зазнала травм, її доставили до лікарні.</span></p><p><span>Слідчі відділу розслідування злочинів у сфері транспорту розпочали кримінальне провадження за ч. 2 ст. 286 Кримінального кодексу України (порушення правил безпеки дорожнього руху або експлуатації транспорту особами, які керують транспортними засобами). Стаття передбачає від трьох до восьми років ув’язнення, а також можливе позбавлення права керувати авто на строк до трьох років.</span></p><p><span>Наразі поліцейські з’ясовують усі деталі та причини ДТП.</span></p><figure>
-<img alt="Фото: Поліція Львівської області" src="https://varta1.com.ua/uploads/media/images/image/b0/ed/b0ed57bd63c142e8bee541678dc12dd5up2zpik8kqa5e94_image.jpg"/>
-<figcaption>Фото: Поліція Львівської області</figcaption>
-</figure>
-<figure>
-<img alt="Фото: Поліція Львівської області" src="https://varta1.com.ua/uploads/media/images/image/83/c2/83c20a2d904542d080eec908d38b0972vtaplw0yyxxzrzb_image.jpg"/>
-<figcaption>Фото: Поліція Львівської області</figcaption>
-</figure>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://varta1.com.ua/uploads/media/images/image/d8/40/d840a83f019247b5983f0c68f1af04f8dnwxkgvc6a8qmco_image.jpg"/></p>
-<div>
-<p><span>Увечері 31 грудня, близько 17:30, у Львові сталася аварія за участю пішохода.</span></p><p><span>Про інцидент </span><a href="https://lv.npu.gov.ua/news/u-lvovi-vnaslidok-naizdu-avtomobilia-travmovana-zhinka-politseiski-vstanovliuiut-obstavyny1111"><span>повідомили</span></a><span> в поліції Львівської області 1 січня о 09:50.</span></p><p><span>За попередніми даними правоохоронців, 41-річний місцевий житель за кермом Fiat Nuovo Doblo скоїв наїзд на 69-річну львів’янку. Постраждала зазнала травм, її доставили до лікарні.</span></p><p><span>Слідчі відділу розслідування злочинів у сфері транспорту розпочали кримінальне провадження за ч. 2 ст. 286 Кримінального кодексу України (порушення правил безпеки дорожнього руху або експлуатації транспорту особами, які керують транспортними засобами). Стаття передбачає від трьох до восьми років ув’язнення, а також можливе позбавлення права керувати авто на строк до трьох років.</span></p><p><span>Наразі поліцейські з’ясовують усі деталі та причини ДТП.</span></p><figure>
-<img alt="Фото: Поліція Львівської області" src="https://varta1.com.ua/uploads/media/images/image/b0/ed/b0ed57bd63c142e8bee541678dc12dd5up2zpik8kqa5e94_image.jpg"/>
-<figcaption>Фото: Поліція Львівської області</figcaption>
-</figure>
-<figure>
-<img alt="Фото: Поліція Львівської області" src="https://varta1.com.ua/uploads/media/images/image/83/c2/83c20a2d904542d080eec908d38b0972vtaplw0yyxxzrzb_image.jpg"/>
-<figcaption>Фото: Поліція Львівської області</figcaption>
-</figure>
-</div>]]></content:encoded>
-<enclosure url="https://varta1.com.ua/uploads/media/images/image/d8/40/d840a83f019247b5983f0c68f1af04f8dnwxkgvc6a8qmco_image.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://varta1.com.ua/uploads/media/images/image/d8/40/d840a83f019247b5983f0c68f1af04f8dnwxkgvc6a8qmco_image.jpg"/>
-<media:content url="https://varta1.com.ua/uploads/media/images/image/d8/40/d840a83f019247b5983f0c68f1af04f8dnwxkgvc6a8qmco_image.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://varta1.com.ua/uploads/media/images/image/b0/ed/b0ed57bd63c142e8bee541678dc12dd5up2zpik8kqa5e94_image.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://varta1.com.ua/uploads/media/images/image/83/c2/83c20a2d904542d080eec908d38b0972vtaplw0yyxxzrzb_image.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
