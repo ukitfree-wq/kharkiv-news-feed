@@ -10,10 +10,39 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 08:02:13 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:08:18 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Туристичний довідник Ізмаїльського району</title>
+<link>https://t.me/IzmailRDA/1973</link>
+<guid isPermaLink="true">https://t.me/IzmailRDA/1973</guid>
+<pubDate>Sat, 02 Jan 2027 08:02:49 +0000</pubDate>
+<dc:creator>Telegram-канал Ізмаїльської районної державної адміністрації</dc:creator>
+<source url="https://t.me/IzmailRDA/1973">Telegram-канал Ізмаїльської районної державної адміністрації</source>
+<category>Одещина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e1b6e2fabaf162b41552.jpg"/></p>
+<p>Ізмаїльська райдержадміністрація спільно з громадами Ізмаїльського району розробила електронний туристичний довідник.</p>
+<p>Це – каталог туристичної інфраструктури Ізмаїльщини, в якому зібрані туристичні та культурні локації, об'єкти гастрономічного туризму, заклади розміщення та інша необхідна для подорожі інформація.</p>
+<p>Більшість об'єктів має активні посилання, за якими можна ознайомитись із додатковою інформацією та переглянути фото- і відеоматеріали.</p>
+<p>Переглянути довідник можна на офіційному сайті Ізмаїльської РДА, обравши зручний формат: izmail-rda.od.gov.ua/turyzm</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/c7ad3ae7480f9a9934c3.jpg"/></p>
+<p>Джерело: <a href="https://t.me/IzmailRDA/1973">Telegram-канал Ізмаїльської районної державної адміністрації</a></p>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e1b6e2fabaf162b41552.jpg"/></p>
+<p>Ізмаїльська райдержадміністрація спільно з громадами Ізмаїльського району розробила електронний туристичний довідник.</p>
+<p>Це – каталог туристичної інфраструктури Ізмаїльщини, в якому зібрані туристичні та культурні локації, об'єкти гастрономічного туризму, заклади розміщення та інша необхідна для подорожі інформація.</p>
+<p>Більшість об'єктів має активні посилання, за якими можна ознайомитись із додатковою інформацією та переглянути фото- і відеоматеріали.</p>
+<p>Переглянути довідник можна на офіційному сайті Ізмаїльської РДА, обравши зручний формат: izmail-rda.od.gov.ua/turyzm</p>
+<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/c7ad3ae7480f9a9934c3.jpg"/></p>
+<p>Джерело: <a href="https://t.me/IzmailRDA/1973">Telegram-канал Ізмаїльської районної державної адміністрації</a></p>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e1b6e2fabaf162b41552.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e1b6e2fabaf162b41552.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/e1b6e2fabaf162b41552.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/img/c7ad3ae7480f9a9934c3.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Боулінг як терапія: в Одесі ветерани взяли участь у дружній грі</title>
 <link>https://od.npu.gov.ua/news/boulinh-iak-terapiia-v-odesi-veterany-vzialy-uchast-u-druzhnii-hri</link>
