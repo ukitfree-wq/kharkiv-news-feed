@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 10:15:24 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 10:22:46 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -50,6 +50,43 @@
 <media:thumbnail url="https://dumka.media/static/img/_/i/_il2_545_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/_/i/_il2_545_512x290.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://dumka.media/static/ckef/img/2027/01/.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>На Харківщині російська армія вбила двох людей</title>
+<link>https://2day.kh.ua/ua/kharkow/dvoye-lyudey-zahynuly-cherez-obstrily-kharkivshchyny</link>
+<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/dvoye-lyudey-zahynuly-cherez-obstrily-kharkivshchyny</guid>
+<pubDate>Sat, 02 Jan 2027 09:56:15 +0000</pubDate>
+<dc:creator>Харків Тудей</dc:creator>
+<source url="https://2day.kh.ua/ua/kharkow/dvoye-lyudey-zahynuly-cherez-obstrily-kharkivshchyny">Харків Тудей</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:update_of>https://t.me/DSNS_Kharkiv/28354</nf:update_of>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89a4efffa3b227315fc7.jpg"/></p>
+<div>
+<div> <div>
+<div><p><strong>Двоє жителів громади на Харківщині стали жертвами російської армії. </strong></p>
+<p>Про загибель місцевих мешканців <a href="https://www.facebook.com/izyumrda/posts/pfbid02wAfrCecunJECTCmQT2k9SJFSBUCL9fhLGw4a1cBsCNPomW9QbHQY4bo4344AkpoLl">повідомили</a> в Ізюмській РВА: "У місті Барвінкове Барвінківської міської територіальної громади в результаті атаки із застосуванням БпЛА пошкоджено приватне домоволодіння. На превеликий жаль, загинуло двоє людей". </p>
+<p>Також унаслідок повторного ворожого обстрілу БпЛА у місті пошкоджено багатоквартирний будинок. Попередньо, минулося без постраждалих.</p>
+<p>У селі Африканівка Барвінківської міської територіальної громади внаслідок влучання БпЛА пошкоджено приватне домоволодіння. На щастя, без постраждалих.</p>
+<p>Як писав KHARKIV Today, <a href="https://2day.kh.ua/ua/kharkow/okupanty-tsilyly-po-budynkakh-mahazynakh-ta-teplytsyakh">теплиці, ферма та будинки стали цілями для росіян на Харківщині</a>. Ізюмський та Чугуївський райони зазнали обстрілів.</p></div>
+</div>
+</div>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89a4efffa3b227315fc7.jpg"/></p>
+<div>
+<div> <div>
+<div><p><strong>Двоє жителів громади на Харківщині стали жертвами російської армії. </strong></p>
+<p>Про загибель місцевих мешканців <a href="https://www.facebook.com/izyumrda/posts/pfbid02wAfrCecunJECTCmQT2k9SJFSBUCL9fhLGw4a1cBsCNPomW9QbHQY4bo4344AkpoLl">повідомили</a> в Ізюмській РВА: "У місті Барвінкове Барвінківської міської територіальної громади в результаті атаки із застосуванням БпЛА пошкоджено приватне домоволодіння. На превеликий жаль, загинуло двоє людей". </p>
+<p>Також унаслідок повторного ворожого обстрілу БпЛА у місті пошкоджено багатоквартирний будинок. Попередньо, минулося без постраждалих.</p>
+<p>У селі Африканівка Барвінківської міської територіальної громади внаслідок влучання БпЛА пошкоджено приватне домоволодіння. На щастя, без постраждалих.</p>
+<p>Як писав KHARKIV Today, <a href="https://2day.kh.ua/ua/kharkow/okupanty-tsilyly-po-budynkakh-mahazynakh-ta-teplytsyakh">теплиці, ферма та будинки стали цілями для росіян на Харківщині</a>. Ізюмський та Чугуївський райони зазнали обстрілів.</p></div>
+</div>
+</div>
+</div>]]></content:encoded>
+<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89a4efffa3b227315fc7.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89a4efffa3b227315fc7.jpg"/>
+<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/89a4efffa3b227315fc7.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>В Ізюмському районі росіяни розбили пекарню та стоматологічний кабінет</title>
@@ -1109,82 +1146,6 @@
 <enclosure url="https://atn.ua/assets/uploads/2027/01/photo_2027-01-01_13-29-27.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://atn.ua/assets/uploads/2027/01/photo_2027-01-01_13-29-27.jpg"/>
 <media:content url="https://atn.ua/assets/uploads/2027/01/photo_2027-01-01_13-29-27.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Свято в укритті: у Харкові влаштували Новий рік для 100 дітей із Шевченкового (фото)</title>
-<link>https://slk.kh.ua/oblast-online/sevcenkove/svato-v-ukritti-u-harkovi-vlastuvali-novij-rik-dla-100-ditej-iz-sevcenkovogo.html</link>
-<guid isPermaLink="true">https://slk.kh.ua/oblast-online/sevcenkove/svato-v-ukritti-u-harkovi-vlastuvali-novij-rik-dla-100-ditej-iz-sevcenkovogo.html</guid>
-<pubDate>Fri, 01 Jan 2027 11:20:00 +0000</pubDate>
-<dc:creator>Слобідський край</dc:creator>
-<source url="https://slk.kh.ua/oblast-online/sevcenkove/svato-v-ukritti-u-harkovi-vlastuvali-novij-rik-dla-100-ditej-iz-sevcenkovogo.html">Слобідський край</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/23/53/497291bb3d9abb567705dbbb5ec8e2dc_w694h0.jpg"/></p><div>
-<div>
- Тренер ФК «Альфа» Володимир Колій організував новорічне свято для 100 дітей із Шевченківської громади/ Фото: Володимир Колій
-<div><p><em>Сотня юних жителів Шевченківської громади віком від 5 до 17 років, які через війну вимушено залишили домівки, зібралися у Харкові на великому новорічному святкуванні. Ініціатором та організатором заходу став тренер дитячої футбольної команди «Альфа» із селища Шевченкове Володимир Колій.</em></p></div>
-<p>Про це кореспондентці видання «Слобідський край» розповів сам Володимир Колій.<br/>За словами Володимира Колія, він мріяв подарувати дітям справжню казку та об’єднати на святі не лише вихованців своєї футбольної секції, а й інших юних земляків. Запрошення на захід поширив через соцмережі, і за лічені хвилини вдалося сформувати список зі ста учасників.<br/>Особлива увага була приділена безпеці, тому для проведення свята обрали простору підвальну залу у водно-спортивному комплексі міста. Розважальна програма тривала три з половиною години. Разом із друзями та спонсорами, серед яких міжнародні партнери та благодійники (зокрема організація «Єдність — сила»), тренер організував для малечі насичене дозвілля:  конкурси, танці та активні ігри з аніматорами; видовищне шоу мильних бульбашок; святковий солодкий стіл.</p>
-<p>Без подарунків не залишився ніхто. Кожен зі ста дітей отримав великі набори солодощів та іграшки, зокрема радіокеровані машинки й дитячу роботизовану техніку. Крім того, тридцятьом юним футболістам команди «Альфа» вручили нову спортивну форму.</p>
-<p>Серед гостей свята був і 13-річний капітан «Альфи» Данііл Баранов. Хлопець займається футболом уже п’ять років — починав ще в рідному Шевченковому. Нині його родина мешкає у Змієві, але Данііл не полишає улюблену справу і двічі на тиждень їздить громадським транспортом на тренування до Харкова.</p>
-<p><em>«Синові сподобалося абсолютно все: і подарунки — дуже багато цукерок, іграшки, нова форма, — і чудова робота аніматорів. Володимир подбав і про солодкий стіл, тож діти не були ні голодними, ні обділеними увагою. Для нашого тренера діти на першому місці, він піклується про них як про рідних. Такі зустрічі дуже потрібні малечі, щоб хоч трохи відволіктися від війни», — поділилася враженнями мама капітана команди Олександра Баранова.</em></p>
-<p>Раніше ми писали <a href="https://www.slk.kh.ua/oblast-online/borova/525-naboriv-solodosiv-ta-podarunki-zi-slovenii-ak-privitali-ditej-borivsini.html">про 525 наборів солодощів та подарунки зі Словенії для дітей Борівщини.</a></p>
-</div>
-<div>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/21/84/24863736cbae5bb3d688d6381f7db6ca_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/50/73/5d7caf18e0500b4f9c5683a5b36c0129_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/52/77/afd2f9b9831dcd48d3c3c964e0da411c_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/46/68/0f203fc33f924373ee1e53cc590dcba4_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/55/73/b34e87a16f6948bda3b02265a7996ced_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/42/16/5f732cf45b9ce4a7f609c4260a539a97_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/18/84/1b4e39a54cbaf6a6410d76eecfabc118_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/66/41/59b51e8a324b3d9c322cfcda30102e94_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/23/60/ebb6cca8f978327542aa131f9b7720ad_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/50/79/d897d309ea342696aeb122c62b62f0f9_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/44/34/d412a9257f13c2c3efc44172247c9318_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/64/91/5ac7e45b9dc2e0cf3e1fb2251cd8d532_w1920h0.webp"/>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://www.slk.kh.ua/storage_cache/23/53/497291bb3d9abb567705dbbb5ec8e2dc_w694h0.jpg"/></p><div>
-<div>
- Тренер ФК «Альфа» Володимир Колій організував новорічне свято для 100 дітей із Шевченківської громади/ Фото: Володимир Колій
-<div><p><em>Сотня юних жителів Шевченківської громади віком від 5 до 17 років, які через війну вимушено залишили домівки, зібралися у Харкові на великому новорічному святкуванні. Ініціатором та організатором заходу став тренер дитячої футбольної команди «Альфа» із селища Шевченкове Володимир Колій.</em></p></div>
-<p>Про це кореспондентці видання «Слобідський край» розповів сам Володимир Колій.<br/>За словами Володимира Колія, він мріяв подарувати дітям справжню казку та об’єднати на святі не лише вихованців своєї футбольної секції, а й інших юних земляків. Запрошення на захід поширив через соцмережі, і за лічені хвилини вдалося сформувати список зі ста учасників.<br/>Особлива увага була приділена безпеці, тому для проведення свята обрали простору підвальну залу у водно-спортивному комплексі міста. Розважальна програма тривала три з половиною години. Разом із друзями та спонсорами, серед яких міжнародні партнери та благодійники (зокрема організація «Єдність — сила»), тренер організував для малечі насичене дозвілля:  конкурси, танці та активні ігри з аніматорами; видовищне шоу мильних бульбашок; святковий солодкий стіл.</p>
-<p>Без подарунків не залишився ніхто. Кожен зі ста дітей отримав великі набори солодощів та іграшки, зокрема радіокеровані машинки й дитячу роботизовану техніку. Крім того, тридцятьом юним футболістам команди «Альфа» вручили нову спортивну форму.</p>
-<p>Серед гостей свята був і 13-річний капітан «Альфи» Данііл Баранов. Хлопець займається футболом уже п’ять років — починав ще в рідному Шевченковому. Нині його родина мешкає у Змієві, але Данііл не полишає улюблену справу і двічі на тиждень їздить громадським транспортом на тренування до Харкова.</p>
-<p><em>«Синові сподобалося абсолютно все: і подарунки — дуже багато цукерок, іграшки, нова форма, — і чудова робота аніматорів. Володимир подбав і про солодкий стіл, тож діти не були ні голодними, ні обділеними увагою. Для нашого тренера діти на першому місці, він піклується про них як про рідних. Такі зустрічі дуже потрібні малечі, щоб хоч трохи відволіктися від війни», — поділилася враженнями мама капітана команди Олександра Баранова.</em></p>
-<p>Раніше ми писали <a href="https://www.slk.kh.ua/oblast-online/borova/525-naboriv-solodosiv-ta-podarunki-zi-slovenii-ak-privitali-ditej-borivsini.html">про 525 наборів солодощів та подарунки зі Словенії для дітей Борівщини.</a></p>
-</div>
-<div>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/21/84/24863736cbae5bb3d688d6381f7db6ca_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/50/73/5d7caf18e0500b4f9c5683a5b36c0129_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/52/77/afd2f9b9831dcd48d3c3c964e0da411c_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/46/68/0f203fc33f924373ee1e53cc590dcba4_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/55/73/b34e87a16f6948bda3b02265a7996ced_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/42/16/5f732cf45b9ce4a7f609c4260a539a97_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/18/84/1b4e39a54cbaf6a6410d76eecfabc118_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/66/41/59b51e8a324b3d9c322cfcda30102e94_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/23/60/ebb6cca8f978327542aa131f9b7720ad_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/50/79/d897d309ea342696aeb122c62b62f0f9_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/44/34/d412a9257f13c2c3efc44172247c9318_w1920h0.webp"/>
-<img alt="" src="https://www.slk.kh.ua/storage_cache/64/91/5ac7e45b9dc2e0cf3e1fb2251cd8d532_w1920h0.webp"/>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://www.slk.kh.ua/storage_cache/23/53/497291bb3d9abb567705dbbb5ec8e2dc_w694h0.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://www.slk.kh.ua/storage_cache/23/53/497291bb3d9abb567705dbbb5ec8e2dc_w694h0.jpg"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/23/53/497291bb3d9abb567705dbbb5ec8e2dc_w694h0.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/21/84/24863736cbae5bb3d688d6381f7db6ca_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/50/73/5d7caf18e0500b4f9c5683a5b36c0129_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/52/77/afd2f9b9831dcd48d3c3c964e0da411c_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/46/68/0f203fc33f924373ee1e53cc590dcba4_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/55/73/b34e87a16f6948bda3b02265a7996ced_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/42/16/5f732cf45b9ce4a7f609c4260a539a97_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/18/84/1b4e39a54cbaf6a6410d76eecfabc118_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/66/41/59b51e8a324b3d9c322cfcda30102e94_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/23/60/ebb6cca8f978327542aa131f9b7720ad_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/50/79/d897d309ea342696aeb122c62b62f0f9_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/44/34/d412a9257f13c2c3efc44172247c9318_w1920h0.webp" medium="image" type="image/webp"/>
-<media:content url="https://www.slk.kh.ua/storage_cache/64/91/5ac7e45b9dc2e0cf3e1fb2251cd8d532_w1920h0.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
