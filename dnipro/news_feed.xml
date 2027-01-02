@@ -10,10 +10,44 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 08:04:46 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:11:58 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>На Дніпропетровщині за добу сталося три пожежі: де горіло</title>
+<link>https://dnepr.info/uk/news/na-dnipropetrovshchini-za-dobu-stalosya-tri-pozhezhi-de-gorilo</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/na-dnipropetrovshchini-za-dobu-stalosya-tri-pozhezhi-de-gorilo</guid>
+<pubDate>Sat, 02 Jan 2027 07:48:01 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/na-dnipropetrovshchini-za-dobu-stalosya-tri-pozhezhi-de-gorilo">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2027/01/02/c91abdcf-b731-46c0-8ad0-e4ead653665d.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-dnipropetrovshchini-za-dobu-stalosya-tri-pozhezhi-de-gorilo">
+
+<p>За минулу добу надзвичайники п'ять разів залучалися до допомоги людям. Більшість викликів стосувалася пожеж - вогонь спалахував у житловому секторі, нежитловій будівлі, а також на відкритій території.</p>
+<h2><strong>Де довелося гасити вогонь</strong></h2>
+<p>Із п'яти виїздів три були пов'язані з пожежами. Рятувальникам довелося ліквідовувати займання в житловому та нежитловому секторах. Ще одна пожежа виникла на відкритій території - там горіли суха трава й очерет.</p>
+<p>Вогонь загрожував не лише будівлям, а й природній рослинності, яка може швидко займатися та сприяти поширенню полум'я.</p>
+<h2><strong>На що ще викликали надзвичайників</strong></h2>
+<p>Ще два виїзди не були пов'язані з пожежами. В одному випадку рятувальники допомагали населенню, в іншому - долучилися до роботи інших служб.</p>
+<p>Надзвичайники нагадують: не можна підпалювати суху траву й очерет або залишати багаття без нагляду. Навіть невелике займання може швидко перерости у масштабну пожежу. Якщо помітили вогонь, телефонуйте за номером 101.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2027/01/02/c91abdcf-b731-46c0-8ad0-e4ead653665d.jpg"/></p><div data-io-article-url="https://dnepr.info/uk/news/na-dnipropetrovshchini-za-dobu-stalosya-tri-pozhezhi-de-gorilo">
+
+<p>За минулу добу надзвичайники п'ять разів залучалися до допомоги людям. Більшість викликів стосувалася пожеж - вогонь спалахував у житловому секторі, нежитловій будівлі, а також на відкритій території.</p>
+<h2><strong>Де довелося гасити вогонь</strong></h2>
+<p>Із п'яти виїздів три були пов'язані з пожежами. Рятувальникам довелося ліквідовувати займання в житловому та нежитловому секторах. Ще одна пожежа виникла на відкритій території - там горіли суха трава й очерет.</p>
+<p>Вогонь загрожував не лише будівлям, а й природній рослинності, яка може швидко займатися та сприяти поширенню полум'я.</p>
+<h2><strong>На що ще викликали надзвичайників</strong></h2>
+<p>Ще два виїзди не були пов'язані з пожежами. В одному випадку рятувальники допомагали населенню, в іншому - долучилися до роботи інших служб.</p>
+<p>Надзвичайники нагадують: не можна підпалювати суху траву й очерет або залишати багаття без нагляду. Навіть невелике займання може швидко перерости у масштабну пожежу. Якщо помітили вогонь, телефонуйте за номером 101.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2027/01/02/c91abdcf-b731-46c0-8ad0-e4ead653665d.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2027/01/02/c91abdcf-b731-46c0-8ad0-e4ead653665d.jpg"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2027/01/02/c91abdcf-b731-46c0-8ad0-e4ead653665d.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>У Дніпрі змінили рух п&apos;яти маршрутів транспорту: що відомо</title>
 <link>https://dnepr.info/uk/news/u-dnipri-zminili-ruh-p-yati-marshrutiv-transportu-shcho-vidomo</link>
@@ -2074,37 +2108,6 @@
 <enclosure url="https://krivbass.city/uploads/news/1200x675/crv4yg0al2tjcqms1wpsryxvweqpp0v1.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://krivbass.city/uploads/news/1200x675/crv4yg0al2tjcqms1wpsryxvweqpp0v1.jpg"/>
 <media:content url="https://krivbass.city/uploads/news/1200x675/crv4yg0al2tjcqms1wpsryxvweqpp0v1.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>П’ятирічний криворіжець підкорив Говерлу та встановив рекорд України</title>
-<link>https://nashemisto.dp.ua/2027/01/01/p-iatyrichnyi-kryvorizhets-pidkoryv-hoverlu-ta-vstanovyv-rekord-ukrainy</link>
-<guid isPermaLink="true">https://nashemisto.dp.ua/2027/01/01/p-iatyrichnyi-kryvorizhets-pidkoryv-hoverlu-ta-vstanovyv-rekord-ukrainy</guid>
-<pubDate>Fri, 01 Jan 2027 14:00:00 +0000</pubDate>
-<dc:creator>Наше Місто</dc:creator>
-<source url="https://nashemisto.dp.ua/2027/01/01/p-iatyrichnyi-kryvorizhets-pidkoryv-hoverlu-ta-vstanovyv-rekord-ukrainy">Наше Місто</source>
-<category>Дніпро</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0b133a41916375adae7e.jpg"/></p><div>
-
-<p>Юний спортсмен із Кривого Рогу Макар Борискевич самостійно піднявся на Говерлу, найвищу вершину України. У 5 років і 7 місяців він став наймолодшою дитиною, яка здійснила таке сходження без сторонньої допомоги. Про національний рекорд повідомили в команді, де займається хлопчик, пише «Наше місто» з посиланням на <a href="https://one.kr.ua/news/67060">«Перший міський»</a>.</p>
-<p>Наставники наголошують, що це досягнення вкотре показує важливість дитячого спорту. Заняття не лише розвивають силу й витривалість, а й привчають до дисципліни, додають упевненості в собі та вчать долати труднощі.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/224c55359735e32a0456.jpg"/></figure>
-<p>У команді привітали Макара та його батьків із перемогою й висловили сподівання, що підкорення Говерли стане тільки початком великого спортивного шляху хлопчика.</p>
-<p>Нагадаємо: <a href="https://nashemisto.dp.ua/2026/10/15/prokynulys-zirkamy-istorii-uchasnykiv-teleshou-z-dnipra/">Прокинулись зірками: історії учасників телешоу з Дніпра.</a></p>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0b133a41916375adae7e.jpg"/></p><div>
-
-<p>Юний спортсмен із Кривого Рогу Макар Борискевич самостійно піднявся на Говерлу, найвищу вершину України. У 5 років і 7 місяців він став наймолодшою дитиною, яка здійснила таке сходження без сторонньої допомоги. Про національний рекорд повідомили в команді, де займається хлопчик, пише «Наше місто» з посиланням на <a href="https://one.kr.ua/news/67060">«Перший міський»</a>.</p>
-<p>Наставники наголошують, що це досягнення вкотре показує важливість дитячого спорту. Заняття не лише розвивають силу й витривалість, а й привчають до дисципліни, додають упевненості в собі та вчать долати труднощі.</p>
-<figure><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/224c55359735e32a0456.jpg"/></figure>
-<p>У команді привітали Макара та його батьків із перемогою й висловили сподівання, що підкорення Говерли стане тільки початком великого спортивного шляху хлопчика.</p>
-<p>Нагадаємо: <a href="https://nashemisto.dp.ua/2026/10/15/prokynulys-zirkamy-istorii-uchasnykiv-teleshou-z-dnipra/">Прокинулись зірками: історії учасників телешоу з Дніпра.</a></p>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0b133a41916375adae7e.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0b133a41916375adae7e.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/0b133a41916375adae7e.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/224c55359735e32a0456.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
