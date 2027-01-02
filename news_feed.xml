@@ -10,10 +10,44 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 06:07:43 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 06:12:48 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Ранкова атака БпЛА на Харків 2 січня пошкодила приватний будинок у Київському районі</title>
+<link>https://sq.com.ua/ukr/novini/02.01.2027/rankova-ataka-bpla-na-xarkiv-2-sicnya-poskodila-privatnii-budinok-u-kiyivskomu-raioni</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/novini/02.01.2027/rankova-ataka-bpla-na-xarkiv-2-sicnya-poskodila-privatnii-budinok-u-kiyivskomu-raioni</guid>
+<pubDate>Sat, 02 Jan 2027 06:02:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/novini/02.01.2027/rankova-ataka-bpla-na-xarkiv-2-sicnya-poskodila-privatnii-budinok-u-kiyivskomu-raioni">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/02/20260702131808-6b637689.jpg"/></p>
+<div><p><strong>Уранці 2 січня російські війська атакували безпілотниками Новобаварський та Київський райони Харкова — у Київському районі пошкоджено приватний будинок, попередньо минулося без постраждалих.</strong></p>
+<h2>Що відомо про удари</h2>
+<ul>
+<li><strong>Новобаварський район (07:49–07:53)</strong>: за інформацією міського голови Ігоря Терехова, ворог завдав удару реактивним БпЛА; начальник ХОВА Олег Синєгубов уточнив, що інформація про постраждалих не надходила, наслідки влучання з’ясовуються;</li>
+<li><strong>Київський район (08:00)</strong>: ворожий дрон атакував приватний будинок — пошкоджено паркан і вибито вікна, на дану хвилину постраждалих немає.</li>
+</ul>
+<h2>Що далі</h2>
+<p>Екстрені служби уточнюють масштаби пошкоджень та наслідки ранкових ударів в обох районах міста.</p>
+<p><strong>Джерело</strong>: <a href="https://t.me/ihor_terekhov">Ігор Терехов</a>, <a href="https://t.me/synegubov">ХОВА / Олег Синєгубов</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/07/02/20260702131808-6b637689.jpg"/></p>
+<div><p><strong>Уранці 2 січня російські війська атакували безпілотниками Новобаварський та Київський райони Харкова — у Київському районі пошкоджено приватний будинок, попередньо минулося без постраждалих.</strong></p>
+<h2>Що відомо про удари</h2>
+<ul>
+<li><strong>Новобаварський район (07:49–07:53)</strong>: за інформацією міського голови Ігоря Терехова, ворог завдав удару реактивним БпЛА; начальник ХОВА Олег Синєгубов уточнив, що інформація про постраждалих не надходила, наслідки влучання з’ясовуються;</li>
+<li><strong>Київський район (08:00)</strong>: ворожий дрон атакував приватний будинок — пошкоджено паркан і вибито вікна, на дану хвилину постраждалих немає.</li>
+</ul>
+<h2>Що далі</h2>
+<p>Екстрені служби уточнюють масштаби пошкоджень та наслідки ранкових ударів в обох районах міста.</p>
+<p><strong>Джерело</strong>: <a href="https://t.me/ihor_terekhov">Ігор Терехов</a>, <a href="https://t.me/synegubov">ХОВА / Олег Синєгубов</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/07/02/20260702131808-6b637689.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/07/02/20260702131808-6b637689.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/07/02/20260702131808-6b637689.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Харківські медики врятували жінку, в якої зупинилося серце</title>
 <link>https://objectiv.tv/uk/objectively/2027/01/02/harkivski-mediki-vryatuvali-zhinku-v-yakoyi-zupinilosya-sertse</link>
@@ -1247,42 +1281,6 @@
 <enclosure url="https://dumka.media/static/img/_/1/_1__509_512x290_1_512x290_1_512x290_1_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/_/1/_1__509_512x290_1_512x290_1_512x290_1_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/_/1/_1__509_512x290_1_512x290_1_512x290_1_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Сили оборони звільнили два села на Харківщині</title>
-<link>https://2day.kh.ua/ua/kharkow/syly-oborony-zvilnyly-dva-sela-na-kharkivshchyni</link>
-<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/syly-oborony-zvilnyly-dva-sela-na-kharkivshchyni</guid>
-<pubDate>Fri, 01 Jan 2027 09:15:00 +0000</pubDate>
-<dc:creator>Харків Тудей</dc:creator>
-<source url="https://2day.kh.ua/ua/kharkow/syly-oborony-zvilnyly-dva-sela-na-kharkivshchyni">Харків Тудей</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a243af770f48e6114e7c.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>Сили оборони звільнили два села на прикордонні Харківської області.</strong></p>
-<p>Про це повідомляють аналітики проєкту <a href="https://t.me/DeepStateUA/24356">DeepState</a>, які оновили мапу бойових дій напередодні Нового року. </p>
-<p>Під контролем ЗСУ знову — села Водяне та Аниськине. Вони знаходяться між кордоном з Росією та Великим Бурлуком. </p>
-<p>Також українські підрозділи провели зачистку територій поблизу Вільхуватки та Купиного. Інформація про присутність російських військ поблизу Устинівки та Шев’яківки ще потребує уточнення.</p>
-<p>1 січня ворог не дотримується святкового перемир'я на фронті. За даними генштабу ЗСУ, росіяни протягом доби двічі намагалися атакувати українські позиції. Окупанти пішли в наступ на півночі області в районі села Караїчне. На Куп'янському напрямку бойових дій не було. </p></div>
-</div>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a243af770f48e6114e7c.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>Сили оборони звільнили два села на прикордонні Харківської області.</strong></p>
-<p>Про це повідомляють аналітики проєкту <a href="https://t.me/DeepStateUA/24356">DeepState</a>, які оновили мапу бойових дій напередодні Нового року. </p>
-<p>Під контролем ЗСУ знову — села Водяне та Аниськине. Вони знаходяться між кордоном з Росією та Великим Бурлуком. </p>
-<p>Також українські підрозділи провели зачистку територій поблизу Вільхуватки та Купиного. Інформація про присутність російських військ поблизу Устинівки та Шев’яківки ще потребує уточнення.</p>
-<p>1 січня ворог не дотримується святкового перемир'я на фронті. За даними генштабу ЗСУ, росіяни протягом доби двічі намагалися атакувати українські позиції. Окупанти пішли в наступ на півночі області в районі села Караїчне. На Куп'янському напрямку бойових дій не було. </p></div>
-</div>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a243af770f48e6114e7c.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a243af770f48e6114e7c.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/a243af770f48e6114e7c.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
