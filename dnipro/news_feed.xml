@@ -10,10 +10,40 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:18:14 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:25:24 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Самарівському районі після зіткнення з деревом водія затисло в понівеченому авто</title>
+<link>https://sobitie.com.ua/novini/u-samarivskomu-rajoni-pislya-zitknennya-z-derevom-vodiya-zatyslo-v-ponivechenomu-avto-449857</link>
+<guid isPermaLink="true">https://sobitie.com.ua/novini/u-samarivskomu-rajoni-pislya-zitknennya-z-derevom-vodiya-zatyslo-v-ponivechenomu-avto-449857</guid>
+<pubDate>Sat, 02 Jan 2027 09:23:43 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/novini/u-samarivskomu-rajoni-pislya-zitknennya-z-derevom-vodiya-zatyslo-v-ponivechenomu-avto-449857">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp1.jpg"/></p>
+<div>
+<p>Дорожньо-транспортна пригода сталася ввечері 1 січня у селищі Дмухайлівка Чернеччинської громади. Легковий автомобіль «ВАЗ» з’їхав у кювет і врізався в дерево. Внаслідок удару водія затисло в понівеченому салоні. На місце події викликали рятувальників.</p>
+<p>Як <a href="https://dp.dsns.gov.ua/news/nadzvicaini-podiyi/samarivskii-raion-riatuvalniki-vivilnili-vodiia-z-poskodzenogo-vnaslidok-dtp-avtomobilia">повідомили</a> у ДСНС, надзвичайники деблокували травмованого чоловіка 1975 року народження та передали його працівникам екстреної медичної допомоги. Крім того, рятувальники витягли пошкоджений легковик із кювету на узбіччя.</p>
+<p>До ліквідації наслідків ДТП залучали 4 рятувальників та 1 одиницю спецтехніки Головного управління ДСНС у Дніпропетровській області.</p>
+<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp2.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp3.jpg"/></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp1.jpg"/></p>
+<div>
+<p>Дорожньо-транспортна пригода сталася ввечері 1 січня у селищі Дмухайлівка Чернеччинської громади. Легковий автомобіль «ВАЗ» з’їхав у кювет і врізався в дерево. Внаслідок удару водія затисло в понівеченому салоні. На місце події викликали рятувальників.</p>
+<p>Як <a href="https://dp.dsns.gov.ua/news/nadzvicaini-podiyi/samarivskii-raion-riatuvalniki-vivilnili-vodiia-z-poskodzenogo-vnaslidok-dtp-avtomobilia">повідомили</a> у ДСНС, надзвичайники деблокували травмованого чоловіка 1975 року народження та передали його працівникам екстреної медичної допомоги. Крім того, рятувальники витягли пошкоджений легковик із кювету на узбіччя.</p>
+<p>До ліквідації наслідків ДТП залучали 4 рятувальників та 1 одиницю спецтехніки Головного управління ДСНС у Дніпропетровській області.</p>
+<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp2.jpg"/> <img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp3.jpg"/></p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp1.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp1.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp1.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp2.jpg" medium="image" type="image/jpeg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp3.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Комуналка за грудень у Кам’янському: скільки заплатимо за світло, воду, газ і тепло</title>
 <link>https://kamenskoe.city/news/view/komunalka-za-gruden-u-kamyanskomu-skilki-zaplatimo-za-svitlo-vodu-gaz-i-teplo</link>
@@ -1882,84 +1912,6 @@
 <media:thumbnail url="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg"/>
 <media:content url="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://kamenskoe.city/uploads/news/redactor/eha12slsivfuizyq.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Спортивні заходи у Кам’янському 4–10 січня: афіша та розклад</title>
-<link>https://sobitie.com.ua/sport/sportyvni-zahody-u-kamyanskomu-afisha-na-4-10-sichnya-449822</link>
-<guid isPermaLink="true">https://sobitie.com.ua/sport/sportyvni-zahody-u-kamyanskomu-afisha-na-4-10-sichnya-449822</guid>
-<pubDate>Fri, 01 Jan 2027 15:30:23 +0000</pubDate>
-<dc:creator>Sobitie</dc:creator>
-<source url="https://sobitie.com.ua/sport/sportyvni-zahody-u-kamyanskomu-afisha-na-4-10-sichnya-449822">Sobitie</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/6a9d13e3-a574-476f-b99e-d216d6d1c2b7.png"/></p>
-<div>
-<p>Наступного тижня в Кам’янському відбудуться спортивні заходи для дітей, молоді та людей старшого віку. У програмі — тренування, тенісні змагання та новорічний шаховий турнір. Також заплановані регулярні заняття для людей з інвалідністю, ветеранів, учасників бойових дій та постраждалих внаслідок війни.</p>
-<p><strong>4 січня, понеділок</strong></p>
-<ul>
-<li>13:00 — спортивний захід «Активна Я». Місце проведення: «Простір Вільна», проспект Свободи, 36.</li>
-</ul>
-<p><strong>5 січня, вівторок</strong></p>
-<ul>
-<li>10:00 — спортивний захід «Активне довголіття». Місце проведення: міський парк культури та відпочинку, вулиця Моршинська, 35.</li>
-</ul>
-<p><strong>7 січня, четвер</strong></p>
-<ul>
-<li>13:00 — спортивний захід «Життя в ритмі». Місце проведення: «Простір Вільна», проспект Свободи, 36.</li>
-</ul>
-<p><strong>8 січня, п’ятниця</strong></p>
-<ul>
-<li>10:00 — новорічний шаховий турнір «Снігова королева». Місце проведення: Центр позашкільної роботи та дитячої творчості, майдан Калнишевського, 1А.</li>
-</ul>
-<p><strong>9 січня, субота</strong></p>
-<ul>
-<li>11:00 — дитячі змагання з тенісу «Тенісна зима — час чудес». Місце проведення: палац тенісу СК «Прометей», лівий тенісний корт, проспект Відродження, 109.</li>
-</ul>
-<p><strong>Регулярні тренування для людей з інвалідністю, ветеранів, учасників бойових дій та постраждалих внаслідок війни</strong></p>
-<p>Окрім запланованих заходів, протягом тижня проходитимуть регулярні спортивні заняття:</p>
-<ul>
-<li><strong>Стрільба з лука:</strong> понеділок–п’ятниця, 09:00–16:00. ДЮСШ №1, вулиця Українських Сколів, 7.</li>
-<li><strong>Пауерліфтинг та армрестлінг:</strong> понеділок–четвер, 15:00–19:00; субота, 11:00–16:00. СК «Прометей», проспект Відродження, 109.</li>
-<li><strong>Шахи та шашки:</strong> понеділок–четвер, 17:00–19:00; субота–неділя, 11:00–15:00. Центр «Незламні», проспект Шевченка, 55.</li>
-<li><strong>Настільний теніс:</strong> понеділок–п’ятниця, 14:00–18:00. Кам’янський професійний ліцей, вулиця В. Попруги, 151.</li>
-</ul>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/6a9d13e3-a574-476f-b99e-d216d6d1c2b7.png"/></p>
-<div>
-<p>Наступного тижня в Кам’янському відбудуться спортивні заходи для дітей, молоді та людей старшого віку. У програмі — тренування, тенісні змагання та новорічний шаховий турнір. Також заплановані регулярні заняття для людей з інвалідністю, ветеранів, учасників бойових дій та постраждалих внаслідок війни.</p>
-<p><strong>4 січня, понеділок</strong></p>
-<ul>
-<li>13:00 — спортивний захід «Активна Я». Місце проведення: «Простір Вільна», проспект Свободи, 36.</li>
-</ul>
-<p><strong>5 січня, вівторок</strong></p>
-<ul>
-<li>10:00 — спортивний захід «Активне довголіття». Місце проведення: міський парк культури та відпочинку, вулиця Моршинська, 35.</li>
-</ul>
-<p><strong>7 січня, четвер</strong></p>
-<ul>
-<li>13:00 — спортивний захід «Життя в ритмі». Місце проведення: «Простір Вільна», проспект Свободи, 36.</li>
-</ul>
-<p><strong>8 січня, п’ятниця</strong></p>
-<ul>
-<li>10:00 — новорічний шаховий турнір «Снігова королева». Місце проведення: Центр позашкільної роботи та дитячої творчості, майдан Калнишевського, 1А.</li>
-</ul>
-<p><strong>9 січня, субота</strong></p>
-<ul>
-<li>11:00 — дитячі змагання з тенісу «Тенісна зима — час чудес». Місце проведення: палац тенісу СК «Прометей», лівий тенісний корт, проспект Відродження, 109.</li>
-</ul>
-<p><strong>Регулярні тренування для людей з інвалідністю, ветеранів, учасників бойових дій та постраждалих внаслідок війни</strong></p>
-<p>Окрім запланованих заходів, протягом тижня проходитимуть регулярні спортивні заняття:</p>
-<ul>
-<li><strong>Стрільба з лука:</strong> понеділок–п’ятниця, 09:00–16:00. ДЮСШ №1, вулиця Українських Сколів, 7.</li>
-<li><strong>Пауерліфтинг та армрестлінг:</strong> понеділок–четвер, 15:00–19:00; субота, 11:00–16:00. СК «Прометей», проспект Відродження, 109.</li>
-<li><strong>Шахи та шашки:</strong> понеділок–четвер, 17:00–19:00; субота–неділя, 11:00–15:00. Центр «Незламні», проспект Шевченка, 55.</li>
-<li><strong>Настільний теніс:</strong> понеділок–п’ятниця, 14:00–18:00. Кам’янський професійний ліцей, вулиця В. Попруги, 151.</li>
-</ul>
-</div>]]></content:encoded>
-<enclosure url="https://sobitie.com.ua/wp-content/uploads/2027/01/6a9d13e3-a574-476f-b99e-d216d6d1c2b7.png" type="image/png" length="0"/>
-<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2027/01/6a9d13e3-a574-476f-b99e-d216d6d1c2b7.png"/>
-<media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/6a9d13e3-a574-476f-b99e-d216d6d1c2b7.png" medium="image" type="image/png"/>
 </item>
 </channel>
 </rss>
