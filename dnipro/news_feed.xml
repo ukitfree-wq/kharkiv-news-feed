@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:25:24 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:30:54 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -43,6 +43,64 @@
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp1.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp2.jpg" medium="image" type="image/jpeg"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/dtp3.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>Ситуація зі світлом у Дніпрі 2 січня 2027 року: які відключення запланували</title>
+<link>https://dnepr.info/uk/news/situaciya-zi-svitlom-u-dnipri-2-sichnya-2027-roku-yaki-vidklyuchennya-zaplanuvali</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/situaciya-zi-svitlom-u-dnipri-2-sichnya-2027-roku-yaki-vidklyuchennya-zaplanuvali</guid>
+<pubDate>Sat, 02 Jan 2027 09:16:15 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/situaciya-zi-svitlom-u-dnipri-2-sichnya-2027-roku-yaki-vidklyuchennya-zaplanuvali">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>high</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp"/></p><div data-io-article-url="https://dnepr.info/uk/news/situaciya-zi-svitlom-u-dnipri-2-sichnya-2027-roku-yaki-vidklyuchennya-zaplanuvali">
+
+<p>У суботу, 2 січня, жителям Дніпра та області знову доведеться підлаштовуватися під графіки відключень. За командою «Укренерго» діють стабілізаційні обмеження електроенергії. ДТЕК повідомляє про відключення за індивідуальними графіками, а ЦЕК уже опублікувала години для кожної черги.</p>
+<h2><strong>Коли вимикатимуть світло за графіками ЦЕК</strong></h2>
+<p>У споживачів ЦЕК відключення розподілили протягом усієї доби. Деяким чергам доведеться побути без електрики вранці, іншим - удень або ввечері.</p>
+<p>Розклад на 2 січня:</p>
+<ul>
+<li><strong>1</strong> - з 06:30 до 10:00;</li>
+<li><strong>2, 2.1 та 2.2</strong> - з 17:00 до 20:30;</li>
+<li><strong>1 та 4.1</strong> - з 20:30 до 24:00;</li>
+<li><strong>2</strong> - з 00:00 до 03:00 та з 20:30 до 22:00;</li>
+<li><strong>2</strong> - з 10:00 до 13:30;</li>
+<li><strong>1 та 6.1</strong> - з 15:00 до 17:00;</li>
+<li><strong>2</strong> - з 03:00 до 06:30;</li>
+<li><strong>2</strong> - з 13:30 до 17:00.</li>
+</ul>
+<p>У компанії попереджають: це не остаточний розклад на весь день. За командою диспетчерського центру «Укренерго» години відключень можуть змінити.</p>
+<h2><strong>Як дізнатися, коли не буде світла за адресою ДТЕК</strong></h2>
+<p>У ДТЕК також діють стабілізаційні відключення. Щоб дізнатися, коли саме вимикатимуть електроенергію у вашому будинку, потрібно перевірити адресу на сайті компанії.</p>
+<p>Зробити це можна за <a href="https://www.dtek-dnem.com.ua/ua/shutdowns?utm_source=chatgpt.com">посиланням на графіки ДТЕК</a>.</p>
+<p>Радимо час від часу перевіряти оновлення: протягом дня ситуація може змінитися, а разом із нею - і графіки.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp"/></p><div data-io-article-url="https://dnepr.info/uk/news/situaciya-zi-svitlom-u-dnipri-2-sichnya-2027-roku-yaki-vidklyuchennya-zaplanuvali">
+
+<p>У суботу, 2 січня, жителям Дніпра та області знову доведеться підлаштовуватися під графіки відключень. За командою «Укренерго» діють стабілізаційні обмеження електроенергії. ДТЕК повідомляє про відключення за індивідуальними графіками, а ЦЕК уже опублікувала години для кожної черги.</p>
+<h2><strong>Коли вимикатимуть світло за графіками ЦЕК</strong></h2>
+<p>У споживачів ЦЕК відключення розподілили протягом усієї доби. Деяким чергам доведеться побути без електрики вранці, іншим - удень або ввечері.</p>
+<p>Розклад на 2 січня:</p>
+<ul>
+<li><strong>1</strong> - з 06:30 до 10:00;</li>
+<li><strong>2, 2.1 та 2.2</strong> - з 17:00 до 20:30;</li>
+<li><strong>1 та 4.1</strong> - з 20:30 до 24:00;</li>
+<li><strong>2</strong> - з 00:00 до 03:00 та з 20:30 до 22:00;</li>
+<li><strong>2</strong> - з 10:00 до 13:30;</li>
+<li><strong>1 та 6.1</strong> - з 15:00 до 17:00;</li>
+<li><strong>2</strong> - з 03:00 до 06:30;</li>
+<li><strong>2</strong> - з 13:30 до 17:00.</li>
+</ul>
+<p>У компанії попереджають: це не остаточний розклад на весь день. За командою диспетчерського центру «Укренерго» години відключень можуть змінити.</p>
+<h2><strong>Як дізнатися, коли не буде світла за адресою ДТЕК</strong></h2>
+<p>У ДТЕК також діють стабілізаційні відключення. Щоб дізнатися, коли саме вимикатимуть електроенергію у вашому будинку, потрібно перевірити адресу на сайті компанії.</p>
+<p>Зробити це можна за <a href="https://www.dtek-dnem.com.ua/ua/shutdowns?utm_source=chatgpt.com">посиланням на графіки ДТЕК</a>.</p>
+<p>Радимо час від часу перевіряти оновлення: протягом дня ситуація може змінитися, а разом із нею - і графіки.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp" type="image/webp" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2026/12/26/a6a7267e-1c45-4b9c-baee-ba221749d020.webp" medium="image" type="image/webp"/>
 </item>
 <item>
 <title>Комуналка за грудень у Кам’янському: скільки заплатимо за світло, воду, газ і тепло</title>
@@ -1871,47 +1929,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a0ace49e197bc41776d6.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a0ace49e197bc41776d6.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a0ace49e197bc41776d6.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У Кам’янському 40 психологів шкіл і дитсадків стали хібукі-терапевтами</title>
-<link>https://kamenskoe.city/news/view/u-kamyanskomu-40-psihologiv-shkil-i-ditsadkiv-stali-hibukiterapevtami</link>
-<guid isPermaLink="true">https://kamenskoe.city/news/view/u-kamyanskomu-40-psihologiv-shkil-i-ditsadkiv-stali-hibukiterapevtami</guid>
-<pubDate>Fri, 01 Jan 2027 15:36:00 +0000</pubDate>
-<dc:creator>KAMENSKOE.CITY</dc:creator>
-<source url="https://kamenskoe.city/news/view/u-kamyanskomu-40-psihologiv-shkil-i-ditsadkiv-stali-hibukiterapevtami">KAMENSKOE.CITY</source>
-<category>Дніпропетровщина</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg"/></p>
-<div>
-<p>У Кам’янському 40 психологів шкіл і дитячих садочків отримали сертифікати <a href="https://kamenskoe.city/search?tag=Хібукі">хібукі</a>-терапевтів. Після навчання фахівці зможуть використовувати методику психологічної підтримки дітей із плюшевою собакою Хібукі під час занять у закладах освіти міста.</p>
-<p>Напередодні Нового року відбулася зустріч учасників проєкту «Хібукі Терапія». Під час заходу психологам вручили сертифікати, які підтверджують проходження навчання та отримання відповідної кваліфікації.</p>
-<p>Фахівці пройшли онлайн-курс за методикою його авторки – ізраїльської освітньої психологині Дафни Шарон-Максимов. Під час навчання вони ознайомилися з принципами хібукі-терапії, опанували практичні інструменти та отримали плюшевих собак Хібукі, яких використовуватимуть у роботі з дітьми.</p>
-<h2>Як працює методика Хібукі</h2>
-<p>Хібукі – це м’яка іграшка у вигляді собаки, яку діти можуть обіймати, брати із собою та використовувати під час розмов із психологом. Через взаємодію з іграшкою дитині може бути легше говорити про свої переживання, страхи й тривоги.</p>
-<p>Під час зустрічі учасники проєкту ділилися прикладами роботи з дітьми. За їхніми словами, Хібукі допомагає налагодити контакт, створити відчуття безпеки та поступово залучити дитину до розмови про те, що її турбує.</p>
-<p>Методику використовують як один з інструментів психологічної підтримки. Вона може застосовуватися не лише в роботі з дітьми, а й під час підтримки інших людей, які переживають складні життєві обставини.</p><p><img alt="методика Хібукі - іграшка проти стресу" src="https://kamenskoe.city/uploads/news/redactor/eha12slsivfuizyq.jpg"/><br/></p>
-<h3>Де застосовуватимуть хібукі-терапію</h3>
-<p>У 2027 році психологи, які пройшли навчання, продовжать використовувати отримані знання та інструменти в школах і дитячих садочках Кам’янського. Це дасть змогу залучити методику до повсякденної роботи фахівців, які підтримують дітей у закладах освіти.</p>
-<p>Кураторка проєкту Валерія Шинкарова подякувала учасникам за відкритість, професійність і готовність упроваджувати нові підходи у своїй роботі.</p>
-<p>Проєкт «Хібукі Терапія» реалізували за фінансової підтримки Групи <a href="https://kamenskoe.city/search?tag=Метінвест">Метінвест</a> та громадської організації «Запоріжжя. Платформа спільних дій».</p><div><div><div>Головні новини Кам’янського та зміни графіків у Telegram</div><div>Оперативні повідомлення без спаму на каналі @mistonews</div></div></div></div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg"/></p>
-<div>
-<p>У Кам’янському 40 психологів шкіл і дитячих садочків отримали сертифікати <a href="https://kamenskoe.city/search?tag=Хібукі">хібукі</a>-терапевтів. Після навчання фахівці зможуть використовувати методику психологічної підтримки дітей із плюшевою собакою Хібукі під час занять у закладах освіти міста.</p>
-<p>Напередодні Нового року відбулася зустріч учасників проєкту «Хібукі Терапія». Під час заходу психологам вручили сертифікати, які підтверджують проходження навчання та отримання відповідної кваліфікації.</p>
-<p>Фахівці пройшли онлайн-курс за методикою його авторки – ізраїльської освітньої психологині Дафни Шарон-Максимов. Під час навчання вони ознайомилися з принципами хібукі-терапії, опанували практичні інструменти та отримали плюшевих собак Хібукі, яких використовуватимуть у роботі з дітьми.</p>
-<h2>Як працює методика Хібукі</h2>
-<p>Хібукі – це м’яка іграшка у вигляді собаки, яку діти можуть обіймати, брати із собою та використовувати під час розмов із психологом. Через взаємодію з іграшкою дитині може бути легше говорити про свої переживання, страхи й тривоги.</p>
-<p>Під час зустрічі учасники проєкту ділилися прикладами роботи з дітьми. За їхніми словами, Хібукі допомагає налагодити контакт, створити відчуття безпеки та поступово залучити дитину до розмови про те, що її турбує.</p>
-<p>Методику використовують як один з інструментів психологічної підтримки. Вона може застосовуватися не лише в роботі з дітьми, а й під час підтримки інших людей, які переживають складні життєві обставини.</p><p><img alt="методика Хібукі - іграшка проти стресу" src="https://kamenskoe.city/uploads/news/redactor/eha12slsivfuizyq.jpg"/><br/></p>
-<h3>Де застосовуватимуть хібукі-терапію</h3>
-<p>У 2027 році психологи, які пройшли навчання, продовжать використовувати отримані знання та інструменти в школах і дитячих садочках Кам’янського. Це дасть змогу залучити методику до повсякденної роботи фахівців, які підтримують дітей у закладах освіти.</p>
-<p>Кураторка проєкту Валерія Шинкарова подякувала учасникам за відкритість, професійність і готовність упроваджувати нові підходи у своїй роботі.</p>
-<p>Проєкт «Хібукі Терапія» реалізували за фінансової підтримки Групи <a href="https://kamenskoe.city/search?tag=Метінвест">Метінвест</a> та громадської організації «Запоріжжя. Платформа спільних дій».</p><div><div><div>Головні новини Кам’янського та зміни графіків у Telegram</div><div>Оперативні повідомлення без спаму на каналі @mistonews</div></div></div></div>]]></content:encoded>
-<enclosure url="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg"/>
-<media:content url="https://kamenskoe.city/uploads/news/1200x675/znxltycanfqs0s671llcsgksp5v0jfsn.jpg" medium="image" type="image/jpeg"/>
-<media:content url="https://kamenskoe.city/uploads/news/redactor/eha12slsivfuizyq.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
