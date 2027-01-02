@@ -10,10 +10,32 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Одеси та Одещини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:09:15 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:16:07 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/odesa-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Поліцейські Одещини нагадали дітям правила безпеки, а дорослим – про заборону продавати їм алгоколь та тутюн</title>
+<link>https://od.npu.gov.ua/news/politseiski-odeshchyny-nahadaly-ditiam-pravyla-bezpeky-a-doroslym-pro-zaboronu-prodavaty-im-alhokol-ta-tutiun</link>
+<guid isPermaLink="true">https://od.npu.gov.ua/news/politseiski-odeshchyny-nahadaly-ditiam-pravyla-bezpeky-a-doroslym-pro-zaboronu-prodavaty-im-alhokol-ta-tutiun</guid>
+<pubDate>Sat, 02 Jan 2027 09:00:00 +0000</pubDate>
+<dc:creator>Сайт ГУНП в Одеській області</dc:creator>
+<source url="https://od.npu.gov.ua/news/politseiski-odeshchyny-nahadaly-ditiam-pravyla-bezpeky-a-doroslym-pro-zaboronu-prodavaty-im-alhokol-ta-tutiun">Сайт ГУНП в Одеській області</source>
+<category>Одещина</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/uploads/public/6b3/640/acb/6b3640acbfe61478875740.jpg"/></p>
+<div>
+<p><strong>Інспектори сектору служби освітньої безпеки провели профілактичні заходи на вулицях та в торговельних закладах. Спрямовані вони на захист дітей і недопущення правопорушень щодо них.</strong></p><p>Дітям, які нині на канікулах і мають багато вільного часу на розваги, правоохоронці насамперед пояснювали, як безпечно поводитися на вулиці: перетинати дорогу у встановлених для цього місцях, кріпити на одяг світловідбивачі у темну пору доби, щоб бути помітними водіям, правильно користуватися самокатами, велосипедами (перед перетином проїзної частини зійти та перетнути дорогу пішки, ведучи транспорт поруч). </p><p>Також інспектори роздавали флікери дітям і, користуючись нагодою, вітали їх із зимовими святами.</p><p>Ще одним напрямом роботи була профілактика продажу алкогольних напоїв та тютюнових виробів неповнолітнім. Поліцейські відвідали торговельні заклади і нагадали продавцям про відповідальність за реалізацію підакцизних товарів покупцям, які не досягли 18-ти років.</p><p>Поліцейські закликають всіх бути свідомими і не наражати на небезпеку дітей.</p><p><strong>Ізмаїльський районний відділ поліції Одещини</strong></p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://npu.gov.ua/static-objects/npu/uploads/public/6b3/640/acb/6b3640acbfe61478875740.jpg"/></p>
+<div>
+<p><strong>Інспектори сектору служби освітньої безпеки провели профілактичні заходи на вулицях та в торговельних закладах. Спрямовані вони на захист дітей і недопущення правопорушень щодо них.</strong></p><p>Дітям, які нині на канікулах і мають багато вільного часу на розваги, правоохоронці насамперед пояснювали, як безпечно поводитися на вулиці: перетинати дорогу у встановлених для цього місцях, кріпити на одяг світловідбивачі у темну пору доби, щоб бути помітними водіям, правильно користуватися самокатами, велосипедами (перед перетином проїзної частини зійти та перетнути дорогу пішки, ведучи транспорт поруч). </p><p>Також інспектори роздавали флікери дітям і, користуючись нагодою, вітали їх із зимовими святами.</p><p>Ще одним напрямом роботи була профілактика продажу алкогольних напоїв та тютюнових виробів неповнолітнім. Поліцейські відвідали торговельні заклади і нагадали продавцям про відповідальність за реалізацію підакцизних товарів покупцям, які не досягли 18-ти років.</p><p>Поліцейські закликають всіх бути свідомими і не наражати на небезпеку дітей.</p><p><strong>Ізмаїльський районний відділ поліції Одещини</strong></p>
+</div>]]></content:encoded>
+<enclosure url="https://npu.gov.ua/static-objects/npu/uploads/public/6b3/640/acb/6b3640acbfe61478875740.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://npu.gov.ua/static-objects/npu/uploads/public/6b3/640/acb/6b3640acbfe61478875740.jpg"/>
+<media:content url="https://npu.gov.ua/static-objects/npu/uploads/public/6b3/640/acb/6b3640acbfe61478875740.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>Туристичний довідник Ізмаїльського району</title>
 <link>https://t.me/IzmailRDA/1973</link>
