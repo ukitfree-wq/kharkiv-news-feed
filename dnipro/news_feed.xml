@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 14:00:40 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 14:06:11 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -64,6 +64,42 @@
 <enclosure url="https://sobitie.com.ua/wp-content/uploads/2024/11/prymiski-poyizdy.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2024/11/prymiski-poyizdy.jpg"/>
 <media:content url="https://sobitie.com.ua/wp-content/uploads/2024/11/prymiski-poyizdy.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Дніпрі попередили про небезпеку на дорогах: чому містянам варто бути обережними</title>
+<link>https://dnepr.info/uk/news/u-dnipri-poperedili-pro-nebezpeku-na-dorogah-chomu-mistyanam-varto-buti-oberezhnimi</link>
+<guid isPermaLink="true">https://dnepr.info/uk/news/u-dnipri-poperedili-pro-nebezpeku-na-dorogah-chomu-mistyanam-varto-buti-oberezhnimi</guid>
+<pubDate>Sat, 02 Jan 2027 13:38:29 +0000</pubDate>
+<dc:creator>Дніпро Інфо</dc:creator>
+<source url="https://dnepr.info/uk/news/u-dnipri-poperedili-pro-nebezpeku-na-dorogah-chomu-mistyanam-varto-buti-oberezhnimi">Дніпро Інфо</source>
+<category>Дніпро</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2027/01/02/4aec49f3-6ded-4c86-bfd8-94ffc7199894.webp"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-poperedili-pro-nebezpeku-na-dorogah-chomu-mistyanam-varto-buti-oberezhnimi">
+
+<p>Сьогодні у Дніпрі небо затягнуте хмарами та тримається дощова погода. Через слизький асфальт водіям складніше вчасно загальмувати, а пішоходів у похмуру погоду гірше видно на дорозі. Тож у Дніпрі поліція закликала містян бути уважнішими під час руху.</p>
+<h2><strong>На що варто звернути увагу водіям</strong></h2>
+<p>На мокрій дорозі автомобіль гальмує довше, ніж зазвичай. Тому водіям радять не поспішати, зменшити швидкість і тримати більшу відстань до інших машин.</p>
+<p>Також варто увімкнути ближнє світло фар, щоб автомобіль було краще видно. А різкі повороти, гальмування та перестроювання краще залишити на інший раз - усі маневри мають бути плавними.</p>
+<h2><strong>Як убезпечити себе пішоходам</strong></h2>
+<p>Пішоходам теж потрібно бути обережними. Переходити дорогу слід лише у визначених місцях і спочатку переконатися, що водій помітив вас та встигає зупинитися.</p>
+<p>У дощову погоду краще одягати світлий або яскравий одяг, а ще треба використовувати світловідбивальні елементи. Так водіям буде легше побачити людину на дорозі.</p>
+<p>У поліції нагадують: навіть звичайний дощ може ускладнити рух. Тому сьогодні краще не поспішати й бути уважними як за кермом, так і під час пішої прогулянки.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://img.dnepr.info/@media/uploads/2027/01/02/4aec49f3-6ded-4c86-bfd8-94ffc7199894.webp"/></p><div data-io-article-url="https://dnepr.info/uk/news/u-dnipri-poperedili-pro-nebezpeku-na-dorogah-chomu-mistyanam-varto-buti-oberezhnimi">
+
+<p>Сьогодні у Дніпрі небо затягнуте хмарами та тримається дощова погода. Через слизький асфальт водіям складніше вчасно загальмувати, а пішоходів у похмуру погоду гірше видно на дорозі. Тож у Дніпрі поліція закликала містян бути уважнішими під час руху.</p>
+<h2><strong>На що варто звернути увагу водіям</strong></h2>
+<p>На мокрій дорозі автомобіль гальмує довше, ніж зазвичай. Тому водіям радять не поспішати, зменшити швидкість і тримати більшу відстань до інших машин.</p>
+<p>Також варто увімкнути ближнє світло фар, щоб автомобіль було краще видно. А різкі повороти, гальмування та перестроювання краще залишити на інший раз - усі маневри мають бути плавними.</p>
+<h2><strong>Як убезпечити себе пішоходам</strong></h2>
+<p>Пішоходам теж потрібно бути обережними. Переходити дорогу слід лише у визначених місцях і спочатку переконатися, що водій помітив вас та встигає зупинитися.</p>
+<p>У дощову погоду краще одягати світлий або яскравий одяг, а ще треба використовувати світловідбивальні елементи. Так водіям буде легше побачити людину на дорозі.</p>
+<p>У поліції нагадують: навіть звичайний дощ може ускладнити рух. Тому сьогодні краще не поспішати й бути уважними як за кермом, так і під час пішої прогулянки.</p>
+</div>]]></content:encoded>
+<enclosure url="https://img.dnepr.info/@media/uploads/2027/01/02/4aec49f3-6ded-4c86-bfd8-94ffc7199894.webp" type="image/webp" length="0"/>
+<media:thumbnail url="https://img.dnepr.info/@media/uploads/2027/01/02/4aec49f3-6ded-4c86-bfd8-94ffc7199894.webp"/>
+<media:content url="https://img.dnepr.info/@media/uploads/2027/01/02/4aec49f3-6ded-4c86-bfd8-94ffc7199894.webp" medium="image" type="image/webp"/>
 </item>
 <item>
 <title>У Кривому Розі чоловік отримав довічне ув’язнення за вбивство рідних дідуся та бабусі</title>
