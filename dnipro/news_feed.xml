@@ -10,36 +10,45 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 11:17:40 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 11:23:40 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
 <item>
-<title>На Дніпропетровщині через атаку сталась масштабна аварія</title>
-<link>https://dnipro.tv/news-dnipro/na-dnipropetrovshchyni-cherez-ataku-stalas-masshtabna-avariia</link>
-<guid isPermaLink="true">https://dnipro.tv/news-dnipro/na-dnipropetrovshchyni-cherez-ataku-stalas-masshtabna-avariia</guid>
-<pubDate>Sat, 02 Jan 2027 11:15:48 +0000</pubDate>
-<dc:creator>Телеканал «ДніпроTV»</dc:creator>
-<source url="https://dnipro.tv/news-dnipro/na-dnipropetrovshchyni-cherez-ataku-stalas-masshtabna-avariia">Телеканал «ДніпроTV»</source>
-<category>Дніпро</category>
+<title>Для міста в Криворізькому районі водопровідні труби надав Карітас</title>
+<link>https://kryvyirih.dp.ua/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas</link>
+<guid isPermaLink="true">https://kryvyirih.dp.ua/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas</guid>
+<pubDate>Sat, 02 Jan 2027 11:21:42 +0000</pubDate>
+<dc:creator>Новости Кривого Рога</dc:creator>
+<source url="https://kryvyirih.dp.ua/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas">Новости Кривого Рога</source>
+<category>Дніпропетровщина</category>
 <category>extraction:ok</category>
-<nf:update_of>https://dnepr.info/uk/news/u-dnipri-ta-oblasti-avariyni-vidklyuchennya-svitla-shcho-vidomo</nf:update_of>
 <nf:priority>high</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2027/01/img_20270102_125909_268.jpg"/></p>
-<div>
-<p><strong>Через російську атаку сталась масштабна аварія у Дніпропетровській області. Про це повідомили у ДТЕК</strong>.</p>
-<p>Область повністю знеструмлена, зокрема обʼєкти критичної інфраструктури.</p>
-<p>Енергетики вже працюють над відновленням електропостачання. У першу чергу будуть заживлювати критично важливі обʼєкти — котельні та водоканали. Паралельно повертатимемо світло в оселі мешканців області.</p>
+<description><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2027/01/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas-ef23313.jpg"/></p><div>
+<p>Водопровідні мережі Зеленодольська в Криворізькому районі не оновлювалися багато років. За цей час труби суттєво зносилися, що впливає на надійність водопостачання та якість води</p>
+<p></p>
+<p>Під час її транспортування до будинків виникають додаткові ризики погіршення якості.</p>
+<p>Місто має вагому підтримку від міжнародного благодійного фонду «Карітас України».</p>
+<p>Громада отримала труби для заміни водопровідних мереж, а також засувки діаметром Ду 500 та Ду 250 для водоочисних споруд.</p>
+<p>Робота з оновлення водопровідних мереж уже триває в селах громади. У місті взимку частково замінили мережу на вулиці Садовій. Наступною ділянкою, де планується заміна труб, стане вулиця Світанкова.</p>
+<p>Попереду масштабна робота, яка потребуватиме часу та ресурсів.<br/>Тому оновлюватимемо мережі поступово, переходячи від однієї ділянки до іншої.</p>
+<p>Щиро дякуємо міжнародному благодійному фонду «Карітас України» за підтримку та допомогу у вирішенні важливого для громади питання.</p>
+<p>Юлія ЛАПОЧКІНА,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
 </div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://dnipro.tv/wp-content/uploads/2027/01/img_20270102_125909_268.jpg"/></p>
-<div>
-<p><strong>Через російську атаку сталась масштабна аварія у Дніпропетровській області. Про це повідомили у ДТЕК</strong>.</p>
-<p>Область повністю знеструмлена, зокрема обʼєкти критичної інфраструктури.</p>
-<p>Енергетики вже працюють над відновленням електропостачання. У першу чергу будуть заживлювати критично важливі обʼєкти — котельні та водоканали. Паралельно повертатимемо світло в оселі мешканців області.</p>
+<content:encoded><![CDATA[<p><img alt="" src="https://kryvyirih.dp.ua/wp-content/uploads/2027/01/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas-ef23313.jpg"/></p><div>
+<p>Водопровідні мережі Зеленодольська в Криворізькому районі не оновлювалися багато років. За цей час труби суттєво зносилися, що впливає на надійність водопостачання та якість води</p>
+<p></p>
+<p>Під час її транспортування до будинків виникають додаткові ризики погіршення якості.</p>
+<p>Місто має вагому підтримку від міжнародного благодійного фонду «Карітас України».</p>
+<p>Громада отримала труби для заміни водопровідних мереж, а також засувки діаметром Ду 500 та Ду 250 для водоочисних споруд.</p>
+<p>Робота з оновлення водопровідних мереж уже триває в селах громади. У місті взимку частково замінили мережу на вулиці Садовій. Наступною ділянкою, де планується заміна труб, стане вулиця Світанкова.</p>
+<p>Попереду масштабна робота, яка потребуватиме часу та ресурсів.<br/>Тому оновлюватимемо мережі поступово, переходячи від однієї ділянки до іншої.</p>
+<p>Щиро дякуємо міжнародному благодійному фонду «Карітас України» за підтримку та допомогу у вирішенні важливого для громади питання.</p>
+<p>Юлія ЛАПОЧКІНА,<br/>спеціально для рубрики<br/>Новини Кривого Рогу<br/>сайту Весь Кривий Ріг</p>
 </div>]]></content:encoded>
-<enclosure url="https://dnipro.tv/wp-content/uploads/2027/01/img_20270102_125909_268.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://dnipro.tv/wp-content/uploads/2027/01/img_20270102_125909_268.jpg"/>
-<media:content url="https://dnipro.tv/wp-content/uploads/2027/01/img_20270102_125909_268.jpg" medium="image" type="image/jpeg"/>
+<enclosure url="https://kryvyirih.dp.ua/wp-content/uploads/2027/01/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas-ef23313.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://kryvyirih.dp.ua/wp-content/uploads/2027/01/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas-ef23313.jpg"/>
+<media:content url="https://kryvyirih.dp.ua/wp-content/uploads/2027/01/dlja-mista-v-krivorizkomu-rajoni-vodoprovidni-trubi-nadav-karitas-ef23313.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Масові аварійні відключення світла в Україні: Кам’янське також без електроенергії</title>
