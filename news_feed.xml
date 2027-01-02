@@ -10,10 +10,48 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 11:40:51 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 11:46:59 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>У Харкові запустили тимчасові автобуси та нагадали, як знайти «пункти незламності»</title>
+<link>https://sq.com.ua/ukr/korisno_znati/02.01.2027/u-xarkovi-zapustili-timcasovi-avtobusi-ta-nagadali-yak-znaiti-punkti-nezlamnosti</link>
+<guid isPermaLink="true">https://sq.com.ua/ukr/korisno_znati/02.01.2027/u-xarkovi-zapustili-timcasovi-avtobusi-ta-nagadali-yak-znaiti-punkti-nezlamnosti</guid>
+<pubDate>Sat, 02 Jan 2027 11:01:00 +0000</pubDate>
+<dc:creator>Status Quo</dc:creator>
+<source url="https://sq.com.ua/ukr/korisno_znati/02.01.2027/u-xarkovi-zapustili-timcasovi-avtobusi-ta-nagadali-yak-znaiti-punkti-nezlamnosti">Status Quo</source>
+<category>Харків</category>
+<category>extraction:ok</category>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/12/21/20261221134956-f013a792.jpg"/></p>
+<div><p><strong>У Харкові на час перебоїв з електропостачанням організували рух тимчасових автобусів, а по всьому місту працюють пункти незламності — адреси найближчих можна знайти в чат-боті.</strong></p>
+<h2>Тимчасові автобуси</h2>
+<ul>
+<li>ознайомитися зі схемою маршрутів тимчасових автобусів можна на <a href="https://www.google.com/maps/d/u/0/viewer?mid=1Q9sVNcUtVW9M9oENKnlUWHX_3lHJVkE&amp;ll=49.99608496190264,36.2871175&amp;z=11">інтерактивній карті</a>.</li>
+</ul>
+<h2>Де знайти пункти незламності</h2>
+<ul>
+<li>у місті функціонують пункти незламності;</li>
+<li>список найближчих із них у радіусі 5 км можна отримати через чат-бот «<a href="https://t.me/tviyDimKharkivBot">Харків — твій дім</a>» — для цього потрібно відкрити бот і вказати свою геопозицію.</li>
+</ul>
+<p><strong>Джерело</strong>: <a href="https://t.me/citykharkivua">Харківська міська рада</a></p></div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://pwg.sq.com.ua/upload/2026/12/21/20261221134956-f013a792.jpg"/></p>
+<div><p><strong>У Харкові на час перебоїв з електропостачанням організували рух тимчасових автобусів, а по всьому місту працюють пункти незламності — адреси найближчих можна знайти в чат-боті.</strong></p>
+<h2>Тимчасові автобуси</h2>
+<ul>
+<li>ознайомитися зі схемою маршрутів тимчасових автобусів можна на <a href="https://www.google.com/maps/d/u/0/viewer?mid=1Q9sVNcUtVW9M9oENKnlUWHX_3lHJVkE&amp;ll=49.99608496190264,36.2871175&amp;z=11">інтерактивній карті</a>.</li>
+</ul>
+<h2>Де знайти пункти незламності</h2>
+<ul>
+<li>у місті функціонують пункти незламності;</li>
+<li>список найближчих із них у радіусі 5 км можна отримати через чат-бот «<a href="https://t.me/tviyDimKharkivBot">Харків — твій дім</a>» — для цього потрібно відкрити бот і вказати свою геопозицію.</li>
+</ul>
+<p><strong>Джерело</strong>: <a href="https://t.me/citykharkivua">Харківська міська рада</a></p></div>]]></content:encoded>
+<enclosure url="https://pwg.sq.com.ua/upload/2026/12/21/20261221134956-f013a792.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://pwg.sq.com.ua/upload/2026/12/21/20261221134956-f013a792.jpg"/>
+<media:content url="https://pwg.sq.com.ua/upload/2026/12/21/20261221134956-f013a792.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
 <title>ДНК-експертиза підтвердила загибель військового з Харківщини</title>
 <link>https://dumka.media/ukr/war/1798883869-dnk-ekspertiza-pidtverdila-zagibel-viyskovogo-z-harkivshchini</link>
