@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 09:49:10 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:56:14 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -142,7 +142,7 @@
 <source url="https://t.me/DSNS_Kharkiv/28354">Telegram-канал ГУ ДСНС у Харківській області</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/synegubov/29060</nf:update_of>
+<nf:update_of>https://t.me/izyum_official/52029</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/411c3af0a7c42644863a.jpg"/></p>
 <p><strong>Ізюмський район</strong>:</p>
