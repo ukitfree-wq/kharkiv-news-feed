@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 13:25:27 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 13:34:35 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -263,26 +263,6 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/426f9b68b5ebf763b6cc.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/426f9b68b5ebf763b6cc.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/426f9b68b5ebf763b6cc.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>Харків залишився без світла через наслідки обстрілів об’єктів критичної інфраструктури в сусідніх регіонах України</title>
-<link>https://t.me/citykharkivua/99976</link>
-<guid isPermaLink="true">https://t.me/citykharkivua/99976</guid>
-<pubDate>Sat, 02 Jan 2027 10:28:06 +0000</pubDate>
-<dc:creator>Telegram-канал Харківської міської ради</dc:creator>
-<source url="https://t.me/citykharkivua/99976">Telegram-канал Харківської міської ради</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<category>без фото</category>
-<nf:priority>high</nf:priority>
-<description><![CDATA[<p>Харків залишився без світла через наслідки обстрілів об’єктів критичної інфраструктури в сусідніх регіонах України.</p>
-<p>Тимчасово зупинено рух поїздів метро та наземного електротранспорту.</p>
-<p>Енергетики й усі комунальні служби міста працюють у посиленому режимі, щоб якнайшвидше повернути харків’янам світло та відновити роботу міської інфраструктури в повному обсязі.</p>
-<p>Джерело: <a href="https://t.me/citykharkivua/99976">Telegram-канал Харківської міської ради</a></p>]]></description>
-<content:encoded><![CDATA[<p>Харків залишився без світла через наслідки обстрілів об’єктів критичної інфраструктури в сусідніх регіонах України.</p>
-<p>Тимчасово зупинено рух поїздів метро та наземного електротранспорту.</p>
-<p>Енергетики й усі комунальні служби міста працюють у посиленому режимі, щоб якнайшвидше повернути харків’янам світло та відновити роботу міської інфраструктури в повному обсязі.</p>
-<p>Джерело: <a href="https://t.me/citykharkivua/99976">Telegram-канал Харківської міської ради</a></p>]]></content:encoded>
 </item>
 </channel>
 </rss>
