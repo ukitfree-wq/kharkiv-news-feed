@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml</link>
 <description>Повний текст, світлини та вбудовані відео з дніпровських і обласних видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 12:12:45 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 12:18:10 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -54,6 +54,45 @@
 <enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a8e17304c46fcee08b95.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a8e17304c46fcee08b95.jpg"/>
 <media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/dnipro/img/a8e17304c46fcee08b95.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+<title>У Кам’янському через блекаут зникла вода та частково опалення</title>
+<link>https://sobitie.com.ua/novini/u-kamyanskomu-cherez-blekaut-znykla-voda-ta-chastkovo-opalennya-449875</link>
+<guid isPermaLink="true">https://sobitie.com.ua/novini/u-kamyanskomu-cherez-blekaut-znykla-voda-ta-chastkovo-opalennya-449875</guid>
+<pubDate>Sat, 02 Jan 2027 11:32:49 +0000</pubDate>
+<dc:creator>Sobitie</dc:creator>
+<source url="https://sobitie.com.ua/novini/u-kamyanskomu-cherez-blekaut-znykla-voda-ta-chastkovo-opalennya-449875">Sobitie</source>
+<category>Дніпропетровщина</category>
+<category>extraction:ok</category>
+<nf:update_of>https://dnepr.info/uk/news/u-dnipri-ta-oblasti-avariyni-vidklyuchennya-svitla-shcho-vidomo</nf:update_of>
+<nf:priority>mid</nf:priority>
+<description><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/blekaut.jpg"/></p>
+<div>
+<p>Сьогодні, 2 січня, через <a href="https://sobitie.com.ua/novini/na-dnipropetrovshhyni-nyzka-mist-zalyshylasya-bez-svitla-u-kamyanskomu-zupynylysya-tramvayi-449865/">повне знеструмлення Кам’янського</a> в місті виникли перебої з водопостачанням та опаленням. Про актуальну ситуацію повідомили комунальні служби.</p>
+<p>За інформацією Аульського водоводу, через відсутність електроенергії зупинилися насоси — водопостачання по місту припинено (вода стікає із системи).</p>
+<p>Через знеструмлення насосних станцій у Кам’янському також частково припинили подачу тепла. Водночас котельні «Дальня» та «Колеусівська» перевели на роботу від генераторів, котельня «Є. Мельникова» наразі зупинена, а Лівобережна продовжує працювати.</p>
+<p>Окрім того, як повідомлялося раніше, через відсутність напруги в контактній мережі в місті тимчасово не курсують трамваї за маршрутами № 1, 2, 3 та 4. На заміну третьому трамвайному маршруту вийшов автобус № 23Е, який курсує за графіком:</p>
+<ul>
+<li>від площі Софії Шаповалової — о 13:30, 14:30;</li>
+<li>від 6-ї сотні — о 14:00, 15:00.</li>
+</ul>
+<p>Терміни відновлення електропостачання в ДТЕК наразі не називають.</p>
+</div>]]></description>
+<content:encoded><![CDATA[<p><img alt="" src="https://sobitie.com.ua/wp-content/uploads/2027/01/blekaut.jpg"/></p>
+<div>
+<p>Сьогодні, 2 січня, через <a href="https://sobitie.com.ua/novini/na-dnipropetrovshhyni-nyzka-mist-zalyshylasya-bez-svitla-u-kamyanskomu-zupynylysya-tramvayi-449865/">повне знеструмлення Кам’янського</a> в місті виникли перебої з водопостачанням та опаленням. Про актуальну ситуацію повідомили комунальні служби.</p>
+<p>За інформацією Аульського водоводу, через відсутність електроенергії зупинилися насоси — водопостачання по місту припинено (вода стікає із системи).</p>
+<p>Через знеструмлення насосних станцій у Кам’янському також частково припинили подачу тепла. Водночас котельні «Дальня» та «Колеусівська» перевели на роботу від генераторів, котельня «Є. Мельникова» наразі зупинена, а Лівобережна продовжує працювати.</p>
+<p>Окрім того, як повідомлялося раніше, через відсутність напруги в контактній мережі в місті тимчасово не курсують трамваї за маршрутами № 1, 2, 3 та 4. На заміну третьому трамвайному маршруту вийшов автобус № 23Е, який курсує за графіком:</p>
+<ul>
+<li>від площі Софії Шаповалової — о 13:30, 14:30;</li>
+<li>від 6-ї сотні — о 14:00, 15:00.</li>
+</ul>
+<p>Терміни відновлення електропостачання в ДТЕК наразі не називають.</p>
+</div>]]></content:encoded>
+<enclosure url="https://sobitie.com.ua/wp-content/uploads/2027/01/blekaut.jpg" type="image/jpeg" length="0"/>
+<media:thumbnail url="https://sobitie.com.ua/wp-content/uploads/2027/01/blekaut.jpg"/>
+<media:content url="https://sobitie.com.ua/wp-content/uploads/2027/01/blekaut.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
 <title>Для міста в Криворізькому районі водопровідні труби надав Карітас</title>
