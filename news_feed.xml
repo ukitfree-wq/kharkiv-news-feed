@@ -10,7 +10,7 @@
 <link>https://infocity.kharkiv.ua/</link>
 <description>Повний текст, світлини та вбудовані відео з харківських видань.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 12:59:09 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 13:04:43 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -1089,42 +1089,6 @@
 <enclosure url="https://dumka.media/static/img/5/x/5xqppomh__sh_512x290_1_512x290.jpg" type="image/jpeg" length="0"/>
 <media:thumbnail url="https://dumka.media/static/img/5/x/5xqppomh__sh_512x290_1_512x290.jpg"/>
 <media:content url="https://dumka.media/static/img/5/x/5xqppomh__sh_512x290_1_512x290.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-<title>У 2027 році в Харкові можна буде побачити сонячне затемнення</title>
-<link>https://2day.kh.ua/ua/kharkow/u-2027-rotsi-v-kharkovi-mozhna-bude-pobachyty-zatemnennya-sontsya</link>
-<guid isPermaLink="true">https://2day.kh.ua/ua/kharkow/u-2027-rotsi-v-kharkovi-mozhna-bude-pobachyty-zatemnennya-sontsya</guid>
-<pubDate>Fri, 01 Jan 2027 12:17:00 +0000</pubDate>
-<dc:creator>Харків Тудей</dc:creator>
-<source url="https://2day.kh.ua/ua/kharkow/u-2027-rotsi-v-kharkovi-mozhna-bude-pobachyty-zatemnennya-sontsya">Харків Тудей</source>
-<category>Харків</category>
-<category>extraction:ok</category>
-<nf:priority>mid</nf:priority>
-<description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>Влітку 2027 року харків'яни зможуть спостерігати часткове затемнення Сонця.</strong></p>
-<p>2 серпня Місяць закриє частину Сонця — і це буде видно з території України. Як повідомляє астрономічний проєкт <a href="https://starwalk.space/en/news/astronomical-events-calendar-2027">Star Walk</a>, спостерігати за явищем можна буде з 11:38. Затемнення досягне піку о 12:34 і завершиться о 13:30. </p>
-<p>У Харкові Місяць закриє 23% сонячного диску, але на заході України затемнення буде помітнішим — тінь впаде на 39% видимої поверхні зірки. </p>
-<p>Дивитися на Сонце без захисту не можна протягом усього затемнення — потрібні спеціальні окуляри.</p>
-<p>Ще одне сонячне затемнення відбудеться 6 лютого, але його неможливо буде побачити в Україні. Його буде видно лише в Південній Америці та Африці.  </p></div>
-</div>
-</div>
-</div>]]></description>
-<content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg"/></p>
-<div>
-<div> <div>
-<div><p><strong>Влітку 2027 року харків'яни зможуть спостерігати часткове затемнення Сонця.</strong></p>
-<p>2 серпня Місяць закриє частину Сонця — і це буде видно з території України. Як повідомляє астрономічний проєкт <a href="https://starwalk.space/en/news/astronomical-events-calendar-2027">Star Walk</a>, спостерігати за явищем можна буде з 11:38. Затемнення досягне піку о 12:34 і завершиться о 13:30. </p>
-<p>У Харкові Місяць закриє 23% сонячного диску, але на заході України затемнення буде помітнішим — тінь впаде на 39% видимої поверхні зірки. </p>
-<p>Дивитися на Сонце без захисту не можна протягом усього затемнення — потрібні спеціальні окуляри.</p>
-<p>Ще одне сонячне затемнення відбудеться 6 лютого, але його неможливо буде побачити в Україні. Його буде видно лише в Південній Америці та Африці.  </p></div>
-</div>
-</div>
-</div>]]></content:encoded>
-<enclosure url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg" type="image/jpeg" length="0"/>
-<media:thumbnail url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg"/>
-<media:content url="https://ukitfree-wq.github.io/kharkiv-news-feed/img/bb66c3a192e8b043149a.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
