@@ -10,7 +10,7 @@
 <link>https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml</link>
 <description>Офіційні повідомлення органів влади, служб і комунальних підприємств Харкова та Харківщини з їхніх Telegram-каналів, з посиланням на першоджерело.</description>
 <language>uk</language>
-<lastBuildDate>Sat, 02 Jan 2027 08:21:42 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:26:13 +0000</lastBuildDate>
 <ttl>5</ttl>
 <generator>pl-news-feed/1.0</generator>
 <atom:link href="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/news_feed.xml" rel="self" type="application/rss+xml"/>
@@ -108,7 +108,7 @@
 <source url="https://t.me/DSNS_Kharkiv/28354">Telegram-канал ГУ ДСНС у Харківській області</source>
 <category>Харківщина</category>
 <category>extraction:ok</category>
-<nf:update_of>https://t.me/synegubov/29060</nf:update_of>
+<nf:update_of>https://t.me/izyum_official/52029</nf:update_of>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/411c3af0a7c42644863a.jpg"/></p>
 <p><strong>Ізюмський район</strong>:</p>
@@ -218,14 +218,14 @@
 <category>extraction:ok</category>
 <nf:priority>high</nf:priority>
 <description><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/686f969d5e483725b1c6.jpg"/></p>
-<p>Сьогодні, 2 січня 2027 року, орієнтовно о 04:35, ворог завдав удару по м.Ізюм, застосувавши ударний БпЛА.</p>
-<p>Влучання зафіксоване в районі залізничного ринку. Внаслідок влучання отримав руйнування обʼєкт торгівлі, виникла пожежа.</p>
+<p>Сьогодні, 2 січня 2027 року, орієнтовно о 04:35, ворог завдав удару по м.Ізюм, застосувавши ударний БпЛА. Влучання зафіксоване в районі залізничного ринку.</p>
+<p>Внаслідок влучання отримав руйнування обʼєкт торгівлі, виникла пожежа.</p>
 <p>Наразі інформація про постраждалих не надходила.</p>
 <p>Наслідки обстрілу уточнюються.</p>
 <p>Джерело: <a href="https://t.me/izyum_official/52029">Telegram-канал Ізюмської міської військової адміністрації</a></p>]]></description>
 <content:encoded><![CDATA[<p><img alt="" src="https://ukitfree-wq.github.io/kharkiv-news-feed/kharkiv-primary/img/686f969d5e483725b1c6.jpg"/></p>
-<p>Сьогодні, 2 січня 2027 року, орієнтовно о 04:35, ворог завдав удару по м.Ізюм, застосувавши ударний БпЛА.</p>
-<p>Влучання зафіксоване в районі залізничного ринку. Внаслідок влучання отримав руйнування обʼєкт торгівлі, виникла пожежа.</p>
+<p>Сьогодні, 2 січня 2027 року, орієнтовно о 04:35, ворог завдав удару по м.Ізюм, застосувавши ударний БпЛА. Влучання зафіксоване в районі залізничного ринку.</p>
+<p>Внаслідок влучання отримав руйнування обʼєкт торгівлі, виникла пожежа.</p>
 <p>Наразі інформація про постраждалих не надходила.</p>
 <p>Наслідки обстрілу уточнюються.</p>
 <p>Джерело: <a href="https://t.me/izyum_official/52029">Telegram-канал Ізюмської міської військової адміністрації</a></p>]]></content:encoded>
